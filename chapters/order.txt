@@ -1,5 +1,6 @@
 # Part I: Programming from the ground up | Teil I: Programmieren von Grund auf
 first-program
+building-blocks
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

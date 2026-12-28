@@ -9,3 +9,13 @@ first-program|semantics|Semantik|What a piece of source code means, that is, wha
 first-program|source code|Quelltext|The text of a program as people write and read it.||
 first-program|statement|Anweisung|One step in a program that tells the computer to do something.||both
 first-program|syntax|Syntax|The rules for the form of a programming language, such as which brackets belong where.||
+building-blocks|assignment|Zuweisung|A statement that stores a value under a name, written with = in many languages.||en
+building-blocks|Boolean value|Wahrheitswert|A value that is either true or false, for example the answer to a comparison.||
+building-blocks|condition|Bedingung|An expression that is true or false and decides whether a part of the program runs.||both
+building-blocks|expression|Ausdruck|A piece of code that is worked out to one value, such as a sum or a comparison.||both
+building-blocks|input and output|Eingabe und Ausgabe|Everything that comes into a program from outside, and everything that it gives away.||
+building-blocks|loop|Schleife|A part of a program that is repeated, once for each thing in a collection or as long as a condition is true.||both
+building-blocks|operator|Operator|A sign or word that combines or compares values, such as + or and.||
+building-blocks|string|Zeichenkette|A text in a program, that is, characters in a row.||en
+building-blocks|value|Wert|A piece of data that a program works with, such as a number or a text.||both
+building-blocks|variable|Variable|A name under which a program stores a value and finds it again.||
