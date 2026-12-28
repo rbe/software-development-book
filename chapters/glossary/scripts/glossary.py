@@ -1,0 +1,92 @@
+"""Builds the glossary chapter of both editions from glossary.txt, intro and self-test. Run with: make glossary
+
+Each line of glossary.txt reads:
+chapter label|English term|German term|English explanation|German explanation|everyday
+The German explanation may stay empty until the chapter is translated. The last field may be left out.
+It names the languages (en, de or both) in which the term is also an everyday word; tools/book.lua reads it.
+With CHECK=1, the script only reports whether the chapter is up to date.
+The script stops if the terms do not match the "New terms" lists in the chapters.
+"""
+import itertools
+import os
+import re
+import sys
+from pathlib import Path
+
+SCRIPTS = Path(__file__).resolve().parent
+GLOSSARY = SCRIPTS.parent
+CHAPTERS = GLOSSARY.parent
+# File suffix, word for "chapter", and the list of terms in a chapter
+EDITIONS = {
+    "en": ("", "Chapter", r"### New terms\n\n(.+?)\. Short"),
+    "de": (".de", "Kapitel", r"### Neue Begriffe\n\n(.+?)\. Kurze"),
+}
+
+
+def read(path):
+    return path.read_text(encoding="utf-8")
+
+
+def sort_key(term):
+    """Sort umlauts like their base letter."""
+    return term.lower().translate(str.maketrans({"ä": "a", "ö": "o", "ü": "u", "ß": "ss"}))
+
+
+def initial(term):
+    return "0–9" if term[0].isdigit() else sort_key(term)[0].upper()
+
+
+def check_terms(entries, language):
+    """Every chapter of this edition lists exactly the terms that glossary.txt has for it."""
+    suffix, _, pattern = EDITIONS[language]
+    column = 1 if language == "en" else 2
+    problems = []
+    for folder in sorted(CHAPTERS.iterdir()):
+        path = folder / "content" / f"{folder.name}{suffix}.md"
+        if folder == GLOSSARY or not path.exists():
+            continue
+        match = re.search(pattern, read(path))
+        listed = {term.strip() for term in match[1].split(",")} if match else set()
+        known = {entry[column] for entry in entries if entry[0] == folder.name}
+        problems += [f"{path.name}: not in glossary.txt: {term}" for term in sorted(listed - known)]
+        problems += [f"{path.name}: not listed in the chapter: {term}" for term in sorted(known - listed)]
+        if language == "de":
+            problems += [f"{path.name}: no German explanation in glossary.txt: {entry[1]}"
+                         for entry in entries if entry[0] == folder.name and not entry[4]]
+    return problems
+
+
+def build(entries, language):
+    suffix, word, _ = EDITIONS[language]
+    rows = []
+    for label, english, german, explanation, translated, *_ in entries:
+        if language == "en":
+            rows.append((english, german, explanation, label))
+        else:
+            rows.append((german, english, translated or explanation, label))
+    rows.sort(key=lambda row: sort_key(row[0]))
+    parts = [read(SCRIPTS / f"intro{suffix}.md")]
+    for letter, group in itertools.groupby(rows, key=lambda row: initial(row[0])):
+        parts.append(f"### {letter}\n")
+        for term, other, explanation, label in group:
+            translation = "" if other == term else f" ({other})"
+            parts.append(f"**{term}**{translation}. {explanation} *{word} @{label}*\n")
+    parts.append(read(SCRIPTS / f"self-test{suffix}.md"))
+    return GLOSSARY / "content" / f"{GLOSSARY.name}{suffix}.md", "\n".join(parts)
+
+
+entries = [line.split("|") for line in read(SCRIPTS / "glossary.txt").splitlines()]
+problems = [f"glossary.txt: needs 5 or 6 fields: {'|'.join(entry)[:60]}" for entry in entries if len(entry) not in (5, 6)]
+problems = problems or check_terms(entries, "en") + check_terms(entries, "de")
+labels = {folder.name for folder in CHAPTERS.iterdir()}
+problems += [f"glossary.txt: no such chapter: {entry[0]}" for entry in entries if entry[0] not in labels]
+if problems:
+    sys.exit("\n".join(problems))
+for language in EDITIONS:
+    path, chapter = build(entries, language)
+    if not os.environ.get("CHECK"):
+        path.write_text(chapter, encoding="utf-8")
+    elif not path.exists() or read(path) != chapter:
+        sys.exit(f"Out of date, run make glossary: {path.name}")
+if not os.environ.get("CHECK"):
+    print(f"{len(entries)} terms written")

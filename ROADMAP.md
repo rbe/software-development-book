@@ -1,28 +1,28 @@
-# Roadmap: Ideen für das Buch
+# Roadmap: ideas for the book
 
-Hier sammeln sich Themen, die noch nicht im Buch stehen. Die Datei wird nicht ins Buch übernommen. Was geplant ist, steht im [Buchplan](prompts/buchplan.md).
+Topics that are not in the book yet are collected here. This file does not become part of the book. What is planned is in the [table of contents](CONTENTS.md) and the [book plan](prompts/plan.md).
 
-## So funktioniert die Liste
+## How the list works
 
-- Eine neue Idee braucht nur eine Zeile unter [Eingang](#eingang).
-- Wird sie ausgearbeitet, bekommt sie eine Zeile in der Übersicht und einen eigenen Abschnitt mit diesen Punkten: was das Buch schon sagt, Kern, Platz im Buch, Übung und Nachweis, Offen, Quellen. Weitere Überschriften stehen eine Ebene tiefer unter „Kern“.
-- Kapitel stehen mit ihrem Namen da (`@speicher`), nicht mit einer Nummer.
-- Preise, Modelle, Anbieter und Menüs veralten. Jeder Abschnitt nennt deshalb das Datum, an dem nachgesehen wurde. Vor dem Schreiben eines Kapitels die Quellen neu öffnen.
-- Ist eine Idee im Buch, ändert sich ihr Stand auf „im Buch“, und der Abschnitt entfällt. Der alte Text bleibt in der Git-Geschichte.
+- A new idea needs only one line under [Inbox](#inbox).
+- Once it is worked out, it gets a line in the overview and a section of its own with these points: what the book already says, core, place in the book, exercise and proof, open questions, sources. Further headings stand one level deeper below "Core".
+- Chapters are named by their label (`@memory`), not by a number.
+- Prices, models, providers and menus age. So each section names the date of the last look. Open the sources again before writing a chapter.
+- When an idea is in the book, its state becomes "in the book" and the section is removed. The old text stays in the Git history.
 
-Stand: **Idee** (eine Zeile), **ausgearbeitet** (Fakten geprüft, Platz vorgeschlagen), **geplant** (steht im Buchplan), **im Buch**.
+State: **idea** (one line), **worked out** (facts checked, place proposed), **planned** (in the book plan), **in the book**.
 
-## Übersicht
+## Overview
 
-| Nr. | Thema | Stand | Vorschlag für den Platz |
+| No. | Topic | State | Proposed place |
 |---|---|---|---|
 
-Noch ist nichts ausgearbeitet.
+Nothing is worked out yet.
 
-## Eingang
+## Inbox
 
-Vorschläge, die im Buchplan noch keinen Platz haben:
+Proposals that have no place in the book plan yet:
 
-- **40 Jahre im Rückblick.** Was sich beim Programmieren geändert hat und was gleich blieb, aus Ralfs Erfahrung. Platz: Einleitung oder kurze Kästen in den Kapiteln.
-- **Arbeiten im Team.** Schätzen, Absprachen, Durchsicht. Git und Pull Requests stehen in `@versionen`.
-- **Barrierefreiheit und Bedienbarkeit.** Der Plan nennt nur die Bedienung ohne Maus. Platz: `@webanwendung`.
+- **Looking back on 40 years.** What has changed in programming and what stayed the same, from Ralf's experience. Place: introduction, or short boxes in the chapters.
+- **Working in a team.** Estimates, agreements, reviews. Git and pull requests are in `@versions`.
+- **Accessibility and usability.** The plan covers only use without a mouse. Place: `@web-application`.
