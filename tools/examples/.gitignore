@@ -1,0 +1,10 @@
+# your own notes stay on your machine
+notes/
+notes.txt
+__pycache__/
+.venv/
+target/
+bin/
+*.exe
+*.pdb
+*.db

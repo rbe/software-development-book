@@ -7,9 +7,9 @@ The book is written in English and then translated into German. Both editions co
 ## State
 
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book will contain. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
-- One chapter is written, in English: ["Your first program"](chapters/first-program/content/first-program.md). It is the sample for style and depth. The other chapters come after its approval, and the translation too.
+- One chapter is written, in English: ["Your first program"](chapters/first-program/content/first-program.md). It is the model for style and depth. The other chapters follow now, and the German translation once the English book is complete.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is moving to an English and a German edition and to which the chapters refer.
-- All programs of the book are also in [art-of-coding-examples](https://github.com/rbe/art-of-coding-examples), one folder per chapter. `make code` writes them from the chapters.
+- All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now that is a story from Ralf in "Your first program" and the self-test in the glossary.
 
 ## Build
@@ -29,7 +29,7 @@ $ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
-$ make code       # write the programs of all chapters to build/code/
+$ make code       # collect the programs of all chapters in build/code/
 $ make image      # only build the image
 $ make help       # all targets
 $ make -j4        # everything, four files at the same time
@@ -49,6 +49,7 @@ Everything that belongs to a chapter is in one folder. This is what chapter `mem
 chapters/memory/
 ├── content/memory.md              English text with exercise, review questions and sources
 ├── content/memory.de.md           German text
+├── code/                          programs, and test.py that proves them
 ├── images/                        figures: stack-and-heap.svg and stack-and-heap.de.svg
 └── scripts/
     ├── diagrams.py                draws the figures of this chapter
@@ -60,11 +61,12 @@ chapters/memory/
 | `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
 | `chapters/` | The chapters, one folder each |
 | `chapters/order.txt` | The parts of the book, and the written chapters in order |
+| `collection/` | The invented notes that Aimee searches in the book, with questions and known answers |
 | `metadata*.yaml` | Titles of both editions, and settings for the formats |
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
-| `prompts/` | The prompts the book is made with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `odt.py` for table borders |
+| `prompts/` | The prompts the book is made with, the book plan `plan.md`, and `aimee.md`, which says how the code of the chapters fits together |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `odt.py` for table borders, and `lab/` with the machine for testing the programs |
 
 ### A new chapter
 

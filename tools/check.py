@@ -88,6 +88,18 @@ def check_marks(name, text):
             problems.append(f"{name}: a program names its file as in ```python {{file=aimee.py}}: {first}")
 
 
+def check_code(label, text):
+    """A block with {file=NAME} is an exact excerpt of code/NAME, whole lines in one piece."""
+    folder = CHAPTERS / label / "code"
+    for name, piece in re.findall(r"^```[a-z]+ \{file=([\w./-]+)\}\n(.*?)^```$", text, re.M | re.S):
+        if not (folder / name).is_file():
+            problems.append(f"{label}: code/{name} is missing")
+        elif "\n" + piece not in "\n" + read(folder / name):
+            problems.append(f"{label}: this piece differs from code/{name}: {piece.strip().splitlines()[0]}")
+    if folder.is_dir() and not (folder / "test.py").is_file():
+        problems.append(f"{label}: code/test.py is missing")
+
+
 def check_images(label, text, language):
     """The English text shows every image.svg, the German one every image.de.svg."""
     files = {path.name for path in (CHAPTERS / label / "images").glob("*")}
@@ -206,6 +218,7 @@ if not problems:
             continue
         check_shape(name, chapter, "en")
         check_marks(name, chapter)
+        check_code(name, chapter)
         check_sources(name, chapter, "en")
         check_prompt(name, chapter)
         translated = CHAPTERS / name / "content" / f"{name}.de.md"

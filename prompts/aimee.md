@@ -1,0 +1,76 @@
+# How the code of Aimee fits together
+
+Several chapters are written at the same time. This file fixes what one chapter hands to the next, so that the reader can go on with their own code. A chapter may add to it. If a chapter must change something here, change it here first and check the chapters that use it.
+
+## Where the code is
+
+- `chapters/LABEL/code/` holds everything a reader has at the end of the chapter: the complete programs, small enough to read, and `test.py`. `make code` collects these folders for the repository [software-development-examples](https://github.com/rbe/software-development-examples).
+- A block in the text with `{file=NAME}` is an exact excerpt of `code/NAME`: whole lines, in one piece. `make check` compares them. A broken, older or shortened version has no `file`.
+- `code/test.py` needs only the standard library of Python and the languages of the chapter. It copies the programs to a temporary folder, runs them there, compares the results with what the chapter prints, and ends with an error if something differs. If a tool is missing, it says so and ends with code 77. It passes on Linux. Where it cannot run on macOS or Windows, it ends with 77 there and says why.
+- A chapter starts from the code of the last chapter that had Aimee and copies the parts it needs. Its text says so: "Start with your state from chapter ...".
+
+## The collection
+
+`collection/` holds the invented notes of the book. `make code` copies it to the repository of the programs. It never changes to make a search look better.
+
+- One note per file, `.txt` or `.md`, UTF-8. The first line is the title, an empty line follows, then the text. File names begin with the date of the note: `2026-05-14-beer-garden.txt`.
+- `collection/questions.tsv` has questions with known answers: question, words for a word search, file names of the right notes. Tests and evaluations use it.
+- Readers keep their own notes in their own folder `notes/`, which Git ignores.
+
+## Part I: the command line, in Python
+
+| From chapter | State |
+|---|---|
+| @first-program | `aimee.py`, `aimee.go`, `aimee.rs`: ask for one note, append it to `notes.txt` |
+| @building-blocks | `python3 aimee.py TEXT...`, or it asks; refuses an empty note; says how many notes there are. Go and Rust only in small examples of their own |
+| @functions-and-lists | commands `add TEXT...`, `list`, `find WORD`, `words`. Functions `read_notes()`, `add_note(text)`, `find(notes, word)`, `count_words(notes)`. One line of `notes.txt` is one note |
+| @numbers-and-text | module `text.py` with `normalize(text)` (Unicode NFC, then `casefold`) and `split(text)`, which returns the normalized words. A note may begin with a date `2026-05-14` |
+| @files-and-errors | module `notes.py`: `read_folder(path)` reads all `.txt` and `.md` files, reports unreadable ones and goes on; `save(path, text)` writes safely with a temporary file and a rename. The folder is an option: `python3 aimee.py --notes collection find terrace`, by default `notes`. `notes.txt` is retired |
+| @memory | `splitter/`: `split.c`, which crashes at a long word, and `split.rs`, which reads text from standard input and prints one normalized word per line. A Cargo project only from @faster on |
+| @data-structures | module `index.py`: `build(notes)` returns a map from each word to the set of names of the notes with it; `lookup(index, words)` returns the names of the notes with all words. `search WORD...` replaces `find` |
+| @types | `model.py` with frozen dataclasses `Note(name, date, title, text)`, `Document(name, title, text)` and `Hit(source, score, excerpt)`; type hints in all modules, checked with mypy |
+| @algorithms | `ranking.py`: `rank(notes, index, words)` returns a list of `Hit`, best first, with TF-IDF; `similar(word, known_words)` finds words at an edit distance of 1 |
+| @styles | the functional version of the search stays; side effects only in `aimee.py` |
+| @declarative | a side experiment, `related.pl` and `related.sql`; `aimee.py` stays the same |
+| @first-tests | `test_*.py` with pytest and the collection |
+| @versions | the folder becomes a Git repository, with `.gitignore` for `notes/` |
+
+At the end of part I, the folder `aimee/` holds `aimee.py`, `text.py`, `notes.py`, `index.py`, `model.py`, `ranking.py`, the tests and `splitter/`.
+
+## Part II: a service, in Go
+
+One Go module, `example.org/aimee`. A folder appears when a chapter needs it:
+
+| From chapter | State |
+|---|---|
+| @query-language | package `query`: `Parse(text) (Node, error)`; an error has the position. Node types `Word`, `And`, `Or`, `Not`, `Since`, `Before`; `Match(node, note) bool`; `String()` prints the tree. Words next to each other mean `and`. `since:2026-05` includes that month, `before:2026-05` ends before it. `cmd/aimee-query` reads the folder of notes and prints one name per line; `aimee.py search` calls it |
+| @source-to-machine | `Makefile`: `make` builds everything into `bin/`, `make test` tests everything |
+| @faster | `splitter/` becomes a Rust library with a C interface, which `text.py` loads with `ctypes`; without it, the Python version does the work |
+| @operating-system | `cmd/aimeed` watches the folder of notes by looking at intervals, prints new, changed and deleted notes, and stops cleanly at a signal |
+| @concurrency | package `reader`: a fixed number of workers reads the documents; package `index`: the inverted index, protected by a lock |
+| @networking | `aimeed` answers on `127.0.0.1:8080`: `GET /search?q=...` and `GET /notes/{name}` return JSON, `POST /notes` stores a note. A search returns `{"query":..., "hits":[{"source":..., "title":..., "score":..., "excerpt":...}]}`. Timeouts, limits on size |
+| @databases | SQLite through `modernc.org/sqlite`. Package `store`: tables `documents(id, name, title, text, date)` and `words(word, document_id, count)`; `query.ToSQL(node) (string, []any)` with placeholders only |
+| @web-application | package `web`: pages with `html/template`, login with sessions, password hashes, limits on attempts, protection against cross-site requests. One user at first |
+| @clean-code | works on the Python search from part I |
+| @coding-with-ai | importers for `.md` with front matter, `.csv` and `.ics`, in Go, accepted after a check |
+| @design | packages `importer`, `store`, `search`, `web`; a document passes the states `new`, `read`, `indexed`, `searchable`, or ends in `failed` |
+| @solid | interfaces `store.Reader` and `store.Writer`; a store in memory and one in SQLite pass the same contract test |
+| @design-patterns | registry of importers, strategy for the search, visitor for the tree, decorator that measures, undo of a deletion |
+| @architecture | package `core` without a word about database or web; adapters outside; decision records in `docs/decisions/` |
+| @distributed-systems | package `sync`: every change has an id and a version per device; a change delivered twice has one effect; of two conflicting changes, both are kept |
+| @debugging | a prepared fault in the search, not carried over |
+| @other-peoples-code | an importer for PDF behind an adapter |
+| @secure-programs | `users`, and an owner for every document; every query carries the user |
+
+## Part III: AI and the cloud
+
+| From chapter | State |
+|---|---|
+| @understanding-ai | `wordmodel.py`, a side experiment |
+| @semantic-search | `embed/`: a small service in Python that turns texts into vectors with a local model; table `vectors`; search by word, by meaning, or both |
+| @answers-with-sources | `POST /ask`: the model gets the hits and must name its sources. The way to a model is one small Go interface, so that a local and a rented model can be exchanged |
+| @ai-agents | `cmd/aimee-mcp`: an MCP server with `search` and `read_note`, read-only; reminders for dates, built by an agent |
+| @containers | one image each for service and AI part, `compose.yaml`, a volume for the data |
+| @cloud, @delivery, @operations | the same images in public with the invented collection, a pipeline, metrics, alarms and backups |
+
+Local models make every example in part III repeatable without an account. Rented services appear behind the same interface. Prices and names of models carry a date and a source.
