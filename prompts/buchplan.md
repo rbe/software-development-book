@@ -14,6 +14,18 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 | II | eine eigene Abfragesprache und ein Dienst mit Datenbank, Suchseite und Anmeldung für mehrere Menschen | Go, dazu Python und Rust | schreibt Code, den der Leser prüft |
 | III | ein Dienst in der Cloud, der Fragen beantwortet und seine Quellen nennt | alle drei | Agenten bauen ganze Funktionen, der Leser nimmt sie ab |
 
+### Die fünf SOLID-Prinzipien am Gedächtnis
+
+Für Kapitel @entwurf. Jedes Prinzip bekommt einen Namen, einen Satz, ein Beispiel und einen Verstoß. Go hat keine Vererbung, trotzdem gelten alle fünf, denn sie handeln von Schnittstellen.
+
+| Prinzip | In einem Satz | Verstoß im Gedächtnis |
+|---|---|---|
+| Eine Zuständigkeit (SRP) | Ein Baustein hat nur einen Grund, sich zu ändern | Der Einleser gestaltet auch die Anzeige |
+| Offen-geschlossen (OCP) | Erweitern, ohne Bestehendes zu ändern | Jede neue Dateiart verlangt eine Änderung in der Suche |
+| Liskovsche Substitution (LSP) | Was eine Schnittstelle verspricht, hält jede Umsetzung ein | Eine Ablage nur zum Lesen gibt sich als normale Ablage aus und bricht beim Schreiben ab |
+| Trennung der Schnittstellen (ISP) | Niemand hängt von Funktionen ab, die er nicht benutzt | Die Suchseite bekommt eine Schnittstelle, mit der sie auch löschen könnte |
+| Umkehr der Abhängigkeit (DIP) | Der Kern kennt eine Schnittstelle, die Technik richtet sich danach | Die Suche ruft die Datenbank direkt auf |
+
 ### Zwölf Muster und ihr Zweck im Gedächtnis
 
 Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem löst. Die Auswahl ist ein Vorschlag.
@@ -434,8 +446,8 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Datei: chapters/entwurf/content/entwurf.md
 - Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft, und den Schnitt mit Fachbegriffen begründen.
 - Wozu: Allein: Klare Grenzen halten ein Projekt so klein, dass es in einen Kopf passt. Mit KI: Dieselben Grenzen halten eine Änderung klein und passen in das Kontextfenster.
-- Inhalte: Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die SOLID-Regeln und der Streit darüber; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
-- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility), Offen-geschlossen-Prinzip (open-closed principle), Liskovsches Substitutionsprinzip (Liskov substitution principle), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition)
+- Inhalte: Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die fünf SOLID-Prinzipien einzeln, jedes mit eigenem Beispiel, Verstoß und Einwand, siehe die Tabelle oben; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
+- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility principle, SRP), Offen-geschlossen-Prinzip (open-closed principle, OCP), Liskovsches Substitutionsprinzip (Liskov substitution principle, LSP), Trennung der Schnittstellen (interface segregation principle, ISP), Umkehr der Abhängigkeit (dependency inversion principle, DIP), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition)
 - Menschen: David Parnas (Geheimnisprinzip); Edsger Dijkstra (Trennung der Belange); Bertrand Meyer (Entwurf durch Vertrag, Offen-geschlossen-Prinzip); Barbara Liskov (Substitutionsprinzip); Robert C. Martin („Uncle Bob“) (Die SOLID-Regeln)
 - Voraussetzungen: Kapitel @typen, @denkweisen, @webanwendung, @clean-code
 - Sprachen: Go führt, das ohne Vererbung auskommt; Module, Vererbung und Traits in Python und Rust im Vergleich
@@ -443,7 +455,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Security Book: „Webanwendungen und OWASP“ (`owasp`), A06, der unsichere Entwurf
 - Übung: Vorhersagen, welche Dateien eine Änderung trifft, sie einbauen und vergleichen
 - Diagramme: grenzen.svg zeigt die Teile des Gedächtnisses und ihre Abhängigkeiten, weil unerwünschte Pfeile dort auffallen
-- Umfang: 18 Seiten
+- Umfang: 22 Seiten
 
 ### Entwurfsmuster: Lösungen mit Namen
 - Datei: chapters/entwurfsmuster/content/entwurfsmuster.md
@@ -464,8 +476,8 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Datei: chapters/architektur/content/architektur.md
 - Lernziel: Der Leser kann gängige Architekturmuster benennen, für ein Vorhaben eines wählen und die Entscheidung mit ihren Nachteilen festhalten.
 - Wozu: Allein: Es gibt niemanden, der eine teure Entscheidung später mitträgt. Mit KI: Die KI baut jede Architektur; welche passt und warum, hält man selbst fest.
-- Inhalte: Anforderungen, die man nicht sieht, Schichten, Anschlüsse und Adapter, Client und Server, Monolith und Microservices, Ereignisse und Warteschlangen, was Verteilung kostet, Entscheidungen festhalten
-- Begriffe: Softwarearchitektur (software architecture), Architekturmuster (architectural pattern), Schichtenarchitektur (layered architecture), Hexagonale Architektur (hexagonal architecture), Umkehr der Abhängigkeit (dependency inversion), Client-Server-Modell (client-server model), Monolith, Microservice, Ereignisgesteuerte Architektur (event-driven architecture), Architekturentscheidung (architecture decision record)
+- Inhalte: Anforderungen, die man nicht sieht, Schichten, Anschlüsse und Adapter als Umkehr der Abhängigkeit im Großen, Client und Server, Monolith und Microservices, Ereignisse und Warteschlangen, was Verteilung kostet, Entscheidungen festhalten
+- Begriffe: Softwarearchitektur (software architecture), Architekturmuster (architectural pattern), Schichtenarchitektur (layered architecture), Hexagonale Architektur (hexagonal architecture), Client-Server-Modell (client-server model), Monolith, Microservice, Ereignisgesteuerte Architektur (event-driven architecture), Architekturentscheidung (architecture decision record)
 - Menschen: Robert C. Martin („Uncle Bob“) (Umkehr der Abhängigkeit im Großen)
 - Voraussetzungen: Kapitel @entwurfsmuster, @programme-im-netz, @datenbanken
 - Sprachen: keine führt; die Zeichnung steht vor dem Code, Beispiele aus dem Dienst in Go
@@ -669,7 +681,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 12 Seiten
 
-**Geschätzter Gesamtumfang: 632 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 636 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -703,6 +715,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 | Webanwendungen | @webanwendung |
 | Clean Code: Kerngedanken und Einwände | @clean-code, angewandt in @mit-ki-programmieren |
 | Entwurf | @entwurf |
+| SOLID: SRP, OCP, LSP, ISP, DIP | @entwurf, DIP im Großen in @architektur |
 | Git und Zusammenarbeit | @versionen, @fremder-code |
 | Tests und Fehlersuche | @erste-tests, @fehlersuche |
 | KI ab Teil I | @ki-als-lernhilfe (erklären), @mit-ki-programmieren (schreiben lassen), @ki-agenten (übergeben) |

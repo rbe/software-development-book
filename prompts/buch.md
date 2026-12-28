@@ -170,6 +170,7 @@ The files in `prompts/`, the plan included, use the same labels.
 - Later chapters point out known concepts where they return, for example the declarative style in
   SQL and in infrastructure as code.
 - Every concept in that line gets an entry in the glossary.
+- Explain an umbrella term such as SOLID part by part, each with its own name, example and violation.
 - Describe styles and patterns with their price. None is the best one, and a pattern that solves no
   problem here is left out.
 
