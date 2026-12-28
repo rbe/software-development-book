@@ -1,7 +1,8 @@
 # Prompt for the whole book
 
 Part A holds what every step needs. Read Part A and the section of your step, not the
-rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
+rest. A chapter writer reads Part A, step 3, the entry of the chapter in `plan.md` and `CONTENTS.md`, and
+its file in `chapters/` if there is one.
 
 | Step | Result |
 |---|---|
@@ -13,8 +14,8 @@ rest. A chapter writer reads Part A, step 3 and one file from `chapters/`.
 | 6 | checked examples and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
-State on 28 December 2026: step 2 is done. The guidelines of the plan are decided, its chapters and
-the table of contents are a proposal that waits for Ralf. No chapter is written.
+State on 28 December 2026: step 2 is done. Section 3 of the plan says what is decided. Its chapters
+and the table of contents are a proposal that waits for Ralf. No chapter is written.
 
 # Part A: for every step
 
@@ -31,6 +32,7 @@ prove that it works.
 ## Decisions
 Section 3 of `plan.md` lists them, those of Ralf first. Do not reopen Ralf's decisions. The others are
 proposals and easy to change. If one changes, change `plan.md`, `CONTENTS.md` and this file together.
+What a chapter writer needs of them is in the rules below.
 
 ## Two editions
 The book is written in English. Then it is translated into German. English is the source: a change of
@@ -61,7 +63,7 @@ No file holds the number of a chapter, section or figure. The build counts them.
 - `chapters/order.txt` lists the labels of the written chapters in reading order. A line that starts
   with `#` opens a part and has both titles, for example
   `# Part II: From program to service | Teil II: Vom Programm zum Dienst`. To move a chapter, move its
-  line. Afterwards run `make diagrams`, because figures may show chapter numbers; `make check` reminds you.
+  line and its entries in `CONTENTS.md` and `plan.md`. Afterwards run `make diagrams`, because figures may show chapter numbers; `make check` reminds you.
 - "chapter @memory" becomes "chapter N". The label of a chapter is the name of its folder.
 - "section @value-and-reference" becomes "section N.M". The label of a section is its English heading
   in lower case with hyphens. If two headings have the same text, give one its own label:
@@ -109,6 +111,8 @@ The files in `prompts/`, the plan included, use the same labels.
   SQL and in infrastructure as code.
 - Every concept in that line gets an entry in the glossary.
 - Explain an umbrella term such as SOLID part by part, each with its own name, example and violation.
+- The programming styles stay short: the same small task in each. Coupling and cohesion come before the
+  patterns, because they explain what a pattern is good for.
 - Describe styles and patterns with their price. None is the best one, and a pattern that solves no
   problem here is left out.
 
@@ -121,19 +125,28 @@ The files in `prompts/`, the plan included, use the same labels.
 
 **People**
 - Introduce a person where the idea is explained, in two or three sentences: who, when, which problem
-  the idea solved. No biographies, no hero worship. The plan lists who stands where.
+  the idea solved. No biographies, no hero worship. The plan lists who stands where. Ralf
+  named Bertrand Meyer, Alan Kay, Kent Beck and Robert C. Martin ("Uncle Bob"), so these four must appear.
 - Attribute an idea only after opening the original. Say so where several people had it, or where
   somebody rediscovered it. Quote word for word with the source, or not at all.
 - Where an idea is disputed, give the strongest objection too. That holds for the rules of "Clean
   Code", which John Ousterhout contradicts.
 
 **Guest languages**
+- The book takes up the idea of a language of the year: learn a new one every year, to learn to think
+  differently. Chapter @first-program introduces it, the guests are Racket with its line from Lisp and Scheme,
+  Smalltalk and Haskell, and in @one-weekend the readers choose their own.
+- Smalltalk matters most to Ralf and gets more room: the virtual machine, test-driven development, and the
+  image instead of single source files. Pharo is installed, Squeak and Cuis are named.
 - A guest chapter shows one idea that is clearest in that language, and what Python, Go or Rust took
   from it. It is no language course. It is short, and it says how to install as little as possible.
-- No later chapter depends on having done it.
+- No later chapter depends on having done it. A later chapter that uses a concept from a guest chapter
+  explains it again in half a sentence.
 - A guest chapter brings a prototype or an idea for Mnemo. The service stays in Python, Go and Rust.
 
 **Languages**
+- Python, Go and Rust are there from the first chapter. C joins to show problems, JavaScript in the browser,
+  SQL for databases, and Prolog for one short example.
 - Name the leading language at the start of the chapter. Show another one only where the comparison
   teaches something, and say what.
 - A comparison solves the same task, with the same input and the same output.
@@ -164,7 +177,7 @@ The files in `prompts/`, the plan included, use the same labels.
 **Files**
 - Everything of a chapter (content, images, scripts) lies in its folder.
 - Everything in the repository is in English, except the German edition: files with `.de.` in their
-  name, German titles and terms.
+  name, German titles and terms, and titles of Security Book chapters.
 - Change generated files at their source: figures in `diagrams.py` and `diagrams.de.txt`, chapter
   @glossary in `glossary.txt`, the intro or the self-test.
 - Change a term everywhere: text, figures, glossary, plan, both editions.
@@ -180,10 +193,10 @@ The readers build an AI memory of their own: it searches their notes and documen
 questions about them. It is called Mnemo, the command `mnemo`, in both editions.
 
 - **Part I:** a program for the command line. It stores notes, reads a folder, finds words and puts
-  the best hits first. It is useful without any AI service and without the cloud.
+  the best hits first. A component in Rust splits texts into words. It is useful without any AI service and
+  without the cloud.
 - **Part II:** a query language of its own, then a service in Go with a database, a search page and a
-  login. Several people use it, and each one sees only their own notes. A component in Rust splits texts
-  into words.
+  login. Several people use it, and each one sees only their own notes.
 - **Part III:** it finds by meaning, answers questions and names the notes it used, runs in the
   cloud and is delivered automatically.
 
@@ -209,7 +222,9 @@ only read from here, never changed.
 - Take up the idea in the reader's own code: Mnemo checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
 - An English reader may not be able to read the other book. Explain the idea completely as far as the
-  code needs it, and point to the other book only for depth. Do not copy its text.
+  code needs it, and point to the other book only for depth. Do not copy its text. Encryption, signatures and
+  certificates, login through another service, limits on login attempts, answers instead of data, and real
+  deletion of personal data are sections of this book and explained in full.
 - Refer to a chapter by its title, never by its number, because numbers there change. In English:
   `the chapter ["Fremde Eingaben und Cookies"](https://github.com/rbe/security-book/blob/main/chapters/fremde-eingaben/content/fremde-eingaben.md) (foreign input and cookies) of the Security Book, in German`.
   In German: `[„Fremde Eingaben und Cookies“](…) im Security Book`.
@@ -385,6 +400,7 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 ## tools/check.py
 Stops with a list of everything that is out of order:
 - a folder or a chapter prompt that is missing in `order.txt`, or the other way round
+- in `plan.md`, a label that does not exist, a prerequisite that comes later, or a concept explained twice
 - parts, chapters, titles or an order in `CONTENTS.md` that differ from `plan.md` or `order.txt`, and
   sections that differ from the written chapter
 - a chapter that does not start or end as the house style says
@@ -413,7 +429,7 @@ is missing from the list "New terms" or "Neue Begriffe" of its chapter, or the o
 **Done when**
 1. `make all` builds both editions in all four formats without an error or a missing character, on a
    machine that has only make and Podman.
-2. `make check` reports nothing, and it does report a broken link, an uncited source, an edited figure,
+2. `make check` reports nothing, and it does report a missing image, an uncited source, an edited figure,
    changed code in a translation and an old translation when you put them in as a test.
 3. You looked at several PDF pages: no command, table or heading runs over the margin.
 4. No file from `build/` and no test image is in Git.
@@ -424,7 +440,8 @@ First write `prompts/chapters/LABEL.md` from the entry in `plan.md`, the section
 sources you found. Then write chapter `[LABEL]` in English from it. Draw its figures with
 `chapters/LABEL/scripts/diagrams.py` and `tools/svg.py`. Add its label to `chapters/order.txt` and its terms
 to `glossary.txt`, each with its German name and one English sentence that a newcomer understands without
-the chapter. The German explanation stays empty until step 4. Run the programs while you write, and mark
+the chapter. The German explanation stays empty until step 4. If the sections change while you write, change
+`CONTENTS.md` too. Run the programs while you write, and mark
 what you could not run.
 
 ## Order and subagents
@@ -491,7 +508,8 @@ Every chapter has this shape. A chapter without new terms leaves out that list:
    Everything about tests of the book stands here and nowhere else in the chapter.
 3. The first section opens with a short scene from everyday work that shows the problem. The
    chapter returns to it later.
-4. Sections `## Title`, which the build numbers, with unnumbered `###` headings below them.
+4. Sections `## Title`, which the build numbers, with unnumbered `###` headings below them. A heading names
+   what it teaches, as described in step 1.
 5. Figures: the image with a descriptive alternative text, then an italic line
    `*Figure: ...*` that says what to see in it. Draw one only where it explains paths,
    states, sequences or layers better than text.
@@ -538,7 +556,7 @@ Not like this: "References are an important and powerful concept that every deve
 2. Every section and exercise that the text mentions exists.
 3. Everything in the chapter file is covered.
 4. The terms under "New terms" are the terms in `glossary.txt` for the chapter.
-5. `make check glossary html` runs without an error, and you looked at every figure.
+5. `make diagrams glossary`, then `make check html` runs without an error, and you looked at every figure.
 
 **Report also**
 - which programs you ran on which system, and which you only took from sources
@@ -585,7 +603,7 @@ The fixed parts are called in German:
 - Where German professionals use the English name, use it: Commit, Pull Request, Thread, Container, Token.
 - A figure that names a technical term shows the English name too, under the German one or in brackets.
 - Ordinary words get no English name.
-- Never vary: Speicher (memory), Stapel (stack), Halde (heap), Verweis (reference), Besitz (ownership),
+- Never vary: Speicher (memory), Stapel (stack), Aufrufstapel (call stack), Halde (heap), Verweis (reference), Besitz (ownership),
   Übersetzer (compiler), Speicherbereinigung (garbage collection), Wettlauf (race condition), Sprachmodell
   (language model), Gegenprobe (counter-check).
 

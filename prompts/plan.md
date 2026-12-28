@@ -1,6 +1,6 @@
 # Book plan: Art of Coding
 
-As of 28 December 2026. The guidelines are decided. The single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
+As of 28 December 2026. The single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
 
 The table of contents with the sections of every chapter is in [`CONTENTS.md`](../CONTENTS.md). This plan says what each chapter must achieve.
 
@@ -24,7 +24,7 @@ For chapter @solid. Each principle gets a name, one sentence, an example and a v
 
 | Principle | In one sentence | Violation in Mnemo |
 |---|---|---|
-| Single responsibility (SRP) | A component has only one reason to change | The reader for files also formats the display |
+| Single responsibility (SRP) | A component has only one reason to change | The importer for files also formats the display |
 | Open-closed (OCP) | Extend without changing what exists | Every new file type needs a change in the search |
 | Liskov substitution (LSP) | Every implementation keeps what the interface promises | A read-only storage pretends to be a normal one and fails when somebody writes |
 | Interface segregation (ISP) | Nobody depends on functions they do not use | The search page gets an interface with which it could also delete |
@@ -36,7 +36,7 @@ For chapter @design-patterns. A pattern appears only if it solves a problem here
 
 | Pattern | German | Problem it solves |
 |---|---|---|
-| Factory | Fabrik | Choose the right reader for each file type |
+| Factory | Fabrik | Choose the right importer for each file type |
 | Adapter | Adapter | A foreign library for PDF does not fit our interface |
 | Facade | Fassade | Whoever wants to search should not have to know index, database and query language |
 | Decorator | Dekorierer | Measure and log every search without changing it |
@@ -67,6 +67,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 
 | Who | Idea | Source | Chapter |
 |---|---|---|---|
+| Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999 [CHECK: year] | @first-program |
 | Barbara Liskov | Abstract data types | with Stephen Zilles: Programming with Abstract Data Types, 1974 | @data-structures |
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
@@ -96,7 +97,6 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Eric Evans | Domain-driven design | Domain-Driven Design, 2003 [CHECK] | @architecture |
 | Leslie Lamport | Order without a common clock | Time, Clocks, and the Ordering of Events in a Distributed System, 1978 [CHECK] | @distributed-systems |
 | Eric Brewer | The CAP theorem | Talk, 2000 [CHECK: title; proof by Gilbert and Lynch] | @distributed-systems |
-| Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999 [CHECK: year] | @one-weekend |
 
 ## 1. Chapters
 
@@ -108,6 +108,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: If you can start and try things yourself, you need nobody to set up your machine. With AI: a suggestion from an AI is worth something only once you have run it.
 - Must cover: installing as little as possible; reading an error message from top to bottom; what each of the three languages is good at; the idea of learning a language every year
 - Concepts: source code (Quelltext), comment (Kommentar), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres)
+- People: Dave Thomas and Andy Hunt (Learn a new language every year)
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
 - Mnemo: `mnemo` takes a note and puts it into a text file
@@ -177,7 +178,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can read and write files so that nothing is lost when something fails and the message helps.
 - Why: Alone: Nobody else will rescue the lost file. With AI: an AI tends to write the smooth path first, so you have to ask about the failures.
 - Must cover: expected failures and programming mistakes are different things; pass on or handle; replace safely instead of overwriting
-- Concepts: path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (Ergebnistyp), error propagation (Fehlerweitergabe), atomic operation (Atomarer Vorgang), idempotence (Idempotenz)
+- Concepts: path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (Ergebnistyp), error propagation (Fehlerweitergabe), atomic operation (Atomarer Vorgang)
 - Prerequisites: chapter @numbers-and-text
 - Languages: Python leads; Go and Rust return errors as values, and Rust does not let you overlook them
 - Mnemo: `mnemo` reads a whole folder of notes and documents
@@ -366,8 +367,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/smalltalk/content/smalltalk.md
 - Learning goal: The reader can develop a small program test-first in Pharo and explain how an image differs from source files.
 - Why: Alone: Seeing at once what a change does is the fastest feedback you can have alone. With AI: the test written first is the clearest request you can give an AI.
-- Must cover: guest chapter with more room than the others; Pharo to install, Squeak and Cuis as relatives; how Git and image come together
-- Concepts: message (Nachricht), virtual machine (Virtuelle Maschine), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), late binding (Späte Bindung), reflection (Reflexion), debugger, test-driven development (Testgetriebene Entwicklung)
+- Must cover: guest chapter with more room than the others; objects that only exchange messages; the virtual machine; the image instead of single source files; test-driven development in small steps; Pharo to install, Squeak and Cuis as relatives; how Git and image come together
+- Concepts: message (Nachricht), virtual machine (Virtuelle Maschine), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), late binding (Späte Bindung), reflection (Reflexion), test-driven development (Testgetriebene Entwicklung)
 - People: Alan Kay (Objects that know each other only through messages); Kent Beck (Test-driven development, which Beck rediscovered and made known)
 - Prerequisites: chapters @styles, @first-tests, @versions, @source-to-machine
 - Languages: Smalltalk leads; Go, Rust and Python as the counter-image with files and compiler or interpreter
@@ -410,7 +411,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/haskell/content/haskell.md
 - Learning goal: The reader can read a short Haskell program and explain what is gained when functions have no side effects.
 - Why: Alone: Pure functions can be understood, tested and reused one by one. With AI: what has no side effects can be generated without danger and checked more easily.
-- Must cover: short guest chapter; a monad without mystery
+- Must cover: short guest chapter; pure functions as the rule; lazy evaluation; type inference at full strength; a monad without mystery
 - Concepts: referential transparency (Referenzielle Transparenz), lazy evaluation (Bedarfsauswertung), pattern matching (Musterabgleich), currying, type class (Typklasse), monad (Monade), property-based testing (Eigenschaftsbasierter Test)
 - People: John Hughes (Why pure functions and lazy evaluation divide programs better); Koen Claessen and John Hughes (Property-based tests)
 - Prerequisites: chapters @types, @styles, @first-tests, @concurrency
@@ -460,7 +461,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
 - Mnemo: Mnemo gets a search page with a login that also understands the query language
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), XSS, CSRF and cookies; "Ein Passwort für alles" (`ein-passwort`), passkeys; "Der Webproxy als Türsteher" (`webproxy`), put the login in front, limit requests
-- Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer
+- Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer; after too many wrong passwords, the next attempt has to wait
 - Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
 - Length: 24 pages
 
@@ -487,7 +488,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
-- Mnemo: The AI writes the readers for further file types, and you accept them
+- Mnemo: The AI writes the importers for further file types, and the reader accepts them after a check
 - Security Book: "Eigene Skripte, die nichts verraten" (`eigene-skripte`), code from others, and package names that an AI invented
 - Exercise: Write the same function once yourself and once with AI; compare time, faults and understanding
 - Figures: request-and-check.svg shows the cycle of request, result and check, because the check is what gets skipped
@@ -497,7 +498,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/design/content/design.md
 - Learning goal: The reader can divide a program so that a foreseeable change touches only one part, and justify the cut in technical terms.
 - Why: Alone: Clear borders keep a project small enough to fit in one head. With AI: the same borders keep a change small and suit what the AI can take in at once.
-- Must cover: precondition, postcondition and invariant
+- Must cover: coupling and cohesion before any pattern; precondition, postcondition and invariant
 - Concepts: module (Modul), abstraction (Abstraktion), information hiding (Geheimnisprinzip), coupling (Kopplung), cohesion (Kohäsion), separation of concerns (Trennung der Belange), law of Demeter (Gesetz von Demeter), command-query separation (Trennung von Frage und Befehl), design by contract (Entwurf durch Vertrag), precondition (Vorbedingung), postcondition (Nachbedingung), invariant (Invariante), state machine (Zustandsautomat)
 - People: David Parnas (Information hiding); Edsger Dijkstra (Separation of concerns); Bertrand Meyer (Design by contract, command-query separation)
 - Prerequisites: chapters @types, @styles, @web-application, @clean-code
@@ -532,7 +533,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Kent Beck and Ward Cunningham (Patterns come to software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (The best-known catalog of patterns)
 - Prerequisites: chapters @styles, @query-language, @design, @solid
 - Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
-- Mnemo: The kind of search becomes exchangeable, every file type gets its reader, and the tree of the query language is walked cleanly
+- Mnemo: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
 - Security Book: "Der Webproxy als Türsteher" (`webproxy`), the proxy pattern, built large
 - Exercise: Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
 - Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
@@ -558,7 +559,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can predict what a distributed system does during an outage, and build it so that a repetition does no harm.
 - Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
 - Must cover: what the CAP theorem does not say
-- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), cache (Zwischenspeicher), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
+- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
 - People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem)
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
 - Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
@@ -573,7 +574,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can narrow down a fault by plan instead of guessing, and proves the cause.
 - Why: Alone: You cannot pass the fault on to anybody. With AI: when the AI guesses in circles, only a planned experiment helps.
 - Must cover: the AI as a second opinion
-- Concepts: breakpoint (Haltepunkt), stack trace (Stacktrace), logging (Protokollierung), fuzzing (Zufallstest), root cause (Fehlerursache)
+- Concepts: debugger, breakpoint (Haltepunkt), stack trace (Stacktrace), logging (Protokollierung), fuzzing (Zufallstest), root cause (Fehlerursache)
 - Prerequisites: chapter @design
 - Languages: Go leads; one typical fault each from Python, C and Rust
 - Mnemo: The search misses a note, and the reader finds out why
@@ -598,7 +599,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 
 ### Security: programs that withstand attacks (Sicherheit: Programme, die Angriffe aushalten)
 - File: chapters/secure-programs/content/secure-programs.md
-- Learning goal: The reader can draw up a threat model for their own program and show a test for every threat.
+- Learning goal: The reader can draw up a threat model for their own program and show a test for every threat, and choose between hash, encryption and signature with reasons.
 - Why: Alone: No security team looks it over again. With AI: generated code can look good and still have a hole.
 - Must cover: storing passwords; secrets outside the source code; encrypt data at rest and on the way, and where the key lives; what a certificate proves and what it does not; all explained in full, because the German reference is no help to an English reader
 - Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat)
@@ -606,7 +607,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Mnemo: Several people use Mnemo, and each sees only their own notes
 - Security Book: "Risiken einschätzen" (`risiken`), the threat model; "Webanwendungen und OWASP" (`owasp`), A01, broken access control; "Was du testen darfst" (`erlaubnis`), what you may test; "Kryptografie verstehen und anwenden" (`kryptografie`), storing passwords, encryption and signatures; "Schlüssel und Zertifikate im Betrieb" (`schluessel-und-zertifikate`), certificates for your own services; "Eigene Skripte, die nichts verraten" (`eigene-skripte`), where secrets go
-- Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check
+- Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check; then change one byte of a signed file and show that the check of the signature fails
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
 - Length: 20 pages
 
@@ -734,7 +735,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: Go leads; Python for the analysis
 - Mnemo: Mnemo reports outages, rising cost and answers that get worse
 - Security Book: "Überwachen und erkennen" (`ueberwachen`), from the alarm to the human; "Datensicherung, die niemand löschen kann" (`datensicherung`), the backup nobody can delete; "Reagieren und verbessern" (`reagieren`), what to do in an incident; "Datenschutz im Büro" (`datenschutz`), the plan for deleting
-- Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup
+- Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup and show that a deleted note does not come back
 - Figures: alarm-path.svg shows the way from the fault to the human, because every station can fail
 - Length: 18 pages
 
@@ -744,7 +745,6 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Having gone the whole way once takes the fear out of the next idea. With AI: here it shows what you hand over and what you decide yourself.
 - Must cover: choosing the language with reasons; building with agents; the reader's own language of the year
 - Concepts: no new ones, the chapter applies the known ones
-- People: Dave Thomas and Andy Hunt (Learn a new language every year)
 - Prerequisites: chapters @scoping to @operations
 - Languages: the reader's choice, with reasons
 - Mnemo: Mnemo helps along: by now it holds your own notes from the whole book
@@ -774,7 +774,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Lists and maps as tools | @functions-and-lists, how they work inside in @data-structures |
 | Data structures: records, arrays, linked lists, stacks, queues, hash tables, sets, trees, graphs | @data-structures |
 | Searching and sorting | @algorithms |
-| Python, Go and Rust from the start | from @first-program, overview in @building-blocks |
+| Python, Go and Rust from the start | from @first-program, overview in @building-blocks and @functions-and-lists |
 | Concepts named and explained | every chapter, line "Concepts"; all together in @glossary |
 | Programming styles: imperative, procedural, object-oriented, functional | @styles |
 | Declarative and logic programming | @declarative, also in @databases (SQL) and @delivery (infrastructure as code) |
@@ -809,7 +809,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Design and version interfaces | @networking |
 | Non-relational databases | @databases |
 | Domain-driven design | @architecture |
-| Distributed systems: CAP, eventual consistency, repetition, caches, queues | @distributed-systems |
+| Distributed systems: CAP, eventual consistency, idempotence, caches, queues | @distributed-systems |
 | Publish your own work as open source | @other-peoples-code |
 | Bias, responsibility, fine-tuning or retrieval | @understanding-ai, comparison in @answers-with-sources |
 | Mnemo as a tool for other assistants (MCP) | @ai-agents |
@@ -848,7 +848,7 @@ Decided by Ralf:
 14. **Everything counts:** all topics are important, for working alone and with AI. There is no ranking and no shortcut through the book.
 15. **Completeness:** the book explains principles such as LSP and ISP one by one. All additions proposed on 28 December 2026 are in, among them the chapter @distributed-systems.
 16. **Two languages of the book:** it is written in English and then translated into German.
-17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, and answers instead of data are sections of their own, explained in full.
+17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, limits on login attempts, and answers instead of data are sections of their own, explained in full.
 18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
 
 Proposals, easy to change:
@@ -860,7 +860,7 @@ Proposals, easy to change:
 23. **Its name** is Mnemo and the command is `mnemo`, from Mnemosyne, the Greek goddess of memory. "Memory" alone would be confused with the memory of the computer.
 24. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
 25. **Title:** "Art of Coding", after the name of the project, in both editions.
-26. **Readers:** part I starts without previous knowledge. Whoever programs already can start with @memory or part II.
+26. **Readers:** part I starts without previous knowledge. The parts build on each other.
 27. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
 28. **Length:** no page limit.
 29. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
@@ -877,14 +877,14 @@ Versions, systems and licenses are checked when the chapter is written, and then
 | Python | language | scripts, analysis, AI | [CHECK] | [CHECK] | from @first-program |
 | Go | language | services on the network | [CHECK] | [CHECK] | from @first-program |
 | Rust with Cargo | language | components that must be fast and safe | [CHECK] | [CHECK] | from @first-program |
-| C compiler (gcc or clang) with AddressSanitizer | language | show and report memory errors | [CHECK] | [CHECK] | from @memory |
+| C compiler (gcc or clang) with AddressSanitizer | language | show and report memory errors | [CHECK] | [CHECK] | from @numbers-and-text |
 | SWI-Prolog | language | a short example of logic programming | [CHECK] | [CHECK] | @declarative |
 | Racket | guest language | code as data, and macros | [CHECK] | [CHECK] | @racket |
 | Pharo (version 14 since October 2026) | guest language | Smalltalk with image and virtual machine | [CHECK] | MIT, parts Apache 2.0 | @smalltalk |
 | GHC | guest language | compile and try out Haskell | [CHECK] | [CHECK] | @haskell |
 | strace | analysis | watch system calls | Linux; a substitute elsewhere [CHECK] | [CHECK] | @operating-system |
 | curl | analysis | make web requests by hand | [CHECK] | [CHECK] | @networking |
-| SQLite | data | a database without a server of its own | [CHECK] | [CHECK] | @databases |
+| SQLite | data | a database without a server of its own | [CHECK] | [CHECK] | from @declarative |
 | Git | craft | manage versions | [CHECK] | [CHECK] | @versions |
 | pytest, go test, cargo test | craft | run tests | [CHECK] | [CHECK] | from @first-tests |
 | Podman | operations | build and start containers | [CHECK] | [CHECK] | @containers |

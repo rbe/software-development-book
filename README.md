@@ -6,7 +6,7 @@ The book is written in English and then translated into German. Both editions co
 
 ## State
 
-- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) are a proposal. The guidelines are decided. Section 3 of the plan separates the two.
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) are a proposal. Section 3 of the plan separates what is decided from what is proposed.
 - No chapter is written yet. The built book contains only the empty glossary.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is in German and to which the chapters refer.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now only the self-test in the glossary is open.
@@ -70,7 +70,8 @@ chapters/memory/
 2. Write the text in `chapters/LABEL/content/LABEL.md`, with `scripts/diagrams.py` and the folder `images/` where needed.
 3. Add `LABEL` to `chapters/order.txt` under its part.
 4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
-5. Run `make diagrams glossary check`, then `make`.
+5. If the sections differ from `CONTENTS.md`, change it there.
+6. Run `make diagrams glossary check`, then `make`.
 
 ### The German edition
 

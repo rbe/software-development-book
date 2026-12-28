@@ -314,7 +314,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - HTTP by hand
 - TLS: who is listening?
 - JSON and other formats
-- Design an API
+- Design an API: REST
 - Change an API without breaking others
 - Timeouts and errors: when nobody answers
 
@@ -328,7 +328,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Joins: put tables together
 - Normalization: every fact once
 - Indexes: find rows quickly
-- Transactions: all or nothing
+- Transactions (ACID): all or nothing
 - SQL injection: never paste values into a command
 - From your query language to SQL
 - Migrations: change the schema later
@@ -604,7 +604,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Logs, metrics and traces
 - Alerts worth waking up for
 - Backup, and the restore that proves it
-- Personal data in backups and logs: how long to keep it
+- Personal data in backups and logs: a plan for deleting
 - Watch the cost and the answers
 - Postmortem: learn from an outage
 

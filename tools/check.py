@@ -133,13 +133,34 @@ def read_contents():
     return parts, chapters
 
 
+def check_plan(plan):
+    """Every label in the plan exists, prerequisites come earlier, and one chapter explains each concept."""
+    entries = re.findall(r"^- File: chapters/([a-z0-9-]+)/(.*?)(?=^### |^\*\*|\Z)", plan, re.M | re.S)
+    names = [label for label, _ in entries]
+    for label in sorted(set(re.findall(r"@([a-z][a-z0-9-]*)", plan)) - set(names)):
+        problems.append(f"plan.md: unknown label @{label}")
+    explained = {}
+    for number, (label, entry) in enumerate(entries):
+        needs = re.search(r"^- Prerequisites: (.+)", entry, re.M)
+        for need in re.findall(r"@([a-z0-9-]+)", needs[1] if needs else ""):
+            if need not in names[:number]:
+                problems.append(f"plan.md: {label} needs {need}, which comes later")
+        concepts = re.search(r"^- Concepts: (?!no )(.+)", entry, re.M)
+        for concept in re.split(r", (?![^(]*\))", concepts[1]) if concepts else []:
+            if concept in explained:
+                problems.append(f"plan.md: {concept} is explained in {explained[concept]} and {label}")
+            explained[concept] = label
+
+
 def check_contents(order_parts, written):
     """CONTENTS.md, the plan and order.txt agree, and so do the titles and sections of the written chapters."""
     parts, chapters = read_contents()
+    plan = read(ROOT / "prompts" / "plan.md")
+    check_plan(plan)
     if parts != order_parts:
         problems.append("CONTENTS.md: the parts differ from chapters/order.txt")
-    plan = re.findall(r"^### (.+)\n- File: chapters/([a-z0-9-]+)/", read(ROOT / "prompts" / "plan.md"), re.M)
-    if plan != [(f"{english} ({german})", label) for label, english, german, _ in chapters]:
+    planned = re.findall(r"^### (.+)\n- File: chapters/([a-z0-9-]+)/", plan, re.M)
+    if planned != [(f"{english} ({german})", label) for label, english, german, _ in chapters]:
         problems.append("CONTENTS.md: the chapters differ from prompts/plan.md, in name, title or order")
     if [chapter[0] for chapter in chapters if chapter[0] in written] != written:
         problems.append("CONTENTS.md: the chapters stand in another order than in chapters/order.txt, or one is missing")
