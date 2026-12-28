@@ -151,3 +151,15 @@ query-language|evaluation|Auswertung|Working out the result of an expression or 
 query-language|Turing machine|Turingmaschine|An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated.||
 query-language|Turing completeness|Turing-Vollständigkeit|The property of a language that it can calculate everything a Turing machine can, if there is enough memory.||
 query-language|halting problem|Halteproblem|The question whether a given program will ever stop, which no program can answer for all programs.||
+clean-code|Clean Code|Clean Code|A name for code that is easy to read and to change, after a book by Robert C. Martin.||
+clean-code|meaningful name|Sprechender Name|A name in a program that tells the reader what is behind it without having to look.||
+clean-code|code smell|Codegeruch|Something on the surface of a program that often, but not always, points to a deeper problem.||
+clean-code|DRY principle|DRY-Prinzip|The advice "don't repeat yourself": every piece of knowledge has one place in the program that decides it.||
+clean-code|KISS principle|KISS-Prinzip|The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand.||
+clean-code|YAGNI principle|YAGNI-Prinzip|The advice "you aren't gonna need it": do not build something now only because it might be needed later.||
+clean-code|documentation|Dokumentation|Texts that explain a program to the people who use, call or change it.||both
+clean-code|boy scout rule|Pfadfinderregel|The habit of leaving the code a little cleaner with every change than you found it.||
+clean-code|refactoring|Refactoring|Changing the inner structure of a program without changing what it does.||
+clean-code|technical debt|Technische Schuld|The gap between the code as it is and the code as it should be, which makes every later change take longer.||
+clean-code|formatter|Formatierer|A program that rewrites the layout of source code according to fixed rules without changing its meaning.||
+clean-code|linter|Linter|A program that reads source code and reports suspicious places without running it.||

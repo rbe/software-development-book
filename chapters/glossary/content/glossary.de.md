@@ -34,6 +34,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Ausnahme** (exception). A report that a step could not be done, which interrupts the program until some place catches it. *Kapitel @files-and-errors*
 
+**Auswertung** (evaluation). Working out the result of an expression or a tree, usually from the bottom to the top. *Kapitel @query-language*
+
 ### B
 
 **Baum** (tree). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Kapitel @data-structures*
@@ -48,6 +50,16 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
 
+### C
+
+**Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Kapitel @clean-code*
+
+**Codedurchsicht** (code review). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Kapitel @versions*
+
+**Codegeruch** (code smell). Something on the surface of a program that often, but not always, points to a deeper problem. *Kapitel @clean-code*
+
+**Commit** (commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Kapitel @versions*
+
 ### D
 
 **Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
@@ -57,6 +69,12 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
 
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
+
+**Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
+
+**Domänenspezifische Sprache** (domain-specific language). A small language made for one single task, such as asking for notes. *Kapitel @query-language*
+
+**DRY-Prinzip** (DRY principle). The advice "don't repeat yourself": every piece of knowledge has one place in the program that decides it. *Kapitel @clean-code*
 
 **Dynamische Programmierung** (dynamic programming). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Kapitel @algorithms*
 
@@ -80,6 +98,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
 
+**Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
+
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
 **Funktion höherer Ordnung** (higher-order function). A function that takes another function as an input or returns one. *Kapitel @styles*
@@ -98,6 +118,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
 
+**Grammatik** (grammar). The rules that say which sentences belong to a language and how they are built. *Kapitel @query-language*
+
 **Graph** (graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Kapitel @data-structures*
 
 **Grenzfall** (edge case). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Kapitel @first-tests*
@@ -109,6 +131,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Halde** (heap). The area of memory for data that outlives a function call or whose size is not known in advance. *Kapitel @memory*
 
 **Halluzination** (hallucination). A statement by an AI that sounds plausible and is false. *Kapitel @ai-as-tutor*
+
+**Halteproblem** (halting problem). The question whether a given program will ever stop, which no program can answer for all programs. *Kapitel @query-language*
 
 **Hashtabelle** (hash table). An array of places in which a number calculated from the key says where a value is stored. *Kapitel @data-structures*
 
@@ -128,11 +152,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **KI-Assistent** (AI assistant). A program that answers questions and requests in ordinary language by writing a text that fits them. *Kapitel @ai-as-tutor*
 
+**KISS-Prinzip** (KISS principle). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Kapitel @clean-code*
+
 **Klasse** (class). The plan for objects of one kind: which fields they have and which methods they offer. *Kapitel @styles*
 
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
 **Kommentar** (comment). A line in a program that is there for people and that the computer skips. *Kapitel @first-program*
+
+**Konflikt** (conflict). A place that both sides of a merge have changed in different ways, so that a person must decide. *Kapitel @versions*
 
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
@@ -143,6 +171,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Laufzeitkomplexität** (time complexity). How the running time of an algorithm depends on the size of its input. *Kapitel @algorithms*
 
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
+
+**Lexer** (lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Kapitel @query-language*
+
+**Linter** (linter). A program that reads source code and reports suspicious places without running it. *Kapitel @clean-code*
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
@@ -178,6 +210,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Parameter** (parameter). A name in a function for a value that the caller hands over. *Kapitel @functions-and-lists*
 
+**Parser** (parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Kapitel @query-language*
+
+**Pfadfinderregel** (boy scout rule). The habit of leaving the code a little cleaner with every change than you found it. *Kapitel @clean-code*
+
 **Polymorphie** (polymorphism). The same call works with different kinds of objects, and each one answers in its own way. *Kapitel @styles*
 
 **Position** (index). The number of a place in a list, counted from 0 in most languages. *Kapitel @functions-and-lists*
@@ -192,19 +228,27 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Pufferüberlauf** (buffer overflow). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Kapitel @memory*
 
+**Pull Request** (pull request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Kapitel @versions*
+
 ### Q
 
 **Quelltext** (source code). The text of a program as people write and read it. *Kapitel @first-program*
 
 ### R
 
+**Refactoring** (refactoring). Changing the inner structure of a program without changing what it does. *Kapitel @clean-code*
+
 **Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
 
 **Regression** (regression). A fault in which something that used to work stops working after a change. *Kapitel @first-tests*
 
+**Regulärer Ausdruck** (regular expression). A pattern that describes texts, such as four digits, a hyphen and two digits. *Kapitel @query-language*
+
 **Reine Funktion** (pure function). A function whose result depends only on its inputs and that changes nothing outside itself. *Kapitel @styles*
 
 **Rekursion** (recursion). A function that calls itself, each time with a smaller part of the task. *Kapitel @functions-and-lists*
+
+**Repository** (repository). A folder whose history is kept by Git, together with that history. *Kapitel @versions*
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
 
@@ -236,6 +280,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
 
+**Sprechender Name** (meaningful name). A name in a program that tells the reader what is behind it without having to look. *Kapitel @clean-code*
+
 **Standardbibliothek** (standard library). The collection of ready-made functions and tools that comes with a programming language. *Kapitel @functions-and-lists*
 
 **Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
@@ -252,7 +298,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Syntax** (syntax). The rules for the form of a programming language, such as which brackets belong where. *Kapitel @first-program*
 
+**Syntaxbaum** (abstract syntax tree). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Kapitel @query-language*
+
 ### T
+
+**Technische Schuld** (technical debt). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Kapitel @clean-code*
 
 **Teile und herrsche** (divide and conquer). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Kapitel @algorithms*
 
@@ -260,7 +310,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Testdoppel** (test double). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Kapitel @first-tests*
 
+**Token** (token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Kapitel @query-language*
+
 **Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
+
+**Turing-Vollständigkeit** (Turing completeness). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Kapitel @query-language*
+
+**Turingmaschine** (Turing machine). An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated. *Kapitel @query-language*
 
 **Typ** (type). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Kapitel @types*
 
@@ -294,6 +350,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
 
+**Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
+
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
 ### W
@@ -303,6 +361,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
 
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
+
+### Y
+
+**YAGNI-Prinzip** (YAGNI principle). The advice "you aren't gonna need it": do not build something now only because it might be needed later. *Kapitel @clean-code*
 
 ### Z
 
@@ -314,11 +376,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Zugriff nach Freigabe** (use after free). A program uses memory that it has already given back, where other data may lie by now. *Kapitel @memory*
 
+**Zusammenführung** (merge). Bringing two lines of work in a repository together again. *Kapitel @versions*
+
 **Zusicherung** (assertion). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Kapitel @first-tests*
 
 **Zustand** (state). Everything a program remembers at one moment and that can change later. *Kapitel @styles*
 
 **Zuweisung** (assignment). A statement that stores a value under a name, written with = in many languages. *Kapitel @building-blocks*
+
+**Zweig** (branch). A line of work of its own in a repository, in fact a name that points to its latest commit. *Kapitel @versions*
 
 ## Selbsttest: Paare zum Verwechseln {#self-test-pairs-that-are-easy-to-confuse}
 

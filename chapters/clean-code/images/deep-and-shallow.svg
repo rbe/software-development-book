@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 286" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">A deep and a shallow function</title>
+<desc id="d">Two functions, each drawn as a yellow bar for what the caller must know and a blue body for the work it hides. distance has a narrow bar, two words in and a number out, and a tall body. score_word has a wide bar with four parameters, and a body of one line.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="286" fill="#ffffff"/>
+<text x="150" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">distance: deep</text>
+<rect x="40" y="42" width="220" height="54" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="150" y="63.9" font-size="14" text-anchor="middle" fill="#0f172a">two words in,</text>
+<text x="150" y="83.9" font-size="14" text-anchor="middle" fill="#0f172a">a number out</text>
+<rect x="40" y="96" width="220" height="170" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="150" y="155.9" font-size="14" text-anchor="middle" fill="#0f172a">a table of rows</text>
+<text x="150" y="175.9" font-size="14" text-anchor="middle" fill="#0f172a">three kinds of change</text>
+<text x="150" y="195.9" font-size="14" text-anchor="middle" fill="#0f172a">the cheapest way</text>
+<text x="150" y="215.9" font-size="14" text-anchor="middle" fill="#0f172a">through all of them</text>
+<text x="540" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">score_word: shallow</text>
+<rect x="340" y="42" width="400" height="54" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="540" y="63.9" font-size="14" text-anchor="middle" fill="#0f172a">a word, the list of found words, all notes,</text>
+<text x="540" y="83.9" font-size="14" text-anchor="middle" fill="#0f172a">the index, and a hit must exist</text>
+<rect x="340" y="96" width="400" height="36" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="540" y="118.9" font-size="14" text-anchor="middle" fill="#0f172a">one multiplication</text>
+<rect x="340" y="206" width="24" height="20" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="352" y="221.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="374" y="221" font-size="14" text-anchor="start" fill="#0f172a">what you must know to use it</text>
+<rect x="340" y="240" width="24" height="20" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="352" y="255.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="374" y="255" font-size="14" text-anchor="start" fill="#0f172a">what it does for you</text>
+</svg>

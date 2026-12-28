@@ -12,6 +12,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **abstract data type** (Abstrakter Datentyp). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Chapter @data-structures*
 
+**abstract syntax tree** (Syntaxbaum). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Chapter @query-language*
+
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
@@ -40,6 +42,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **borrowing** (Ausleihe). Handing over a reference to a value in Rust while its owner stays the owner. *Chapter @memory*
 
+**boy scout rule** (Pfadfinderregel). The habit of leaving the code a little cleaner with every change than you found it. *Chapter @clean-code*
+
+**branch** (Zweig). A line of work of its own in a repository, in fact a name that points to its latest commit. *Chapter @versions*
+
 **buffer overflow** (Pufferüberlauf). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Chapter @memory*
 
 **byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
@@ -52,15 +58,25 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
 
+**Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
+
+**code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
+
+**code smell** (Codegeruch). Something on the surface of a program that often, but not always, points to a deeper problem. *Chapter @clean-code*
+
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
 
 **comment** (Kommentar). A line in a program that is there for people and that the computer skips. *Chapter @first-program*
+
+**commit** (Commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Chapter @versions*
 
 **compiler** (Übersetzer). A program that translates source code completely, before the program runs for the first time. *Chapter @first-program*
 
 **computer memory** (Speicher). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Chapter @memory*
 
 **condition** (Bedingung). An expression that is true or false and decides whether a part of the program runs. *Chapter @building-blocks*
+
+**conflict** (Konflikt). A place that both sides of a merge have changed in different ways, so that a person must decide. *Chapter @versions*
 
 **context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
 
@@ -75,6 +91,12 @@ Each entry gives the English term, the German one where it differs, and the chap
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
+
+**documentation** (Dokumentation). Texts that explain a program to the people who use, call or change it. *Chapter @clean-code*
+
+**domain-specific language** (Domänenspezifische Sprache). A small language made for one single task, such as asking for notes. *Chapter @query-language*
+
+**DRY principle** (DRY-Prinzip). The advice "don't repeat yourself": every piece of knowledge has one place in the program that decides it. *Chapter @clean-code*
 
 **dynamic programming** (Dynamische Programmierung). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Chapter @algorithms*
 
@@ -94,6 +116,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **error value** (Fehlerwert). An ordinary value that a function returns to say what went wrong, as usual in Go. *Chapter @files-and-errors*
 
+**evaluation** (Auswertung). Working out the result of an expression or a tree, usually from the bottom to the top. *Chapter @query-language*
+
 **exception** (Ausnahme). A report that a step could not be done, which interrupts the program until some place catches it. *Chapter @files-and-errors*
 
 **expression** (Ausdruck). A piece of code that is worked out to one value, such as a sum or a comparison. *Chapter @building-blocks*
@@ -103,6 +127,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
 
 **floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
+
+**formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
 
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
 
@@ -114,6 +140,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **generic type** (Generischer Typ). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Chapter @types*
 
+**grammar** (Grammatik). The rules that say which sentences belong to a language and how they are built. *Chapter @query-language*
+
 **graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
 
 **greedy algorithm** (Gieriges Verfahren). An algorithm that takes what looks best at each step and never takes a decision back. *Chapter @algorithms*
@@ -121,6 +149,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### H
 
 **hallucination** (Halluzination). A statement by an AI that sounds plausible and is false. *Chapter @ai-as-tutor*
+
+**halting problem** (Halteproblem). The question whether a given program will ever stop, which no program can answer for all programs. *Chapter @query-language*
 
 **hash table** (Hashtabelle). An array of places in which a number calculated from the key says where a value is stored. *Chapter @data-structures*
 
@@ -156,13 +186,19 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
 
+**KISS principle** (KISS-Prinzip). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Chapter @clean-code*
+
 ### L
 
 **language of the year** (Sprache des Jahres). The habit of learning one new programming language every year to get to know other ways of thinking. *Chapter @first-program*
 
+**lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
+
 **lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
 
 **linked list** (Verkettete Liste). A list in which every value is stored together with a reference to the next one. *Chapter @data-structures*
+
+**linter** (Linter). A program that reads source code and reports suspicious places without running it. *Chapter @clean-code*
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
@@ -176,7 +212,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **map** (Map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Chapter @functions-and-lists*
 
+**meaningful name** (Sprechender Name). A name in a program that tells the reader what is behind it without having to look. *Chapter @clean-code*
+
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
+
+**merge** (Zusammenführung). Bringing two lines of work in a repository together again. *Chapter @versions*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
 
@@ -202,6 +242,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
+**parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
+
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
 
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
@@ -215,6 +257,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **programming paradigm** (Programmierparadigma). A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style. *Chapter @styles*
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
+
+**pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
 
 **pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
 
@@ -232,9 +276,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
 
+**refactoring** (Refactoring). Changing the inner structure of a program without changing what it does. *Chapter @clean-code*
+
 **reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
 
 **regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
+
+**regular expression** (Regulärer Ausdruck). A pattern that describes texts, such as four digits, a hyphen and two digits. *Chapter @query-language*
+
+**repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
@@ -282,15 +332,23 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### T
 
+**technical debt** (Technische Schuld). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Chapter @clean-code*
+
 **test** (Test). A small program that runs a piece of another program and compares the result with an expected one. *Chapter @first-tests*
 
 **test double** (Testdoppel). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Chapter @first-tests*
 
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
+**token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
+
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
 
 **tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
+
+**Turing completeness** (Turing-Vollständigkeit). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Chapter @query-language*
+
+**Turing machine** (Turingmaschine). An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated. *Chapter @query-language*
 
 **type** (Typ). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Chapter @types*
 
@@ -316,9 +374,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **variable** (Variable). A name under which a program stores a value and finds it again. *Chapter @building-blocks*
 
+**version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
+
 ### W
 
 **weak typing** (Schwache Typisierung). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Chapter @types*
+
+### Y
+
+**YAGNI principle** (YAGNI-Prinzip). The advice "you aren't gonna need it": do not build something now only because it might be needed later. *Chapter @clean-code*
 
 ## Self-test: pairs that are easy to confuse
 
