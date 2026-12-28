@@ -1,6 +1,6 @@
 # Table of contents
 
-"Art of Coding" has three parts, from beginner to expert, and a glossary. The chapters are a proposal until they are written. What each one must achieve is in the [book plan](prompts/plan.md).
+"Art of Coding" has three parts, from beginner to expert, and a glossary. What each one must achieve is in the [book plan](prompts/plan.md).
 
 Each chapter opens with the scene that its first section names. After the sections listed here, every chapter ends with an exercise, a summary with review questions, the new terms and its sources. The book is written in English and then translated into German. The code name of a chapter, such as `memory`, is the name of its folder and the same in both editions. The numbers of the chapters are counted when the book is built.
 
@@ -203,7 +203,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `query-language`, German: Parser und Interpreter: eine eigene kleine Sprache
 
-- Terrace, but not in winter: why Mnemo needs a query language
+- Terrace, but not in winter: why Aimee needs a query language
 - Regular expressions and their limits
 - Grammar: write down the rules
 - Lexer: from characters to tokens
@@ -390,7 +390,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Command-query separation: ask or command
 - Design by contract: preconditions and invariants
 - State machines
-- Where to cut Mnemo
+- Where to cut Aimee
 
 ### SOLID: five principles and their price
 
@@ -554,7 +554,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Write instructions it can follow
 - Tools and permissions
 - Sandbox: a fenced playground
-- MCP: Mnemo as a tool for other assistants
+- MCP: Aimee as a tool for other assistants
 - Several agents at once
 - Accept or refuse the result
 
@@ -576,7 +576,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 - Somebody else's computer: what the cloud is
 - Servers, managed services, serverless
-- Run Mnemo in public
+- Run Aimee in public
 - A managed database
 - Accounts and permissions: who may do what
 - Scaling

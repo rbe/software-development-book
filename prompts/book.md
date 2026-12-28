@@ -14,8 +14,8 @@ its file in `chapters/` if there is one.
 | 6 | checked examples and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
-State on 28 December 2026: step 2 is done. Section 3 of the plan says what is decided. Its chapters
-and the table of contents are a proposal that waits for Ralf. No chapter is written.
+State on 28 December 2026: step 2 is done. Section 3 of the plan says what is decided. The
+table of contents is approved. Chapter @first-program is written in English and waits for Ralf.
 
 # Part A: for every step
 
@@ -143,7 +143,7 @@ The files in `prompts/`, the plan included, use the same labels.
   from it. It is no language course. It is short, and it says how to install as little as possible.
 - No later chapter depends on having done it. A later chapter that uses a concept from a guest chapter
   explains it again in half a sentence.
-- A guest chapter brings a prototype or an idea for Mnemo. The service stays in Python, Go and Rust.
+- A guest chapter brings a prototype or an idea for Aimee. The service stays in Python, Go and Rust.
 
 **Languages**
 - Python, Go and Rust are there from the first chapter. C joins to show problems, JavaScript in the browser,
@@ -189,9 +189,11 @@ else happens, there is something to learn. Every claim about a program ends with
 (*Nachweis*): a test, a measurement or an output. Every test that should succeed has a
 *counter-check* (*Gegenprobe*) that should fail. The same habit carries over to code written by an AI.
 
-## The example that grows: Mnemo
+## The example that grows: Aimee
 The readers build an AI memory of their own: it searches their notes and documents and later answers
-questions about them. It is called Mnemo, the command `mnemo`, in both editions.
+questions about them. It is called Aimee, the command `aimee`, in both editions. The name stands for
+"AI Memory Engine for Everyone", which chapter @first-program says once. The text calls Aimee "it", never "she",
+because a program is not a person. In German: "Aimee" without an article, and "es" or "das Programm".
 
 - **Part I:** a program for the command line. It stores notes, reads a folder, finds words and puts
   the best hits first. A component in Rust splits texts into words. It is useful without any AI service and
@@ -201,7 +203,7 @@ questions about them. It is called Mnemo, the command `mnemo`, in both editions.
 - **Part III:** it finds by meaning, answers questions and names the notes it used, runs in the
   cloud and is delivered automatically.
 
-The line "Mnemo" of each chapter in `plan.md` says how far it gets there. A chapter leaves it
+The line "Aimee" of each chapter in `plan.md` says how far it gets there. A chapter leaves it
 in a state that the next one can use.
 
 - The query language is built in chapter @query-language and stays: chapter @databases translates it
@@ -214,13 +216,13 @@ in a state that the next one can use.
   own notes when they like.
 - Private notes stay on the reader's computer. Before a chapter sends anything to a service, it says
   what is sent and to whom, and the exercise uses the invented collection.
-- "Memory" always means the memory of the computer. The example is called Mnemo.
+- "Memory" always means the memory of the computer. The example is called Aimee.
 
 ## Links to the Security Book
 The other book is "IT-Sicherheit für das eigene Netz", in `rbe/security-book`. It is in German. It is
 only read from here, never changed.
 
-- Take up the idea in the reader's own code: Mnemo checks its input, gets few rights, is
+- Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
 - An English reader may not be able to read the other book. Explain the idea completely as far as the
   code needs it, and point to the other book only for depth. Do not copy its text. Encryption, signatures and
@@ -246,7 +248,7 @@ Write the plan to `prompts/plan.md` and the table of contents to `CONTENTS.md`. 
 do not draw diagrams yet.
 
 1. For each chapter in the plan: English and German title, file name, learning goal, why it matters alone
-   and with AI, details it must cover, concepts, people, prerequisites, languages, the step of Mnemo, the
+   and with AI, details it must cover, concepts, people, prerequisites, languages, the step of Aimee, the
    related chapters of the Security Book with the idea taken from them, practical exercise, figures (what
    each one shows and why it helps) and estimated page count (your own estimate, 1 page = about 300 words;
    for information, not a limit).
@@ -468,7 +470,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapter @building-blocks. ...
 - **Why it matters:** alone, and with AI
 - **Languages:** which one leads, which ones join and why
-- **Mnemo:** its state before and after the chapter
+- **Aimee:** its state before and after the chapter
 - **Security Book:** `LABEL`: the idea taken up, and where
 - **Box "Tested with":** what was run on which version, and what was not
 
@@ -562,7 +564,7 @@ Not like this: "References are an important and powerful concept that every deve
 **Report also**
 - which programs you ran on which system, and which you only took from sources
 - the open `[CHECK]` marks and what each one needs, stories from Ralf first
-- the state of Mnemo at the end of the chapter, and added tools
+- the state of Aimee at the end of the chapter, and added tools
 
 # Step 4: the German edition
 
@@ -661,7 +663,7 @@ it, and the text says openly what was not checked.
 2. Resolve them one by one: check, correct the English text where it is wrong, remove the mark, and carry the
    change over to the German chapter. Remove a mark only after you read the original source or ran the
    example.
-3. Run Mnemo from the first to the last chapter in one go, as a reader would.
+3. Run Aimee from the first to the last chapter in one go, as a reader would.
 4. Ask me about every mark that you cannot resolve, once and all together, with a
    recommendation for each.
 
@@ -698,14 +700,14 @@ as a German book. Read them yourself, because consistency shows only to somebody
 **A clear error** (fix it):
 - a reference to the wrong section, figure, exercise or source
 - a statement that contradicts another chapter, or the other edition
-- an exercise that does not work with Mnemo as it stands at that point
+- an exercise that does not work with Aimee as it stands at that point
 - a proof that does not test what it claims to test
 - a claim that is clearly overstated or ambiguous
 - one thing with two names
 
 **A larger change** (list it):
 - new sections, moved or merged chapters, another emphasis
-- another design of Mnemo
+- another design of Aimee
 - anything that needs a new run in the cloud
 
 **Deliberate, leave as it is:**

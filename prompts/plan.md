@@ -8,21 +8,21 @@ The way through the book: part I is for beginners and ends with a search that is
 
 Chapters and sections stand here without numbers. `@memory` means the chapter in `chapters/memory/`. The three parts are already in `chapters/order.txt`. A chapter is added there once it is written; until then the order here holds. All chapters matter, whether you work alone or with AI. The line "Why" gives the reason for both. The line "Concepts" lists what a chapter names and explains, with the German term in brackets where it differs. Each concept stands with the chapter that explains it. "Security Book" means `IT-Sicherheit für das eigene Netz`, which is in German. The name in backticks is the chapter in [rbe/security-book](https://github.com/rbe/security-book).
 
-### How Mnemo grows
+### How Aimee grows
 
-Mnemo is the reader's own AI memory, the example that runs through the book. In German it is called Mnemo too.
+Aimee, the "AI Memory Engine for Everyone", is the reader's own AI memory, the example that runs through the book. In German it is called Aimee too.
 
 | Part | What exists at the end | Languages | What the AI does for the reader |
 |---|---|---|---|
-| I | `mnemo`, a command-line program that searches your own notes and documents | Python, with one component in Rust | explains code and errors, the reader writes |
+| I | `aimee`, a command-line program that searches your own notes and documents | Python, with one component in Rust | explains code and errors, the reader writes |
 | II | a query language of its own, and a service with database, search page and login for several people | Go, with Python and Rust | writes code that the reader checks |
 | III | a service in the cloud that answers questions and names its sources | all three | agents build whole features, the reader accepts or refuses them |
 
-### The five SOLID principles in Mnemo
+### The five SOLID principles in Aimee
 
 For chapter @solid. Each principle gets a name, one sentence, an example and a violation. Go has no inheritance, and all five hold there too, because they are about interfaces.
 
-| Principle | In one sentence | Violation in Mnemo |
+| Principle | In one sentence | Violation in Aimee |
 |---|---|---|
 | Single responsibility (SRP) | A component has only one reason to change | The importer for files also formats the display |
 | Open-closed (OCP) | Extend without changing what exists | Every new file type needs a change in the search |
@@ -30,7 +30,7 @@ For chapter @solid. Each principle gets a name, one sentence, an example and a v
 | Interface segregation (ISP) | Nobody depends on functions they do not use | The search page gets an interface with which it could also delete |
 | Dependency inversion (DIP) | The core knows an interface, and the technology follows it | The search calls the database directly |
 
-### Twelve patterns and their job in Mnemo
+### Twelve patterns and their job in Aimee
 
 For chapter @design-patterns. A pattern appears only if it solves a problem here. The selection is a proposal.
 
@@ -67,7 +67,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 
 | Who | Idea | Source | Chapter |
 |---|---|---|---|
-| Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999 [CHECK: year] | @first-program |
+| Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999; second edition 2019 | @first-program |
 | Barbara Liskov | Abstract data types | with Stephen Zilles: Programming with Abstract Data Types, 1974 | @data-structures |
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
@@ -111,7 +111,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Dave Thomas and Andy Hunt (Learn a new language every year)
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
-- Mnemo: `mnemo` takes a note and puts it into a text file
+- Aimee: `aimee` takes a note and puts it into a text file
 - Security Book: "Schlüssel und Zertifikate im Betrieb" (`schluessel-und-zertifikate`), check a downloaded program first, then run it
 - Exercise: Predict what the program does with empty input, then check it in all three languages
 - Figures: from-text-to-output.svg shows the stations from source code to screen for interpreter and compiler, because you see only the beginning and the end
@@ -125,7 +125,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: variable, assignment (Zuweisung), value (Wert), Boolean value (Wahrheitswert), string (Zeichenkette), expression (Ausdruck), operator, condition (Bedingung), loop (Schleife), input and output (Eingabe und Ausgabe)
 - Prerequisites: chapter @first-program
 - Languages: Python leads; Go and Rust show what fixed types change
-- Mnemo: `mnemo` asks for a note, refuses an empty one and counts the notes in the text file
+- Aimee: `aimee` asks for a note, refuses an empty one and counts the notes in the text file
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), input is always text at first, and it can be anything
 - Exercise: Predict how often three loops run, then check it; write one that counts the notes, and one that never ends, and stop it
 - Figures: loop.svg shows the way through a loop with its condition, because in the text the way back is invisible
@@ -139,7 +139,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: list (Liste), index (Position), map, key (Schlüssel), function (Funktion), parameter, return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
 - Prerequisites: chapter @building-blocks
 - Languages: Python leads; Go and Rust show what fixed types change in lists and functions
-- Mnemo: `mnemo` lists all notes, finds those with a certain word and counts how often each word occurs
+- Aimee: `aimee` lists all notes, finds those with a certain word and counts how often each word occurs
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), accept only what you expect
 - Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map
 - Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
@@ -153,7 +153,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: AI assistant (KI-Assistent), prompt, context (Kontext), hallucination (Halluzination)
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; the AI translates a known function to Go and Rust, and the reader checks it
-- Mnemo: `mnemo` itself stays free of AI; the AI only explains its code
+- Aimee: `aimee` itself stays free of AI; the AI only explains its code
 - Security Book: "Was andere über dich wissen" (`andere-wissen`), what happens to the things you type into an AI service
 - Exercise: Confirm or refute three explanations of your own program by trying them out
 - Figures: none, because the conversation and the experiment are the example
@@ -167,7 +167,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: bit, byte, integer (Ganzzahl), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode, UTF-8
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; C, Go and Rust for overflow
-- Mnemo: Notes with umlauts and dates are read, found and sorted correctly
+- Aimee: Notes with umlauts and dates are read, found and sorted correctly
 - Security Book: "Die Mail, die es eilig hat" (`eilige-mail`), an address can look right and be wrong
 - Exercise: Read a file with umlauts the wrong and the right way; find two words that look the same and differ for the machine
 - Figures: one-byte.svg shows the same byte as number, character and color, because only the reading makes the difference
@@ -181,7 +181,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (Ergebnistyp), error propagation (Fehlerweitergabe), atomic operation (Atomarer Vorgang)
 - Prerequisites: chapter @numbers-and-text
 - Languages: Python leads; Go and Rust return errors as values, and Rust does not let you overlook them
-- Mnemo: `mnemo` reads a whole folder of notes and documents
+- Aimee: `aimee` reads a whole folder of notes and documents
 - Security Book: "Der Tag, an dem die Fotos weg sind" (`fotos-weg`), syncing is not a backup; "Webanwendungen und OWASP" (`owasp`), A10, mishandling exceptional conditions
 - Exercise: Interrupt the writing halfway and show that the old version is still there
 - Figures: safe-replace.svg shows the order of steps when replacing a file, because only one moment is dangerous
@@ -195,7 +195,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), call stack (Aufrufstapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung)
 - Prerequisites: chapters @functions-and-lists, @files-and-errors
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
-- Mnemo: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
+- Aimee: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
 - Security Book: "Häufige Angriffe verstehen" (`haeufige-angriffe`), the buffer overflow as an attack
 - Exercise: For each error, draw the memory first, then run the C program with a checking tool, then read the message of the Rust compiler
 - Figures: stack-and-heap.svg shows memory before and after the release, because the source code does not show its state
@@ -210,7 +210,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Barbara Liskov (Abstract data types)
 - Prerequisites: chapter @memory
 - Languages: Python leads; Go and Rust for hash tables and access out of bounds
-- Mnemo: An index says for every word which notes contain it
+- Aimee: An index says for every word which notes contain it
 - Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), the hash function as a fingerprint, and why the one in a hash table will not do for that
 - Exercise: Search with and without the index; estimate first, then measure at three sizes
 - Figures: index.svg shows the way from the word to the notes, because it explains why the number of notes hardly matters
@@ -225,7 +225,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Tony Hoare (The null reference, which Hoare called a "billion dollar mistake"); Robin Milner (Type inference with polymorphism)
 - Prerequisites: chapters @memory, @data-structures
 - Languages: Rust leads because its type system shows the most; Go and Python as counterparts, C for weak typing
-- Mnemo: Note, document and hit get types of their own; a hit without a source can no longer be built
+- Aimee: Note, document and hit get types of their own; a hit without a source can no longer be built
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), who takes text for a command? Separate types keep the two apart
 - Exercise: Put the same typo into all three languages and predict when it shows: while writing, while compiling, or at the user's desk
 - Figures: type-systems.svg places Python, C, Go and Rust by static and dynamic, strong and weak, because the two axes are often confused
@@ -239,7 +239,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: algorithm (Algorithmus), time complexity (Laufzeitkomplexität), sorting algorithm (Sortierverfahren), big O notation (O-Notation), binary search (Binäre Suche), heuristic (Heuristik), divide and conquer (Teile und herrsche), greedy algorithm (Gieriges Verfahren), dynamic programming (Dynamische Programmierung)
 - Prerequisites: chapter @data-structures
 - Languages: Python leads; the same way in Go and Rust shows what the language changes and what it does not
-- Mnemo: `mnemo` puts the best hits first and finds a word despite a typo
+- Aimee: `aimee` puts the best hits first and finds a word despite a typo
 - Security Book: "Ein Passwort für alles" (`ein-passwort`), why a longer password makes guessing unaffordable
 - Exercise: Find a slow program, estimate, speed it up and measure the gain
 - Figures: growth.svg shows four growth curves, because small amounts of data hide the difference
@@ -253,7 +253,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: programming paradigm (Programmierparadigma), imperative programming (Imperative Programmierung), procedural programming (Prozedurale Programmierung), object-oriented programming (Objektorientierte Programmierung), class (Klasse), object (Objekt), encapsulation (Kapselung), inheritance (Vererbung), polymorphism (Polymorphie), functional programming (Funktionale Programmierung), pure function (Reine Funktion), state (Zustand), side effect (Seiteneffekt), immutability (Unveränderlichkeit), higher-order function (Funktion höherer Ordnung)
 - Prerequisites: chapters @types, @algorithms
 - Languages: Python leads because it allows several styles; Go and Rust show how a language suggests one
-- Mnemo: The search in `mnemo` is written in four styles, and one stays
+- Aimee: The search in `aimee` is written in four styles, and one stays
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), validate, encode, sanitize: three pure functions that can be tested one by one
 - Exercise: Assign five short programs to a style and rewrite one of them in another, with the same result
 - Figures: styles.svg shows the styles as a family with the languages of the book, because most languages mix several
@@ -267,7 +267,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: declarative programming (Deklarative Programmierung), logic programming (Logische Programmierung), fact (Fakt), rule (Regel), unification (Unifikation)
 - Prerequisites: chapter @styles
 - Languages: SQL and Prolog lead with one short example each; the same task step by step in Python beside them
-- Mnemo: Rules say which notes belong together without saying how to find them
+- Aimee: Rules say which notes belong together without saying how to find them
 - Security Book: "pf auf OpenBSD einrichten" (`pf-einrichten`), a rule set describes what shall hold
 - Exercise: Write three rules about related notes, predict the result, and add a rule without touching the others
 - Figures: what-and-how.svg puts description and steps of the same task side by side, because the gain shows only in comparison
@@ -282,9 +282,9 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Edsger Dijkstra (Tests show the presence of faults, never their absence)
 - Prerequisites: chapter @algorithms
 - Languages: Python leads; the same test in Go and Rust
-- Mnemo: A small collection with known answers checks the search
+- Aimee: A small collection with known answers checks the search
 - Security Book: "Angriffe im Labor simulieren" (`angriffe-simulieren`), begin with a claim and test it
-- Exercise: Build faults into `mnemo` on purpose and count how many the tests find
+- Exercise: Build faults into `aimee` on purpose and count how many the tests find
 - Figures: kinds-of-tests.svg shows how much of the program each kind of test touches, because speed and meaning follow from it
 - Length: 16 pages
 
@@ -296,7 +296,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request, code review (Codedurchsicht)
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
-- Mnemo: The source code gets a history; your own notes stay out of it
+- Aimee: The source code gets a history; your own notes stay out of it
 - Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), hash function and digital signature, both of which are inside commits; "Eigene Skripte, die nichts verraten" (`eigene-skripte`), a secret that was in Git once is burnt
 - Exercise: Cause a conflict and solve it; use git bisect to find the change that breaks a test
 - Figures: commits.svg shows commits and branches as a graph, because only then do the commands make sense
@@ -313,7 +313,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Alan Turing (Limits of the computable)
 - Prerequisites: chapters @types, @declarative, @first-tests
 - Languages: Go leads, because the parser moves into the service later; Rust shows how sum types report a forgotten case, Python the shortest version
-- Mnemo: Mnemo understands queries such as `terrace and not winter since:2026-05`; `mnemo` calls the new component in Go for it
+- Aimee: Aimee understands queries such as `terrace and not winter since:2026-05`; `aimee` calls the new component in Go for it
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), injection speaks many languages, and yours is now one of them
 - Exercise: Extend the language by `or` and parentheses; draw the tree for three queries first, then compare it with the printed one; a wrong query must name the place of the mistake
 - Figures: syntax-tree.svg shows a query as text, as tokens and as a tree, because only the tree shows what belongs together
@@ -328,7 +328,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: John McCarthy (Lisp: programs as data); Guy L. Steele and Gerald Jay Sussman (Scheme: a small core from which everything else can be built)
 - Prerequisites: chapters @styles, @query-language
 - Languages: Racket leads; Rust shows macros in a language with another syntax, Python and Go do without
-- Mnemo: The query language is built once more in Racket, in a few lines; this brings the idea of saving frequent queries under a name
+- Aimee: The query language is built once more in Racket, in a few lines; this brings the idea of saving frequent queries under a name
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), who takes text for a command? Why you never evaluate foreign data as code
 - Exercise: Write a macro that names a query; write down which code it turns into, then compare
 - Figures: code-as-data.svg puts a Racket expression beside the syntax tree of the chapter before, because both have the same shape
@@ -343,7 +343,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Grace Hopper (The machine writes the machine code itself)
 - Prerequisites: chapters @memory, @algorithms, @query-language
 - Languages: Go leads; C shows compiling and linking as single steps, Rust and Python show their build tools
-- Mnemo: `mnemo` and its component in Go are built with a single command
+- Aimee: `aimee` and its component in Go are built with a single command
 - Security Book: "Häufige Angriffe verstehen" (`haeufige-angriffe`), what compiler and operating system do against the buffer overflow, and where that ends
 - Exercise: Compile a small function and read its instructions; leave out a piece when linking and predict the error message
 - Figures: compilation.svg puts compiler, interpreter and JIT side by side, because the three ways are often confused
@@ -357,7 +357,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: profiler, benchmark (Vergleichsmessung), CPU cache (Prozessorcache), locality (Lokalität), foreign function interface (Fremdschnittstelle)
 - Prerequisites: chapters @memory, @algorithms, @source-to-machine
 - Languages: Rust leads; Python calls Rust, the profilers of Go and Python for comparison
-- Mnemo: Python uses the splitter written in Rust, and the gain is measured
+- Aimee: Python uses the splitter written in Rust, and the gain is measured
 - Security Book: "Risiken einschätzen" (`risiken`), weigh benefit against effort
 - Exercise: Predict which function takes the most time, look with the profiler, improve one and measure several times
 - Figures: profile.svg shows running time by function as bars, because the guess rarely fits the measurement
@@ -372,7 +372,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Alan Kay (Objects that know each other only through messages); Kent Beck (Test-driven development, which Beck rediscovered and made known)
 - Prerequisites: chapters @styles, @first-tests, @versions, @source-to-machine
 - Languages: Smalltalk leads; Go, Rust and Python as the counter-image with files and compiler or interpreter
-- Mnemo: A prototype in Pharo shows the notes related to a note; what proves itself moves into the service later
+- Aimee: A prototype in Pharo shows the notes related to a note; what proves itself moves into the service later
 - Security Book: "Das Labor" (`labor`), virtual machines for whole computers, unlike the one of a language
 - Exercise: Write a function as a red test first and add the missing method in the debugger while the program runs; then close the image, open it and show what is still there
 - Figures: image-and-files.svg puts the image beside the way through files, compiler and program, because the difference stays abstract otherwise
@@ -386,7 +386,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: kernel (Betriebssystemkern), process (Prozess), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte)
 - Prerequisites: chapter @source-to-machine
 - Languages: Go leads; Python and Rust when comparing the system calls
-- Mnemo: A small service in Go notices new notes by itself
+- Aimee: A small service in Go notices new notes by itself
 - Security Book: "Server härten" (`systeme-haerten`), attack surface and least privilege; "Dienste und Container einsperren" (`dienste-einsperren`), give a service only what it needs
 - Exercise: Take away all rights the service does not need; show that it still works and cannot read somebody else's file
 - Figures: system-call.svg shows the border between program and kernel, because rights are checked there
@@ -401,7 +401,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Tony Hoare (Activities that work together through messages)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; C shows the data race, Rust prevents it, Python shows asynchronous code
-- Mnemo: Many documents are read at the same time
+- Aimee: Many documents are read at the same time
 - Security Book: "Webanwendungen und OWASP" (`owasp`), A06, insecure design: two clicks at the same time
 - Exercise: Let two activities change the same index until an entry gets lost; then fix it and repeat the experiment
 - Figures: race.svg shows two activities on a timeline, because the fault lies only in the order
@@ -416,7 +416,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: John Hughes (Why pure functions and lazy evaluation divide programs better); Koen Claessen and John Hughes (Property-based tests)
 - Prerequisites: chapters @types, @styles, @first-tests, @concurrency
 - Languages: Haskell leads; Rust shows what it took from there, Python and Go what can be used there too
-- Mnemo: The ranking of the hits is put together from small pure functions; the idea returns in chapter @semantic-search
+- Aimee: The ranking of the hits is put together from small pure functions; the idea returns in chapter @semantic-search
 - Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), the hash function: same input, same result, like every pure function
 - Exercise: Predict the type of five functions and compare with the compiler; use an infinite list without the program hanging; test a property of the ranking with a hundred random cases
 - Figures: lazy-evaluation.svg shows which parts of a list are really computed, because you cannot see it in the program
@@ -430,7 +430,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
-- Mnemo: Mnemo answers over the network, at first only on your own machine
+- Aimee: Aimee answers over the network, at first only on your own machine
 - Security Book: "Netzwerk und Kommandozeile" (`netzwerk-und-kommandozeile`), layers, addresses and ports; "Netzverkehr analysieren" (`netzverkehr-analysieren`), what an eavesdropper sees
 - Exercise: Talk to the service with curl and record the request; then stop the service in the middle of the answer
 - Figures: request.svg shows the way of a request and its answer, because every station can fail in its own way
@@ -445,7 +445,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Edgar F. Codd (The relational model)
 - Prerequisites: chapters @data-structures, @query-language, @concurrency
 - Languages: Go leads, together with SQL; the same query in Python and Rust
-- Mnemo: Notes, documents and index move into a database; the query language is translated to SQL
+- Aimee: Notes, documents and index move into a database; the query language is translated to SQL
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), SQL injection; "Datensicherung, die niemand löschen kann" (`datensicherung`), back up databases and restore them
 - Exercise: Break off in the middle of writing and show that nothing half-done remains; then try an SQL injection that must fail
 - Figures: data-model.svg shows notes, documents and words with their relations, because they are hard to survey as text
@@ -459,7 +459,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung)
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
-- Mnemo: Mnemo gets a search page with a login that also understands the query language
+- Aimee: Aimee gets a search page with a login that also understands the query language
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), XSS, CSRF and cookies; "Ein Passwort für alles" (`ein-passwort`), passkeys; "Der Webproxy als Türsteher" (`webproxy`), put the login in front, limit requests
 - Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer; after too many wrong passwords, the next attempt has to wait
 - Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
@@ -474,7 +474,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Robert C. Martin ("Uncle Bob") (Rules for readable code); John Ousterhout (The objection: a few deep functions instead of many small ones, and more comments); Martin Fowler (Refactoring in small steps)
 - Prerequisites: chapters @styles, @first-tests, @versions
 - Languages: Python leads; the same rework in Go and Rust, where formatter and linter take over part of the rules
-- Mnemo: The search that has grown is reworked, and the tests stay green after every step
+- Aimee: The search that has grown is reworked, and the tests stay green after every step
 - Security Book: "pf betreiben" (`pf-betreiben`), tidying up is part of it
 - Exercise: Rework the same function once following "Clean Code" and once following Ousterhout; somebody who does not know it says which is faster to understand
 - Figures: none, because the source code itself is the example
@@ -488,7 +488,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
-- Mnemo: The AI writes the importers for further file types, and the reader accepts them after a check
+- Aimee: The AI writes the importers for further file types, and the reader accepts them after a check
 - Security Book: "Eigene Skripte, die nichts verraten" (`eigene-skripte`), code from others, and package names that an AI invented
 - Exercise: Write the same function once yourself and once with AI; compare time, faults and understanding
 - Figures: request-and-check.svg shows the cycle of request, result and check, because the check is what gets skipped
@@ -503,10 +503,10 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: David Parnas (Information hiding); Edsger Dijkstra (Separation of concerns); Bertrand Meyer (Design by contract, command-query separation)
 - Prerequisites: chapters @types, @styles, @web-application, @clean-code
 - Languages: Go leads; modules and visibility in Python and Rust for comparison, states as a sum type in Rust
-- Mnemo: Reading, searching and displaying are separated; a document passes through fixed states from "new" to "searchable"
+- Aimee: Reading, searching and displaying are separated; a document passes through fixed states from "new" to "searchable"
 - Security Book: "Webanwendungen und OWASP" (`owasp`), A06, insecure design
 - Exercise: Predict which files a change will touch, build it in and compare; then try a forbidden change of state that must fail
-- Figures: borders.svg shows the parts of Mnemo and their dependencies, because unwanted arrows stand out there
+- Figures: borders.svg shows the parts of Aimee and their dependencies, because unwanted arrows stand out there
 - Length: 18 pages
 
 ### SOLID: five principles and their price (SOLID: fünf Prinzipien und ihr Preis)
@@ -518,7 +518,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Robert C. Martin ("Uncle Bob") (The SOLID principles); Bertrand Meyer (Open-closed principle); Barbara Liskov (Substitution principle)
 - Prerequisites: chapters @types, @styles, @design
 - Languages: Go leads, which does without inheritance; inheritance in Python and traits in Rust for comparison
-- Mnemo: The storage of the notes can be exchanged, and the search page sees only what it needs
+- Aimee: The storage of the notes can be exchanged, and the search page sees only what it needs
 - Security Book: "Server härten" (`systeme-haerten`), least privilege: a narrow interface is the same thing in code
 - Exercise: Match five short programs to the violated principle, repair two and justify for one why it may stay
 - Figures: solid-storage.svg shows the core, its interface and two storages behind it, because the inverted direction of the dependency is hard to see in text
@@ -528,12 +528,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/design-patterns/content/design-patterns.md
 - Learning goal: The reader can recognize and name common design patterns in code and decide whether one helps here or only gets in the way.
 - Why: Alone: A name saves you from inventing a solution again. With AI: a name tells the AI in one word what otherwise takes a paragraph, and you recognize a pattern nobody needs.
-- Must cover: twelve patterns, each with a problem that Mnemo really has, see the table above; how each lowers coupling
+- Must cover: twelve patterns, each with a problem that Aimee really has, see the table above; how each lowers coupling
 - Concepts: design pattern (Entwurfsmuster), factory (Fabrik), adapter, facade (Fassade), decorator (Dekorierer), proxy (Stellvertreter), composite (Kompositum), strategy (Strategie), observer (Beobachter), iterator, visitor (Besucher), command (Kommando), dependency injection (Abhängigkeitsinjektion), anti-pattern (Antimuster)
 - People: Kent Beck and Ward Cunningham (Patterns come to software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (The best-known catalog of patterns)
 - Prerequisites: chapters @styles, @query-language, @design, @solid
 - Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
-- Mnemo: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
+- Aimee: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
 - Security Book: "Der Webproxy als Türsteher" (`webproxy`), the proxy pattern, built large
 - Exercise: Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
 - Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
@@ -548,10 +548,10 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Robert C. Martin ("Uncle Bob") (Dependency inversion on a large scale); Eric Evans (Domain-driven design)
 - Prerequisites: chapters @design-patterns, @networking, @databases
 - Languages: none leads; the drawing comes before the code, examples from the service in Go
-- Mnemo: Mnemo gets an architecture with reasons: one service whose core knows neither database nor web interface
+- Aimee: Aimee gets an architecture with reasons: one service whose core knows neither database nor web interface
 - Security Book: "Firewalls verstehen und planen" (`firewalls-planen`), zones: separate what deserves different trust; "Ein Shop, der seine Kunden nicht kennt" (`online-shop`), answers instead of data, an identifier for every purpose
 - Exercise: Replace the database by a list in memory and show that the core stays unchanged; record the decision on half a page
-- Figures: architecture-patterns.svg puts the same Mnemo side by side in three architectures, because the difference lies only in the arrangement
+- Figures: architecture-patterns.svg puts the same Aimee side by side in three architectures, because the difference lies only in the arrangement
 - Length: 20 pages
 
 ### Distributed systems: when a part is missing (Verteilte Systeme: wenn ein Teil fehlt)
@@ -563,7 +563,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem)
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
 - Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
-- Mnemo: Two devices sync their notes, even if one was without a network for a while
+- Aimee: Two devices sync their notes, even if one was without a network for a while
 - Security Book: "Der Tag, an dem die Fotos weg sind" (`fotos-weg`), a sync also spreads the deletion
 - Exercise: Separate both devices, change the same note on both and predict what stands there after connecting; then deliver the same message twice and show that only one note arises
 - Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
@@ -577,7 +577,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: debugger, breakpoint (Haltepunkt), stack trace (Stacktrace), logging (Protokollierung), fuzzing (Zufallstest), root cause (Fehlerursache)
 - Prerequisites: chapter @design
 - Languages: Go leads; one typical fault each from Python, C and Rust
-- Mnemo: The search misses a note, and the reader finds out why
+- Aimee: The search misses a note, and the reader finds out why
 - Security Book: "pf betreiben" (`pf-betreiben`), finding faults with a system; "Netzverkehr analysieren" (`netzverkehr-analysieren`), narrow down a disturbance step by step
 - Exercise: Search for a prepared fault and keep a log of guess, experiment and result
 - Figures: narrowing.svg shows the cycle of guess and experiment, because beginners leave it at the same place
@@ -591,7 +591,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: framework, package manager (Paketverwaltung), semantic versioning (Semantische Versionierung), license (Lizenz), open source, legacy system (Altsystem), supply chain (Lieferkette)
 - Prerequisites: chapters @design, @debugging
 - Languages: all three for package management; old C as an example of a legacy system
-- Mnemo: A foreign library reads PDF files, after a choice with reasons
+- Aimee: A foreign library reads PDF files, after a choice with reasons
 - Security Book: "Häufige Angriffe verstehen" (`haeufige-angriffe`), the detour through the supplier; "Schwachstellen und Warnmeldungen" (`schwachstellen`), read CVE and CVSS
 - Exercise: Compare three libraries and choose one; then list its dependencies and check them for known holes
 - Figures: dependencies.svg shows what a single library brings along, because you see only the topmost one
@@ -605,7 +605,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat)
 - Prerequisites: chapters @web-application, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
-- Mnemo: Several people use Mnemo, and each sees only their own notes
+- Aimee: Several people use Aimee, and each sees only their own notes
 - Security Book: "Risiken einschätzen" (`risiken`), the threat model; "Webanwendungen und OWASP" (`owasp`), A01, broken access control; "Was du testen darfst" (`erlaubnis`), what you may test; "Kryptografie verstehen und anwenden" (`kryptografie`), storing passwords, encryption and signatures; "Schlüssel und Zertifikate im Betrieb" (`schluessel-und-zertifikate`), certificates for your own services; "Eigene Skripte, die nichts verraten" (`eigene-skripte`), where secrets go
 - Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check; then change one byte of a signed file and show that the check of the signature fails
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
@@ -621,7 +621,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: requirement (Anforderung), minimum viable product (Kleinstes nützliches Produkt), prototype (Prototyp), iteration, success metric (Erfolgsmaß)
 - Prerequisites: chapter @design
 - Languages: none; choosing the language is part of the decision
-- Mnemo: The step from searching to answering is planned and cut to size
+- Aimee: The step from searching to answering is planned and cut to size
 - Security Book: "Datenschutz im Büro" (`datenschutz`), seven principles: collect only what the purpose needs
 - Exercise: Describe an idea of your own on one page and strike things out until it fits a weekend
 - Figures: first-cut.svg shows a thin slice through all layers, because many finish one layer instead
@@ -635,7 +635,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung)
 - Prerequisites: chapters @algorithms, @networking
 - Languages: Python leads; a tiny word model to rebuild
-- Mnemo: A tiny word model learns from your own notes and invents new ones, visibly wrong
+- Aimee: A tiny word model learns from your own notes and invents new ones, visibly wrong
 - Security Book: "Was andere über dich wissen" (`andere-wissen`), questions to the machine; "Datenschutz im Büro" (`datenschutz`), AI services in the office
 - Exercise: Ask a model ten questions, guess first which it gets wrong, and check every answer
 - Figures: next-token.svg shows the choice of the next token, because many oddities follow from it
@@ -649,7 +649,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: embedding, vector (Vektor), similarity measure (Ähnlichkeitsmaß), vector index (Vektorindex), hybrid search (Hybride Suche), precision (Genauigkeit), recall (Trefferquote), personal data (Personenbezogene Daten)
 - Prerequisites: chapters @understanding-ai, @databases
 - Languages: Python leads; comparing the vectors in Rust, tied into the service in Go
-- Mnemo: "Where was that place with the terrace?" finds the note about the beer garden; related notes stand beside it, as in the prototype from @smalltalk
+- Aimee: "Where was that place with the terrace?" finds the note about the beer garden; related notes stand beside it, as in the prototype from @smalltalk
 - Security Book: "Datenschutz im Büro" (`datenschutz`), what counts as personal data even without a name, and a plan for deleting
 - Exercise: Twenty questions with known answers; compare how often word search and search by meaning are right; then delete a note and prove that neither search finds it any more
 - Figures: meaning.svg shows notes as points on a plane, because similarity as distance is clear at once
@@ -663,7 +663,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: retrieval-augmented generation (Abrufgestützte Erzeugung), system prompt (Systemprompt), structured output (Strukturierte Ausgabe), prompt injection, answer evaluation (Bewertung)
 - Prerequisites: chapters @query-language, @semantic-search, @secure-programs
 - Languages: Go leads; Python for the evaluation
-- Mnemo: Mnemo answers questions and names the notes the answer comes from; the model searches through the query language, and the parser rejects nonsense
+- Aimee: Aimee answers questions and names the notes the answer comes from; the model searches through the query language, and the parser rejects nonsense
 - Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), prompt injection; "Was andere über dich wissen" (`andere-wissen`), questions to the machine
 - Exercise: Store a note with a planted instruction and show the most it can do
 - Figures: answer-path.svg shows where the model sits and where ordinary code checks, because the responsibility lies in between
@@ -676,8 +676,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Must cover: instructions in the repository; several tasks side by side
 - Concepts: AI agent (KI-Agent), tool use (Werkzeugaufruf), agent loop (Agentenschleife), sandbox (Abgeschottete Umgebung), human in the loop (Mensch in der Schleife), Model Context Protocol (MCP)
 - Prerequisites: chapters @coding-with-ai, @secure-programs
-- Languages: all three, depending on the part of Mnemo
-- Mnemo: Through MCP, Mnemo becomes a tool for other assistants, read-only at first; an agent builds a whole feature as a pull request, such as reminders for dates in the notes
+- Languages: all three, depending on the part of Aimee
+- Aimee: Through MCP, Aimee becomes a tool for other assistants, read-only at first; an agent builds a whole feature as a pull request, such as reminders for dates in the notes
 - Security Book: "Dienste und Container einsperren" (`dienste-einsperren`), fences around a program you do not quite trust; "Angriffe im Labor simulieren" (`angriffe-simulieren`), set scope and stop criteria first
 - Exercise: Set down what the agent must not do; then try to get it to do so, and show that the limit holds
 - Figures: agent-loop.svg shows model, tools and limits, because rights hang on the tools
@@ -691,9 +691,9 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: container, container image (Image), image layer (Image-Schicht), registry, volume, orchestration (Orchestrierung)
 - Prerequisites: chapters @operating-system, @web-application
 - Languages: all three
-- Mnemo: Service, database and AI part run in containers of their own
+- Aimee: Service, database and AI part run in containers of their own
 - Security Book: "Dienste und Container einsperren" (`dienste-einsperren`), running containers safely; "Kubernetes: viele Container, ein Cluster" (`kubernetes`), many containers, one cluster
-- Exercise: Pack Mnemo into images, delete the containers and show that the notes are still there
+- Exercise: Pack Aimee into images, delete the containers and show that the notes are still there
 - Figures: layers.svg shows the layers of an image, because their order decides build time and size
 - Length: 14 pages
 
@@ -705,7 +705,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: infrastructure as a service (Infrastruktur als Dienst), managed service (Verwalteter Dienst), serverless, scaling (Skalierung), region, vendor lock-in (Anbieterbindung)
 - Prerequisites: chapters @containers, @networking
 - Languages: Go leads; one small job in Python as a function without a server
-- Mnemo: Mnemo can be reached on the road, with the invented sample collection
+- Aimee: Aimee can be reached on the road, with the invented sample collection
 - Security Book: "Das Büro in der Cloud" (`buero-cloud`), who does what, and how do you move out again; "Zentrale Anmeldung und Administratorkonten" (`zentrale-anmeldung`), separate accounts for administration and daily work; "Gemietete Server in der Cloud" (`gemietete-server`), what is different from a server of your own
 - Exercise: Run it in public, set a cost limit, then delete everything and check that nothing keeps running
 - Figures: who-does-what.svg shows what the provider runs and what you run, because price and effort hang on it
@@ -719,7 +719,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: continuous integration (Kontinuierliche Integration), continuous delivery (Kontinuierliche Auslieferung), pipeline, infrastructure as code (Infrastruktur als Code), rollback (Rücknahme), feature flag (Funktionsschalter)
 - Prerequisites: chapters @versions, @first-tests, @cloud
 - Languages: all three in one pipeline
-- Mnemo: Every accepted change reaches Mnemo by itself
+- Aimee: Every accepted change reaches Aimee by itself
 - Security Book: "pf betreiben" (`pf-betreiben`), change without fear: procedure and fallback; "Schlüssel und Zertifikate im Betrieb" (`schluessel-und-zertifikate`), a register of keys
 - Exercise: Hand in a faulty change and show that the pipeline stops it; then take back one that was delivered
 - Figures: pipeline.svg shows the stations from commit to operation, because otherwise you do not see where it stops
@@ -733,7 +733,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept)
 - Prerequisites: chapters @delivery, @debugging
 - Languages: Go leads; Python for the analysis
-- Mnemo: Mnemo reports outages, rising cost and answers that get worse
+- Aimee: Aimee reports outages, rising cost and answers that get worse
 - Security Book: "Überwachen und erkennen" (`ueberwachen`), from the alarm to the human; "Datensicherung, die niemand löschen kann" (`datensicherung`), the backup nobody can delete; "Reagieren und verbessern" (`reagieren`), what to do in an incident; "Datenschutz im Büro" (`datenschutz`), the plan for deleting
 - Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup and show that a deleted note does not come back
 - Figures: alarm-path.svg shows the way from the fault to the human, because every station can fail
@@ -747,7 +747,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Concepts: no new ones, the chapter applies the known ones
 - Prerequisites: chapters @scoping to @operations
 - Languages: the reader's choice, with reasons
-- Mnemo: Mnemo helps along: by now it holds your own notes from the whole book
+- Aimee: Aimee helps along: by now it holds your own notes from the whole book
 - Security Book: "Risiken einschätzen" (`risiken`), weigh benefit against effort
 - Exercise: Carry out your own idea from chapter @scoping and compare the result with the first sheet
 - Figures: schedule.svg shows the hours of the weekend, because beginners underestimate checking and delivering
@@ -812,7 +812,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Distributed systems: CAP, eventual consistency, idempotence, caches, queues | @distributed-systems |
 | Publish your own work as open source | @other-peoples-code |
 | Bias, responsibility, fine-tuning or retrieval | @understanding-ai, comparison in @answers-with-sources |
-| Mnemo as a tool for other assistants (MCP) | @ai-agents |
+| Aimee as a tool for other assistants (MCP) | @ai-agents |
 | SOLID: SRP, OCP, LSP, ISP, DIP | @solid, DIP on a large scale in @architecture |
 | Git and working together | @versions, @other-peoples-code |
 | Tests and finding faults | @first-tests, @debugging |
@@ -841,7 +841,7 @@ Decided by Ralf:
 7. **Running example:** the reader's own AI memory. It searches the reader's notes and documents and later answers questions about them.
 8. **Concepts:** named and explained throughout, from the means of the languages to design and architectural patterns. This includes the programming styles (short), declarative and logic programming, type systems with type inference, and Turing completeness.
 9. **Further topics:** how languages run, strategies for memory, errors as a concept, polymorphism and composition, state and side effects, models of concurrency, limits of the computable, coupling and cohesion before the patterns.
-10. **A query language of its own:** the readers build parser and interpreter for the search in Mnemo.
+10. **A query language of its own:** the readers build parser and interpreter for the search in Aimee.
 11. **Patterns:** about a dozen that solve a real problem in the project, instead of a complete catalog.
 12. **Language of the year:** the book takes up the idea and presents further languages: Smalltalk (Pharo, Squeak, Cuis), Racket or Scheme, and Haskell. Smalltalk is especially important, with its virtual machine, test-driven development and the image instead of single source files.
 13. **People:** important minds such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" appear to explain core ideas.
@@ -850,23 +850,24 @@ Decided by Ralf:
 16. **Two languages of the book:** it is written in English and then translated into German.
 17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, limits on login attempts, and answers instead of data are sections of their own, explained in full.
 18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
+19. **Table of contents:** approved by Ralf on 28 December 2026.
+20. **The name of the example** is Aimee, short for "AI Memory Engine for Everyone", and the command is `aimee`. The text calls Aimee "it", because a program is not a person.
 
 Proposals, easy to change:
 
-19. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-20. **One leading language per chapter.** The others join where the comparison teaches something.
-21. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-22. **The example grows** from a script to a service on the network, then to the cloud and AI.
-23. **Its name** is Mnemo and the command is `mnemo`, from Mnemosyne, the Greek goddess of memory. "Memory" alone would be confused with the memory of the computer.
-24. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
-25. **Title:** "Art of Coding", after the name of the project, in both editions.
-26. **Readers:** part I starts without previous knowledge. The parts build on each other.
-27. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
-28. **Length:** no page limit.
-29. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-30. **Further people** besides the four that Ralf named, see the overview above.
-31. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-32. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
+21. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+22. **One leading language per chapter.** The others join where the comparison teaches something.
+23. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+24. **The example grows** from a script to a service on the network, then to the cloud and AI.
+25. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
+26. **Title:** "Art of Coding", after the name of the project, in both editions.
+27. **Readers:** part I starts without previous knowledge. The parts build on each other.
+28. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
+29. **Length:** no page limit.
+30. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+31. **Further people** besides the four that Ralf named, see the overview above.
+32. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+33. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
 
 ## 4. Tools
 

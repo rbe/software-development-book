@@ -1,15 +1,15 @@
 # Art of Coding
 
-A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Mnemo, the reader's own AI memory, which searches notes and documents and answers questions about them.
+A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
 
 The book is written in English and then translated into German. Both editions come from this repository.
 
 ## State
 
-- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) are a proposal. Section 3 of the plan separates what is decided from what is proposed.
-- No chapter is written yet. The built book contains only the empty glossary.
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book will contain. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
+- One chapter is written, in English: ["Your first program"](chapters/first-program/content/first-program.md). It is the sample for style and depth. The other chapters come after its approval, and the translation too.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is in German and to which the chapters refer.
-- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now only the self-test in the glossary is open.
+- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now that is a story from Ralf in "Your first program" and the self-test in the glossary.
 
 ## Build
 

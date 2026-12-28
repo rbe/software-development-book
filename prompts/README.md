@@ -5,8 +5,8 @@ The book is made with these prompts, and can be made again with them later. Ther
 | File | Content |
 |---|---|
 | [`book.md`](book.md) | The prompt for the whole book: Part A with rules, the two editions, the running example and links to the Security Book, then steps 1 to 7 from the plan to the final edit |
-| [`chapters/LABEL.md`](chapters/) | One prompt for each written chapter except the glossary: learning goal, outline with content, figures, exercise, terms and sources. There is none yet |
-| [`plan.md`](plan.md) | The book plan, the result of step 1 together with the [table of contents](../CONTENTS.md). A proposal for now |
+| [`chapters/LABEL.md`](chapters/) | One prompt for each written chapter except the glossary: learning goal, outline with content, figures, exercise, terms and sources |
+| [`plan.md`](plan.md) | The book plan, the result of step 1 together with the [table of contents](../CONTENTS.md). Its section 3 separates decisions from proposals |
 
 Only the current version of each prompt is here. Older ones are in the Git history.
 
