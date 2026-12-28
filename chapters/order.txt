@@ -2,6 +2,7 @@
 first-program
 building-blocks
 functions-and-lists
+ai-as-tutor
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

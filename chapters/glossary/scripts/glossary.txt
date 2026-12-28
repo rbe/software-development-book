@@ -29,3 +29,8 @@ functions-and-lists|recursion|Rekursion|A function that calls itself, each time 
 functions-and-lists|return value|Rückgabewert|The value that a function hands back to the place where it was called.||
 functions-and-lists|scope|Gültigkeitsbereich|The part of a program in which a name is valid.||en
 functions-and-lists|standard library|Standardbibliothek|The collection of ready-made functions and tools that comes with a programming language.||
+ai-as-tutor|AI assistant|KI-Assistent|A program that answers questions and requests in ordinary language by writing a text that fits them.||
+ai-as-tutor|context|Kontext|Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files.||both
+ai-as-tutor|hallucination|Halluzination|A statement by an AI that sounds plausible and is false.||
+ai-as-tutor|prompt|Prompt|The text that a person or a program sends to an AI, such as a question or an order.||en
+ai-as-tutor|sycophancy|Schmeichelei|The tendency of an AI to agree with the user even against the facts.||
