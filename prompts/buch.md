@@ -38,17 +38,20 @@ Decided by Ralf. Do not reopen them:
 5. AI helps from part I.
 6. The chapters refer to the Security Book and take up its ideas and concepts.
 7. The example that runs through the book is the reader's own AI memory.
+8. Concepts are named and explained throughout, from language features to design and architectural
+   patterns: programming styles (short), declarative and logic programming, type systems with
+   inference, Turing completeness.
 
 Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-8. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
-   JavaScript in the browser.
-9. One language leads each chapter. The others join where the comparison teaches something.
-10. The role of the AI and the example grow with the parts, as described below.
-11. The title is "Art of Coding". The book is in German and addresses the reader as "du".
-12. Part I needs no previous knowledge.
-13. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-14. No page limit.
+9. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+   JavaScript in the browser, and one short example in Prolog for logic programming.
+10. One language leads each chapter. The others join where the comparison teaches something.
+11. The role of the AI and the example grow with the parts, as described below.
+12. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+13. Part I needs no previous knowledge.
+14. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+15. No page limit.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -63,7 +66,9 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `dateien-und-fehler` | Dateien, und was schiefgehen kann |
 | `speicher` | Wo die Daten liegen |
 | `datenstrukturen` | Daten ordnen |
+| `typen` | Typen: Fehler finden, bevor das Programm läuft |
 | `algorithmen` | Rechenwege und ihr Preis |
+| `denkweisen` | Denkweisen des Programmierens |
 | `erste-tests` | Tests, die etwas beweisen |
 | `versionen` | Versionen verwalten mit Git |
 | | **Teil II: Vom Programm zum Dienst** |
@@ -75,6 +80,8 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `webanwendung` | Eine Webanwendung von vorn bis hinten |
 | `mit-ki-programmieren` | Mit KI programmieren |
 | `entwurf` | Lesbar schreiben, sauber trennen |
+| `entwurfsmuster` | Entwurfsmuster: Lösungen mit Namen |
+| `architektur` | Architektur: das Ganze ordnen |
 | `fehlersuche` | Fehler finden |
 | `fremder-code` | Fremder und alter Code |
 | `sichere-programme` | Programme, die Angriffe aushalten |
@@ -133,6 +140,21 @@ The files in `prompts/`, the plan included, use the same labels.
 - Ralf's 40 years are what sets the book apart. Ask Ralf for a story where a chapter needs one.
 - Never invent a memory, a project or an opinion for Ralf. Where a story would fit, write
   `[PRÜFEN: Erlebnis von Ralf zu ...]`. Mark invented scenes as invented below the sources.
+
+**Concepts**
+- Call every concept by its proper name. The reader who knows the name can look it up, ask an AI for
+  it and recognize it in another language.
+- Show it first, then name it: a small piece of code with the problem, the name in bold, one sentence
+  that says what it is, then where it ends or what it costs.
+- Say how Python, Go and Rust each express it, and say so when one of them does not have it.
+- The line "Begriffe" in `buchplan.md` names the chapter that explains a concept. An earlier chapter
+  that needs it gives half a sentence and does not define it. A later one uses it without explaining
+  it again.
+- Later chapters point out known concepts where they return, for example the declarative style in
+  SQL and in infrastructure as code.
+- Every concept in that line gets an entry in the glossary.
+- Describe styles and patterns with their price. None is the best one, and a pattern that solves no
+  problem here is left out.
 
 **Languages**
 - Name the leading language at the start of the chapter. Show another one only where the comparison
@@ -241,7 +263,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each chapter: file name, title, learning goal, contents, prerequisites, languages, the step of
+1. For each chapter: file name, title, learning goal, contents, concepts, prerequisites, languages, the step of
    the Gedächtnis, the related chapters of the Security Book with the idea taken from them,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit).
@@ -256,7 +278,7 @@ Reihenfolge steckt."
 Not like this: "Der Leser lernt alles Wichtige über Threads. Diagramm: Threads."
 
 **Done when**
-1. The plan has all chapters in order, each with all eleven details.
+1. The plan has all chapters in order, each with all twelve details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. Ralf has approved the outline.
@@ -450,7 +472,7 @@ The scene for the first section.
 Mistakes to avoid and facts that are easy to get wrong.
 
 ## New terms
-Stapel (stack), Halde (heap).
+The concepts of the plan, and what came up while writing: Stapel (stack), Halde (heap).
 
 ## Sources
 - The sources of the chapter, in its order.

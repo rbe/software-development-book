@@ -4,7 +4,7 @@ Stand: 28. Dezember 2026. Die Leitlinien stehen fest, die einzelnen Kapitel sind
 
 Der Weg durch das Buch: Teil I ist für Einsteiger und endet mit einer Suche, die ohne Cloud und ohne KI-Dienst nützlich ist. Teil II ist für Fortgeschrittene und macht daraus einen Dienst im Netz. Teil III ist für Erfahrene und bringt ihn mit KI und Cloud schnell zu anderen Menschen.
 
-Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel in `chapters/speicher/`. Die drei Teile stehen schon in `chapters/order.txt`. Ein Kapitel kommt dort erst hinzu, wenn es geschrieben ist. Bis dahin gilt die Reihenfolge hier. „Security Book“ meint `IT-Sicherheit für das eigene Netz`, der Name in Klammern ist das Kapitel in [rbe/security-book](https://github.com/rbe/security-book).
+Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel in `chapters/speicher/`. Die drei Teile stehen schon in `chapters/order.txt`. Ein Kapitel kommt dort erst hinzu, wenn es geschrieben ist. Bis dahin gilt die Reihenfolge hier. Die Zeile „Begriffe“ nennt, was ein Kapitel beim Namen nennt und erklärt, mit der englischen Bezeichnung, wo sie abweicht. Jeder Begriff steht bei dem Kapitel, das ihn erklärt. „Security Book“ meint `IT-Sicherheit für das eigene Netz`, der Name in Klammern ist das Kapitel in [rbe/security-book](https://github.com/rbe/security-book).
 
 ### So wächst das Gedächtnis
 
@@ -22,6 +22,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/erstes-programm/content/erstes-programm.md
 - Lernziel: Der Leser kann dasselbe kleine Programm in drei Sprachen starten und erklären, was zwischen dem Start und der Ausgabe geschieht.
 - Inhalte: Text wird zu Handlung, Interpreter und Übersetzer, Eingabe und Ausgabe, Fehlermeldungen lesen, Einrichten der Arbeitsumgebung, wofür jede der drei Sprachen gut ist
+- Begriffe: Quelltext (source code), Anweisung (statement), Syntax, Semantik (semantics), Interpreter, Übersetzer (compiler), Kommandozeile (command line)
 - Voraussetzungen: keine
 - Sprachen: Python führt; dasselbe Programm in Go und Rust daneben
 - Gedächtnis: `merk` nimmt eine Notiz entgegen und legt sie in eine Textdatei
@@ -34,6 +35,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/bausteine/content/bausteine.md
 - Lernziel: Der Leser kann eine Aufgabe mit Werten, Bedingungen, Schleifen und Funktionen lösen und erkennt die Bausteine in allen drei Sprachen wieder.
 - Inhalte: Werte und Namen, Typen, Bedingungen, Schleifen, Funktionen, Gültigkeitsbereich, Eingaben prüfen
+- Begriffe: Variable, Wert (value), Ausdruck (expression), Bedingung (condition), Schleife (loop), Funktion (function), Parameter, Rückgabewert (return value), Gültigkeitsbereich (scope)
 - Voraussetzungen: Kapitel @erstes-programm
 - Sprachen: Python führt; Go und Rust zeigen, was sich durch feste Typen ändert
 - Gedächtnis: `merk` zeigt alle Notizen an und findet die mit einem bestimmten Wort
@@ -46,6 +48,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/ki-als-lernhilfe/content/ki-als-lernhilfe.md
 - Lernziel: Der Leser kann sich Code und Fehlermeldungen von einer KI erklären lassen und findet heraus, ob die Erklärung stimmt.
 - Inhalte: Gute Fragen stellen, Fehlermeldungen erklären lassen, sich abfragen lassen, Erklärungen durch Ausprobieren prüfen, warum man den Code hier noch selbst schreibt, was man nicht hineinkopiert
+- Begriffe: KI-Assistent (AI assistant), Prompt, Kontext (context), Halluzination (hallucination)
 - Voraussetzungen: Kapitel @bausteine
 - Sprachen: Python führt; die KI übersetzt eine bekannte Funktion nach Go und Rust, der Leser prüft sie
 - Gedächtnis: `merk` bleibt ohne KI; die KI erklärt nur seinen Code
@@ -58,6 +61,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/zahlen-und-text/content/zahlen-und-text.md
 - Lernziel: Der Leser kann erklären, warum 0,1 + 0,2 nicht genau 0,3 ergibt und warum Umlaute kaputtgehen, und vermeidet beides.
 - Inhalte: Bits und Bytes, Ganzzahlen und Überlauf, Gleitkommazahlen, Unicode und UTF-8, Datum und Zeitzone, ähnlich aussehende Zeichen
+- Begriffe: Bit, Byte, Ganzzahl (integer), Überlauf (overflow), Gleitkommazahl (floating-point number), Zeichenkodierung (character encoding), Unicode, UTF-8
 - Voraussetzungen: Kapitel @bausteine
 - Sprachen: Python führt; Überlauf in C, Go und Rust im Vergleich
 - Gedächtnis: Notizen mit Umlauten und Datum werden richtig gelesen, gefunden und sortiert
@@ -70,6 +74,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/dateien-und-fehler/content/dateien-und-fehler.md
 - Lernziel: Der Leser kann Dateien so lesen und schreiben, dass bei einem Fehler nichts verloren geht und die Meldung weiterhilft.
 - Inhalte: Pfade und Ordner, Lesen und Schreiben, Ausnahmen in Python, Fehlerwerte in Go, Result in Rust, sicher ersetzen statt überschreiben
+- Begriffe: Dateipfad (path), Ausnahme (exception), Fehlerwert (error value), Atomarer Vorgang (atomic operation), Idempotenz (idempotence)
 - Voraussetzungen: Kapitel @zahlen-und-text
 - Sprachen: Python führt; Go und Rust geben Fehler als Werte zurück, und Rust lässt sie nicht übersehen
 - Gedächtnis: `merk` liest einen ganzen Ordner mit Notizen und Dokumenten
@@ -82,6 +87,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/speicher/content/speicher.md
 - Lernziel: Der Leser kann drei typische Speicherfehler in C herbeiführen, erklären und zeigen, wie Rust sie schon beim Übersetzen verhindert.
 - Inhalte: Adressen, Stapel und Halde, Wert und Verweis; Pufferüberlauf, Zugriff nach der Freigabe und doppelte Freigabe in C; Besitz und Ausleihe (borrowing) in Rust als Antwort; Speicherbereinigung in Python und Go als anderer Weg
+- Begriffe: Speicher (memory), Adresse (address), Zeiger (pointer), Verweis (reference), Stapel (stack), Halde (heap), Pufferüberlauf (buffer overflow), Zugriff nach Freigabe (use after free), Besitz (ownership), Ausleihe (borrowing), Lebensdauer (lifetime), Speicherbereinigung (garbage collection)
 - Voraussetzungen: Kapitel @bausteine, @dateien-und-fehler
 - Sprachen: C zeigt das Problem, Rust direkt daneben die Lösung; Python und Go zum Vergleich
 - Gedächtnis: Der Zerleger, der Notizen in Wörter teilt, stürzt in C bei einem langen Wort ab und wird in Rust neu geschrieben
@@ -94,6 +100,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/datenstrukturen/content/datenstrukturen.md
 - Lernziel: Der Leser kann für eine Aufgabe eine passende Datenstruktur wählen und die Wahl mit einer Messung begründen.
 - Inhalte: Liste, Stapel und Warteschlange, Hashtabelle, Baum, Graph, der umgekehrte Index, Zugriff über die Grenze hinaus in allen Sprachen
+- Begriffe: Liste (list), Feld (array), Warteschlange (queue), Hashtabelle (hash table), Baum (tree), Graph, Umgekehrter Index (inverted index), Abstrakter Datentyp (abstract data type)
 - Voraussetzungen: Kapitel @speicher
 - Sprachen: Python führt; Go und Rust bei Hashtabelle und Zugriffen außerhalb der Grenzen
 - Gedächtnis: Ein Index sagt zu jedem Wort, in welchen Notizen es steht
@@ -102,10 +109,24 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Diagramme: index.svg zeigt den Weg vom Wort zu den Notizen, weil daraus folgt, warum die Zahl der Notizen kaum zählt
 - Umfang: 16 Seiten
 
+### Typen: Fehler finden, bevor das Programm läuft
+- Datei: chapters/typen/content/typen.md
+- Lernziel: Der Leser kann das Typsystem einer Sprache einordnen und Typen so wählen, dass falsche Zustände gar nicht erst entstehen.
+- Inhalte: Was ein Typ ist, statisch und dynamisch, stark und schwach, Typinferenz, zusammengesetzte Typen, Generics, fehlende Werte, gemeinsames Verhalten über Schnittstelle und Trait
+- Begriffe: Typ (type), Typsystem (type system), Statische Typisierung (static typing), Dynamische Typisierung (dynamic typing), Starke Typisierung (strong typing), Schwache Typisierung (weak typing), Typinferenz (type inference), Generischer Typ (generic type), Summentyp (sum type), Schnittstelle (interface), Trait, Strukturelle Typisierung (structural typing), Nullwert (null)
+- Voraussetzungen: Kapitel @speicher, @datenstrukturen
+- Sprachen: Rust führt, weil sein Typsystem am meisten zeigt; Go und Python als Gegenstücke, C für die schwache Typisierung
+- Gedächtnis: Notiz, Dokument und Treffer bekommen eigene Typen; ein Treffer ohne Quelle lässt sich nicht mehr bauen
+- Security Book: „Fremde Eingaben und Cookies“ (`fremde-eingaben`), wer hält Text für einen Befehl? Eigene Typen halten beides auseinander
+- Übung: Denselben Tippfehler in alle drei Sprachen einbauen und vorhersagen, wann er auffällt: beim Schreiben, beim Übersetzen oder erst beim Benutzer
+- Diagramme: typsysteme.svg ordnet Python, C, Go und Rust nach statisch und dynamisch, stark und schwach, weil die zwei Achsen oft verwechselt werden
+- Umfang: 16 Seiten
+
 ### Rechenwege und ihr Preis
 - Datei: chapters/algorithmen/content/algorithmen.md
 - Lernziel: Der Leser kann abschätzen, wie die Laufzeit eines Programms mit der Datenmenge wächst, und das messen.
 - Inhalte: Suchen und Sortieren, Rekursion, Wachstum und O-Notation, wann es egal ist, Treffer bewerten, fertige Verfahren statt eigener
+- Begriffe: Algorithmus (algorithm), Rekursion (recursion), Laufzeitkomplexität (time complexity), O-Notation (big O notation), Binäre Suche (binary search), Heuristik (heuristic)
 - Voraussetzungen: Kapitel @datenstrukturen
 - Sprachen: Python führt; derselbe Rechenweg in Go und Rust zeigt, was die Sprache ausmacht und was nicht
 - Gedächtnis: `merk` ordnet die Treffer, die besten stehen oben
@@ -114,10 +135,24 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Diagramme: wachstum.svg zeigt vier Wachstumskurven, weil kleine Datenmengen den Unterschied verbergen
 - Umfang: 14 Seiten
 
+### Denkweisen des Programmierens
+- Datei: chapters/denkweisen/content/denkweisen.md
+- Lernziel: Der Leser kann die großen Programmierstile benennen, in fremdem Code erkennen und für eine Aufgabe begründet wählen.
+- Inhalte: Dieselbe kleine Aufgabe in jedem Stil, jeder kurz: imperativ, prozedural, objektorientiert, funktional; sagen, was man will, statt wie: deklarativ und logisch; Turing-Vollständigkeit: warum alle diese Sprachen dasselbe berechnen können und was keine kann
+- Begriffe: Programmierparadigma (programming paradigm), Imperative Programmierung (imperative programming), Prozedurale Programmierung (procedural programming), Objektorientierte Programmierung (object-oriented programming), Klasse (class), Objekt (object), Kapselung (encapsulation), Vererbung (inheritance), Polymorphie (polymorphism), Funktionale Programmierung (functional programming), Reine Funktion (pure function), Seiteneffekt (side effect), Unveränderlichkeit (immutability), Funktion höherer Ordnung (higher-order function), Deklarative Programmierung (declarative programming), Logische Programmierung (logic programming), Turing-Vollständigkeit (Turing completeness), Halteproblem (halting problem)
+- Voraussetzungen: Kapitel @typen, @algorithmen
+- Sprachen: Python führt, weil es mehrere Stile zulässt; Go und Rust zeigen, wie eine Sprache einen Stil nahelegt; je ein kurzes Beispiel in SQL und Prolog
+- Gedächtnis: Die Suche in `merk` entsteht in vier Stilen, einer bleibt
+- Security Book: „pf auf OpenBSD einrichten“ (`pf-einrichten`), ein Regelwerk beschreibt, was gelten soll, und ist damit ein Beispiel für deklarativen Stil
+- Übung: Fünf kurze Programme einem Stil zuordnen und eines davon in einen anderen umschreiben, bei gleichem Ergebnis
+- Diagramme: stile.svg zeigt die Stile als Familie mit den Sprachen des Buchs darin, weil die meisten Sprachen mehrere mischen
+- Umfang: 16 Seiten
+
 ### Tests, die etwas beweisen
 - Datei: chapters/erste-tests/content/erste-tests.md
 - Lernziel: Der Leser kann Tests schreiben, die bei einem echten Fehler rot werden, und das zeigen.
 - Inhalte: Was ein Test beweist und was nicht, Erwartung zuerst, Grenzfälle, Gegenprobe, Testwerkzeuge der drei Sprachen
+- Begriffe: Unittest (unit test), Integrationstest (integration test), Zusicherung (assertion), Grenzfall (edge case), Regression, Gegenprobe (counter-check)
 - Voraussetzungen: Kapitel @algorithmen
 - Sprachen: Python führt; derselbe Test in Go und Rust
 - Gedächtnis: Eine kleine Sammlung mit bekannten Antworten prüft die Suche
@@ -130,6 +165,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/versionen/content/versionen.md
 - Lernziel: Der Leser kann mit Git arbeiten, einen Fehler rückgängig machen und finden, welche Änderung ihn eingeführt hat.
 - Inhalte: Was ein Commit wirklich ist, Zweige, Zusammenführen und Konflikte, Pull Request und Durchsicht, was nie ins Repository gehört
+- Begriffe: Repository, Commit, Zweig (branch), Zusammenführung (merge), Konflikt (conflict), Pull Request, Codedurchsicht (code review)
 - Voraussetzungen: Kapitel @erste-tests
 - Sprachen: keine führt; Git behandelt alle gleich
 - Gedächtnis: Der Quelltext bekommt eine Geschichte; die eigenen Notizen bleiben draußen
@@ -144,6 +180,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/quelltext-zur-maschine/content/quelltext-zur-maschine.md
 - Lernziel: Der Leser kann den Weg vom Quelltext bis zum Prozessorbefehl beschreiben und erklären, warum zwei gleichwertige Programme verschieden schnell sind.
 - Inhalte: Übersetzer, Interpreter und JIT, Maschinenbefehle, Register, Zwischenspeicher des Prozessors, wie eine Sprache die andere aufruft, was `unsafe` in Rust bedeutet
+- Begriffe: Maschinenbefehl (machine instruction), Assembler (assembly language), Register, Prozessorcache (CPU cache), Syntaxbaum (abstract syntax tree), Zwischencode (bytecode), JIT-Übersetzung (just-in-time compilation), Laufzeitumgebung (runtime), Fremdschnittstelle (foreign function interface)
 - Voraussetzungen: Kapitel @speicher, @algorithmen
 - Sprachen: Rust führt; C für den Blick auf die Befehle, Python ruft Rust auf
 - Gedächtnis: Python benutzt den Zerleger aus Rust; der Gewinn wird gemessen
@@ -156,6 +193,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/betriebssystem/content/betriebssystem.md
 - Lernziel: Der Leser kann einem laufenden Programm zusehen und erklären, welche Dateien, Rechte und Prozesse es benutzt.
 - Inhalte: Prozess, Systemaufruf, Dateien und Rechte, Umgebungsvariablen, Dienste, die Kommandozeile als Werkzeug
+- Begriffe: Betriebssystemkern (kernel), Prozess (process), Systemaufruf (system call), Umgebungsvariable (environment variable), Dienst (service), Minimale Rechte (least privilege)
 - Voraussetzungen: Kapitel @quelltext-zur-maschine
 - Sprachen: Go führt; Python und Rust beim Vergleich der Systemaufrufe
 - Gedächtnis: Ein kleiner Dienst in Go bemerkt neue Notizen von selbst
@@ -168,6 +206,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/gleichzeitigkeit/content/gleichzeitigkeit.md
 - Lernziel: Der Leser kann einen Wettlauf zwischen zwei Abläufen herbeiführen, erklären und beheben.
 - Inhalte: Prozesse und Threads, Goroutinen und Kanäle, Wettlauf, Sperre, Verklemmung, warum Rust den Datenwettlauf beim Übersetzen ablehnt, Grenzen für gleichzeitige Arbeit
+- Begriffe: Nebenläufigkeit (concurrency), Parallelität (parallelism), Thread, Goroutine, Kanal (channel), Wettlauf (race condition), Datenwettlauf (data race), Sperre (lock), Verklemmung (deadlock), Asynchrone Programmierung (asynchronous programming)
 - Voraussetzungen: Kapitel @betriebssystem
 - Sprachen: Go führt; C zeigt den Datenwettlauf, Rust verhindert ihn, Python zeigt asynchrone Abläufe
 - Gedächtnis: Viele Dokumente werden gleichzeitig eingelesen
@@ -180,6 +219,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/programme-im-netz/content/programme-im-netz.md
 - Lernziel: Der Leser kann eine Webanfrage von Hand stellen und jede Zeile der Antwort erklären.
 - Inhalte: Adresse und Port, DNS, TCP in Kürze, HTTP, TLS im Überblick, JSON, Schnittstellen (APIs), Zeitgrenzen und Ausfälle
+- Begriffe: Protokoll (protocol), Port, HTTP, Programmierschnittstelle (API), REST, Serialisierung (serialization), JSON, Zustandslosigkeit (statelessness), Zeitgrenze (timeout)
 - Voraussetzungen: Kapitel @betriebssystem
 - Sprachen: Go führt; Python fragt an, Rust liest dieselbe Antwort
 - Gedächtnis: Das Gedächtnis antwortet über das Netz, zuerst nur auf dem eigenen Rechner
@@ -192,6 +232,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/datenbanken/content/datenbanken.md
 - Lernziel: Der Leser kann ein kleines Datenmodell entwerfen, in SQL abfragen und erklären, was eine Transaktion garantiert.
 - Inhalte: Warum keine Datei, Tabellen und Schlüssel, SQL, Index, Transaktion, Änderungen am Schema, Werte nie in den Befehl kleben
+- Begriffe: Relationale Datenbank (relational database), Schema, Primärschlüssel (primary key), Fremdschlüssel (foreign key), Normalisierung (normalization), Datenbankindex (database index), Transaktion (transaction), ACID, Vorbereitete Anweisung (prepared statement), Migration
 - Voraussetzungen: Kapitel @datenstrukturen, @gleichzeitigkeit
 - Sprachen: Go führt, dazu SQL; dieselbe Abfrage in Python und Rust
 - Gedächtnis: Notizen, Dokumente und Index ziehen in eine Datenbank um
@@ -204,6 +245,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/webanwendung/content/webanwendung.md
 - Lernziel: Der Leser kann eine kleine Webanwendung bauen und zu jeder Zeile sagen, ob sie im Browser oder auf dem Server läuft.
 - Inhalte: HTML, CSS und JavaScript im Überblick, Server und Browser, Formulare, Sitzung und Anmeldung, sichere Cookies, Bedienung ohne Maus
+- Begriffe: Frontend, Backend, DOM, Sitzung (session), Cookie, Authentifizierung (authentication), Autorisierung (authorization), Barrierefreiheit (accessibility)
 - Voraussetzungen: Kapitel @programme-im-netz, @datenbanken
 - Sprachen: Go führt, dazu JavaScript im Browser; Python und Rust kommen nicht vor
 - Gedächtnis: Das Gedächtnis bekommt eine Suchseite mit Anmeldung
@@ -216,6 +258,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/mit-ki-programmieren/content/mit-ki-programmieren.md
 - Lernziel: Der Leser kann eine Funktion von einer KI schreiben lassen und selbst belegen, dass sie stimmt.
 - Inhalte: Auftrag mit Ziel, Material und Abnahme, kleine Schritte, Tests als Vertrag, Durchsicht von erzeugtem Code, wie viel der Übersetzer in Go und Rust schon ablehnt, wann man selbst schreibt
+- Begriffe: Spezifikation (specification), Abnahmekriterium (acceptance criterion), Testgetriebene Entwicklung (test-driven development), Codeerzeugung (code generation)
 - Voraussetzungen: Kapitel @ki-als-lernhilfe, @erste-tests, @versionen
 - Sprachen: alle drei; dieselbe Aufgabe in Python, Go und Rust zeigt, welche Fehler wann auffallen
 - Gedächtnis: Die Einleser für weitere Dateiarten schreibt die KI, der Leser nimmt sie ab
@@ -226,20 +269,48 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 
 ### Lesbar schreiben, sauber trennen
 - Datei: chapters/entwurf/content/entwurf.md
-- Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft.
-- Inhalte: Namen und kleine Funktionen, Umbau in Schritten (Refactoring), Module und Schnittstellen, Kopplung, Objekte und Funktionen als zwei Denkweisen, Monolith und Dienste, Entscheidungen festhalten
+- Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft, und den Schnitt mit Fachbegriffen begründen.
+- Inhalte: Namen und kleine Funktionen, Umbau in Schritten, Module und Schnittstellen, Grundsätze des Entwurfs, wann ein Grundsatz schadet
+- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Eine Zuständigkeit (single responsibility), Komposition (composition), Refactoring, Technische Schuld (technical debt)
 - Voraussetzungen: Kapitel @erste-tests, @webanwendung
-- Sprachen: Go führt; Schnittstellen in Python und Rust im Vergleich
-- Gedächtnis: Einlesen, Suchen und Anzeigen werden getrennt, damit später eine andere Suche hineinpasst
-- Security Book: „Firewalls verstehen und planen“ (`firewalls-planen`), Zonen: trennen, was verschieden viel Vertrauen verdient
-- Übung: Vorhersagen, welche Dateien eine neue Art der Suche ändert, sie einbauen und vergleichen
+- Sprachen: Go führt; Module und Sichtbarkeit in Python und Rust im Vergleich
+- Gedächtnis: Einlesen, Suchen und Anzeigen werden getrennt
+- Security Book: „Webanwendungen und OWASP“ (`owasp`), A06, der unsichere Entwurf
+- Übung: Vorhersagen, welche Dateien eine Änderung trifft, sie einbauen und vergleichen
 - Diagramme: grenzen.svg zeigt die Teile des Gedächtnisses und ihre Abhängigkeiten, weil unerwünschte Pfeile dort auffallen
+- Umfang: 16 Seiten
+
+### Entwurfsmuster: Lösungen mit Namen
+- Datei: chapters/entwurfsmuster/content/entwurfsmuster.md
+- Lernziel: Der Leser kann häufige Entwurfsmuster im Code erkennen, benennen und entscheiden, ob eines hier hilft oder nur Umstände macht.
+- Inhalte: Was ein Muster ist und was nicht, eine kleine Auswahl nach Zweck: erzeugen, verbinden, austauschen; welche Muster in Go, Rust und Python zu einer Funktion oder einem Sprachmittel schrumpfen; Muster am falschen Platz
+- Begriffe: Entwurfsmuster (design pattern), Fabrik (factory), Adapter, Dekorierer (decorator), Stellvertreter (proxy), Strategie (strategy), Beobachter (observer), Iterator, Abhängigkeitsinjektion (dependency injection), Antimuster (anti-pattern)
+- Voraussetzungen: Kapitel @denkweisen, @entwurf
+- Sprachen: Go führt; dasselbe Muster in Python und Rust zeigt, was die Sprache schon mitbringt
+- Gedächtnis: Die Art der Suche wird austauschbar, und jede Dateiart bekommt ihren Einleser hinter derselben Schnittstelle
+- Security Book: „Webanwendungen und OWASP“ (`owasp`), der Webproxy: das Muster Stellvertreter, im Großen gebaut
+- Übung: In einer fremden Bibliothek drei Muster finden und benennen; danach eines aus dem eigenen Code wieder entfernen und zeigen, dass die Tests grün bleiben
+- Diagramme: strategie.svg zeigt eine Schnittstelle mit drei austauschbaren Suchen, weil der gemeinsame Anschluss im Quelltext verstreut ist
+- Umfang: 16 Seiten
+
+### Architektur: das Ganze ordnen
+- Datei: chapters/architektur/content/architektur.md
+- Lernziel: Der Leser kann gängige Architekturmuster benennen, für ein Vorhaben eines wählen und die Entscheidung mit ihren Nachteilen festhalten.
+- Inhalte: Anforderungen, die man nicht sieht, Schichten, Anschlüsse und Adapter, Client und Server, Monolith und Microservices, Ereignisse und Warteschlangen, was Verteilung kostet, Entscheidungen festhalten
+- Begriffe: Softwarearchitektur (software architecture), Architekturmuster (architectural pattern), Schichtenarchitektur (layered architecture), Hexagonale Architektur (hexagonal architecture), Umkehr der Abhängigkeit (dependency inversion), Client-Server-Modell (client-server model), Monolith, Microservice, Ereignisgesteuerte Architektur (event-driven architecture), Architekturentscheidung (architecture decision record)
+- Voraussetzungen: Kapitel @entwurfsmuster, @programme-im-netz, @datenbanken
+- Sprachen: keine führt; die Zeichnung steht vor dem Code, Beispiele aus dem Dienst in Go
+- Gedächtnis: Das Gedächtnis bekommt eine begründete Architektur: ein Dienst, dessen Kern weder Datenbank noch Weboberfläche kennt
+- Security Book: „Firewalls verstehen und planen“ (`firewalls-planen`), Zonen: trennen, was verschieden viel Vertrauen verdient
+- Übung: Die Datenbank durch eine Liste im Speicher ersetzen und zeigen, dass der Kern unverändert bleibt; die Entscheidung auf einer halben Seite festhalten
+- Diagramme: architekturmuster.svg stellt dasselbe Gedächtnis in drei Architekturen nebeneinander, weil der Unterschied nur in der Anordnung liegt
 - Umfang: 18 Seiten
 
 ### Fehler finden
 - Datei: chapters/fehlersuche/content/fehlersuche.md
 - Lernziel: Der Leser kann einen Fehler planmäßig eingrenzen, statt zu raten, und belegt die Ursache.
 - Inhalte: Nachstellen, Vermutung und Versuch, Halbieren, Debugger, Protokolle, zufällige Eingaben (Fuzzing), die KI als zweite Meinung, der Test zum Fehler
+- Begriffe: Debugger, Haltepunkt (breakpoint), Stacktrace (stack trace), Protokollierung (logging), Zufallstest (fuzzing), Fehlerursache (root cause)
 - Voraussetzungen: Kapitel @entwurf
 - Sprachen: Go führt; je ein typischer Fehler aus Python, C und Rust
 - Gedächtnis: Die Suche übersieht eine Notiz, und der Leser findet heraus, warum
@@ -252,6 +323,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/fremder-code/content/fremder-code.md
 - Lernziel: Der Leser kann sich in ein fremdes Projekt einarbeiten und über eine fremde Bibliothek begründet entscheiden.
 - Inhalte: Lesen mit einer Frage, Bibliotheken auswählen, Paketverwaltung der drei Sprachen, Versionen und Updates, Lizenzen, Altsysteme ändern, ohne sie zu brechen
+- Begriffe: Bibliothek (library), Framework, Abhängigkeit (dependency), Paketverwaltung (package manager), Semantische Versionierung (semantic versioning), Lizenz (license), Altsystem (legacy system), Lieferkette (supply chain)
 - Voraussetzungen: Kapitel @entwurf, @fehlersuche
 - Sprachen: alle drei bei der Paketverwaltung; altes C als Beispiel für ein Altsystem
 - Gedächtnis: Eine fremde Bibliothek liest PDF-Dateien ein, nach begründeter Auswahl
@@ -264,6 +336,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/sichere-programme/content/sichere-programme.md
 - Lernziel: Der Leser kann für das eigene Programm ein Bedrohungsmodell aufstellen und zu jeder Bedrohung einen Test zeigen.
 - Inhalte: Vier Fragen an das eigene Programm, Passwörter speichern, Geheimnisse außerhalb des Quelltexts, Zugriff prüfen, Schwachstellen melden und beheben
+- Begriffe: Bedrohungsmodell (threat model), Vertrauensgrenze (trust boundary), Zugriffskontrolle (access control), Passwort-Hash (password hash), Geheimnis (secret)
 - Voraussetzungen: Kapitel @webanwendung, @fremder-code
 - Sprachen: Go führt; Rust und Python bei Bibliotheken für Kryptografie
 - Gedächtnis: Mehrere Menschen benutzen das Gedächtnis, und jeder sieht nur seine Notizen
@@ -278,6 +351,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/idee-zuschneiden/content/idee-zuschneiden.md
 - Lernziel: Der Leser kann eine Idee auf eine erste Fassung zuschneiden, die in Tagen fertig ist und eine Frage beantwortet.
 - Inhalte: Für wen und wozu, die kleinste nützliche Fassung, was bewusst fehlt, bauen oder fertig nehmen, woran man den Erfolg misst, eine KI als Gegenspieler
+- Begriffe: Anforderung (requirement), Kleinstes nützliches Produkt (minimum viable product), Prototyp (prototype), Iteration, Erfolgsmaß (success metric)
 - Voraussetzungen: Kapitel @entwurf
 - Sprachen: keine; die Wahl der Sprache ist Teil der Entscheidung
 - Gedächtnis: Der Schritt vom Suchen zum Antworten wird geplant und zugeschnitten
@@ -290,6 +364,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/ki-verstehen/content/ki-verstehen.md
 - Lernziel: Der Leser kann erklären, wie ein Sprachmodell Text erzeugt, und vorhersagen, wo es sich irrt.
 - Inhalte: Token und Wahrscheinlichkeit, Training und Kontext, warum Modelle Dinge erfinden, Modell beim Anbieter oder auf dem eigenen Rechner, Kosten, Daten und Urheberrecht
+- Begriffe: Maschinelles Lernen (machine learning), Sprachmodell (language model), Token, Training, Inferenz (inference), Kontextfenster (context window), Temperatur (temperature)
 - Voraussetzungen: Kapitel @algorithmen, @programme-im-netz
 - Sprachen: Python führt; ein winziges Wortmodell zum Nachbauen
 - Gedächtnis: Ein winziges Wortmodell lernt aus den eigenen Notizen und erfindet neue, sichtbar falsche
@@ -302,6 +377,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/bedeutung-suchen/content/bedeutung-suchen.md
 - Lernziel: Der Leser kann eine Suche bauen, die passende Notizen auch ohne das gesuchte Wort findet, und ihren Nutzen messen.
 - Inhalte: Texte als Zahlenreihen (Embeddings), Ähnlichkeit, Texte in Abschnitte teilen, Wortsuche und Bedeutungssuche verbinden, Güte messen
+- Begriffe: Embedding, Vektor (vector), Ähnlichkeitsmaß (similarity measure), Vektorindex (vector index), Hybride Suche (hybrid search), Genauigkeit (precision), Trefferquote (recall)
 - Voraussetzungen: Kapitel @ki-verstehen, @datenbanken
 - Sprachen: Python führt; der Vergleich der Zahlenreihen in Rust, eingebunden in den Dienst in Go
 - Gedächtnis: „Wo war das Lokal mit der Terrasse?“ findet die Notiz über den Biergarten
@@ -314,6 +390,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/antworten-mit-quellen/content/antworten-mit-quellen.md
 - Lernziel: Der Leser kann ein Sprachmodell mit eigenen Dokumenten antworten lassen und messen, wie oft die Antwort stimmt und belegt ist.
 - Inhalte: Modell über eine Schnittstelle aufrufen, gefundene Abschnitte mitgeben (RAG), Quellen anzeigen, „Das weiß ich nicht“ zulassen, Bewertung mit Beispielen, Ausfall und Kosten, untergeschobene Anweisungen
+- Begriffe: Abrufgestützte Erzeugung (retrieval-augmented generation), Systemprompt (system prompt), Strukturierte Ausgabe (structured output), Prompt Injection, Bewertung (evaluation)
 - Voraussetzungen: Kapitel @bedeutung-suchen, @sichere-programme
 - Sprachen: Go führt; Python für die Bewertung
 - Gedächtnis: Das Gedächtnis beantwortet Fragen und nennt die Notizen, aus denen die Antwort stammt
@@ -326,6 +403,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/ki-agenten/content/ki-agenten.md
 - Lernziel: Der Leser kann einem Agenten eine größere Aufgabe übergeben, seine Rechte begrenzen und das Ergebnis abnehmen.
 - Inhalte: Vom Chat zum Agenten, Anweisungen im Repository, Rechte und abgeschottete Umgebung, mehrere Aufgaben nebeneinander, Abnahme großer Änderungen
+- Begriffe: KI-Agent (AI agent), Werkzeugaufruf (tool use), Agentenschleife (agent loop), Abgeschottete Umgebung (sandbox), Mensch in der Schleife (human in the loop)
 - Voraussetzungen: Kapitel @mit-ki-programmieren, @sichere-programme
 - Sprachen: alle drei, je nach Teil des Gedächtnisses
 - Gedächtnis: Ein Agent baut eine ganze Funktion als Pull Request, etwa Erinnerungen an Termine aus den Notizen
@@ -338,6 +416,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/container/content/container.md
 - Lernziel: Der Leser kann ein Programm samt Umgebung in ein Image packen, das auf einem anderen Rechner genauso läuft.
 - Inhalte: Was ein Container ist und was nicht, Image und Schichten, Containerfile, Daten außerhalb des Containers, mehrere Container zusammen
+- Begriffe: Container, Image, Image-Schicht (image layer), Registry, Volume, Orchestrierung (orchestration)
 - Voraussetzungen: Kapitel @betriebssystem, @webanwendung
 - Sprachen: alle drei; warum die Images von Go und Rust klein sind und das von Python nicht
 - Gedächtnis: Dienst, Datenbank und KI-Teil laufen in eigenen Containern
@@ -350,6 +429,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/cloud/content/cloud.md
 - Lernziel: Der Leser kann für ein Vorhaben passende Cloud-Dienste wählen und die monatlichen Kosten vorher schätzen.
 - Inhalte: Was man mietet, vom Server bis zur Funktion ohne Server, verwaltete Datenbank, Rechte, Kosten und Obergrenzen, Ort der Daten, Wechsel des Anbieters
+- Begriffe: Infrastruktur als Dienst (infrastructure as a service), Verwalteter Dienst (managed service), Serverless, Skalierung (scaling), Region, Anbieterbindung (vendor lock-in)
 - Voraussetzungen: Kapitel @container, @programme-im-netz
 - Sprachen: Go führt; ein kleiner Auftrag in Python als Funktion ohne Server
 - Gedächtnis: Das Gedächtnis ist von unterwegs erreichbar, mit der erfundenen Beispielsammlung
@@ -362,6 +442,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/ausliefern/content/ausliefern.md
 - Lernziel: Der Leser kann jede Änderung automatisch testen und ausliefern lassen und eine schlechte zurücknehmen.
 - Inhalte: Pipeline, Infrastruktur als Code, Testumgebung, schrittweises Ausliefern, Rückweg, Änderungen an der Datenbank, Geheimnisse in der Pipeline
+- Begriffe: Kontinuierliche Integration (continuous integration), Kontinuierliche Auslieferung (continuous delivery), Pipeline, Infrastruktur als Code (infrastructure as code), Rücknahme (rollback), Funktionsschalter (feature flag)
 - Voraussetzungen: Kapitel @versionen, @erste-tests, @cloud
 - Sprachen: alle drei in einer Pipeline
 - Gedächtnis: Jede angenommene Änderung kommt von selbst beim Gedächtnis an
@@ -374,6 +455,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/betreiben/content/betreiben.md
 - Lernziel: Der Leser erfährt von einem Ausfall vor seinen Nutzern und kann die Ursache in den Aufzeichnungen finden.
 - Inhalte: Protokolle, Messwerte und Spuren, sinnvolle Alarme, Datensicherung und Wiederherstellung, Kosten und Güte der KI im Blick, Lehren aus Störungen
+- Begriffe: Beobachtbarkeit (observability), Messwert (metric), Trace, Alarm (alert), Verfügbarkeit (availability), Wiederherstellung (recovery), Nachbetrachtung (postmortem)
 - Voraussetzungen: Kapitel @ausliefern, @fehlersuche
 - Sprachen: Go führt; Python für die Auswertung
 - Gedächtnis: Das Gedächtnis meldet Ausfälle, steigende Kosten und schlechter werdende Antworten
@@ -386,6 +468,7 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 - Datei: chapters/ein-wochenende/content/ein-wochenende.md
 - Lernziel: Der Leser hat eine eigene Idee gebaut, veröffentlicht und einem Menschen gezeigt, der sie benutzt.
 - Inhalte: Der ganze Weg an einer neuen Idee: zuschneiden, Sprache wählen, entwerfen, mit Agenten bauen, prüfen, ausliefern, beobachten; was danach kommt
+- Begriffe: keine neuen, das Kapitel wendet die bekannten an
 - Voraussetzungen: Kapitel @idee-zuschneiden bis @betreiben
 - Sprachen: die Wahl des Lesers, mit Begründung
 - Gedächtnis: Das Gedächtnis hilft mit: Es enthält inzwischen die eigenen Aufzeichnungen aus dem ganzen Buch
@@ -397,13 +480,13 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 ### Glossar
 - Datei: chapters/glossar/content/glossar.md
 - Lernziel: Der Leser kann jeden Begriff in einem Satz erklären und die Fundstelle im Buch finden.
-- Inhalte: alle Begriffe des Buchs mit englischer Entsprechung, Erklärung und Kapitelverweis
+- Inhalte: alle Begriffe aus den Zeilen „Begriffe“ mit englischer Entsprechung, Erklärung und Kapitelverweis
 - Voraussetzungen: keine
 - Übung: Selbsttest mit leicht verwechselbaren Begriffspaaren, nach Teilen geordnet
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 12 Seiten
 
-**Geschätzter Gesamtumfang: 490 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 554 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -411,6 +494,13 @@ Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel i
 |---|---|
 | Programmieren ohne Vorkenntnisse | @erstes-programm, @bausteine |
 | Python, Go und Rust von Anfang an | ab @erstes-programm, Überblick in @bausteine |
+| Begriffe beim Namen nennen und erklären | jedes Kapitel, Zeile „Begriffe“; alle zusammen in @glossar |
+| Programmierstile: imperativ, prozedural, objektorientiert, funktional | @denkweisen |
+| Deklarative und logische Programmierung | @denkweisen, deklarativ auch in @datenbanken (SQL) und @ausliefern (Infrastruktur als Code) |
+| Typsysteme und Typinferenz | @typen |
+| Turing-Vollständigkeit | @denkweisen |
+| Entwurfsmuster | @entwurfsmuster, Grundsätze in @entwurf |
+| Architekturmuster | @architektur |
 | Speicherfehler in C und ihre Lösung in Rust | @speicher, dazu @datenstrukturen, @quelltext-zur-maschine und @gleichzeitigkeit |
 | Wie Daten im Rechner liegen | @zahlen-und-text, @speicher, @datenstrukturen |
 | Laufzeit schätzen und messen | @datenstrukturen, @algorithmen, @quelltext-zur-maschine |
@@ -439,18 +529,19 @@ Von Ralf vorgegeben:
 5. **KI:** hilft schon ab Teil I.
 6. **Security Book:** Die Kapitel verweisen darauf und nehmen seine Gedanken und Begriffe auf.
 7. **Durchgehendes Beispiel:** das eigene KI-Gedächtnis. Es durchsucht die Notizen und Dokumente des Lesers und beantwortet später Fragen dazu.
+8. **Begriffe:** Konzepte werden durchgehend benannt und erklärt, von den Mitteln der Sprachen bis zu Entwurfs- und Architekturmustern. Dazu gehören die Programmierstile (kurz), deklarative und logische Programmierung, Typsysteme mit Typinferenz und Turing-Vollständigkeit.
 
 Vorschläge, leicht zu ändern:
 
-8. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL.
-9. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
-10. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
-11. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
-12. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
-13. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
-14. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
-15. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
-16. **Umfang:** kein Seitenlimit.
+9. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL, für logische Programmierung ein kurzes Beispiel in Prolog.
+10. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
+11. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
+12. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
+13. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
+14. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
+15. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
+16. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
+17. **Umfang:** kein Seitenlimit.
 
 ## 4. Werkzeuge
 
@@ -459,6 +550,7 @@ Versionen, Systeme und Lizenzen werden beim Schreiben des jeweiligen Kapitels ge
 | Werkzeug | Gruppe | Zweck | Systeme | Lizenz | Kapitel |
 |---|---|---|---|---|---|
 | Python | Sprache | Skripte, Auswertung, KI | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
+| SWI-Prolog | Sprache | Ein kurzes Beispiel für logische Programmierung | [PRÜFEN] | [PRÜFEN] | @denkweisen |
 | Go | Sprache | Dienste im Netz | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
 | Rust mit Cargo | Sprache | Bausteine, die schnell und sicher sein müssen | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
 | C-Compiler (gcc oder clang) mit AddressSanitizer | Sprache | Speicherfehler zeigen und melden | [PRÜFEN] | [PRÜFEN] | ab @speicher |
