@@ -10,6 +10,7 @@ data-structures
 types
 algorithms
 styles
+declarative
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

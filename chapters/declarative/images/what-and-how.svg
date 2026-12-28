@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The same task as a description and as steps</title>
+<desc id="d">On the left the description: two notes are related if they mention the same topic. A search engine that somebody else wrote, SQLite or Prolog, finds the steps. On the right the steps of the Python program: sort the notes by topic, go through the topics, pair every two notes, drop doubles, sort. Both sides lead to the same seven pairs.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<text x="190" y="30" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">What</text>
+<text x="570" y="30" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">How</text>
+<rect x="30" y="48" width="320" height="96" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="190" y="80.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Two notes are related</text>
+<text x="190" y="101.25" font-size="15" text-anchor="middle" fill="#0f172a">if they mention the same topic</text>
+<text x="190" y="122.25" font-size="15" text-anchor="middle" fill="#0f172a">and are not the same note.</text>
+<rect x="30" y="208" width="320" height="72" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="190" y="238.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">SQLite or Prolog</text>
+<text x="190" y="259.75" font-size="15" text-anchor="middle" fill="#0f172a">finds steps that lead there</text>
+<polyline points="190,146 190,205" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="410" y="48" width="320" height="31" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="570" y="68.75" font-size="15" text-anchor="middle" fill="#0f172a">1. Collect the notes of each topic</text>
+<rect x="410" y="101" width="320" height="31" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="570" y="121.75" font-size="15" text-anchor="middle" fill="#0f172a">2. Go through the topics</text>
+<polyline points="570,80 570,100" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="410" y="154" width="320" height="31" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="570" y="174.75" font-size="15" text-anchor="middle" fill="#0f172a">3. Pair every two notes of a topic</text>
+<polyline points="570,133 570,153" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="410" y="207" width="320" height="31" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="570" y="227.75" font-size="15" text-anchor="middle" fill="#0f172a">4. Drop what is there already</text>
+<polyline points="570,186 570,206" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="410" y="260" width="320" height="31" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="570" y="280.75" font-size="15" text-anchor="middle" fill="#0f172a">5. Sort the pairs</text>
+<polyline points="570,239 570,259" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="230" y="350" width="300" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="380" y="381.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The same seven pairs</text>
+<polyline points="190,282 190,376 227,376" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="570,293 570,322 460,322 460,347" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+</svg>

@@ -114,3 +114,11 @@ styles|state|Zustand|Everything a program remembers at one moment and that can c
 styles|side effect|Seiteneffekt|Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller.||
 styles|immutability|Unveränderlichkeit|The property of a value that nobody can change after it was made.||
 styles|higher-order function|Funktion höherer Ordnung|A function that takes another function as an input or returns one.||
+declarative|declarative programming|Deklarative Programmierung|A style in which the program describes the result and other software finds the steps that lead there.||
+declarative|query|Abfrage|A question to a collection of data that describes the wanted answer.||
+declarative|logic programming|Logische Programmierung|A style in which a program consists of facts and rules, and running it means looking for a proof for a question.||
+declarative|fact|Fakt|In logic programming, a statement that is taken as true without conditions.||both
+declarative|rule|Regel|In logic programming, a statement that is true if its conditions are true.||both
+declarative|unification|Unifikation|Finding values for variables so that two sides become the same.||
+declarative|query planner|Abfrageplaner|The part of a database that chooses the steps with which a query is answered.||
+declarative|backtracking|Rücksetzverfahren|A way of searching that goes back to the last choice when it gets stuck and tries the next possibility.||
