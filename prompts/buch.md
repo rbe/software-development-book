@@ -50,18 +50,20 @@ Decided by Ralf. Do not reopen them:
     development, and the image instead of source files.
 12. Important people such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" (Robert C. Martin)
     appear where they explain a core idea.
+13. All topics are important, for working alone and with AI. No ranking, no fast track.
 
 Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-13. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+14. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
    JavaScript in the browser, and one short example in Prolog for logic programming.
-14. One language leads each chapter. The others join where the comparison teaches something.
-15. The role of the AI and the example grow with the parts, as described below.
-16. The title is "Art of Coding". The book is in German and addresses the reader as "du".
-17. Part I needs no previous knowledge.
-18. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-19. No page limit.
-20. The three guest languages get one short chapter each.
+15. One language leads each chapter. The others join where the comparison teaches something.
+16. The role of the AI and the example grow with the parts, as described below.
+17. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+18. Part I needs no previous knowledge.
+19. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+20. No page limit.
+21. The three guest languages get one short chapter each.
+22. Each chapter says briefly why its topic matters when working alone and when working with AI.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -170,6 +172,13 @@ The files in `prompts/`, the plan included, use the same labels.
 - Every concept in that line gets an entry in the glossary.
 - Describe styles and patterns with their price. None is the best one, and a pattern that solves no
   problem here is left out.
+
+**Alone and with AI**
+- Each chapter says in one or two sentences why its topic matters to somebody who works alone, and why
+  to somebody who works with an AI. That holds for theory and guest languages too. The line "Wozu" in
+  `buchplan.md` gives the reasons. Put them where they fit, in the scene or the summary, in new words
+  each time and without a fixed heading.
+- Never call a chapter optional or less important.
 
 **People**
 - Introduce a person where the idea is explained, in two or three sentences: who, when, which problem
@@ -297,7 +306,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each chapter: file name, title, learning goal, contents, concepts, people, prerequisites, languages, the step of
+1. For each chapter: file name, title, learning goal, why it matters alone and with AI, contents, concepts, people, prerequisites, languages, the step of
    the Gedächtnis, the related chapters of the Security Book with the idea taken from them,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit).
@@ -482,6 +491,7 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ...
 - **Prerequisites:** Kapitel @bausteine. ...
+- **Why it matters:** alone, and with AI
 - **Languages:** which one leads, which ones join and why
 - **Gedächtnis:** its state before and after the chapter
 - **Security Book:** `LABEL`: the idea taken up, and where

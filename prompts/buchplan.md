@@ -4,7 +4,7 @@ Stand: 28. Dezember 2026. Die Leitlinien stehen fest, die einzelnen Kapitel sind
 
 Der Weg durch das Buch: Teil I ist für Einsteiger und endet mit einer Suche, die ohne Cloud und ohne KI-Dienst nützlich ist. Teil II ist für Fortgeschrittene und macht daraus einen Dienst im Netz. Teil III ist für Erfahrene und bringt ihn mit KI und Cloud schnell zu anderen Menschen.
 
-Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel in `chapters/speicher/`. Die drei Teile stehen schon in `chapters/order.txt`. Ein Kapitel kommt dort erst hinzu, wenn es geschrieben ist. Bis dahin gilt die Reihenfolge hier. Die Zeile „Begriffe“ nennt, was ein Kapitel beim Namen nennt und erklärt, mit der englischen Bezeichnung, wo sie abweicht. Jeder Begriff steht bei dem Kapitel, das ihn erklärt. „Security Book“ meint `IT-Sicherheit für das eigene Netz`, der Name in Klammern ist das Kapitel in [rbe/security-book](https://github.com/rbe/security-book).
+Kapitel und Abschnitte stehen hier ohne Nummern. `@speicher` meint das Kapitel in `chapters/speicher/`. Die drei Teile stehen schon in `chapters/order.txt`. Ein Kapitel kommt dort erst hinzu, wenn es geschrieben ist. Bis dahin gilt die Reihenfolge hier. Alle Kapitel sind wichtig, ob man allein arbeitet oder mit KI. Die Zeile „Wozu“ sagt für beides, warum. Die Zeile „Begriffe“ nennt, was ein Kapitel beim Namen nennt und erklärt, mit der englischen Bezeichnung, wo sie abweicht. Jeder Begriff steht bei dem Kapitel, das ihn erklärt. „Security Book“ meint `IT-Sicherheit für das eigene Netz`, der Name in Klammern ist das Kapitel in [rbe/security-book](https://github.com/rbe/security-book).
 
 ### So wächst das Gedächtnis
 
@@ -43,7 +43,7 @@ Jedes Jahr eine neue Sprache zu lernen, um anders denken zu lernen: Der Rat stam
 | Smalltalk mit Pharo, dazu Squeak und Cuis | Objekte als Nachrichten, virtuelle Maschine, Image statt Dateien, testgetriebene Entwicklung | @smalltalk | @denkweisen, @erste-tests, @quelltext-zur-maschine |
 | Haskell | reine Funktionen, Bedarfsauswertung, Typinferenz | @haskell | @typen, @denkweisen, @gleichzeitigkeit |
 
-Wer es eilig hat, kann ein Gastkapitel überspringen. Kein späteres Kapitel setzt eines voraus, außer beim Begriff der testgetriebenen Entwicklung, der dort in einem Satz wiederholt wird.
+Die Gäste sind kein Beiwerk. Was sie zeigen, schärft das Urteil in jeder anderen Sprache, siehe die Zeile „Wozu“ in ihren Kapiteln.
 
 ### Die Menschen hinter den Ideen
 
@@ -84,6 +84,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Das erste Programm
 - Datei: chapters/erstes-programm/content/erstes-programm.md
 - Lernziel: Der Leser kann dasselbe kleine Programm in drei Sprachen starten und erklären, was zwischen dem Start und der Ausgabe geschieht.
+- Wozu: Allein: Wer selbst starten und ausprobieren kann, braucht niemanden, der die Umgebung einrichtet. Mit KI: Ein Vorschlag der KI ist erst etwas wert, wenn man ihn ausführt.
 - Inhalte: Text wird zu Handlung, Interpreter und Übersetzer, Eingabe und Ausgabe, Fehlermeldungen lesen, Einrichten der Arbeitsumgebung, wofür jede der drei Sprachen gut ist, warum sich jedes Jahr eine neue Sprache lohnt
 - Begriffe: Quelltext (source code), Anweisung (statement), Syntax, Semantik (semantics), Interpreter, Übersetzer (compiler), Kommandozeile (command line), Sprache des Jahres (language of the year)
 - Voraussetzungen: keine
@@ -97,6 +98,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Die Bausteine jeder Sprache
 - Datei: chapters/bausteine/content/bausteine.md
 - Lernziel: Der Leser kann eine Aufgabe mit Werten, Bedingungen, Schleifen und Funktionen lösen und erkennt die Bausteine in allen drei Sprachen wieder.
+- Wozu: Allein: Mit wenigen Bausteinen lässt sich jede kleine Aufgabe lösen. Mit KI: Wer sie in drei Sprachen erkennt, kann erzeugten Code lesen.
 - Inhalte: Werte und Namen, Typen, Bedingungen, Schleifen, Funktionen, Gültigkeitsbereich, Eingaben prüfen
 - Begriffe: Variable, Wert (value), Ausdruck (expression), Bedingung (condition), Schleife (loop), Funktion (function), Parameter, Rückgabewert (return value), Gültigkeitsbereich (scope)
 - Voraussetzungen: Kapitel @erstes-programm
@@ -110,6 +112,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Die KI als Lernhilfe
 - Datei: chapters/ki-als-lernhilfe/content/ki-als-lernhilfe.md
 - Lernziel: Der Leser kann sich Code und Fehlermeldungen von einer KI erklären lassen und findet heraus, ob die Erklärung stimmt.
+- Wozu: Allein: Es sitzt kein Kollege daneben, den man fragen könnte. Mit KI: Man lernt früh, eine überzeugende Erklärung von einer richtigen zu unterscheiden.
 - Inhalte: Gute Fragen stellen, Fehlermeldungen erklären lassen, sich abfragen lassen, Erklärungen durch Ausprobieren prüfen, warum man den Code hier noch selbst schreibt, was man nicht hineinkopiert
 - Begriffe: KI-Assistent (AI assistant), Prompt, Kontext (context), Halluzination (hallucination)
 - Voraussetzungen: Kapitel @bausteine
@@ -123,6 +126,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Zahlen und Text im Rechner
 - Datei: chapters/zahlen-und-text/content/zahlen-und-text.md
 - Lernziel: Der Leser kann erklären, warum 0,1 + 0,2 nicht genau 0,3 ergibt und warum Umlaute kaputtgehen, und vermeidet beides.
+- Wozu: Allein: Solche Fehler zeigen sich erst mit echten Daten, und dann sucht man allein. Mit KI: Erzeugter Code klappt mit den Beispieldaten und scheitert am Umlaut.
 - Inhalte: Bits und Bytes, Ganzzahlen und Überlauf, Gleitkommazahlen, Unicode und UTF-8, Datum und Zeitzone, ähnlich aussehende Zeichen
 - Begriffe: Bit, Byte, Ganzzahl (integer), Überlauf (overflow), Gleitkommazahl (floating-point number), Zeichenkodierung (character encoding), Unicode, UTF-8
 - Voraussetzungen: Kapitel @bausteine
@@ -136,6 +140,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Dateien, und was schiefgehen kann
 - Datei: chapters/dateien-und-fehler/content/dateien-und-fehler.md
 - Lernziel: Der Leser kann Dateien so lesen und schreiben, dass bei einem Fehler nichts verloren geht und die Meldung weiterhilft.
+- Wozu: Allein: Niemand sonst rettet die verlorene Datei. Mit KI: Die KI schreibt den glatten Weg gern zuerst, nach den Fehlern muss man fragen.
 - Inhalte: Pfade und Ordner, Lesen und Schreiben; Fehler als Konzept: Ausnahmen in Python, Fehlerwerte in Go, `Result` in Rust, weitergeben oder behandeln, erwartete Fehler und Programmierfehler; sicher ersetzen statt überschreiben
 - Begriffe: Dateipfad (path), Ausnahme (exception), Fehlerwert (error value), Ergebnistyp (result type), Fehlerweitergabe (error propagation), Atomarer Vorgang (atomic operation), Idempotenz (idempotence)
 - Voraussetzungen: Kapitel @zahlen-und-text
@@ -149,6 +154,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Wo die Daten liegen
 - Datei: chapters/speicher/content/speicher.md
 - Lernziel: Der Leser kann drei typische Speicherfehler in C herbeiführen, erklären und zeigen, wie Rust sie schon beim Übersetzen verhindert.
+- Wozu: Allein: Abstürze und schleichende Fehler lassen sich nur erklären, wenn man das Bild vom Speicher hat. Mit KI: Ob erzeugter C-Code sicher ist, sieht man ihm nicht an; bei Rust prüft der Übersetzer mit.
 - Inhalte: Adressen, Stapel und Halde, Wert und Verweis; Pufferüberlauf, Zugriff nach der Freigabe und doppelte Freigabe in C; Besitz und Ausleihe (borrowing) in Rust als Antwort; drei Strategien im Vergleich: von Hand in C, Speicherbereinigung in Python und Go, Besitz in Rust, jede mit ihrem Preis
 - Begriffe: Speicher (memory), Adresse (address), Zeiger (pointer), Verweis (reference), Stapel (stack), Halde (heap), Pufferüberlauf (buffer overflow), Zugriff nach Freigabe (use after free), Besitz (ownership), Ausleihe (borrowing), Lebensdauer (lifetime), Manuelle Speicherverwaltung (manual memory management), Speicherbereinigung (garbage collection)
 - Voraussetzungen: Kapitel @bausteine, @dateien-und-fehler
@@ -162,6 +168,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Daten ordnen
 - Datei: chapters/datenstrukturen/content/datenstrukturen.md
 - Lernziel: Der Leser kann für eine Aufgabe eine passende Datenstruktur wählen und die Wahl mit einer Messung begründen.
+- Wozu: Allein: Die passende Struktur spart mehr Arbeit als jede spätere Verbesserung. Mit KI: Man kann die Struktur vorgeben, statt die erstbeste zu nehmen.
 - Inhalte: Liste, Stapel und Warteschlange, Hashtabelle, Baum, Graph, der umgekehrte Index, Zugriff über die Grenze hinaus in allen Sprachen
 - Begriffe: Liste (list), Feld (array), Warteschlange (queue), Hashtabelle (hash table), Baum (tree), Graph, Umgekehrter Index (inverted index), Abstrakter Datentyp (abstract data type)
 - Menschen: Barbara Liskov (Abstrakte Datentypen)
@@ -176,6 +183,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Typen: Fehler finden, bevor das Programm läuft
 - Datei: chapters/typen/content/typen.md
 - Lernziel: Der Leser kann das Typsystem einer Sprache einordnen und Typen so wählen, dass falsche Zustände gar nicht erst entstehen.
+- Wozu: Allein: Der Übersetzer ist der Kollege, der jede Zeile liest. Mit KI: Typen sind Vorgaben, an die sich auch die KI halten muss.
 - Inhalte: Was ein Typ ist, statisch und dynamisch, stark und schwach, Typinferenz, zusammengesetzte Typen, Generics, fehlende Werte, gemeinsames Verhalten über Schnittstelle und Trait
 - Begriffe: Typ (type), Typsystem (type system), Statische Typisierung (static typing), Dynamische Typisierung (dynamic typing), Starke Typisierung (strong typing), Schwache Typisierung (weak typing), Typinferenz (type inference), Generischer Typ (generic type), Summentyp (sum type), Schnittstelle (interface), Trait, Strukturelle Typisierung (structural typing), Nullwert (null)
 - Menschen: Tony Hoare (Der Nullverweis, von ihm selbst „Milliardenfehler“ genannt); Robin Milner (Typinferenz mit Polymorphie)
@@ -190,6 +198,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Rechenwege und ihr Preis
 - Datei: chapters/algorithmen/content/algorithmen.md
 - Lernziel: Der Leser kann abschätzen, wie die Laufzeit eines Programms mit der Datenmenge wächst, und das messen.
+- Wozu: Allein: Man merkt vor dem Bauen, was mit mehr Daten zu langsam wird. Mit KI: Ein richtiges Ergebnis kann einen unbezahlbaren Rechenweg haben.
 - Inhalte: Suchen und Sortieren, Rekursion, Wachstum und O-Notation, wann es egal ist, Aufgaben, für die niemand einen schnellen Weg kennt, Treffer bewerten, fertige Verfahren statt eigener
 - Begriffe: Algorithmus (algorithm), Rekursion (recursion), Laufzeitkomplexität (time complexity), O-Notation (big O notation), Binäre Suche (binary search), Heuristik (heuristic)
 - Voraussetzungen: Kapitel @datenstrukturen
@@ -203,6 +212,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Denkweisen des Programmierens
 - Datei: chapters/denkweisen/content/denkweisen.md
 - Lernziel: Der Leser kann die großen Programmierstile benennen, in fremdem Code erkennen und für eine Aufgabe begründet wählen.
+- Wozu: Allein: Ein zweiter Stil macht manche Aufgabe plötzlich klein. Mit KI: Mit dem richtigen Wort bekommt man den Stil, den man will.
 - Inhalte: Dieselbe kleine Aufgabe in jedem Stil, jeder kurz: imperativ, prozedural, objektorientiert, funktional; Zustand und Seiteneffekte, und was reine Funktionen und unveränderliche Daten erleichtern; sagen, was man will, statt wie: deklarativ und logisch
 - Begriffe: Programmierparadigma (programming paradigm), Imperative Programmierung (imperative programming), Prozedurale Programmierung (procedural programming), Objektorientierte Programmierung (object-oriented programming), Klasse (class), Objekt (object), Kapselung (encapsulation), Vererbung (inheritance), Polymorphie (polymorphism), Funktionale Programmierung (functional programming), Reine Funktion (pure function), Zustand (state), Seiteneffekt (side effect), Unveränderlichkeit (immutability), Funktion höherer Ordnung (higher-order function), Deklarative Programmierung (declarative programming), Logische Programmierung (logic programming)
 - Voraussetzungen: Kapitel @typen, @algorithmen
@@ -216,6 +226,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Tests, die etwas beweisen
 - Datei: chapters/erste-tests/content/erste-tests.md
 - Lernziel: Der Leser kann Tests schreiben, die bei einem echten Fehler rot werden, und das zeigen.
+- Wozu: Allein: Tests sind die zweite Meinung, wenn keine Person da ist. Mit KI: Sie prüfen das Ergebnis, ohne dass man jeder Zeile glauben muss.
 - Inhalte: Was ein Test beweist und was nicht, Erwartung zuerst, Grenzfälle, Gegenprobe, warum sich reine Funktionen leicht testen lassen, Testwerkzeuge der drei Sprachen
 - Begriffe: Unittest (unit test), Integrationstest (integration test), Zusicherung (assertion), Grenzfall (edge case), Regression, Gegenprobe (counter-check)
 - Menschen: Edsger Dijkstra (Tests zeigen Fehler, nie ihre Abwesenheit)
@@ -230,6 +241,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Versionen verwalten mit Git
 - Datei: chapters/versionen/content/versionen.md
 - Lernziel: Der Leser kann mit Git arbeiten, einen Fehler rückgängig machen und finden, welche Änderung ihn eingeführt hat.
+- Wozu: Allein: Man kann alles ausprobieren und kommt immer zurück. Mit KI: Kleine Commits machen jede Änderung der KI sichtbar und umkehrbar.
 - Inhalte: Was ein Commit wirklich ist, Zweige, Zusammenführen und Konflikte, Pull Request und Durchsicht, was nie ins Repository gehört
 - Begriffe: Repository, Commit, Zweig (branch), Zusammenführung (merge), Konflikt (conflict), Pull Request, Codedurchsicht (code review)
 - Voraussetzungen: Kapitel @erste-tests
@@ -245,6 +257,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Eine eigene kleine Sprache
 - Datei: chapters/abfragesprache/content/abfragesprache.md
 - Lernziel: Der Leser kann eine kleine Sprache entwerfen, ihre Eingaben in einen Baum verwandeln und ihn auswerten.
+- Wozu: Allein: Wer einmal einen Parser gebaut hat, fürchtet kein Dateiformat mehr. Mit KI: Eine enge eigene Sprache begrenzt, was ein Modell überhaupt verlangen kann, und manche Frage beantwortet kein Programm.
 - Inhalte: Grammatik, Lexer, Parser und Syntaxbaum, Auswertung durch einen selbst gebauten Interpreter, gute Fehlermeldungen, deklarativ von der anderen Seite; Turing-Vollständigkeit und Halteproblem: was alle großen Sprachen können, was keine kann, und warum die eigene Sprache mit Absicht weniger kann
 - Begriffe: Domänenspezifische Sprache (domain-specific language), Grammatik (grammar), Lexer, Parser, Syntaxbaum (abstract syntax tree), Auswertung (evaluation), Turing-Vollständigkeit (Turing completeness), Halteproblem (halting problem)
 - Menschen: Alan Turing (Grenzen des Berechenbaren)
@@ -259,6 +272,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Zu Gast: Lisp, Scheme und Racket
 - Datei: chapters/racket/content/racket.md
 - Lernziel: Der Leser kann ein kleines Racket-Programm lesen, mit einem Makro die Sprache selbst erweitern und sagen, was andere Sprachen von Lisp übernommen haben.
+- Wozu: Allein: Man lernt, sich Schreibarbeit von der Sprache abnehmen zu lassen. Mit KI: Code, der Code erzeugt, ist eine alte Idee, und ihre Tücken kennt man dann schon.
 - Inhalte: Ein kurzes Gastkapitel: die Familie von Lisp (McCarthy, ab 1958) über Scheme (Steele und Sussman, 1975) zu Racket (bis 2010 PLT Scheme), dazu Common Lisp und Clojure als Verwandte; was heute fast jede Sprache davon hat: Speicherbereinigung, bedingte Ausdrücke, Rekursion, Funktionen als Werte, das Ausprobieren im Gespräch (REPL); Klammern als sichtbarer Syntaxbaum, Closures und der Gültigkeitsbereich in Scheme, Makros, Sprachen für einen Zweck bauen, wo Makros schaden
 - Begriffe: S-Ausdruck (S-expression), Homoikonizität (homoiconicity), Makro (macro), Closure, REPL (read-eval-print loop)
 - Menschen: John McCarthy (Lisp: Programme als Daten); Guy L. Steele und Gerald Jay Sussman (Scheme: ein kleiner Kern, aus dem sich alles andere bauen lässt)
@@ -273,6 +287,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Vom Quelltext zur Maschine
 - Datei: chapters/quelltext-zur-maschine/content/quelltext-zur-maschine.md
 - Lernziel: Der Leser kann den Weg vom Quelltext bis zum Prozessorbefehl beschreiben und erklären, warum zwei gleichwertige Programme verschieden schnell sind.
+- Wozu: Allein: Wenn es zu langsam ist, weiß man, wo man nachsieht. Mit KI: Hier endet das Raten: Eine Messung schlägt jede Behauptung über Geschwindigkeit.
 - Inhalte: Wie Sprachen laufen: Go und Rust werden übersetzt, Python wird in Zwischencode verwandelt und interpretiert, JIT als dritter Weg; Maschinenbefehle, Register, Zwischenspeicher des Prozessors, wie eine Sprache die andere aufruft, was `unsafe` in Rust bedeutet
 - Begriffe: Maschinenbefehl (machine instruction), Assembler (assembly language), Register, Prozessorcache (CPU cache), Zwischencode (bytecode), JIT-Übersetzung (just-in-time compilation), Laufzeitumgebung (runtime), Fremdschnittstelle (foreign function interface)
 - Menschen: Grace Hopper (Der Rechner schreibt den Maschinencode selbst)
@@ -287,6 +302,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Zu Gast: Smalltalk, die lebende Umgebung
 - Datei: chapters/smalltalk/content/smalltalk.md
 - Lernziel: Der Leser kann in Pharo ein kleines Programm testgetrieben entwickeln und erklären, was ein Image von Quelltextdateien unterscheidet.
+- Wozu: Allein: Sofort sehen, was eine Änderung bewirkt, ist die schnellste Rückmeldung, die man allein haben kann. Mit KI: Der Test zuerst ist der klarste Auftrag, den man einer KI geben kann.
 - Inhalte: Ein kurzes Gastkapitel mit etwas mehr Platz als die anderen: Objekte, die nur Nachrichten austauschen; die virtuelle Maschine; das Image, in dem Programm, Werkzeuge und Daten zusammen leben, im Vergleich zu einzelnen Dateien; ein laufendes Programm ändern; testgetriebene Entwicklung in kleinen Schritten; wie Git und Image zusammenkommen; Pharo zum Installieren, Squeak und Cuis als Verwandte
 - Begriffe: Nachricht (message), Virtuelle Maschine (virtual machine), Smalltalk-Image (Smalltalk image), Live-Programmierung (live programming), Späte Bindung (late binding), Reflexion (reflection), Testgetriebene Entwicklung (test-driven development)
 - Menschen: Alan Kay (Objekte, die sich nur über Nachrichten kennen); Kent Beck (Testgetriebene Entwicklung, die Beck wiederentdeckt und bekannt gemacht hat)
@@ -301,6 +317,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Was das Betriebssystem für dich tut
 - Datei: chapters/betriebssystem/content/betriebssystem.md
 - Lernziel: Der Leser kann einem laufenden Programm zusehen und erklären, welche Dateien, Rechte und Prozesse es benutzt.
+- Wozu: Allein: Man betreibt den Dienst selbst und muss ihm zusehen können. Mit KI: Rechte begrenzen, was ein erzeugtes Programm anrichten kann.
 - Inhalte: Prozess, Systemaufruf, Dateien und Rechte, Umgebungsvariablen, Dienste, die Kommandozeile als Werkzeug
 - Begriffe: Betriebssystemkern (kernel), Prozess (process), Systemaufruf (system call), Umgebungsvariable (environment variable), Dienst (service), Minimale Rechte (least privilege)
 - Voraussetzungen: Kapitel @quelltext-zur-maschine
@@ -314,6 +331,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Mehreres zugleich
 - Datei: chapters/gleichzeitigkeit/content/gleichzeitigkeit.md
 - Lernziel: Der Leser kann einen Wettlauf zwischen zwei Abläufen herbeiführen, erklären und beheben.
+- Wozu: Allein: Diese Fehler kommen selten und nie, wenn man hinsieht. Mit KI: Ein Wettlauf fällt weder beim Lesen noch in einem einfachen Test auf.
 - Inhalte: Drei Modelle im Vergleich: Threads mit Sperren, Nachrichten über Kanäle, asynchrone Abläufe; Wettlauf und Verklemmung, unveränderliche Daten als einfachster Schutz, warum Rust den Datenwettlauf beim Übersetzen ablehnt, Grenzen für gleichzeitige Arbeit
 - Begriffe: Nebenläufigkeit (concurrency), Parallelität (parallelism), Thread, Goroutine, Gemeinsamer Speicher (shared memory), Nachrichtenaustausch (message passing), Kanal (channel), Wettlauf (race condition), Datenwettlauf (data race), Sperre (lock), Verklemmung (deadlock), Asynchrone Programmierung (asynchronous programming)
 - Menschen: Tony Hoare (Abläufe, die über Nachrichten zusammenarbeiten)
@@ -328,6 +346,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Zu Gast: Haskell, rein und faul
 - Datei: chapters/haskell/content/haskell.md
 - Lernziel: Der Leser kann ein kurzes Haskell-Programm lesen und erklären, was es gewinnt, wenn Funktionen keine Seiteneffekte haben.
+- Wozu: Allein: Reine Funktionen lassen sich einzeln verstehen, prüfen und wiederverwenden. Mit KI: Was keine Seiteneffekte hat, kann man gefahrlos erzeugen lassen und vollständig prüfen.
 - Inhalte: Ein kurzes Gastkapitel: reine Funktionen als Regel, Seiteneffekte im Typ sichtbar, Bedarfsauswertung, Typinferenz in voller Stärke, Typklassen und Traits, eine Monade ohne Mystik, der Preis der Reinheit
 - Begriffe: Referenzielle Transparenz (referential transparency), Bedarfsauswertung (lazy evaluation), Musterabgleich (pattern matching), Currying, Typklasse (type class), Monade (monad)
 - Menschen: John Hughes (Warum reine Funktionen und Bedarfsauswertung Programme besser zerlegen)
@@ -342,6 +361,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Programme reden miteinander
 - Datei: chapters/programme-im-netz/content/programme-im-netz.md
 - Lernziel: Der Leser kann eine Webanfrage von Hand stellen und jede Zeile der Antwort erklären.
+- Wozu: Allein: Bei einer Störung findet man selbst heraus, welche Station schuld ist. Mit KI: KI-Dienste sind auch nur Dienste im Netz: Sie antworten langsam, falsch oder gar nicht.
 - Inhalte: Adresse und Port, DNS, TCP in Kürze, HTTP, TLS im Überblick, JSON, Schnittstellen (APIs), Zeitgrenzen und Ausfälle
 - Begriffe: Protokoll (protocol), Port, HTTP, Programmierschnittstelle (API), REST, Serialisierung (serialization), JSON, Zustandslosigkeit (statelessness), Zeitgrenze (timeout)
 - Voraussetzungen: Kapitel @betriebssystem
@@ -355,6 +375,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Daten, die bleiben
 - Datei: chapters/datenbanken/content/datenbanken.md
 - Lernziel: Der Leser kann ein kleines Datenmodell entwerfen, in SQL abfragen und erklären, was eine Transaktion garantiert.
+- Wozu: Allein: Daten überleben jedes Programm, ein schlechtes Modell auch. Mit KI: Eine erzeugte Änderung am Schema muss man verstehen, bevor sie echte Daten trifft.
 - Inhalte: Warum keine Datei, Tabellen und Schlüssel, SQL, Index, Transaktion, Änderungen am Schema, Werte nie in den Befehl kleben
 - Begriffe: Relationale Datenbank (relational database), Schema, Primärschlüssel (primary key), Fremdschlüssel (foreign key), Normalisierung (normalization), Datenbankindex (database index), Transaktion (transaction), ACID, Vorbereitete Anweisung (prepared statement), Migration
 - Menschen: Edgar F. Codd (Das relationale Modell)
@@ -369,6 +390,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Eine Webanwendung von vorn bis hinten
 - Datei: chapters/webanwendung/content/webanwendung.md
 - Lernziel: Der Leser kann eine kleine Webanwendung bauen und zu jeder Zeile sagen, ob sie im Browser oder auf dem Server läuft.
+- Wozu: Allein: Eine Person kann heute alles bauen, von der Seite bis zur Datenbank, wenn sie den Überblick hat. Mit KI: Eine Oberfläche ist schnell erzeugt; ob der Server prüft, sieht man ihr nicht an.
 - Inhalte: HTML, CSS und JavaScript im Überblick, Server und Browser, Formulare, Sitzung und Anmeldung, sichere Cookies, Bedienung ohne Maus
 - Begriffe: Frontend, Backend, DOM, Sitzung (session), Cookie, Authentifizierung (authentication), Autorisierung (authorization), Barrierefreiheit (accessibility)
 - Voraussetzungen: Kapitel @programme-im-netz, @datenbanken
@@ -382,6 +404,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Clean Code: lesbar für den Nächsten
 - Datei: chapters/clean-code/content/clean-code.md
 - Lernziel: Der Leser kann ein unübersichtliches Programm in kleinen Schritten lesbar machen, ohne sein Verhalten zu ändern, und zu jeder Regel sagen, wann er sie bricht.
+- Wozu: Allein: In einem halben Jahr ist man selbst der Fremde, der den Code liest. Mit KI: Man ist der einzige Mensch, der erzeugten Code beurteilt, und die KI arbeitet mit klarem Code besser weiter.
 - Inhalte: Das Buch „Clean Code“ und seine Kerngedanken: sprechende Namen, Funktionen mit einer Aufgabe, Kommentare für das Warum, Fehler sauber behandeln, keine Wiederholung, Aufräumen im Vorbeigehen; der Einwand: zu viele kleine Funktionen machen es schwerer, Kommentare sagen, was der Code nicht sagen kann; Umbau in Schritten; lesbar auch für eine KI
 - Begriffe: Clean Code, Sprechender Name (meaningful name), Codegeruch (code smell), Wiederholung vermeiden (don't repeat yourself), Pfadfinderregel (boy scout rule), Refactoring, Technische Schuld (technical debt), Formatierer (formatter), Linter
 - Menschen: Robert C. Martin („Uncle Bob“) (Regeln für lesbaren Code); John Ousterhout (Der Einwand: wenige tiefe Funktionen statt vieler kleiner, und mehr Kommentare); Martin Fowler (Umbau in kleinen Schritten)
@@ -396,6 +419,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Mit KI programmieren
 - Datei: chapters/mit-ki-programmieren/content/mit-ki-programmieren.md
 - Lernziel: Der Leser kann eine Funktion von einer KI schreiben lassen und selbst belegen, dass sie stimmt.
+- Wozu: Allein: Man schafft mehr, als eine Person sonst könnte. Mit KI: Ein genauer Auftrag und eine Abnahme ersetzen das Hoffen.
 - Inhalte: Auftrag mit Ziel, Material und Abnahme, kleine Schritte, Tests als Vertrag, Durchsicht von erzeugtem Code, wie viel der Übersetzer in Go und Rust schon ablehnt, wann man selbst schreibt
 - Begriffe: Spezifikation (specification), Abnahmekriterium (acceptance criterion), Codeerzeugung (code generation)
 - Voraussetzungen: Kapitel @ki-als-lernhilfe, @erste-tests, @versionen, @clean-code
@@ -409,6 +433,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Entwurf: sauber trennen
 - Datei: chapters/entwurf/content/entwurf.md
 - Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft, und den Schnitt mit Fachbegriffen begründen.
+- Wozu: Allein: Klare Grenzen halten ein Projekt so klein, dass es in einen Kopf passt. Mit KI: Dieselben Grenzen halten eine Änderung klein und passen in das Kontextfenster.
 - Inhalte: Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die SOLID-Regeln und der Streit darüber; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
 - Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility), Offen-geschlossen-Prinzip (open-closed principle), Liskovsches Substitutionsprinzip (Liskov substitution principle), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition)
 - Menschen: David Parnas (Geheimnisprinzip); Edsger Dijkstra (Trennung der Belange); Bertrand Meyer (Entwurf durch Vertrag, Offen-geschlossen-Prinzip); Barbara Liskov (Substitutionsprinzip); Robert C. Martin („Uncle Bob“) (Die SOLID-Regeln)
@@ -423,6 +448,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Entwurfsmuster: Lösungen mit Namen
 - Datei: chapters/entwurfsmuster/content/entwurfsmuster.md
 - Lernziel: Der Leser kann häufige Entwurfsmuster im Code erkennen, benennen und entscheiden, ob eines hier hilft oder nur Umstände macht.
+- Wozu: Allein: Ein Name erspart es, eine Lösung neu zu erfinden. Mit KI: Ein Name sagt der KI in einem Wort, was sonst einen Absatz braucht, und man erkennt ein Muster, das niemand braucht.
 - Inhalte: Was ein Muster ist und was nicht; zwölf Muster, jedes an einem Problem, das das Gedächtnis wirklich hat, siehe die Tabelle oben; wie jedes die Kopplung verringert; welche Muster in Go, Rust und Python zu einer Funktion oder einem Sprachmittel schrumpfen; Muster am falschen Platz
 - Begriffe: Entwurfsmuster (design pattern), Fabrik (factory), Adapter, Fassade (facade), Dekorierer (decorator), Stellvertreter (proxy), Kompositum (composite), Strategie (strategy), Beobachter (observer), Iterator, Besucher (visitor), Kommando (command), Abhängigkeitsinjektion (dependency injection), Antimuster (anti-pattern)
 - Menschen: Kent Beck und Ward Cunningham (Muster kommen in die Software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Der bekannteste Katalog von Mustern)
@@ -437,6 +463,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Architektur: das Ganze ordnen
 - Datei: chapters/architektur/content/architektur.md
 - Lernziel: Der Leser kann gängige Architekturmuster benennen, für ein Vorhaben eines wählen und die Entscheidung mit ihren Nachteilen festhalten.
+- Wozu: Allein: Es gibt niemanden, der eine teure Entscheidung später mitträgt. Mit KI: Die KI baut jede Architektur; welche passt und warum, hält man selbst fest.
 - Inhalte: Anforderungen, die man nicht sieht, Schichten, Anschlüsse und Adapter, Client und Server, Monolith und Microservices, Ereignisse und Warteschlangen, was Verteilung kostet, Entscheidungen festhalten
 - Begriffe: Softwarearchitektur (software architecture), Architekturmuster (architectural pattern), Schichtenarchitektur (layered architecture), Hexagonale Architektur (hexagonal architecture), Umkehr der Abhängigkeit (dependency inversion), Client-Server-Modell (client-server model), Monolith, Microservice, Ereignisgesteuerte Architektur (event-driven architecture), Architekturentscheidung (architecture decision record)
 - Menschen: Robert C. Martin („Uncle Bob“) (Umkehr der Abhängigkeit im Großen)
@@ -451,6 +478,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Fehler finden
 - Datei: chapters/fehlersuche/content/fehlersuche.md
 - Lernziel: Der Leser kann einen Fehler planmäßig eingrenzen, statt zu raten, und belegt die Ursache.
+- Wozu: Allein: Man kann den Fehler an niemanden weitergeben. Mit KI: Wenn die KI im Kreis rät, hilft nur ein planmäßiger Versuch.
 - Inhalte: Nachstellen, Vermutung und Versuch, Halbieren, Debugger, Protokolle, zufällige Eingaben (Fuzzing), die KI als zweite Meinung, der Test zum Fehler
 - Begriffe: Debugger, Haltepunkt (breakpoint), Stacktrace (stack trace), Protokollierung (logging), Zufallstest (fuzzing), Fehlerursache (root cause)
 - Voraussetzungen: Kapitel @entwurf
@@ -464,6 +492,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Fremder und alter Code
 - Datei: chapters/fremder-code/content/fremder-code.md
 - Lernziel: Der Leser kann sich in ein fremdes Projekt einarbeiten und über eine fremde Bibliothek begründet entscheiden.
+- Wozu: Allein: Jede Bibliothek ist ein Versprechen, das man selbst pflegen muss. Mit KI: Die KI schlägt Bibliotheken schnell vor, auch veraltete oder solche, die es nicht gibt.
 - Inhalte: Lesen mit einer Frage, Bibliotheken auswählen, Paketverwaltung der drei Sprachen, Versionen und Updates, Lizenzen, Altsysteme ändern, ohne sie zu brechen
 - Begriffe: Bibliothek (library), Framework, Abhängigkeit (dependency), Paketverwaltung (package manager), Semantische Versionierung (semantic versioning), Lizenz (license), Altsystem (legacy system), Lieferkette (supply chain)
 - Voraussetzungen: Kapitel @entwurf, @fehlersuche
@@ -477,6 +506,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Programme, die Angriffe aushalten
 - Datei: chapters/sichere-programme/content/sichere-programme.md
 - Lernziel: Der Leser kann für das eigene Programm ein Bedrohungsmodell aufstellen und zu jeder Bedrohung einen Test zeigen.
+- Wozu: Allein: Kein Sicherheitsteam sieht noch einmal darüber. Mit KI: Erzeugter Code kann gut aussehen und trotzdem eine Lücke haben.
 - Inhalte: Vier Fragen an das eigene Programm, Passwörter speichern, Geheimnisse außerhalb des Quelltexts, Zugriff prüfen, Schwachstellen melden und beheben
 - Begriffe: Bedrohungsmodell (threat model), Vertrauensgrenze (trust boundary), Zugriffskontrolle (access control), Passwort-Hash (password hash), Geheimnis (secret)
 - Voraussetzungen: Kapitel @webanwendung, @fremder-code
@@ -492,6 +522,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Von der Idee zum ersten Schnitt
 - Datei: chapters/idee-zuschneiden/content/idee-zuschneiden.md
 - Lernziel: Der Leser kann eine Idee auf eine erste Fassung zuschneiden, die in Tagen fertig ist und eine Frage beantwortet.
+- Wozu: Allein: Die eigene Zeit ist das Knappste, was man hat. Mit KI: Bauen geht schnell, also zählt umso mehr, was man baut.
 - Inhalte: Für wen und wozu, die kleinste nützliche Fassung, was bewusst fehlt, bauen oder fertig nehmen, woran man den Erfolg misst, eine KI als Gegenspieler
 - Begriffe: Anforderung (requirement), Kleinstes nützliches Produkt (minimum viable product), Prototyp (prototype), Iteration, Erfolgsmaß (success metric)
 - Voraussetzungen: Kapitel @entwurf
@@ -505,6 +536,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Was ein Sprachmodell tut
 - Datei: chapters/ki-verstehen/content/ki-verstehen.md
 - Lernziel: Der Leser kann erklären, wie ein Sprachmodell Text erzeugt, und vorhersagen, wo es sich irrt.
+- Wozu: Allein: Man kann ohne fremden Rat beurteilen, was ein Modell leisten wird. Mit KI: Wer weiß, wie Fehler entstehen, sucht sie an der richtigen Stelle.
 - Inhalte: Token und Wahrscheinlichkeit, Training und Kontext, warum Modelle Dinge erfinden, Modell beim Anbieter oder auf dem eigenen Rechner, Kosten, Daten und Urheberrecht
 - Begriffe: Maschinelles Lernen (machine learning), Sprachmodell (language model), Token, Training, Inferenz (inference), Kontextfenster (context window), Temperatur (temperature)
 - Voraussetzungen: Kapitel @algorithmen, @programme-im-netz
@@ -518,6 +550,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Suchen nach Bedeutung
 - Datei: chapters/bedeutung-suchen/content/bedeutung-suchen.md
 - Lernziel: Der Leser kann eine Suche bauen, die passende Notizen auch ohne das gesuchte Wort findet, und ihren Nutzen messen.
+- Wozu: Allein: Eine kleine eigene Suche genügt oft und hält die Daten im Haus. Mit KI: Auch ein Assistent findet nur, was eine gute Suche ihm liefert.
 - Inhalte: Texte als Zahlenreihen (Embeddings), Ähnlichkeit, Texte in Abschnitte teilen, Wortsuche und Bedeutungssuche verbinden, Güte messen
 - Begriffe: Embedding, Vektor (vector), Ähnlichkeitsmaß (similarity measure), Vektorindex (vector index), Hybride Suche (hybrid search), Genauigkeit (precision), Trefferquote (recall)
 - Voraussetzungen: Kapitel @ki-verstehen, @datenbanken
@@ -531,6 +564,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Antworten mit Quellen
 - Datei: chapters/antworten-mit-quellen/content/antworten-mit-quellen.md
 - Lernziel: Der Leser kann ein Sprachmodell mit eigenen Dokumenten antworten lassen und messen, wie oft die Antwort stimmt und belegt ist.
+- Wozu: Allein: Man kann allein ein Werkzeug bauen, das die eigenen Unterlagen kennt. Mit KI: Quellen machen eine Antwort nachprüfbar.
 - Inhalte: Modell über eine Schnittstelle aufrufen, gefundene Abschnitte mitgeben (RAG), Quellen anzeigen, „Das weiß ich nicht“ zulassen, Bewertung mit Beispielen, Ausfall und Kosten, untergeschobene Anweisungen
 - Begriffe: Abrufgestützte Erzeugung (retrieval-augmented generation), Systemprompt (system prompt), Strukturierte Ausgabe (structured output), Prompt Injection, Bewertung (evaluation)
 - Voraussetzungen: Kapitel @abfragesprache, @bedeutung-suchen, @sichere-programme
@@ -544,6 +578,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Agenten, die selbst arbeiten
 - Datei: chapters/ki-agenten/content/ki-agenten.md
 - Lernziel: Der Leser kann einem Agenten eine größere Aufgabe übergeben, seine Rechte begrenzen und das Ergebnis abnehmen.
+- Wozu: Allein: Mehrere Aufgaben laufen, während man an einer arbeitet. Mit KI: Ohne Grenzen und Abnahme übernimmt man Arbeit, die niemand geprüft hat.
 - Inhalte: Vom Chat zum Agenten, Anweisungen im Repository, Rechte und abgeschottete Umgebung, mehrere Aufgaben nebeneinander, Abnahme großer Änderungen
 - Begriffe: KI-Agent (AI agent), Werkzeugaufruf (tool use), Agentenschleife (agent loop), Abgeschottete Umgebung (sandbox), Mensch in der Schleife (human in the loop)
 - Voraussetzungen: Kapitel @mit-ki-programmieren, @sichere-programme
@@ -557,6 +592,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Container: läuft überall gleich
 - Datei: chapters/container/content/container.md
 - Lernziel: Der Leser kann ein Programm samt Umgebung in ein Image packen, das auf einem anderen Rechner genauso läuft.
+- Wozu: Allein: Die Umgebung ist beschrieben und muss nicht im Kopf bleiben. Mit KI: Ein Agent bekommt einen Raum, in dem er nichts Wichtiges beschädigt.
 - Inhalte: Was ein Container ist und was nicht, Image und Schichten, Containerfile, Daten außerhalb des Containers, mehrere Container zusammen
 - Begriffe: Container, Image, Image-Schicht (image layer), Registry, Volume, Orchestrierung (orchestration)
 - Voraussetzungen: Kapitel @betriebssystem, @webanwendung
@@ -570,6 +606,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Die Cloud verstehen
 - Datei: chapters/cloud/content/cloud.md
 - Lernziel: Der Leser kann für ein Vorhaben passende Cloud-Dienste wählen und die monatlichen Kosten vorher schätzen.
+- Wozu: Allein: Man bekommt den Betrieb eines ganzen Teams zur Miete, die Rechnung auch. Mit KI: Eine erzeugte Einrichtung kann teuer oder offen sein, ohne dass es auffällt.
 - Inhalte: Was man mietet, vom Server bis zur Funktion ohne Server, verwaltete Datenbank, Rechte, Kosten und Obergrenzen, Ort der Daten, Wechsel des Anbieters
 - Begriffe: Infrastruktur als Dienst (infrastructure as a service), Verwalteter Dienst (managed service), Serverless, Skalierung (scaling), Region, Anbieterbindung (vendor lock-in)
 - Voraussetzungen: Kapitel @container, @programme-im-netz
@@ -583,6 +620,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Automatisch ausliefern
 - Datei: chapters/ausliefern/content/ausliefern.md
 - Lernziel: Der Leser kann jede Änderung automatisch testen und ausliefern lassen und eine schlechte zurücknehmen.
+- Wozu: Allein: Die Pipeline vergisst keinen Schritt, auch nicht um Mitternacht. Mit KI: Jede Änderung geht durch dieselbe Prüfung, egal wer sie geschrieben hat.
 - Inhalte: Pipeline, Infrastruktur als Code, Testumgebung, schrittweises Ausliefern, Rückweg, Änderungen an der Datenbank, Geheimnisse in der Pipeline
 - Begriffe: Kontinuierliche Integration (continuous integration), Kontinuierliche Auslieferung (continuous delivery), Pipeline, Infrastruktur als Code (infrastructure as code), Rücknahme (rollback), Funktionsschalter (feature flag)
 - Voraussetzungen: Kapitel @versionen, @erste-tests, @cloud
@@ -596,6 +634,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Betreiben und beobachten
 - Datei: chapters/betreiben/content/betreiben.md
 - Lernziel: Der Leser erfährt von einem Ausfall vor seinen Nutzern und kann die Ursache in den Aufzeichnungen finden.
+- Wozu: Allein: Man kann nicht ständig hinsehen, also muss sich der Dienst melden. Mit KI: Manche Fehler in erzeugtem Code und in Antworten zeigen sich erst im Betrieb.
 - Inhalte: Protokolle, Messwerte und Spuren, sinnvolle Alarme, Datensicherung und Wiederherstellung, Kosten und Güte der KI im Blick, Lehren aus Störungen
 - Begriffe: Beobachtbarkeit (observability), Messwert (metric), Trace, Alarm (alert), Verfügbarkeit (availability), Wiederherstellung (recovery), Nachbetrachtung (postmortem)
 - Voraussetzungen: Kapitel @ausliefern, @fehlersuche
@@ -609,6 +648,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 ### Eine Idee, ein Wochenende
 - Datei: chapters/ein-wochenende/content/ein-wochenende.md
 - Lernziel: Der Leser hat eine eigene Idee gebaut, veröffentlicht und einem Menschen gezeigt, der sie benutzt.
+- Wozu: Allein: Einmal den ganzen Weg gegangen zu sein, nimmt der nächsten Idee den Schrecken. Mit KI: Hier zeigt sich, was man abgibt und was man selbst entscheidet.
 - Inhalte: Der ganze Weg an einer neuen Idee: zuschneiden, Sprache wählen, entwerfen, mit Agenten bauen, prüfen, ausliefern, beobachten; was danach kommt: die eigene Sprache des Jahres wählen und lernen
 - Begriffe: keine neuen, das Kapitel wendet die bekannten an
 - Menschen: Dave Thomas und Andy Hunt (Jedes Jahr eine neue Sprache lernen)
@@ -690,20 +730,22 @@ Von Ralf vorgegeben:
 11. **Muster:** etwa ein Dutzend, die im Projekt ein echtes Problem lösen, statt eines vollständigen Katalogs.
 12. **Sprache des Jahres:** Das Buch nimmt die Idee auf und stellt weitere Sprachen vor: Smalltalk (Pharo, Squeak, Cuis), Racket oder Scheme, und Haskell. Smalltalk ist besonders wichtig, mit virtueller Maschine, testgetriebener Entwicklung und dem Image statt einzelner Quelltextdateien.
 13. **Menschen:** Wichtige Köpfe wie Bertrand Meyer, Alan Kay, Kent Beck und „Uncle Bob“ kommen vor, um Kernideen zu erklären.
+14. **Alles zählt:** Alle Themen sind wichtig, für die Arbeit allein und mit KI. Es gibt keine Rangfolge und keine Abkürzung durch das Buch.
 
 Vorschläge, leicht zu ändern:
 
-14. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL, für logische Programmierung ein kurzes Beispiel in Prolog.
-15. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
-16. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
-17. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
-18. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
-19. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
-20. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
-21. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
-22. **Umfang:** kein Seitenlimit.
-23. **Gastkapitel:** Smalltalk, Racket und Haskell bekommen je ein kurzes Kapitel, Pharo wird installiert. Die Linie von Lisp über Scheme zu Racket steht in @racket.
-24. **Weitere Menschen** neben den vier genannten, siehe die Übersicht oben.
+15. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL, für logische Programmierung ein kurzes Beispiel in Prolog.
+16. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
+17. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
+18. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
+19. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
+20. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
+21. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
+22. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
+23. **Umfang:** kein Seitenlimit.
+24. **Gastkapitel:** Smalltalk, Racket und Haskell bekommen je ein kurzes Kapitel, Pharo wird installiert. Die Linie von Lisp über Scheme zu Racket steht in @racket.
+25. **Weitere Menschen** neben den vier genannten, siehe die Übersicht oben.
+26. **Zeile „Wozu“:** Jedes Kapitel sagt kurz, warum sein Thema allein und mit KI wichtig ist.
 
 ## 4. Werkzeuge
 
