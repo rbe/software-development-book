@@ -8,7 +8,8 @@ The book is written in English and then translated into German. Both editions co
 
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book will contain. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
 - One chapter is written, in English: ["Your first program"](chapters/first-program/content/first-program.md). It is the sample for style and depth. The other chapters come after its approval, and the translation too.
-- The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is in German and to which the chapters refer.
+- The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is moving to an English and a German edition and to which the chapters refer.
+- All programs of the book are also in [art-of-coding-examples](https://github.com/rbe/art-of-coding-examples), one folder per chapter. `make code` writes them from the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now that is a story from Ralf in "Your first program" and the self-test in the glossary.
 
 ## Build
@@ -28,6 +29,7 @@ $ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
+$ make code       # write the programs of all chapters to build/code/
 $ make image      # only build the image
 $ make help       # all targets
 $ make -j4        # everything, four files at the same time
@@ -62,7 +64,7 @@ chapters/memory/
 | `Containerfile` | The image with all tools for the build |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book is made with, and the book plan `plan.md` |
-| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py` |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `odt.py` for table borders |
 
 ### A new chapter
 

@@ -79,6 +79,15 @@ def check_sources(name, text, language):
     compare(f"{name}, sources cited in the text", set(listed), citations(body))
 
 
+def check_marks(name, text):
+    """Every command names its operating systems, so that the book can print them at the side."""
+    for first in re.findall(r"^```(?!text)[^\s`].*", text, re.M):
+        if first.startswith("```console") and not re.fullmatch(r"```console \{os=(all|Linux|macOS|Windows|\"[^\"]+\")\}", first):
+            problems.append(f"{name}: the systems are missing, as in ```console {{os=\"Linux, macOS\"}}: {first}")
+        elif not first.startswith("```console") and not re.fullmatch(r"```[a-z]+(?: \{file=[\w./-]+\})?", first):
+            problems.append(f"{name}: a program names its file as in ```python {{file=aimee.py}}: {first}")
+
+
 def check_images(label, text, language):
     """The English text shows every image.svg, the German one every image.de.svg."""
     files = {path.name for path in (CHAPTERS / label / "images").glob("*")}
@@ -196,6 +205,7 @@ if not problems:
         if name == "glossary":
             continue
         check_shape(name, chapter, "en")
+        check_marks(name, chapter)
         check_sources(name, chapter, "en")
         check_prompt(name, chapter)
         translated = CHAPTERS / name / "content" / f"{name}.de.md"

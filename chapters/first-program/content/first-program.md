@@ -6,6 +6,8 @@
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1, all from the packages of Ubuntu. The steps for macOS and Windows are taken from the manuals and were not tried out. State: December 2026.
 
+Each command in this book has a mark at its side that says where it works: on Linux, on macOS, on Windows, or on all systems. Each program carries its language and the name of its file there.
+
 ## A note that got lost: what a program is for
 
 Sunday evening. The hose of the washing machine has come off, and water is running across the bathroom floor. Somewhere in this apartment is the main valve that turns the water off. The plumber showed it to you two years ago. You even wrote it down, on the back of an envelope, because it was important.
@@ -43,7 +45,7 @@ It looks old because it is old. It is still in daily use because a typed command
 
 Make a folder for Aimee and go into it:
 
-```console
+```console {os=all}
 $ mkdir aimee
 $ cd aimee
 ```
@@ -64,21 +66,19 @@ The `$` only shows that a command follows. Do not type it. `mkdir` makes a folde
 
 Install as little as possible. Every program you install wants updates, takes up space, and is one more thing that can break. Python is enough to begin. You need Go and Rust only when you reach their section, so you can also come back here then.
 
-On Ubuntu, Python is already there. Go and Rust come from the package manager, the part of the system that installs and updates programs:
+**Linux:** On Ubuntu, Python is already there. Go and Rust come from the package manager, the part of the system that installs and updates programs. `sudo` runs a command with the rights of the administrator, so it asks for your password. In our test, the two languages took up just under 1 GB. Other Linux systems have packages for them too, but the names may differ.
 
-```console
+```console {os=Linux}
 $ sudo apt install golang-go rustc
 ```
 
-`sudo` runs a command with the rights of the administrator, so it asks for your password. In our test, the two languages took up just under 1 GB. Other Linux systems have packages for them too, but the names may differ.
+**macOS:** Python and Go each have an installer, on python.org [2] and go.dev [3]. For Rust, first install Apple's developer tools with the command below. Then run the command that rust-lang.org shows [4].
 
-On macOS and Windows, take the official installers:
+```console {os=macOS}
+$ xcode-select --install
+```
 
-| Language | macOS | Windows |
-|---|---|---|
-| Python [1][2] | installer from python.org | Python install manager from python.org or the Microsoft Store |
-| Go [3] | installer from go.dev | installer from go.dev |
-| Rust [4] | first the command `xcode-select --install`, then the command from rust-lang.org | installer from rust-lang.org, which also offers to install Visual Studio |
+**Windows:** Python comes with the Python install manager, from python.org or the Microsoft Store [1]. Go has an installer on go.dev [3]. The installer of Rust, on rust-lang.org, also offers to install Visual Studio [4]. Say yes to that.
 
 Rust brings company because it needs a *linker*, a tool that joins the parts of a finished program into one file. On macOS it comes with Apple's developer tools, on Windows with Visual Studio. On Ubuntu, it was installed along with `rustc`.
 
@@ -99,11 +99,11 @@ You rarely have to do this by hand. Ubuntu's package manager checks a signature 
 
 Rust's instructions for macOS use a shortcut that you will meet often: one line that downloads a program and runs it at once. That is convenient, and it takes away the moment in which you could have looked. At the least, make sure that you copied the line from rust-lang.org itself and not from a forum or an AI's answer.
 
-How such a check works with real keys, and how you find out whether the key itself is genuine, is shown in the chapter ["Schlüssel und Zertifikate im Betrieb"](https://github.com/rbe/security-book/blob/main/chapters/schluessel-und-zertifikate/content/schluessel-und-zertifikate.md) (keys and certificates in operation) of the Security Book, in German.
+How such a check works with real keys, and how you find out whether the key itself is genuine, is shown in the chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
 
 Close the terminal, open a new one, go back into the folder with `cd aimee`, and ask each language for its version. If you install Go and Rust later, ask only Python for now:
 
-```console
+```console {os=all}
 $ python3 --version
 Python 3.14.4
 $ go version
@@ -112,15 +112,15 @@ $ rustc --version
 rustc 1.93.1 (01f6ddf75 2026-02-11) (built from a source tarball)
 ```
 
-Your numbers may be higher. On Windows, the first command is `python` instead of `python3`, here and in the rest of the chapter.
+Your numbers may be higher.
+
+**Windows:** The usual name there is `python`. The install manager also accepts `python3` [1], so that the commands of this chapter work as they stand.
 
 ## Ten lines of Python: statements and output
 
 Open your editor, type these ten lines, and save them in the folder `aimee` as `aimee.py`. Do type them. Copying is faster, but typing makes you look at every character, and you will make your first mistakes while they are still cheap.
 
-Python:
-
-```python
+```python {file=aimee.py}
 # Aimee, step 1: put one note into a text file.
 
 print("What should I remember?")
@@ -135,9 +135,11 @@ print("Noted:", note)
 
 The four spaces before `file.write` belong to the program. In Python, they show that this line belongs to the one above.
 
+All programs of this book are also in the repository [art-of-coding-examples](https://github.com/rbe/art-of-coding-examples), in one folder per chapter. This one is in `first-program`. Look there when your program refuses to work and you cannot find the difference.
+
 What you have just typed is **source code**: the text of a program as people write and read it. Before you start it, write down what you think will happen. One sentence on paper is enough. Then run it:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 What should I remember?
 > The main water valve is behind the washing machine.
@@ -148,7 +150,7 @@ The sentence after `>` is what you type yourself. Did the program do what you wr
 
 The program claims that it noted something. Do not take its word for it. Look:
 
-```console
+```console {os=all}
 $ cat notes.txt
 The main water valve is behind the washing machine.
 ```
@@ -173,7 +175,7 @@ Look at the quotes in the last line. `"Noted:"` with quotes is text and appears 
 
 Run the program a second time with another note, and predict first what `notes.txt` will contain:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 What should I remember?
 > Paint in the hall: chalk white, two coats.
@@ -188,7 +190,7 @@ If you expected two lines, you read the `"a"` correctly. What happens with a dif
 
 Two lines in the program begin with `#`. They are **comments**: text for people, which Python skips. You can test this. Put a `#` in front of the first `print`, save, and run the program:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 > The library card is in the desk drawer.
 Noted: The library card is in the desk drawer.
@@ -196,7 +198,7 @@ Noted: The library card is in the desk drawer.
 
 The question is gone. The statement is still in the file, but to Python it is now a comment. Programmers do this often when they look for a mistake: they switch a line off without deleting it. Remove the `#` again before you go on.
 
-What belongs in a comment? Compare these two. Python:
+What belongs in a comment? Compare these two:
 
 ```python
 # Open the file notes.txt.
@@ -211,11 +213,13 @@ This is especially true of code written by an AI, which usually comes with plent
 
 ## The same program in Go and Rust
 
-If you have not installed Go and Rust yet, now is the time. Then save these two programs in the same folder, as `aimee.go` and `aimee.rs`. They do the same four steps. You do not have to understand every character. Look for the four steps first: ask, read, append, confirm.
+If you have not installed Go and Rust yet, now is the time. The program stays the same: ask, read, append, confirm. You will meet these four steps again in both languages, in the same order. You do not have to understand every character.
 
-Go:
+### Go, piece by piece
 
-```go
+Make a new file `aimee.go` in the same folder. Type the four pieces one below the other, with an empty line between them. The first one does nothing yet:
+
+```go {file=aimee.go}
 // Aimee, step 1: put one note into a text file.
 package main
 
@@ -225,7 +229,13 @@ import (
 	"log"
 	"os"
 )
+```
 
+`package main` says that this file is a program you can start. Under `import` stands the list of tools that Go should fetch: `bufio` reads line by line, `fmt` writes text, `log` reports errors, and `os` talks to the operating system, which looks after the files. Python has `print`, `input` and `open` always at hand. Go wants to know in advance.
+
+Now the first two steps, ask and read:
+
+```go {file=aimee.go}
 func main() {
 	fmt.Println("What should I remember?")
 	fmt.Print("> ")
@@ -233,7 +243,13 @@ func main() {
 	input := bufio.NewScanner(os.Stdin)
 	input.Scan()
 	note := input.Text()
+```
 
+A Go program begins at `func main()`, wherever that stands in the file. The curly bracket opens what belongs to it, and the last line of the program closes it. `Println` ends the line, `Print` does not, so that you type your note right after the `> `. `os.Stdin` is the input from your keyboard. `input.Scan()` waits for one line, and `input.Text()` hands it over.
+
+The third step takes the most space:
+
+```go {file=aimee.go}
 	file, err := os.OpenFile("notes.txt", os.O_APPEND|os.O_CREATE|os.O_WRONLY, 0o644)
 	if err != nil {
 		log.Fatal(err)
@@ -244,25 +260,43 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
+```
 
+`os.O_APPEND` is Python's `"a"`. The two words after it say: create the file if it is missing, and open it for writing only. `0o644` sets who may read the file on Linux and macOS: everybody may read it, only you may change it.
+
+Opening returns two things, the file and `err`, a possible error. `if err != nil` means "if there was an error", and `log.Fatal` prints it and stops the program. The same check follows after writing, because the disk may be full by then. `defer file.Close()` closes the file at the end, whatever happens before that.
+
+The last piece confirms, and the bracket closes `main`:
+
+```go {file=aimee.go}
 	fmt.Println("Noted:", note)
 }
 ```
 
-```console
+Predict what you will see, then run it:
+
+```console {os=all}
 $ go run aimee.go
 What should I remember?
 > The dentist moved to Mill Street 4.
 Noted: The dentist moved to Mill Street 4.
 ```
 
-Rust:
+### Rust, piece by piece
 
-```rust
+The file is called `aimee.rs`. It begins with a list of tools as well:
+
+```rust {file=aimee.rs}
 // Aimee, step 1: put one note into a text file.
 use std::fs::OpenOptions;
 use std::io::{self, Write};
+```
 
+`std` is the collection of tools that comes with Rust. From `fs`, the part for files, we take what opens a file, and from `io` what reads and writes.
+
+Then ask and read:
+
+```rust {file=aimee.rs}
 fn main() -> io::Result<()> {
     println!("What should I remember?");
     print!("> ");
@@ -271,22 +305,47 @@ fn main() -> io::Result<()> {
     let mut line = String::new();
     io::stdin().read_line(&mut line)?;
     let note = line.trim_end();
+```
 
+Here too, everything begins at `main`. `io::Result` announces that the program may end with an error. Three things are new:
+
+- Rust collects output and shows it only when a line is complete. `flush` says "show it now", because the line with `> ` is not complete.
+- `line` is an empty text at first, and `read_line` fills it. `mut` allows that: in Rust, nothing changes unless you say so beforehand.
+- `read_line` also delivers the end of the line, your press on Enter. `trim_end` cuts it off.
+
+The small `?` at the end of a line does the same work as `if err != nil` in Go: if this step fails, `main` ends right here and passes the error on.
+
+Append:
+
+```rust {file=aimee.rs}
     let mut file = OpenOptions::new()
         .append(true)
         .create(true)
         .open("notes.txt")?;
     writeln!(file, "{note}")?;
+```
 
+This reads almost like a sentence: append, create if missing, open `notes.txt`. `writeln!` writes the note and an end of line. Rust closes the file by itself as soon as nobody needs it any more.
+
+And confirm:
+
+```rust {file=aimee.rs}
     println!("Noted: {note}");
     Ok(())
 }
 ```
 
-Rust takes two steps. The first command makes a new file named `aimee`, and the second one starts it:
+In the curly brackets, Rust puts in what is stored under the name `note`. `Ok(())` is the answer to the announcement in the first line of `main`: no error.
 
-```console
-$ rustc aimee.rs
+Rust takes two commands. The first one translates and leaves a new file named `aimee` in the folder. Every few years, Rust gets a new edition with slightly changed rules. `--edition 2024` names the one we use, so that the program still works when the next one comes:
+
+```console {os=all}
+$ rustc --edition 2024 aimee.rs
+```
+
+The second one starts it. The `./` means "in this folder":
+
+```console {os="Linux, macOS"}
 $ ls
 aimee  aimee.go  aimee.py  aimee.rs  notes.txt
 $ ./aimee
@@ -295,11 +354,17 @@ What should I remember?
 Noted: Bin day is Thursday now.
 ```
 
-The `./` means "in this folder". On Windows, the new file is called `aimee.exe`, and you start it with `.\aimee.exe`.
+**Windows:** The new file is called `aimee.exe` there.
+
+```console {os=Windows}
+$ .\aimee.exe
+```
+
+### One file, three writers
 
 All three programs have written to the same file. If you followed along, it now holds notes from every language:
 
-```console
+```console {os=all}
 $ cat notes.txt
 The main water valve is behind the washing machine.
 Paint in the hall: chalk white, two coats.
@@ -322,11 +387,7 @@ The file does not say which language wrote which line. To the person using it, a
 
 The steps are the same, the spelling differs. That is good news for everything that follows: you learn an idea once, and in the next language you only look up how to write it.
 
-Go and Rust need more lines, for three reasons:
-
-- They want to know where the program begins. In both, that is `main`.
-- They want a list of the tools they should fetch: `import` in Go, `use` in Rust. Python has `print`, `input` and `open` always at hand.
-- They make you decide what happens when something fails, for example when the disk is full. In Go that is the block `if err != nil`, in Rust the small `?` at the end of a line. Python fails too, but the ten lines do not show it.
+Go and Rust need more lines because they want to know more from you: where the program begins, which tools it should fetch, and what should happen when something fails. Python can fail in the same places, but the ten lines do not show it.
 
 The last difference is the biggest one. Python lets you forget that a file can refuse to open. Go and Rust put it in front of you.
 
@@ -341,24 +402,32 @@ An **interpreter** is like a guide who travels with you and translates sentence 
 
 `python3` is an interpreter. `rustc` is a compiler, and so is the one inside `go`. `go run` hides it: it compiles, starts the result, and leaves no program behind in your folder. If you want to keep the program, tell Go so:
 
-```console
+```console {os="Linux, macOS"}
 $ go build -o aimee-go aimee.go
 $ ./aimee-go
 ```
 
-> **Careful:** `-o aimee-go` sets the name of the finished file. Without it, Go would also call the file `aimee` and replace the one from Rust.
+```console {os=Windows}
+$ go build -o aimee-go.exe aimee.go
+$ .\aimee-go.exe
+```
 
-On Windows, write `-o aimee-go.exe` and start it with `.\aimee-go.exe`.
+> **Careful:** `-o aimee-go` sets the name of the finished file. Without it, Go would also call the file `aimee` and replace the one from Rust.
 
 ### The proof: take the source code away
 
-If the figure is right, a compiled program must run without its source code, and a Python program must not. Move the three texts away and try it:
+If the figure is right, a compiled program must run without its source code, and a Python program must not. Move the three texts away:
 
-```console
+```console {os=all}
 $ mkdir away
 $ mv aimee.py away
 $ mv aimee.go away
 $ mv aimee.rs away
+```
+
+Then start the compiled program, and after it the Python program:
+
+```console {os="Linux, macOS"}
 $ ./aimee
 What should I remember?
 > The main water valve is behind the washing machine.
@@ -367,9 +436,9 @@ $ python3 aimee.py
 python3: can't open file '/home/you/aimee/aimee.py': [Errno 2] No such file or directory
 ```
 
-`./aimee-go` runs as well. Now bring the texts back, with a dot for "this folder":
+`./aimee-go` runs as well, and on Windows `.\aimee.exe` and `.\aimee-go.exe`. Now bring the texts back, with a dot for "this folder":
 
-```console
+```console {os=all}
 $ mv away/aimee.py .
 $ mv away/aimee.go .
 $ mv away/aimee.rs .
@@ -399,7 +468,7 @@ So let us make mistakes, on purpose and in a controlled way. Undo each one befor
 
 Delete the closing bracket at the end of line 4 in `aimee.py`, so that it reads `note = input("> "`:
 
-```console
+```console {os=all}
 $ python3 aimee.py
   File "/home/you/aimee/aimee.py", line 4
     note = input("> "
@@ -417,9 +486,9 @@ Read it from the top:
 
 Notice what is missing: the question "What should I remember?" did not appear, although it stands in line 3, before the mistake. Python checks the form of the whole file before it carries out the first line.
 
-Make the same mistake in Go, in the line `fmt.Print("> ")`:
+Repair it and make the same mistake in Go, in the line `fmt.Print("> ")`:
 
-```console
+```console {os=all}
 $ go run aimee.go
 # command-line-arguments
 ./aimee.go:13:16: syntax error: unexpected newline in argument list; possibly missing comma or )
@@ -427,8 +496,8 @@ $ go run aimee.go
 
 Go is brief: file, line 13, character 16, then the reason. The first line is only a heading. And in Rust, in the line `print!("> ");`, where both the bracket and the semicolon are now missing:
 
-```console
-$ rustc aimee.rs
+```console {os=all}
+$ rustc --edition 2024 aimee.rs
 error: mismatched closing delimiter: `}`
   --> aimee.rs:7:11
    |
@@ -450,7 +519,7 @@ Rust draws a map. It noticed the problem in line 22, where a bracket of the wron
 
 Repair the brackets. Then write `nite` instead of `note` in the very last `print` of `aimee.py`. The form is perfect now. Predict what will happen, and pay attention to the *file*:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 What should I remember?
 > The spare key is with the neighbors.
@@ -465,20 +534,20 @@ A *traceback* shows the way to the place where the program stopped. Here the way
 
 This time the program started. It asked, read and wrote, and stumbled only in line 10. Is the note in the file? Look:
 
-```console
+```console {os="Linux, macOS"}
 $ tail -n 1 notes.txt
 The spare key is with the neighbors.
 ```
 
-It is. (`tail -n 1` shows the last line of a file. In PowerShell, `cat notes.txt` does the job.) The program ended with an error *and* had already done half of its work. Somebody who sees only the message will type the note again and have it twice.
+It is. (`tail -n 1` shows the last line of a file. PowerShell does not know it, but `cat notes.txt` does the job.) The program ended with an error *and* had already done half of its work. Somebody who sees only the message will type the note again and have it twice.
 
 Now the same mistake in Go and Rust:
 
-```console
+```console {os=all}
 $ go run aimee.go
 # command-line-arguments
 ./aimee.go:30:24: undefined: nite
-$ rustc aimee.rs
+$ rustc --edition 2024 aimee.rs
 error[E0425]: cannot find value `nite` in this scope
   --> aimee.rs:20:23
    |
@@ -498,7 +567,7 @@ No question, no half-done work. The compiler refuses to make a program that cont
 
 Repair `nite`. Now replace the `"a"` in `aimee.py` with `"w"`. Both are allowed. Think of the notes you have collected so far, make a prediction, and run it:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 What should I remember?
 > The bike lock code is in the blue folder.
@@ -587,7 +656,13 @@ Copy this table onto paper and fill it in *before* you run anything. What appear
 
 ### Part B: run (15 minutes)
 
-Run all six cases. Look at the file after each one. `cat -n notes.txt` numbers the lines, so that you can see empty ones too. In PowerShell, open the file in the editor instead.
+Run all six cases, and look at the file after each one. With numbers in front, you can see empty lines too:
+
+```console {os="Linux, macOS"}
+$ cat -n notes.txt
+```
+
+**Windows:** Open `notes.txt` in the editor and look where the cursor can go.
 
 ### Part C: judge (10 minutes)
 
@@ -602,7 +677,7 @@ Run all six cases. Look at the file after each one. `cat -n notes.txt` numbers t
 
 **End of input.** Here they differ. Python stops with an error, and nothing is written:
 
-```console
+```console {os=all}
 $ python3 aimee.py
 What should I remember?
 > Traceback (most recent call last):
@@ -613,7 +688,7 @@ EOFError
 
 EOF stands for "end of file", here the end of the input. Your version may add a few words. Go and Rust print `Noted: ` and add an empty line, as if you had pressed Enter:
 
-```console
+```console {os=all}
 $ go run aimee.go
 What should I remember?
 > Noted: 
@@ -655,7 +730,7 @@ In the end, back to the bathroom. The water is still running, but this time you 
 <details>
 <summary>Answers</summary>
 
-1. You started the old finished program. `rustc aimee.rs` has to translate the new text first.
+1. You started the old finished program. `rustc` has to translate the new text first.
 2. With the misspelled name. Python notices it only when it reaches the last line, and by then the note is written. The missing bracket is a mistake in the form, and Python finds it before the first line runs.
 3. The file is the same as the one the number was calculated from, so it arrived complete. It does not tell you who made it, if the number comes from the same page as the file.
 4. That the computer was able to carry it out, this time and with this input. Whether it does what you wanted, only a look at the result shows.

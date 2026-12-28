@@ -219,8 +219,8 @@ in a state that the next one can use.
 - "Memory" always means the memory of the computer. The example is called Aimee.
 
 ## Links to the Security Book
-The other book is "IT-Sicherheit für das eigene Netz", in `rbe/security-book`. It is in German. It is
-only read from here, never changed.
+The other book is "IT-Sicherheit für das eigene Netz", in `rbe/security-book`. It is moving to an English and a
+German edition; until then its text is in German. It is only read from here, never changed.
 
 - Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
@@ -229,8 +229,11 @@ only read from here, never changed.
   certificates, login through another service, limits on login attempts, answers instead of data, and real
   deletion of personal data are sections of this book and explained in full.
 - Refer to a chapter by its title, never by its number, because numbers there change. In English:
-  `the chapter ["Fremde Eingaben und Cookies"](https://github.com/rbe/security-book/blob/main/chapters/fremde-eingaben/content/fremde-eingaben.md) (foreign input and cookies) of the Security Book, in German`.
-  In German: `[„Fremde Eingaben und Cookies“](…) im Security Book`.
+  `the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book`.
+  In German: `[„Fremde Eingaben und Cookies“](….de.md) im Security Book`.
+  `plan.md` has the English titles and the labels. While a chapter has no English edition there, the titles are our
+  own translation: say in the text that the reader finds the German text for now, and compare title and link
+  with the other book before every release.
   Labels with `@` reach only chapters of this book.
 - Open the other chapter before you refer to it, and check that it still says so.
 - Use its terms in the German edition.
@@ -306,7 +309,7 @@ chapters/LABEL/
   scripts/diagrams.de.txt   the German words in them
 chapters/glossary/scripts/
   glossary.txt, glossary.py, intro.md, intro.de.md, self-test.md, self-test.de.md
-tools/                  shared: svg.py, check.py, translation.py, book.lua, book.css, pdf.tex,
+tools/                  shared: svg.py, check.py, translation.py, code.py, odt.py, book.lua, book.css, pdf.tex,
                         reference.docx, reference.odt
 prompts/                the prompts, and the plan in plan.md
 build/                  results, not in Git
@@ -338,6 +341,7 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `open-marks` | lists open `[CHECK` marks |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` for both editions |
+| `code` | writes the programs of all chapters to `build/code/` |
 | `glossary` | rebuilds chapter @glossary in both editions and checks its terms |
 | `release` | `check`, then stops at open marks and at missing or old translations, then `all`. With `LANGS=en`, only the English edition |
 | `image` | builds the container image if it is missing |
@@ -375,7 +379,9 @@ are relative to the chapter file.
 - An italic line "Figure: ..." or "Abbildung: ..." directly after an image becomes the caption.
 - In the German edition, a chapter without a translation starts with a note that says so.
 - Images fill the text width.
-- Table columns get widths by content, so that long cells wrap in PDF and Word.
+- Table columns get widths by content, so that long cells wrap in PDF and Word. Every cell has a border, in all
+  formats. For LibreOffice, `tools/odt.py` adds it afterwards.
+- Marks for language, file and operating system stand at the side, see the house style in step 3.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
   `{-}` stay unnumbered.
 
@@ -543,8 +549,29 @@ Avoid these habits, because they make the text sound generated:
 - one phrase that returns in several chapters, also as the opening of "What comes next"
 
 Code: a program is short enough to type. `$` is a normal user, `#` is root, `>>>` is the Python prompt.
-Above each program stands its language where a chapter shows more than one. Outputs are real and shortened,
-never invented. A block marked `text` holds words for the reader, such as a drawing or a request to an AI,
+Outputs are real and
+shortened, never invented.
+
+A mark at the side of the page says where a block belongs. Every program names its file, and every command the
+systems on which it works. `make check` finds a block without them:
+
+| In the Markdown file | Mark |
+|---|---|
+| ```` ```go {file=aimee.go} ```` | Go, and below it `aimee.go` |
+| ```` ```python ```` | Python, for an excerpt that is no file |
+| ```` ```console {os=all} ```` | all systems: works the same in PowerShell |
+| ```` ```console {os="Linux, macOS"} ```` | Linux, macOS |
+| a paragraph that starts with `**Windows:**` | Windows |
+
+- Give the command for Windows in a block of its own where it differs. Instructions for one system stand in
+  a paragraph of their own, not in the middle of a sentence about all three.
+- Show no more than about 15 lines of a program at once. Cut a longer one at its empty lines into pieces with the
+  same `file`, and explain each piece before the next one. Never put two languages directly below each other
+  without text between them.
+- Every program is also in the repository `rbe/art-of-coding-examples`, in the folder with the label of the chapter.
+  `make code` writes the files from the chapters. After a change, copy them there and run the tests there.
+
+A block marked `text` holds words for the reader, such as a drawing or a request to an AI,
 and may be translated. Every other block is the same in both editions.
 
 <example>

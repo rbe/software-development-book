@@ -3,6 +3,26 @@
 \DefineVerbatimEnvironment{Highlighting}{Verbatim}{breaklines,breakanywhere,commandchars=\\\{\}}
 \fvset{breaklines=true,breakanywhere=true,breaknonspaceingroup=true}
 \RecustomVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small}
+% A border around every table cell, and room inside it
+\usepackage{longtable,array,calc,colortbl}
+\definecolor{tablehead}{HTML}{F1F5F9}
+\definecolor{tableline}{HTML}{94A3B8}
+\arrayrulecolor{tableline}
+\renewcommand{\arraystretch}{1.35}
+% Language and file, or operating system, in the left margin
+\definecolor{mark-program}{HTML}{334155}
+\definecolor{mark-all}{HTML}{2F6B3A}
+\definecolor{mark-some}{HTML}{8A5A00}
+\definecolor{mark-linux}{HTML}{8A5A00}
+\definecolor{mark-macos}{HTML}{64748B}
+\definecolor{mark-windows}{HTML}{1D4E89}
+\usepackage{needspace}
+% #1 kind, #2 how far below the current position, #3 name, #4 file
+\newcommand{\sidemark}[4]{\par\needspace{5\baselineskip}\noindent
+  \smash{\llap{\raisebox{-#2}{\sffamily\fontsize{7.5}{9}\selectfont
+    \renewcommand{\arraystretch}{1}\setlength{\fboxsep}{2pt}%
+    \begin{tabular}[t]{@{}r@{}}\colorbox{mark-#1}{\color{white}\bfseries #3}\\[2pt]#4\end{tabular}\hspace{.8em}}}}%
+  \par\nobreak\vskip-\baselineskip\vskip-\parskip}
 % Keep figures where they appear in the text
 \usepackage{float}
 \floatplacement{figure}{H}
