@@ -202,7 +202,7 @@ days.c:7:9: runtime error: signed integer overflow: 25 * 86400000 cannot be repr
 25 days = -2134967296 milliseconds
 ```
 
-File, line, reason. It still calculates nonsense, but it says so.
+File, line, reason. It still calculates nonsense, but it says so. On macOS, `cc` is the compiler clang, which multiplies one step after the other. Its report names other numbers and the same mistake.
 
 ### In Go: wrapped, but always the same
 
