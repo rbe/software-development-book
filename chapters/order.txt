@@ -15,6 +15,7 @@ first-tests
 versions
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
+query-language
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 glossary

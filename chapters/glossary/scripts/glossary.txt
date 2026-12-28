@@ -140,3 +140,14 @@ versions|merge|Zusammenführung|Bringing two lines of work in a repository toget
 versions|conflict|Konflikt|A place that both sides of a merge have changed in different ways, so that a person must decide.||both
 versions|pull request|Pull Request|A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes.||
 versions|code review|Codedurchsicht|Reading a change to a program carefully before it is merged, usually by somebody other than its author.||
+query-language|domain-specific language|Domänenspezifische Sprache|A small language made for one single task, such as asking for notes.||
+query-language|regular expression|Regulärer Ausdruck|A pattern that describes texts, such as four digits, a hyphen and two digits.||
+query-language|grammar|Grammatik|The rules that say which sentences belong to a language and how they are built.||both
+query-language|token|Token|A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis.||
+query-language|lexer|Lexer|The part of a program that cuts a text into pieces and says of what kind each one is.||
+query-language|parser|Parser|The part of a program that checks the pieces of a text against the grammar and builds a tree from them.||
+query-language|abstract syntax tree|Syntaxbaum|A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate.||
+query-language|evaluation|Auswertung|Working out the result of an expression or a tree, usually from the bottom to the top.||both
+query-language|Turing machine|Turingmaschine|An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated.||
+query-language|Turing completeness|Turing-Vollständigkeit|The property of a language that it can calculate everything a Turing machine can, if there is enough memory.||
+query-language|halting problem|Halteproblem|The question whether a given program will ever stop, which no program can answer for all programs.||
