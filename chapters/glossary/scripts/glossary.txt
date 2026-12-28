@@ -1,0 +1,11 @@
+first-program|command line|Kommandozeile|The place where you start programs by typing their names, one line at a time.||
+first-program|comment|Kommentar|A line in a program that is there for people and that the computer skips.||en
+first-program|compiler|Übersetzer|A program that translates source code completely, before the program runs for the first time.||
+first-program|editor|Editor|A program for writing plain text without fonts or layout, such as source code.||
+first-program|interpreter|Interpreter|A program that reads source code and carries it out right away, at every start.||
+first-program|language of the year|Sprache des Jahres|The habit of learning one new programming language every year to get to know other ways of thinking.||
+first-program|program|Programm|A list of instructions that a computer carries out.||both
+first-program|semantics|Semantik|What a piece of source code means, that is, what happens when it runs.||
+first-program|source code|Quelltext|The text of a program as people write and read it.||
+first-program|statement|Anweisung|One step in a program that tells the computer to do something.||both
+first-program|syntax|Syntax|The rules for the form of a programming language, such as which brackets belong where.||
