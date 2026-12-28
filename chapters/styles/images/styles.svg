@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 446" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The programming styles as a family</title>
+<desc id="d">Two branches: imperative with procedural and object-oriented, declarative with functional, logic and queries. Below, for seven rows of languages, which styles they are built for and which are possible. C: procedural. Go: procedural, the next two possible. Rust: procedural and functional, object-oriented possible. Python: procedural and object-oriented, functional possible. Smalltalk: object-oriented, functional possible. Haskell: functional. SQL and Prolog: logic and queries.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="446" fill="#ffffff"/>
+<rect x="150" y="10" width="296" height="56" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="298" y="32.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Imperative</text>
+<text x="298" y="53.75" font-size="15" text-anchor="middle" fill="#0f172a">say how, step by step</text>
+<rect x="454" y="10" width="296" height="56" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="602" y="32.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Declarative</text>
+<text x="602" y="53.75" font-size="15" text-anchor="middle" fill="#0f172a">say what you want</text>
+<polyline points="222,66 222,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="150" y="92" width="144" height="38" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="222" y="115.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">procedural</text>
+<polyline points="374,66 374,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="302" y="92" width="144" height="38" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="374" y="115.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">object-oriented</text>
+<polyline points="526,66 526,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="454" y="92" width="144" height="38" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="526" y="115.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">functional</text>
+<polyline points="678,66 678,90" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="606" y="92" width="144" height="38" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="678" y="115.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">logic, queries</text>
+<rect x="10" y="146" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="170" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">C</text>
+<rect x="150" y="149" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="222" y="168.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="10" y="188" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="212" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Go</text>
+<rect x="150" y="191" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="222" y="210.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="302" y="191" width="144" height="30" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="374" y="210.9" font-size="14" text-anchor="middle" fill="#0f172a">possible</text>
+<rect x="454" y="191" width="144" height="30" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="526" y="210.9" font-size="14" text-anchor="middle" fill="#0f172a">possible</text>
+<rect x="10" y="230" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="254" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Rust</text>
+<rect x="150" y="233" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="222" y="252.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="302" y="233" width="144" height="30" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="374" y="252.9" font-size="14" text-anchor="middle" fill="#0f172a">possible</text>
+<rect x="454" y="233" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="526" y="252.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="10" y="272" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="296" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Python</text>
+<rect x="150" y="275" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="222" y="294.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="302" y="275" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="374" y="294.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="454" y="275" width="144" height="30" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="526" y="294.9" font-size="14" text-anchor="middle" fill="#0f172a">possible</text>
+<rect x="10" y="314" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="338" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Smalltalk</text>
+<rect x="302" y="317" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="374" y="336.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="454" y="317" width="144" height="30" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="526" y="336.9" font-size="14" text-anchor="middle" fill="#0f172a">possible</text>
+<rect x="10" y="356" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="380" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Haskell</text>
+<rect x="454" y="359" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="526" y="378.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+<rect x="10" y="398" width="740" height="36" rx="7" fill="#f1f5f9"/>
+<text x="22" y="422" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">SQL, Prolog</text>
+<rect x="606" y="401" width="144" height="30" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="678" y="420.9" font-size="14" text-anchor="middle" fill="#0f172a">built for it</text>
+</svg>

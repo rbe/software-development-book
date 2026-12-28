@@ -9,6 +9,7 @@ memory
 data-structures
 types
 algorithms
+styles
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

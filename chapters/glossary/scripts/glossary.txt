@@ -99,3 +99,18 @@ algorithms|divide and conquer|Teile und herrsche|A way to build algorithms that 
 algorithms|greedy algorithm|Gieriges Verfahren|An algorithm that takes what looks best at each step and never takes a decision back.||
 algorithms|dynamic programming|Dynamische Programmierung|A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice.||
 algorithms|heuristic|Heuristik|A rule that usually gives a good result quickly and does not promise the best one.||
+styles|programming paradigm|Programmierparadigma|A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style.||
+styles|imperative programming|Imperative Programmierung|A style in which a program is a series of steps that change variables.||
+styles|procedural programming|Prozedurale Programmierung|An imperative style that divides the steps into functions with names, which call each other.||
+styles|object-oriented programming|Objektorientierte Programmierung|A style in which a program consists of objects that keep their own data and are asked to do things.||
+styles|class|Klasse|The plan for objects of one kind: which fields they have and which methods they offer.||both
+styles|object|Objekt|Data together with the functions that work on it, made from a class in most languages.||both
+styles|encapsulation|Kapselung|Hiding the inside of an object, so that others use only its methods and the inside can change.||
+styles|inheritance|Vererbung|Building a class from another one: it takes over all its methods and may replace some of them.||both
+styles|polymorphism|Polymorphie|The same call works with different kinds of objects, and each one answers in its own way.||
+styles|functional programming|Funktionale Programmierung|A style in which a program consists of functions that calculate new values and change nothing.||
+styles|pure function|Reine Funktion|A function whose result depends only on its inputs and that changes nothing outside itself.||
+styles|state|Zustand|Everything a program remembers at one moment and that can change later.||both
+styles|side effect|Seiteneffekt|Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller.||
+styles|immutability|Unveränderlichkeit|The property of a value that nobody can change after it was made.||
+styles|higher-order function|Funktion höherer Ordnung|A function that takes another function as an input or returns one.||
