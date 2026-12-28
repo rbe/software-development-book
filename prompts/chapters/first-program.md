@@ -45,6 +45,7 @@ Water runs across the bathroom floor, and the note that says where the main valv
 
 ## Take care
 - With only Enter, all three behave alike. At the end of input, Python stops with an error and writes nothing, while Go and Rust write an empty line.
+- Without `--edition`, `rustc` 1.101 prints a reminder that 1.93 does not. So the commands name the edition.
 - `go build aimee.go` without `-o` overwrites the program that `rustc` made.
 - With the misspelled name, Python writes the note first and fails afterwards.
 - The exact words of "The Pragmatic Programmer" were not seen in the original. The chapter gives the advice in its own words, with a second source.

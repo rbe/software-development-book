@@ -337,10 +337,10 @@ And confirm:
 
 In the curly brackets, Rust puts in what is stored under the name `note`. `Ok(())` is the answer to the announcement in the first line of `main`: no error.
 
-Rust takes two commands. The first one translates and leaves a new file named `aimee` in the folder:
+Rust takes two commands. The first one translates and leaves a new file named `aimee` in the folder. Every few years, Rust gets a new edition with slightly changed rules. `--edition 2024` names the one we use, so that the program still works when the next one comes:
 
 ```console {os=all}
-$ rustc aimee.rs
+$ rustc --edition 2024 aimee.rs
 ```
 
 The second one starts it. The `./` means "in this folder":
@@ -497,7 +497,7 @@ $ go run aimee.go
 Go is brief: file, line 13, character 16, then the reason. The first line is only a heading. And in Rust, in the line `print!("> ");`, where both the bracket and the semicolon are now missing:
 
 ```console {os=all}
-$ rustc aimee.rs
+$ rustc --edition 2024 aimee.rs
 error: mismatched closing delimiter: `}`
   --> aimee.rs:7:11
    |
@@ -547,7 +547,7 @@ Now the same mistake in Go and Rust:
 $ go run aimee.go
 # command-line-arguments
 ./aimee.go:30:24: undefined: nite
-$ rustc aimee.rs
+$ rustc --edition 2024 aimee.rs
 error[E0425]: cannot find value `nite` in this scope
   --> aimee.rs:20:23
    |
@@ -730,7 +730,7 @@ In the end, back to the bathroom. The water is still running, but this time you 
 <details>
 <summary>Answers</summary>
 
-1. You started the old finished program. `rustc aimee.rs` has to translate the new text first.
+1. You started the old finished program. `rustc` has to translate the new text first.
 2. With the misspelled name. Python notices it only when it reaches the last line, and by then the note is written. The missing bracket is a mistake in the form, and Python finds it before the first line runs.
 3. The file is the same as the one the number was calculated from, so it arrived complete. It does not tell you who made it, if the number comes from the same page as the file.
 4. That the computer was able to carry it out, this time and with this input. Whether it does what you wanted, only a look at the result shows.
