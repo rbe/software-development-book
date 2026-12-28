@@ -40,18 +40,22 @@ Decided by Ralf. Do not reopen them:
 7. The example that runs through the book is the reader's own AI memory.
 8. Concepts are named and explained throughout, from language features to design and architectural
    patterns: programming styles (short), declarative and logic programming, type systems with
-   inference, Turing completeness.
+   inference, Turing completeness, how languages run, memory strategies, errors, polymorphism and
+   composition, state and side effects, concurrency models, the limits of computing.
+9. The readers build a small query language, with parser and interpreter, for searching the memory.
+10. Coupling and cohesion come before the patterns. About a dozen patterns that solve a real problem in
+    the project, no full catalogue.
 
 Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-9. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+11. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
    JavaScript in the browser, and one short example in Prolog for logic programming.
-10. One language leads each chapter. The others join where the comparison teaches something.
-11. The role of the AI and the example grow with the parts, as described below.
-12. The title is "Art of Coding". The book is in German and addresses the reader as "du".
-13. Part I needs no previous knowledge.
-14. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-15. No page limit.
+12. One language leads each chapter. The others join where the comparison teaches something.
+13. The role of the AI and the example grow with the parts, as described below.
+14. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+15. Part I needs no previous knowledge.
+16. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+17. No page limit.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -72,6 +76,7 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `erste-tests` | Tests, die etwas beweisen |
 | `versionen` | Versionen verwalten mit Git |
 | | **Teil II: Vom Programm zum Dienst** |
+| `abfragesprache` | Eine eigene kleine Sprache |
 | `quelltext-zur-maschine` | Vom Quelltext zur Maschine |
 | `betriebssystem` | Was das Betriebssystem für dich tut |
 | `gleichzeitigkeit` | Mehreres zugleich |
@@ -204,7 +209,7 @@ questions about them. The command is called `merk`.
 
 - **Part I:** a program for the command line. It stores notes, reads a folder, finds words and puts
   the best hits first. It is useful without any AI service and without the cloud.
-- **Part II:** a service in Go with a database, a search page and a login. Several people use it, and
+- **Part II:** a query language of its own, then a service in Go with a database, a search page and a login. Several people use it, and
   each one sees only their own notes. A component in Rust splits texts into words.
 - **Part III:** it finds by meaning, answers questions and names the notes it used, runs in the
   cloud and is delivered automatically.
@@ -212,6 +217,10 @@ questions about them. The command is called `merk`.
 The line "Gedächtnis" of each chapter in `buchplan.md` says how far it gets there. A chapter leaves it
 in a state that the next one can use.
 
+- The query language is built in chapter @abfragesprache and stays: chapter @datenbanken translates it
+  to SQL, @webanwendung offers it on the search page, @entwurfsmuster walks its tree, and in
+  @antworten-mit-quellen the AI model searches through it. It stays small and is not Turing complete, on
+  purpose.
 - The book brings an invented collection of notes with known answers, so that searches can be tested
   and outputs printed. The readers add their own notes when they like.
 - Private notes stay on the reader's computer. Before a chapter sends anything to a service, it says
