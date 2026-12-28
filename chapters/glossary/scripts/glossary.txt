@@ -168,3 +168,14 @@ racket|REPL|REPL|A program that reads what you type, evaluates it, prints the re
 racket|closure|Closure|A function together with the variables that were around it when it was made; it keeps them as long as it lives.||
 racket|homoiconicity|Homoikonizität|The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs.||
 racket|macro|Makro|A rule that turns a piece of code into other code before the program runs.||
+source-to-machine|machine instruction|Maschinenbefehl|A single step that a processor can carry out itself, stored as a number of a few bytes.||
+source-to-machine|assembly language|Assembler|A way to write machine instructions with short names instead of numbers.||
+source-to-machine|register|Register|A place inside the processor that holds one value for the calculation going on at the moment.||both
+source-to-machine|bytecode|Zwischencode|A compact list of small steps into which source code is translated and which a virtual machine carries out.||
+source-to-machine|just-in-time compilation|JIT-Übersetzung|Translating the parts of a program that are used often into machine code while the program is running.||
+source-to-machine|runtime|Laufzeitumgebung|The code that a language needs to be present whenever one of its programs runs, for example to clear up memory.||
+source-to-machine|library|Bibliothek|A collection of finished code that other programs use.||both
+source-to-machine|dependency|Abhängigkeit|Something that a program cannot be built or run without, often a library from other people.||both
+source-to-machine|build system|Bauwerkzeug|A tool that knows what each part of a program is made from and builds only what is necessary.||
+source-to-machine|linker|Binder|The tool that joins the translated pieces of a program into one file and fills in the addresses.||de
+source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the same file, byte for byte, whenever the same source code is built in the same way.||

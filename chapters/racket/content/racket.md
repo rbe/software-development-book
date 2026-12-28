@@ -546,7 +546,7 @@ S-expression, REPL, closure, homoiconicity, macro. Short explanations are in the
 
 ### What comes next
 
-Between your text and the processor there are more translations than a macro. The chapter "Compilers and build tools: from source code to the machine" follows a program all the way down to single instructions, and then lets one command build everything that Aimee consists of by now.
+Between your text and the processor there are more translations than a macro. Chapter @source-to-machine follows a program all the way down to single instructions, and then lets one command build everything that Aimee consists of by now.
 
 ## Sources {-}
 
