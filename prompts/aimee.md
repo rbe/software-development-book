@@ -44,6 +44,7 @@ One Go module, `example.org/aimee`. A folder appears when a chapter needs it:
 | From chapter | State |
 |---|---|
 | @query-language | package `query`: `Parse(text) (Node, error)`; an error has the position. The error is a `*query.Error{Position, Message}`, counted in characters from 1; `Explain(text)` adds the query with a mark. Node types `Word{Text}`, `And{Left, Right}`, `Or{Left, Right}`, `Not{Inner}`, `Since{Date}`, `Before{Date}`; `Match(node, note) bool` with `NewNote(date, text)`; `String()` prints the tree in one line, which `Parse` reads again. `Split(text)` gives the normalized words. Words next to each other mean `and`. `since:2026-05` includes that month, `before:2026-05` ends before it. `cmd/aimee-query` reads the folder of notes and prints one name per line, with `--tree` in place of the folder the tree; `aimee.py search` calls `bin/aimee-query` and puts the names in order with `order` from `ranking.py` |
+| @racket | a side experiment in its own folder `racket/` beside `aimee/` |
 | @source-to-machine | `Makefile`: `make` builds everything into `bin/`, `make test` tests everything |
 | @faster | `splitter/` becomes a Rust library with a C interface, which `text.py` loads with `ctypes`; without it, the Python version does the work |
 | @operating-system | `cmd/aimeed` watches the folder of notes by looking at intervals, prints new, changed and deleted notes, and stops cleanly at a signal |
