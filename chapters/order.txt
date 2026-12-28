@@ -7,6 +7,7 @@ numbers-and-text
 files-and-errors
 memory
 data-structures
+types
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

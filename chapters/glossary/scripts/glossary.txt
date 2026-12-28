@@ -76,3 +76,17 @@ data-structures|tree|Baum|A structure of nodes in which every node except the to
 data-structures|graph|Graph|A structure of nodes and any connections between them, circles included, like a network of paths.||both
 data-structures|inverted index|Umgekehrter Index|A table that says for every word which documents contain it.||
 data-structures|abstract data type|Abstrakter Datentyp|A kind of data described only by its operations and what they promise, while the way it is stored stays hidden.||
+types|type|Typ|A set of values together with the operations that are possible with them, such as numbers with adding and dividing.||both
+types|type system|Typsystem|The rules by which a language gives every value or expression a type and refuses what does not fit.||
+types|static typing|Statische Typisierung|The types are checked in the source code, before the program runs.||
+types|dynamic typing|Dynamische Typisierung|The types belong to the values and are checked while the program runs, at the moment of each operation.||
+types|strong typing|Starke Typisierung|A language refuses an operation whose types do not fit together and does not convert silently.||
+types|weak typing|Schwache Typisierung|A language converts values of types that do not fit together without being asked, even if the result makes no sense.||
+types|type inference|Typinferenz|The compiler works out the types that nobody wrote down from the way in which the values are used.||
+types|generic type|Generischer Typ|A type or function with a gap for another type, such as a list of anything, that is filled in when it is used.||
+types|enumeration|Aufzählung|A type whose few possible values are all listed by name.||both
+types|sum type|Summentyp|A type whose value is exactly one of several listed cases, each of which can carry data of its own.||
+types|interface|Schnittstelle|A list of the operations that a type must offer so that other code can use it without knowing anything else about it.||both
+types|trait|Trait|Rust's form of an interface, which a type has to declare expressly.||en
+types|structural typing|Strukturelle Typisierung|A type fits as soon as it has the demanded fields and operations, without declaring it.||
+types|null|Nullwert|A special value that stands for a missing one and that many languages accept in place of any reference.||en
