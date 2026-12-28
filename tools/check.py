@@ -138,8 +138,8 @@ def check_contents(order_parts, written):
     parts, chapters = read_contents()
     if parts != order_parts:
         problems.append("CONTENTS.md: the parts differ from chapters/order.txt")
-    plan = re.findall(r"^### (.+) \((.+)\)\n- File: chapters/([a-z0-9-]+)/", read(ROOT / "prompts" / "plan.md"), re.M)
-    if [(label, english, german) for english, german, label in plan] != [chapter[:3] for chapter in chapters]:
+    plan = re.findall(r"^### (.+)\n- File: chapters/([a-z0-9-]+)/", read(ROOT / "prompts" / "plan.md"), re.M)
+    if plan != [(f"{english} ({german})", label) for label, english, german, _ in chapters]:
         problems.append("CONTENTS.md: the chapters differ from prompts/plan.md, in name, title or order")
     if [chapter[0] for chapter in chapters if chapter[0] in written] != written:
         problems.append("CONTENTS.md: the chapters stand in another order than in chapters/order.txt, or one is missing")

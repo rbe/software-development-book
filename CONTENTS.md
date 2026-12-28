@@ -12,35 +12,51 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `first-program`, German: Das erste Programm
 
-- A note that got lost
-- Set up your workshop
-- Ten lines of Python
-- The same in Go and Rust
-- What happens between start and output
-- Reading error messages
-- Three languages, three jobs
+- A note that got lost: what a program is for
+- Set up your workshop: editor, command line, three languages
+- Ten lines of Python: statements and output
+- Comments
+- The same program in Go and Rust
+- Interpreter and compiler: what happens between start and output
+- Reading error messages: syntax and semantics
+- What Python, Go and Rust are good at
 - A new language every year
 
-### The building blocks of every language
+### The building blocks: variables, conditions and loops
 
-`building-blocks`, German: Die Bausteine jeder Sprache
+`building-blocks`, German: Die Bausteine: Variablen, Bedingungen und Schleifen
 
-- Where is that note?
-- Names and values
-- Decisions
-- Repeating
-- Functions: give a task a name
-- Where a name is valid
-- Check what comes in
+- Where is that note? From a task to single steps
+- Variables and assignment
+- Basic types: numbers, strings, true and false
+- Expressions and operators
+- Conditions: if, else and match
+- Loops: for, while and when to stop
+- Input and output
 - The same blocks in Go and Rust
+
+### Functions, lists and maps
+
+`functions-and-lists`, German: Funktionen, Listen und Maps
+
+- Twenty notes, one variable: why single values are not enough
+- Lists: many values in order
+- Looping through a list
+- Maps: find a value by its key
+- Functions: parameters and return values
+- Scope: where a name is valid
+- Recursion: a function that calls itself
+- Standard library: use what is already there
+- Checking input before you use it
+- Functions, lists and maps in Go and Rust
 
 ### AI as your tutor
 
 `ai-as-tutor`, German: Die KI als Lernhilfe
 
-- A very confident wrong answer
-- Ask so that you learn something
-- Let it explain an error message
+- A very confident wrong answer: hallucination
+- Prompts: ask so that you learn something
+- Let it explain code and error messages
 - Let it test you
 - Check an explanation by experiment
 - What you do not paste
@@ -49,33 +65,34 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `numbers-and-text`, German: Zahlen und Text im Rechner
 
-- Müller, twice
+- Müller, twice: the same word, stored differently
 - Bits and bytes
-- Whole numbers and their limits
-- Why 0.1 + 0.2 is not 0.3
-- Text is numbers too: Unicode and UTF-8
+- Integers and overflow
+- Floating-point numbers: why 0.1 + 0.2 is not 0.3
+- Character encoding: Unicode and UTF-8
+- Working with strings: cut, join, compare, format
 - Characters that look alike
 - Dates and time zones
 
-### Files, and what can go wrong
+### Files and errors: what can go wrong
 
-`files-and-errors`, German: Dateien, und was schiefgehen kann
+`files-and-errors`, German: Dateien und Fehler: was schiefgehen kann
 
-- Half a file
+- Half a file: when writing is interrupted
 - Paths and folders
-- Reading and writing
+- Reading and writing files
 - Exceptions in Python
 - Errors as values in Go
 - Result in Rust
-- Handle it or pass it on
+- Handle an error or pass it on
 - Replace a file safely
 
-### Where the data lives
+### Memory: where the data lives
 
-`memory`, German: Wo die Daten liegen
+`memory`, German: Speicher: wo die Daten liegen
 
-- The word that was too long
-- Addresses
+- The word that was too long: a first buffer overflow
+- Addresses and pointers
 - Stack and heap
 - Value and reference
 - Three ways to break memory in C
@@ -84,149 +101,153 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Garbage collection: Python and Go
 - Three strategies, three prices
 
-### Putting data in order
+### Data structures: arrays, lists, hash tables, trees, graphs
 
-`data-structures`, German: Daten ordnen
+`data-structures`, German: Datenstrukturen: Felder, Listen, Hashtabellen, Bäume, Graphen
 
-- Ten thousand notes
-- Lists and arrays
-- Stack and queue
-- Hash tables
+- Ten thousand notes: when a list gets slow
+- Records and structs: fields that belong together
+- Arrays and dynamic lists
+- Linked lists
+- Stacks and queues
+- Hash tables: what is inside a map
+- Sets: every value once
 - Trees
 - Graphs
-- Build an index
-- What a structure promises: abstract data types
+- Build an inverted index for the notes
+- Abstract data types: what a structure promises
+- Which structure for which task?
 
 ### Types: find mistakes before the program runs
 
 `types`, German: Typen: Fehler finden, bevor das Programm läuft
 
-- A date where a title should be
-- What a type is
-- Static or dynamic, strong or weak
+- A date where a title should be: what a type is
+- Static and dynamic typing
+- Strong and weak typing
 - Type inference: the compiler works it out
-- One of several: sum types
-- When a value is missing
+- Enumerations and sum types: one of several
+- Null and optional values: when a value is missing
 - Generics: one function for many types
-- Interfaces and traits
+- Interfaces and traits: shared behavior
 - Make wrong states impossible
 
-### Ways to a result, and their price
+### Algorithms: ways to a result, and their price
 
-`algorithms`, German: Rechenwege und ihr Preis
+`algorithms`, German: Algorithmen: Rechenwege und ihr Preis
 
-- It was fast yesterday
-- Searching and sorting
-- Recursion
-- How work grows: Big O
+- It was fast yesterday: what an algorithm is
+- Searching: linear and binary
+- Sorting
+- Big O notation: how the work grows
 - Divide and conquer
-- Greedy: take the best now
+- Greedy algorithms: take the best now
 - Dynamic programming: never compute twice
-- When nobody knows a fast way
-- Rank the hits
+- Hard problems and heuristics: when nobody knows a fast way
+- Ranking the hits, and finding a word with a typo
 
-### Styles of programming
+### Programming styles: imperative, object-oriented, functional
 
-`styles`, German: Denkweisen des Programmierens
+`styles`, German: Programmierstile: imperativ, objektorientiert, funktional
 
-- One task, four solutions
+- One task, four solutions: what a programming style is
 - Imperative: step by step
 - Procedural: steps with names
-- Object-oriented: data and behavior together
-- Functional: values instead of changes
-- State and side effects
-- Most languages mix
-- Choose a style
+- Object-oriented: classes, objects, inheritance
+- Functional: pure functions, map and filter
+- State, side effects and immutable data
+- Most languages mix the styles
+- Choose a style for a task
 
-### Say what you want
+### Declarative and logic programming: say what you want
 
-`declarative`, German: Sagen, was man will
+`declarative`, German: Deklarativ und logisch programmieren: sagen, was man will
 
-- Not how, but what
-- A first question in SQL
-- Facts and rules in Prolog
+- Not how, but what: the declarative style
+- A first query in SQL
+- Logic programming: facts and rules in Prolog
 - Who finds the way?
 - What you give up
 
-### Tests that prove something
+### Testing: tests that prove something
 
-`first-tests`, German: Tests, die etwas beweisen
+`first-tests`, German: Testen: Tests, die etwas beweisen
 
-- All green, and still broken
-- What a test proves
+- All green, and still broken: what a test proves
+- Your first unit test
 - Write down the expectation first
 - Edge cases
-- The counter-check
-- Small and large tests
-- Stand-ins: test doubles and mocks
+- The counter-check: a test must be able to fail
+- Unit tests and integration tests
+- Test doubles and mocks
 - Break it on purpose
 
-### Keeping versions with Git
+### Git: keeping versions
 
-`versions`, German: Versionen verwalten mit Git
+`versions`, German: Git: Versionen verwalten
 
-- final_v3_really_final
-- What a commit really is
+- final_v3_really_final: why you need versions
+- Commits: what they really are
 - Branches
 - Merging and conflicts
-- Undo
-- Find the guilty change
-- Pull requests and review
-- What stays out
+- Undo a change
+- Find the guilty change with git bisect
+- Pull requests and code review
+- What stays out of the repository
 
 ## Part II: From program to service
 
 *Teil II: Vom Programm zum Dienst*
 
-### A small language of your own
+### Parsers and interpreters: a small language of your own
 
-`query-language`, German: Eine eigene kleine Sprache
+`query-language`, German: Parser und Interpreter: eine eigene kleine Sprache
 
-- Terrace, but not in winter
+- Terrace, but not in winter: why Mnemo needs a query language
 - Regular expressions and their limits
-- Write down the grammar
-- From characters to tokens
-- From tokens to a tree
-- Evaluate the tree
+- Grammar: write down the rules
+- Lexer: from characters to tokens
+- Parser: from tokens to a syntax tree
+- Interpreter: evaluate the tree
 - Error messages that help
-- What every language can do: Turing completeness
-- What no program can decide
+- Turing completeness: what every language can do
+- The halting problem: what no program can decide
 - Why your language does less, on purpose
 
 ### Guest: Lisp, Scheme and Racket
 
 `racket`, German: Zu Gast: Lisp, Scheme und Racket
 
-- A family since 1958
-- Parentheses are the tree
-- Try it in conversation: the REPL
-- Functions that remember: closures
+- The Lisp family since 1958
+- S-expressions: the parentheses are the tree
+- The REPL: try it in conversation
+- Closures: functions that remember
 - Code as data
 - Macros: extend the language
-- What everybody took from Lisp
+- What other languages took from Lisp
 
-### From source code to the machine
+### Compilers and build tools: from source code to the machine
 
-`source-to-machine`, German: Vom Quelltext zur Maschine
+`source-to-machine`, German: Übersetzer und Bauwerkzeuge: vom Quelltext zur Maschine
 
-- Works on my machine
+- Works on my machine: what a build does
 - Compiler, interpreter, bytecode, JIT
-- Reading machine instructions
-- Many files, one program: linking
+- Machine instructions and registers
+- Linking: many files, one program
 - Libraries and dependencies
-- Build tools
-- The same build everywhere
+- Build tools for Python, Go, Rust and C
+- Reproducible builds
 
-### Faster, but measured
+### Performance: faster, but measured
 
-`faster`, German: Schneller, aber gemessen
+`faster`, German: Leistung: schneller, aber gemessen
 
-- The wrong suspect
-- Measure first
-- Read a profile
-- Close is fast: the processor cache
-- One language calls another
-- What unsafe means
+- The wrong suspect: why guessing fails
+- Measuring running time and its spread
+- Reading a profile
+- The processor cache: close is fast
+- One language calls another: Python and Rust
+- What unsafe means in Rust
 - When to stop
 
 ### Guest: Smalltalk, the living system
@@ -236,35 +257,35 @@ Each chapter opens with the scene that its first section names. After the sectio
 - A program that never stops
 - Everything is an object, everything is a message
 - The virtual machine
-- The image: no files, a world
-- Change it while it runs
-- Test first, in small steps
+- The image: a living world instead of source files
+- Debugging: change the program while it runs
+- Test-driven development in small steps
 - Image and Git
 - Pharo, Squeak, Cuis
 - What stayed behind when files won
 
-### What the operating system does for you
+### The operating system: processes, files, rights
 
-`operating-system`, German: Was das Betriebssystem für dich tut
+`operating-system`, German: Das Betriebssystem: Prozesse, Dateien, Rechte
 
-- Who is allowed to read this?
+- Who is allowed to read this? What the operating system decides
 - Programs and processes
-- Asking the kernel: system calls
-- Files and rights
-- Environment and settings
-- Small tools, combined
-- A program that stays: services
+- System calls: asking the kernel
+- Files and permissions
+- Environment variables and settings
+- The command line: small tools, combined
+- Services: programs that stay
 
-### Several things at once
+### Concurrency: several things at once
 
-`concurrency`, German: Mehreres zugleich
+`concurrency`, German: Nebenläufigkeit: mehreres zugleich
 
-- The entry that vanished
-- At once or in turns
-- Sharing memory: threads and locks
+- The entry that vanished: a first race condition
+- Concurrency and parallelism
+- Threads, shared memory and locks
 - Deadlock
-- Passing messages: goroutines and channels
-- Waiting without blocking: async
+- Goroutines and channels: passing messages
+- Async and await: waiting without blocking
 - Why Rust refuses the data race
 - Limit the work in progress
 
@@ -272,67 +293,76 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `haskell`, German: Zu Gast: Haskell, rein und faul
 
-- Nothing ever changes
-- Pure by rule
-- The type tells you about effects
-- Lazy: only when needed
-- Types without writing them
+- Nothing ever changes: programming without assignment
+- Pure functions as the rule
+- Side effects are visible in the type
+- Lazy evaluation: only when needed
+- Type inference at full strength
+- Pattern matching and currying
 - Type classes and traits
-- A monad without mystery
-- Let the machine find the counterexample
+- Monads without mystery
+- Property-based tests: let the machine find the counterexample
 - The price of purity
 
-### Programs talk to each other
+### Networking: programs talk to each other
 
-`networking`, German: Programme reden miteinander
+`networking`, German: Netzwerk: Programme reden miteinander
 
-- A question goes on a journey
-- Addresses, ports and names
+- A question goes on a journey: client and server
+- Addresses, ports and names (DNS)
 - TCP in brief
 - HTTP by hand
 - TLS: who is listening?
 - JSON and other formats
-- Design an interface
-- Change it without breaking others
-- When nobody answers
+- Design an API
+- Change an API without breaking others
+- Timeouts and errors: when nobody answers
 
-### Data that stays
+### Databases: data that stays
 
-`databases`, German: Daten, die bleiben
+`databases`, German: Datenbanken: Daten, die bleiben
 
 - Why not simply a file?
 - Tables and keys
-- Asking with SQL
-- Every fact once: normalization
-- All or nothing: transactions
-- Never paste values into a command
-- From your language to SQL
-- Change the schema later
-- When a table does not fit
+- SQL: ask and change
+- Joins: put tables together
+- Normalization: every fact once
+- Indexes: find rows quickly
+- Transactions: all or nothing
+- SQL injection: never paste values into a command
+- From your query language to SQL
+- Migrations: change the schema later
+- NoSQL: when a table does not fit
 
 ### A web application from front to back
 
 `web-application`, German: Eine Webanwendung von vorn bis hinten
 
-- Two programs, one page
-- HTML, CSS and JavaScript
-- What the server does
+- Two programs, one page: browser and server
+- HTML: the content
+- CSS: the look
+- JavaScript: the behavior
+- The server: routes, templates, answers
 - Forms, and why you never trust them
-- Logging in and staying in
-- Foreign code in your page
-- Usable without a mouse
+- Login, sessions and cookies
+- Login through another service: OAuth 2.0 and OpenID Connect
+- Limit the attempts to log in
+- XSS and CSRF: foreign code in your page
+- Accessibility: usable without a mouse
 
 ### Clean Code: readable for the next person
 
 `clean-code`, German: Clean Code: lesbar für den Nächsten
 
-- Who wrote this?
+- Who wrote this? What makes code readable
 - Names that say it
-- One function, one task
+- Functions with one task
 - Comments that say why
 - DRY, KISS, YAGNI
-- The other side: Ousterhout's objections
+- Code smells and technical debt
 - Refactoring in small steps
+- The other side: Ousterhout's objections
+- Formatters and linters
 - Documentation somebody reads
 - Readable for an AI too
 
@@ -340,24 +370,25 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `coding-with-ai`, German: Mit KI programmieren
 
-- Forty lines in four seconds
-- Say exactly what you want
+- Forty lines in four seconds: who checks them?
+- Specification: say exactly what you want
 - Tests as a contract
 - Small steps, small commits
 - Review what you did not write
 - What the compiler already rejects
 - When you write it yourself
 
-### Design: clean cuts
+### Software design: modules, coupling, contracts
 
-`design`, German: Entwurf: sauber trennen
+`design`, German: Softwareentwurf: Module, Kopplung, Verträge
 
-- One small change, eleven files
+- One small change, eleven files: why design matters
 - Coupling and cohesion
-- Hide what may change
-- Talk only to neighbors: the Law of Demeter
-- Ask or command, not both
-- Contracts between parts
+- Modules and information hiding
+- Separation of concerns
+- The law of Demeter: talk only to neighbors
+- Command-query separation: ask or command
+- Design by contract: preconditions and invariants
 - State machines
 - Where to cut Mnemo
 
@@ -365,7 +396,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `solid`, German: SOLID: fünf Prinzipien und ihr Preis
 
-- Five letters
+- Five letters: where SOLID comes from
 - S: single responsibility
 - O: open for extension, closed for change
 - L: Liskov substitution
@@ -379,77 +410,80 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `design-patterns`, German: Entwurfsmuster: Lösungen mit Namen
 
-- Solved before
-- What a pattern is, and what it is not
+- Solved before: what a pattern is, and what it is not
 - Creating: factory and dependency injection
 - Connecting: adapter, facade, decorator, proxy, composite
 - Acting: strategy, observer, iterator, visitor, command
 - Patterns the language swallowed
-- The pattern nobody needed
+- Anti-patterns: the pattern nobody needed
 
-### Architecture: arranging the whole
+### Software architecture: arranging the whole
 
-`architecture`, German: Architektur: das Ganze ordnen
+`architecture`, German: Softwarearchitektur: das Ganze ordnen
 
-- Expensive to change
-- What nobody writes down: hidden requirements
+- Expensive to change: what architecture is
+- Hidden requirements: what nobody writes down
 - Client and server
 - Layers
-- Ports and adapters
-- One service or many
-- Events
-- Speak the language of the subject: domain-driven design
+- Ports and adapters (hexagonal architecture)
+- Privacy by design: answers instead of data
+- Monolith and microservices
+- Event-driven architecture
+- Domain-driven design: speak the language of the subject
 - Record the decision
 
 ### Distributed systems: when a part is missing
 
 `distributed-systems`, German: Verteilte Systeme: wenn ein Teil fehlt
 
-- Two laptops, one note
-- Why the network changes everything
-- Copies that disagree
+- Two laptops, one note: why the network changes everything
+- Partial failure
+- Replication: copies that disagree
 - The CAP theorem, and what it does not say
 - Eventual consistency
-- Repeat without harm
+- Retries and idempotence: repeat without harm
 - Caches and stale data
 - Message queues
-- No common clock
+- Logical clocks: no common time
 - When one machine is enough
 
-### Finding faults
+### Debugging: finding faults
 
-`debugging`, German: Fehler finden
+`debugging`, German: Debugging: Fehler finden
 
-- It cannot be
+- It cannot be: begin with what you know
 - Make it happen again
 - Guess, test, write down
 - Halve the search
-- Look inside: debugger and logs
-- Feed it nonsense: fuzzing
+- Debugger, breakpoints and stack traces
+- Logging
+- Fuzzing: feed it nonsense
 - Ask the AI, but check
-- A test for every fault
+- A regression test for every fault
 
-### Other people's code, and old code
+### Libraries, legacy code and open source
 
-`other-peoples-code`, German: Fremder und alter Code
+`other-peoples-code`, German: Bibliotheken, Altsysteme und Open Source
 
-- Forty thousand lines you did not write
-- Read with a question
+- Forty thousand lines you did not write: read with a question
 - Choose a library
-- Versions and updates
+- Package managers of the three languages
+- Versions, updates and the supply chain
 - Licenses
-- Change old code safely
-- Publish your own code
+- Legacy code: change it safely
+- Publish your own code as open source
 
-### Programs that withstand attacks
+### Security: programs that withstand attacks
 
-`secure-programs`, German: Programme, die Angriffe aushalten
+`secure-programs`, German: Sicherheit: Programme, die Angriffe aushalten
 
-- Somebody else's note
-- Four questions to your program
-- Where trust ends
-- Who may do what
+- Somebody else's note: a first hole
+- Threat model: four questions to your program
+- Trust boundaries
+- Access control: who may do what
 - Storing passwords
+- Encryption: keep it unreadable
+- Digital signatures and certificates: who sent this?
 - Keeping secrets out of the code
 - Reporting and fixing holes
 
@@ -457,25 +491,26 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 *Teil III: Ideen schnell umsetzen*
 
-### From the idea to the first cut
+### From the idea to the first version
 
-`scoping`, German: Von der Idee zum ersten Schnitt
+`scoping`, German: Von der Idee zur ersten Fassung
 
-- The idea that never got finished
-- For whom, and what for?
-- A thin slice through everything
+- The idea that never got finished: why small wins
+- For whom, and what for? Requirements
+- The first useful version: a thin slice through everything
 - What you leave out on purpose
 - Build or take
 - Let the AI argue against you
 - How you know it worked
 
-### What a language model does
+### How a language model works
 
-`understanding-ai`, German: Was ein Sprachmodell tut
+`understanding-ai`, German: Wie ein Sprachmodell arbeitet
 
-- The next word
-- Build a tiny model
-- Tokens and probability
+- The next word: what a model predicts
+- Machine learning in brief
+- Build a tiny language model
+- Tokens, probability and temperature
 - Training and fine-tuning
 - The context window
 - Why models make things up
@@ -483,96 +518,101 @@ Each chapter opens with the scene that its first section names. After the sectio
 - In the cloud or on your desk
 - Cost, data and copyright
 
-### Searching by meaning
+### Semantic search: searching by meaning
 
-`semantic-search`, German: Suchen nach Bedeutung
+`semantic-search`, German: Semantische Suche: Suchen nach Bedeutung
 
-- The place with the terrace
-- Text as a row of numbers
-- Near means similar
+- The place with the terrace: when words are not enough
+- Embeddings: text as a row of numbers
+- Similarity: near means alike
 - Cut documents into pieces
-- Words and meaning together
-- Measure how good it is
+- Vector index: find neighbors quickly
+- Hybrid search: words and meaning together
+- Precision and recall: measure how good it is
+- Personal data, and deleting for real: note, index, embeddings
 
-### Answers with sources
+### Retrieval (RAG): answers with sources
 
-`answers-with-sources`, German: Antworten mit Quellen
+`answers-with-sources`, German: Retrieval (RAG): Antworten mit Quellen
 
-- Who says so?
+- Who says so? Why an answer needs a source
 - Call a model from your program
-- Hand it the right pieces: retrieval
-- Look it up or train it in
-- Name the source
-- Allow "I don't know"
-- Planted instructions
+- System prompt and structured output
+- Retrieval: hand it the right pieces
+- Retrieval or fine-tuning?
+- Name the source, and allow "I don't know"
+- Prompt injection: planted instructions
 - Measure the answers
 - When the service is down or gets expensive
 
-### Agents that work on their own
+### AI agents that work on their own
 
-`ai-agents`, German: Agenten, die selbst arbeiten
+`ai-agents`, German: KI-Agenten, die selbst arbeiten
 
-- Done while you were at lunch
-- From chat to agent
+- Done while you were at lunch: from chat to agent
+- The agent loop: model, tools, result
 - Write instructions it can follow
-- Tools and rights
-- A fenced playground
-- Mnemo as a tool: MCP
-- Several at once
-- Accept or refuse
+- Tools and permissions
+- Sandbox: a fenced playground
+- MCP: Mnemo as a tool for other assistants
+- Several agents at once
+- Accept or refuse the result
 
 ### Containers: it runs the same everywhere
 
 `containers`, German: Container: läuft überall gleich
 
-- It worked yesterday
+- It worked yesterday: why the environment matters
 - What a container is, and what it is not
 - Write the Containerfile
-- Layers and size
-- Data lives outside
+- Image layers and size
+- Volumes: data lives outside
+- Registries: share an image
 - Several containers together
 
 ### Understanding the cloud
 
 `cloud`, German: Die Cloud verstehen
 
-- Somebody else's computer
-- What you can rent
-- From server to function
+- Somebody else's computer: what the cloud is
+- Servers, managed services, serverless
+- Run Mnemo in public
 - A managed database
-- Who may do what
+- Accounts and permissions: who may do what
+- Scaling
 - Estimate the bill, set a limit
-- Where the data lies
-- Moving out again
+- Regions: where the data lies
+- Vendor lock-in: moving out again
 
-### Delivering automatically
+### Continuous delivery: from commit to user
 
-`delivery`, German: Automatisch ausliefern
+`delivery`, German: Kontinuierliche Auslieferung: vom Commit zum Benutzer
 
-- Friday, 5 p.m.
-- Every change is tested
+- Friday, 5 p.m.: why delivery by hand goes wrong
+- Continuous integration: every change is tested
 - The pipeline
 - Infrastructure as code
-- Deliver step by step
-- The way back
+- Feature flags: deliver step by step
+- Rollback: the way back
 - When the database changes too
 
-### Running and watching
+### Operations: running and watching
 
-`operations`, German: Betreiben und beobachten
+`operations`, German: Betrieb: laufen lassen und beobachten
 
-- Nobody told me
+- Nobody told me: how you learn about an outage
 - Logs, metrics and traces
-- Alarms worth waking up for
+- Alerts worth waking up for
 - Backup, and the restore that proves it
+- Personal data in backups and logs: how long to keep it
 - Watch the cost and the answers
-- Learn from an outage
+- Postmortem: learn from an outage
 
 ### One idea, one weekend
 
 `one-weekend`, German: Eine Idee, ein Wochenende
 
-- Friday evening: cut
+- Friday evening: cut the idea down
 - Saturday morning: design
 - Saturday: build with agents
 - Sunday morning: check and deliver

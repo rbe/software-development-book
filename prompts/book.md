@@ -235,7 +235,10 @@ do not draw diagrams yet.
    each one shows and why it helps) and estimated page count (your own estimate, 1 page = about 300 words;
    for information, not a limit).
 2. In the table of contents: the parts, and for each chapter its label, both titles and its sections. The
-   first section names the scene that opens the chapter. Exercise, summary and sources are not listed.
+   first section names the scene that opens the chapter and its topic. Exercise, summary and sources are not
+   listed. Headings name what they teach in the words a reader would look for: "Loops: for, while and when to
+   stop", not "Doing it again". A playful half is welcome beside the plain one. Chapter titles follow the
+   same rule.
 3. In the plan, a table: required item -> chapter.
 4. The decisions, one line each, those of Ralf apart from proposals.
 5. The tools (group, purpose, systems, license, chapter).

@@ -107,7 +107,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can run the same small program in three languages and explain what happens between the start and the output.
 - Why: Alone: If you can start and try things yourself, you need nobody to set up your machine. With AI: a suggestion from an AI is worth something only once you have run it.
 - Must cover: installing as little as possible; reading an error message from top to bottom; what each of the three languages is good at; the idea of learning a language every year
-- Concepts: source code (Quelltext), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres)
+- Concepts: source code (Quelltext), comment (Kommentar), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres)
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
 - Mnemo: `mnemo` takes a note and puts it into a text file
@@ -116,19 +116,33 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: from-text-to-output.svg shows the stations from source code to screen for interpreter and compiler, because you see only the beginning and the end
 - Length: 14 pages
 
-### The building blocks of every language (Die Bausteine jeder Sprache)
+### The building blocks: variables, conditions and loops (Die Bausteine: Variablen, Bedingungen und Schleifen)
 - File: chapters/building-blocks/content/building-blocks.md
-- Learning goal: The reader can solve a task with values, conditions, loops and functions, and recognizes these blocks in all three languages.
+- Learning goal: The reader can solve a small task with variables, conditions and loops, and recognizes these blocks in all three languages.
 - Why: Alone: A few building blocks are enough for every small task. With AI: recognizing them in three languages means being able to read generated code.
-- Must cover: what fixed types change in Go and Rust; accepting only expected input
-- Concepts: variable, value (Wert), expression (Ausdruck), condition (Bedingung), loop (Schleife), function (Funktion), parameter, return value (Rückgabewert), scope (Gültigkeitsbereich)
+- Must cover: comparison and logical operators; how a loop ends, and what an endless one looks like; conversion between text and number; arguments on the command line; what fixed types change in Go and Rust
+- Concepts: variable, assignment (Zuweisung), value (Wert), Boolean value (Wahrheitswert), string (Zeichenkette), expression (Ausdruck), operator, condition (Bedingung), loop (Schleife), input and output (Eingabe und Ausgabe)
 - Prerequisites: chapter @first-program
 - Languages: Python leads; Go and Rust show what fixed types change
-- Mnemo: `mnemo` lists all notes and finds those with a certain word
-- Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), accept only what you expect
-- Exercise: Write the search as a function, with one case that succeeds and one that must fail
-- Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
+- Mnemo: `mnemo` asks for a note, refuses an empty one and counts the notes in the text file
+- Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), input is always text at first, and it can be anything
+- Exercise: Predict how often three loops run, then check it; write one that counts the notes, and one that never ends, and stop it
+- Figures: loop.svg shows the way through a loop with its condition, because in the text the way back is invisible
 - Length: 16 pages
+
+### Functions, lists and maps (Funktionen, Listen und Maps)
+- File: chapters/functions-and-lists/content/functions-and-lists.md
+- Learning goal: The reader can keep many values in lists and maps, and divide a program into functions with parameters and return values.
+- Why: Alone: With functions you solve a task once and use it again. With AI: a function with a clear name, parameters and return value is the smallest piece you can order from an AI and check.
+- Must cover: lists and maps as tools, how they work inside comes in chapter @data-structures; positions are counted from 0; every recursion needs an end; import from the standard library; accept only expected input
+- Concepts: list (Liste), index (Position), map, key (Schlüssel), function (Funktion), parameter, return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
+- Prerequisites: chapter @building-blocks
+- Languages: Python leads; Go and Rust show what fixed types change in lists and functions
+- Mnemo: `mnemo` lists all notes, finds those with a certain word and counts how often each word occurs
+- Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), accept only what you expect
+- Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map
+- Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
+- Length: 18 pages
 
 ### AI as your tutor (Die KI als Lernhilfe)
 - File: chapters/ai-as-tutor/content/ai-as-tutor.md
@@ -136,7 +150,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: There is no colleague beside you to ask. With AI: you learn early to tell a convincing explanation from a correct one.
 - Must cover: why the readers still write the code themselves here; what not to paste into an AI service
 - Concepts: AI assistant (KI-Assistent), prompt, context (Kontext), hallucination (Halluzination)
-- Prerequisites: chapter @building-blocks
+- Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; the AI translates a known function to Go and Rust, and the reader checks it
 - Mnemo: `mnemo` itself stays free of AI; the AI only explains its code
 - Security Book: "Was andere über dich wissen" (`andere-wissen`), what happens to the things you type into an AI service
@@ -150,7 +164,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: These faults show up only with real data, and then you search alone. With AI: generated code works with the sample data and fails at the first umlaut.
 - Must cover: overflow in C, Go and Rust compared; characters that look alike and are different
 - Concepts: bit, byte, integer (Ganzzahl), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode, UTF-8
-- Prerequisites: chapter @building-blocks
+- Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; C, Go and Rust for overflow
 - Mnemo: Notes with umlauts and dates are read, found and sorted correctly
 - Security Book: "Die Mail, die es eilig hat" (`eilige-mail`), an address can look right and be wrong
@@ -158,7 +172,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: one-byte.svg shows the same byte as number, character and color, because only the reading makes the difference
 - Length: 14 pages
 
-### Files, and what can go wrong (Dateien, und was schiefgehen kann)
+### Files and errors: what can go wrong (Dateien und Fehler: was schiefgehen kann)
 - File: chapters/files-and-errors/content/files-and-errors.md
 - Learning goal: The reader can read and write files so that nothing is lost when something fails and the message helps.
 - Why: Alone: Nobody else will rescue the lost file. With AI: an AI tends to write the smooth path first, so you have to ask about the failures.
@@ -172,13 +186,13 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: safe-replace.svg shows the order of steps when replacing a file, because only one moment is dangerous
 - Length: 14 pages
 
-### Where the data lives (Wo die Daten liegen)
+### Memory: where the data lives (Speicher: wo die Daten liegen)
 - File: chapters/memory/content/memory.md
 - Learning goal: The reader can cause three typical memory errors in C, explain them, and show how Rust rejects them at compile time.
 - Why: Alone: Crashes and creeping faults can be explained only with a picture of memory in mind. With AI: you cannot see whether generated C is safe; with Rust the compiler checks too.
 - Must cover: buffer overflow, use after free and double free; three strategies and their price: by hand in C, garbage collection in Python and Go, ownership in Rust; what Rust does not prevent
-- Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), stack (Stapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung)
-- Prerequisites: chapters @building-blocks, @files-and-errors
+- Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), call stack (Aufrufstapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung)
+- Prerequisites: chapters @functions-and-lists, @files-and-errors
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
 - Mnemo: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
 - Security Book: "Häufige Angriffe verstehen" (`haeufige-angriffe`), the buffer overflow as an attack
@@ -186,12 +200,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: stack-and-heap.svg shows memory before and after the release, because the source code does not show its state
 - Length: 20 pages
 
-### Putting data in order (Daten ordnen)
+### Data structures: arrays, lists, hash tables, trees, graphs (Datenstrukturen: Felder, Listen, Hashtabellen, Bäume, Graphen)
 - File: chapters/data-structures/content/data-structures.md
 - Learning goal: The reader can choose a fitting data structure for a task and justify the choice with a measurement.
 - Why: Alone: The right structure saves more work than any later improvement. With AI: you can prescribe the structure instead of taking the first one offered.
-- Must cover: access beyond the end in all languages; why the hash function of a hash table is no cryptographic one
-- Concepts: list (Liste), array (Feld), queue (Warteschlange), hash table (Hashtabelle), tree (Baum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp)
+- Must cover: each structure with what it is good at and what it costs; what lists and maps from chapter @functions-and-lists do inside; walking through a tree with recursion; access beyond the end in all languages; why the hash function of a hash table is no cryptographic one
+- Concepts: record (Datensatz), struct, array (Feld), linked list (Verkettete Liste), stack (Stapel), queue (Warteschlange), hash table (Hashtabelle), set (Menge), tree (Baum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp)
 - People: Barbara Liskov (Abstract data types)
 - Prerequisites: chapter @memory
 - Languages: Python leads; Go and Rust for hash tables and access out of bounds
@@ -199,14 +213,14 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), the hash function as a fingerprint, and why the one in a hash table will not do for that
 - Exercise: Search with and without the index; estimate first, then measure at three sizes
 - Figures: index.svg shows the way from the word to the notes, because it explains why the number of notes hardly matters
-- Length: 16 pages
+- Length: 20 pages
 
 ### Types: find mistakes before the program runs (Typen: Fehler finden, bevor das Programm läuft)
 - File: chapters/types/content/types.md
 - Learning goal: The reader can place the type system of a language and choose types so that wrong states cannot arise.
 - Why: Alone: The compiler is the colleague who reads every line. With AI: types are rules that the AI has to follow too.
 - Must cover: static and dynamic, strong and weak as two separate axes; shared behavior through interface and trait
-- Concepts: type (Typ), type system (Typsystem), static typing (Statische Typisierung), dynamic typing (Dynamische Typisierung), strong typing (Starke Typisierung), weak typing (Schwache Typisierung), type inference (Typinferenz), generic type (Generischer Typ), sum type (Summentyp), interface (Schnittstelle), trait, structural typing (Strukturelle Typisierung), null (Nullwert)
+- Concepts: type (Typ), type system (Typsystem), static typing (Statische Typisierung), dynamic typing (Dynamische Typisierung), strong typing (Starke Typisierung), weak typing (Schwache Typisierung), type inference (Typinferenz), generic type (Generischer Typ), enumeration (Aufzählung), sum type (Summentyp), interface (Schnittstelle), trait, structural typing (Strukturelle Typisierung), null (Nullwert)
 - People: Tony Hoare (The null reference, which Hoare called a "billion dollar mistake"); Robin Milner (Type inference with polymorphism)
 - Prerequisites: chapters @memory, @data-structures
 - Languages: Rust leads because its type system shows the most; Go and Python as counterparts, C for weak typing
@@ -216,12 +230,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: type-systems.svg places Python, C, Go and Rust by static and dynamic, strong and weak, because the two axes are often confused
 - Length: 16 pages
 
-### Ways to a result, and their price (Rechenwege und ihr Preis)
+### Algorithms: ways to a result, and their price (Algorithmen: Rechenwege und ihr Preis)
 - File: chapters/algorithms/content/algorithms.md
 - Learning goal: The reader can estimate how the running time of a program grows with the data, and measure it.
 - Why: Alone: You notice before building what will be too slow with more data. With AI: a correct result can come from a way you cannot afford.
 - Must cover: tasks for which nobody knows a fast way; ready-made procedures instead of your own
-- Concepts: algorithm (Algorithmus), recursion (Rekursion), time complexity (Laufzeitkomplexität), big O notation (O-Notation), binary search (Binäre Suche), heuristic (Heuristik), divide and conquer (Teile und herrsche), greedy algorithm (Gieriges Verfahren), dynamic programming (Dynamische Programmierung)
+- Concepts: algorithm (Algorithmus), time complexity (Laufzeitkomplexität), sorting algorithm (Sortierverfahren), big O notation (O-Notation), binary search (Binäre Suche), heuristic (Heuristik), divide and conquer (Teile und herrsche), greedy algorithm (Gieriges Verfahren), dynamic programming (Dynamische Programmierung)
 - Prerequisites: chapter @data-structures
 - Languages: Python leads; the same way in Go and Rust shows what the language changes and what it does not
 - Mnemo: `mnemo` puts the best hits first and finds a word despite a typo
@@ -230,7 +244,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: growth.svg shows four growth curves, because small amounts of data hide the difference
 - Length: 18 pages
 
-### Styles of programming (Denkweisen des Programmierens)
+### Programming styles: imperative, object-oriented, functional (Programmierstile: imperativ, objektorientiert, funktional)
 - File: chapters/styles/content/styles.md
 - Learning goal: The reader can name the great programming styles, recognize them in other people's code and choose one for a task with reasons.
 - Why: Alone: A second style makes some tasks suddenly small. With AI: with the right word you get the style you want.
@@ -244,7 +258,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: styles.svg shows the styles as a family with the languages of the book, because most languages mix several
 - Length: 18 pages
 
-### Say what you want (Sagen, was man will)
+### Declarative and logic programming: say what you want (Deklarativ und logisch programmieren: sagen, was man will)
 - File: chapters/declarative/content/declarative.md
 - Learning goal: The reader can express a task as a description of the result instead of a sequence of steps, and say what is given up for it.
 - Why: Alone: You describe the result and save yourself the way there. With AI: a request to an AI is also a description of a result, only without fixed rules for how it is understood.
@@ -258,7 +272,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: what-and-how.svg puts description and steps of the same task side by side, because the gain shows only in comparison
 - Length: 10 pages
 
-### Tests that prove something (Tests, die etwas beweisen)
+### Testing: tests that prove something (Testen: Tests, die etwas beweisen)
 - File: chapters/first-tests/content/first-tests.md
 - Learning goal: The reader can write tests that turn red at a real fault, and show it.
 - Why: Alone: Tests are the second opinion when no other person is there. With AI: they check the result without you having to trust every line.
@@ -273,7 +287,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: kinds-of-tests.svg shows how much of the program each kind of test touches, because speed and meaning follow from it
 - Length: 16 pages
 
-### Keeping versions with Git (Versionen verwalten mit Git)
+### Git: keeping versions (Git: Versionen verwalten)
 - File: chapters/versions/content/versions.md
 - Learning goal: The reader can work with Git, undo a mistake and find the change that introduced it.
 - Why: Alone: You can try anything and always get back. With AI: small commits make every change by an AI visible and reversible.
@@ -282,14 +296,14 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
 - Mnemo: The source code gets a history; your own notes stay out of it
-- Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), hash function and digital signature, both of which are inside commits
+- Security Book: "Kryptografie verstehen und anwenden" (`kryptografie`), hash function and digital signature, both of which are inside commits; "Eigene Skripte, die nichts verraten" (`eigene-skripte`), a secret that was in Git once is burnt
 - Exercise: Cause a conflict and solve it; use git bisect to find the change that breaks a test
 - Figures: commits.svg shows commits and branches as a graph, because only then do the commands make sense
 - Length: 14 pages
 
 **Part II: From program to service** (Teil II: Vom Programm zum Dienst)
 
-### A small language of your own (Eine eigene kleine Sprache)
+### Parsers and interpreters: a small language of your own (Parser und Interpreter: eine eigene kleine Sprache)
 - File: chapters/query-language/content/query-language.md
 - Learning goal: The reader can design a small language, turn its input into a tree and evaluate it.
 - Why: Alone: Once you have built a parser, no file format scares you. With AI: a narrow language of your own limits what a model can ask for, and some questions no program can answer.
@@ -319,7 +333,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: code-as-data.svg puts a Racket expression beside the syntax tree of the chapter before, because both have the same shape
 - Length: 12 pages
 
-### From source code to the machine (Vom Quelltext zur Maschine)
+### Compilers and build tools: from source code to the machine (Übersetzer und Bauwerkzeuge: vom Quelltext zur Maschine)
 - File: chapters/source-to-machine/content/source-to-machine.md
 - Learning goal: The reader can describe the way from source code to processor instruction and build a program of several parts from scratch.
 - Why: Alone: If you know what happens during a build, your program also runs on the next machine. With AI: you understand the messages of compiler and build tool yourself when the AI gets stuck on them.
@@ -334,7 +348,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: compilation.svg puts compiler, interpreter and JIT side by side, because the three ways are often confused
 - Length: 16 pages
 
-### Faster, but measured (Schneller, aber gemessen)
+### Performance: faster, but measured (Leistung: schneller, aber gemessen)
 - File: chapters/faster/content/faster.md
 - Learning goal: The reader can find the slowest place in a program by measuring, improve it and prove the gain.
 - Why: Alone: Nobody tells you that you are working on the wrong place, except the measurement. With AI: an AI makes code faster on request, and only the comparison shows whether that is true.
@@ -363,7 +377,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: image-and-files.svg puts the image beside the way through files, compiler and program, because the difference stays abstract otherwise
 - Length: 16 pages
 
-### What the operating system does for you (Was das Betriebssystem für dich tut)
+### The operating system: processes, files, rights (Das Betriebssystem: Prozesse, Dateien, Rechte)
 - File: chapters/operating-system/content/operating-system.md
 - Learning goal: The reader can watch a running program and explain which files, rights and processes it uses.
 - Why: Alone: You run the service yourself and must be able to watch it. With AI: rights limit what a generated program can do.
@@ -377,7 +391,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: system-call.svg shows the border between program and kernel, because rights are checked there
 - Length: 16 pages
 
-### Several things at once (Mehreres zugleich)
+### Concurrency: several things at once (Nebenläufigkeit: mehreres zugleich)
 - File: chapters/concurrency/content/concurrency.md
 - Learning goal: The reader can cause a race between two activities, explain it and fix it.
 - Why: Alone: These faults come rarely, and never while you are looking. With AI: you notice a race neither by reading nor in a simple test.
@@ -387,7 +401,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; C shows the data race, Rust prevents it, Python shows asynchronous code
 - Mnemo: Many documents are read at the same time
-- Security Book: "Häufige Angriffe verstehen" (`haeufige-angriffe`), overload as an attack on availability
+- Security Book: "Webanwendungen und OWASP" (`owasp`), A06, insecure design: two clicks at the same time
 - Exercise: Let two activities change the same index until an entry gets lost; then fix it and repeat the experiment
 - Figures: race.svg shows two activities on a timeline, because the fault lies only in the order
 - Length: 16 pages
@@ -407,7 +421,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: lazy-evaluation.svg shows which parts of a list are really computed, because you cannot see it in the program
 - Length: 14 pages
 
-### Programs talk to each other (Programme reden miteinander)
+### Networking: programs talk to each other (Netzwerk: Programme reden miteinander)
 - File: chapters/networking/content/networking.md
 - Learning goal: The reader can make a web request by hand, explain every line of the answer and change an interface without breaking others.
 - Why: Alone: When something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too: they answer slowly, wrongly or not at all.
@@ -421,12 +435,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: request.svg shows the way of a request and its answer, because every station can fail in its own way
 - Length: 18 pages
 
-### Data that stays (Daten, die bleiben)
+### Databases: data that stays (Datenbanken: Daten, die bleiben)
 - File: chapters/databases/content/databases.md
 - Learning goal: The reader can design a small data model, query it in SQL and explain what a transaction guarantees.
 - Why: Alone: Data outlives every program, and so does a bad model. With AI: you must understand a generated change to the schema before it meets real data.
 - Must cover: never paste values into a command
-- Concepts: relational database (Relationale Datenbank), schema, primary key (Primärschlüssel), foreign key (Fremdschlüssel), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, prepared statement (Vorbereitete Anweisung), migration, NoSQL database (Nichtrelationale Datenbank)
+- Concepts: relational database (Relationale Datenbank), schema, primary key (Primärschlüssel), foreign key (Fremdschlüssel), join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, prepared statement (Vorbereitete Anweisung), migration, NoSQL database (Nichtrelationale Datenbank)
 - People: Edgar F. Codd (The relational model)
 - Prerequisites: chapters @data-structures, @query-language, @concurrency
 - Languages: Go leads, together with SQL; the same query in Python and Rust
@@ -440,15 +454,15 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/web-application/content/web-application.md
 - Learning goal: The reader can build a small web application and say for every line whether it runs in the browser or on the server.
 - Why: Alone: One person can build everything today, from page to database, if they keep the overview. With AI: an interface is generated quickly, but you cannot see whether the server checks anything.
-- Must cover: HTML, CSS and JavaScript as an overview; secure cookies
-- Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit)
+- Must cover: HTML, CSS and JavaScript as an overview; secure cookies; what another service learns and vouches for when it does the login; slow down guessing without locking out the owner
+- Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung)
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
 - Mnemo: Mnemo gets a search page with a login that also understands the query language
-- Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), XSS, CSRF and cookies; "Ein Passwort für alles" (`ein-passwort`), passkeys
+- Security Book: "Fremde Eingaben und Cookies" (`fremde-eingaben`), XSS, CSRF and cookies; "Ein Passwort für alles" (`ein-passwort`), passkeys; "Der Webproxy als Türsteher" (`webproxy`), put the login in front, limit requests
 - Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer
 - Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
-- Length: 20 pages
+- Length: 24 pages
 
 ### Clean Code: readable for the next person (Clean Code: lesbar für den Nächsten)
 - File: chapters/clean-code/content/clean-code.md
@@ -474,12 +488,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
 - Mnemo: The AI writes the readers for further file types, and you accept them
-- Security Book: "Schwachstellen und Warnmeldungen" (`schwachstellen`), check foreign components for known holes
+- Security Book: "Eigene Skripte, die nichts verraten" (`eigene-skripte`), code from others, and package names that an AI invented
 - Exercise: Write the same function once yourself and once with AI; compare time, faults and understanding
 - Figures: request-and-check.svg shows the cycle of request, result and check, because the check is what gets skipped
 - Length: 16 pages
 
-### Design: clean cuts (Entwurf: sauber trennen)
+### Software design: modules, coupling, contracts (Softwareentwurf: Module, Kopplung, Verträge)
 - File: chapters/design/content/design.md
 - Learning goal: The reader can divide a program so that a foreseeable change touches only one part, and justify the cut in technical terms.
 - Why: Alone: Clear borders keep a project small enough to fit in one head. With AI: the same borders keep a change small and suit what the AI can take in at once.
@@ -519,25 +533,25 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @styles, @query-language, @design, @solid
 - Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
 - Mnemo: The kind of search becomes exchangeable, every file type gets its reader, and the tree of the query language is walked cleanly
-- Security Book: "Webanwendungen und OWASP" (`owasp`), the web proxy: the proxy pattern, built large
+- Security Book: "Der Webproxy als Türsteher" (`webproxy`), the proxy pattern, built large
 - Exercise: Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
 - Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
 - Length: 16 pages
 
-### Architecture: arranging the whole (Architektur: das Ganze ordnen)
+### Software architecture: arranging the whole (Softwarearchitektur: das Ganze ordnen)
 - File: chapters/architecture/content/architecture.md
 - Learning goal: The reader can name common architectural patterns, choose one for a project and record the decision with its drawbacks.
 - Why: Alone: There is nobody to share the burden of an expensive decision later. With AI: an AI builds any architecture; which one fits, and why, you record yourself.
-- Must cover: requirements you cannot see; ports and adapters as dependency inversion on a large scale
-- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung)
+- Must cover: requirements you cannot see; ports and adapters as dependency inversion on a large scale; one part answers a question instead of handing over the data; a random identifier for each purpose, so that stolen data sets cannot simply be joined
+- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung), pseudonym
 - People: Robert C. Martin ("Uncle Bob") (Dependency inversion on a large scale); Eric Evans (Domain-driven design)
 - Prerequisites: chapters @design-patterns, @networking, @databases
 - Languages: none leads; the drawing comes before the code, examples from the service in Go
 - Mnemo: Mnemo gets an architecture with reasons: one service whose core knows neither database nor web interface
-- Security Book: "Firewalls verstehen und planen" (`firewalls-planen`), zones: separate what deserves different trust
+- Security Book: "Firewalls verstehen und planen" (`firewalls-planen`), zones: separate what deserves different trust; "Ein Shop, der seine Kunden nicht kennt" (`online-shop`), answers instead of data, an identifier for every purpose
 - Exercise: Replace the database by a list in memory and show that the core stays unchanged; record the decision on half a page
 - Figures: architecture-patterns.svg puts the same Mnemo side by side in three architectures, because the difference lies only in the arrangement
-- Length: 18 pages
+- Length: 20 pages
 
 ### Distributed systems: when a part is missing (Verteilte Systeme: wenn ein Teil fehlt)
 - File: chapters/distributed-systems/content/distributed-systems.md
@@ -554,7 +568,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
 - Length: 18 pages
 
-### Finding faults (Fehler finden)
+### Debugging: finding faults (Debugging: Fehler finden)
 - File: chapters/debugging/content/debugging.md
 - Learning goal: The reader can narrow down a fault by plan instead of guessing, and proves the cause.
 - Why: Alone: You cannot pass the fault on to anybody. With AI: when the AI guesses in circles, only a planned experiment helps.
@@ -568,7 +582,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: narrowing.svg shows the cycle of guess and experiment, because beginners leave it at the same place
 - Length: 14 pages
 
-### Other people's code, and old code (Fremder und alter Code)
+### Libraries, legacy code and open source (Bibliotheken, Altsysteme und Open Source)
 - File: chapters/other-peoples-code/content/other-peoples-code.md
 - Learning goal: The reader can find their way into a foreign project and decide about a foreign library with reasons.
 - Why: Alone: Every library is a promise that you have to keep up yourself. With AI: an AI suggests libraries quickly, also outdated ones or some that do not exist.
@@ -582,23 +596,23 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: dependencies.svg shows what a single library brings along, because you see only the topmost one
 - Length: 16 pages
 
-### Programs that withstand attacks (Programme, die Angriffe aushalten)
+### Security: programs that withstand attacks (Sicherheit: Programme, die Angriffe aushalten)
 - File: chapters/secure-programs/content/secure-programs.md
 - Learning goal: The reader can draw up a threat model for their own program and show a test for every threat.
 - Why: Alone: No security team looks it over again. With AI: generated code can look good and still have a hole.
-- Must cover: storing passwords; secrets outside the source code
-- Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis)
+- Must cover: storing passwords; secrets outside the source code; encrypt data at rest and on the way, and where the key lives; what a certificate proves and what it does not; all explained in full, because the German reference is no help to an English reader
+- Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat)
 - Prerequisites: chapters @web-application, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Mnemo: Several people use Mnemo, and each sees only their own notes
-- Security Book: "Risiken einschätzen" (`risiken`), the threat model; "Webanwendungen und OWASP" (`owasp`), A01, broken access control; "Was du testen darfst" (`erlaubnis`), what you may test
+- Security Book: "Risiken einschätzen" (`risiken`), the threat model; "Webanwendungen und OWASP" (`owasp`), A01, broken access control; "Was du testen darfst" (`erlaubnis`), what you may test; "Kryptografie verstehen und anwenden" (`kryptografie`), storing passwords, encryption and signatures; "Schlüssel und Zertifikate im Betrieb" (`schluessel-und-zertifikate`), certificates for your own services; "Eigene Skripte, die nichts verraten" (`eigene-skripte`), where secrets go
 - Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
-- Length: 16 pages
+- Length: 20 pages
 
 **Part III: Turning ideas into software fast** (Teil III: Ideen schnell umsetzen)
 
-### From the idea to the first cut (Von der Idee zum ersten Schnitt)
+### From the idea to the first version (Von der Idee zur ersten Fassung)
 - File: chapters/scoping/content/scoping.md
 - Learning goal: The reader can cut an idea down to a first version that is finished in days and answers a question.
 - Why: Alone: Your own time is the scarcest thing you have. With AI: building is fast now, so it matters all the more what you build.
@@ -612,7 +626,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: first-cut.svg shows a thin slice through all layers, because many finish one layer instead
 - Length: 10 pages
 
-### What a language model does (Was ein Sprachmodell tut)
+### How a language model works (Wie ein Sprachmodell arbeitet)
 - File: chapters/understanding-ai/content/understanding-ai.md
 - Learning goal: The reader can explain how a language model produces text, and predict where it goes wrong.
 - Why: Alone: You can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
@@ -626,21 +640,21 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: next-token.svg shows the choice of the next token, because many oddities follow from it
 - Length: 18 pages
 
-### Searching by meaning (Suchen nach Bedeutung)
+### Semantic search: searching by meaning (Semantische Suche: Suchen nach Bedeutung)
 - File: chapters/semantic-search/content/semantic-search.md
 - Learning goal: The reader can build a search that finds fitting notes without the exact word, and measure its benefit.
 - Why: Alone: A small search of your own is often enough and keeps the data at home. With AI: an assistant too finds only what a good search delivers.
-- Must cover: combining word search and search by meaning
-- Concepts: embedding, vector (Vektor), similarity measure (Ähnlichkeitsmaß), vector index (Vektorindex), hybrid search (Hybride Suche), precision (Genauigkeit), recall (Trefferquote)
+- Must cover: combining word search and search by meaning; an embedding of a note is personal data too; a deleted note has to leave index and embeddings as well
+- Concepts: embedding, vector (Vektor), similarity measure (Ähnlichkeitsmaß), vector index (Vektorindex), hybrid search (Hybride Suche), precision (Genauigkeit), recall (Trefferquote), personal data (Personenbezogene Daten)
 - Prerequisites: chapters @understanding-ai, @databases
 - Languages: Python leads; comparing the vectors in Rust, tied into the service in Go
 - Mnemo: "Where was that place with the terrace?" finds the note about the beer garden; related notes stand beside it, as in the prototype from @smalltalk
-- Security Book: "Datenschutz im Büro" (`datenschutz`), what counts as personal data even without a name
-- Exercise: Twenty questions with known answers; compare how often word search and search by meaning are right
+- Security Book: "Datenschutz im Büro" (`datenschutz`), what counts as personal data even without a name, and a plan for deleting
+- Exercise: Twenty questions with known answers; compare how often word search and search by meaning are right; then delete a note and prove that neither search finds it any more
 - Figures: meaning.svg shows notes as points on a plane, because similarity as distance is clear at once
-- Length: 16 pages
+- Length: 18 pages
 
-### Answers with sources (Antworten mit Quellen)
+### Retrieval (RAG): answers with sources (Retrieval (RAG): Antworten mit Quellen)
 - File: chapters/answers-with-sources/content/answers-with-sources.md
 - Learning goal: The reader can have a language model answer from their own documents, and measure how often the answer is right and backed by a source.
 - Why: Alone: You can build a tool on your own that knows your documents. With AI: sources make an answer checkable.
@@ -654,7 +668,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: answer-path.svg shows where the model sits and where ordinary code checks, because the responsibility lies in between
 - Length: 18 pages
 
-### Agents that work on their own (Agenten, die selbst arbeiten)
+### AI agents that work on their own (KI-Agenten, die selbst arbeiten)
 - File: chapters/ai-agents/content/ai-agents.md
 - Learning goal: The reader can hand a larger task to an agent, limit its rights and accept or refuse the result.
 - Why: Alone: Several tasks run while you work on one. With AI: without limits and acceptance you take over work that nobody has checked.
@@ -691,12 +705,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @containers, @networking
 - Languages: Go leads; one small job in Python as a function without a server
 - Mnemo: Mnemo can be reached on the road, with the invented sample collection
-- Security Book: "Das Büro in der Cloud" (`buero-cloud`), who does what, and how do you move out again; "Zentrale Anmeldung und Administratorkonten" (`zentrale-anmeldung`), separate accounts for administration and daily work
+- Security Book: "Das Büro in der Cloud" (`buero-cloud`), who does what, and how do you move out again; "Zentrale Anmeldung und Administratorkonten" (`zentrale-anmeldung`), separate accounts for administration and daily work; "Gemietete Server in der Cloud" (`gemietete-server`), what is different from a server of your own
 - Exercise: Run it in public, set a cost limit, then delete everything and check that nothing keeps running
 - Figures: who-does-what.svg shows what the provider runs and what you run, because price and effort hang on it
 - Length: 18 pages
 
-### Delivering automatically (Automatisch ausliefern)
+### Continuous delivery: from commit to user (Kontinuierliche Auslieferung: vom Commit zum Benutzer)
 - File: chapters/delivery/content/delivery.md
 - Learning goal: The reader can have every change tested and delivered automatically, and take back a bad one.
 - Why: Alone: The pipeline forgets no step, not even at midnight. With AI: every change goes through the same check, no matter who wrote it.
@@ -710,19 +724,19 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: pipeline.svg shows the stations from commit to operation, because otherwise you do not see where it stops
 - Length: 14 pages
 
-### Running and watching (Betreiben und beobachten)
+### Operations: running and watching (Betrieb: laufen lassen und beobachten)
 - File: chapters/operations/content/operations.md
 - Learning goal: The reader learns about an outage before the users do, and finds the cause in the records.
 - Why: Alone: You cannot watch all the time, so the service has to report to you. With AI: some faults in generated code and in answers show up only in operation.
-- Must cover: watching cost and quality of the AI
-- Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung)
+- Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore
+- Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept)
 - Prerequisites: chapters @delivery, @debugging
 - Languages: Go leads; Python for the analysis
 - Mnemo: Mnemo reports outages, rising cost and answers that get worse
-- Security Book: "Überwachen und erkennen" (`ueberwachen`), from the alarm to the human; "Datensicherung, die niemand löschen kann" (`datensicherung`), the backup nobody can delete; "Reagieren und verbessern" (`reagieren`), what to do in an incident
+- Security Book: "Überwachen und erkennen" (`ueberwachen`), from the alarm to the human; "Datensicherung, die niemand löschen kann" (`datensicherung`), the backup nobody can delete; "Reagieren und verbessern" (`reagieren`), what to do in an incident; "Datenschutz im Büro" (`datenschutz`), the plan for deleting
 - Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup
 - Figures: alarm-path.svg shows the way from the fault to the human, because every station can fail
-- Length: 16 pages
+- Length: 18 pages
 
 ### One idea, one weekend (Eine Idee, ein Wochenende)
 - File: chapters/one-weekend/content/one-weekend.md
@@ -748,13 +762,18 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: none, because a list of terms does not get clearer with one
 - Length: 12 pages
 
-**Estimated total: 714 pages** in English, for information only.
+**Estimated total: 750 pages** in English, for information only.
 
 ## 2. Required items
 
 | Required item | Chapter |
 |---|---|
-| Programming without previous knowledge | @first-program, @building-blocks |
+| Programming without previous knowledge | @first-program, @building-blocks, @functions-and-lists |
+| Variables, operators, conditions, loops, input and output | @building-blocks |
+| Functions, scope, recursion | @functions-and-lists |
+| Lists and maps as tools | @functions-and-lists, how they work inside in @data-structures |
+| Data structures: records, arrays, linked lists, stacks, queues, hash tables, sets, trees, graphs | @data-structures |
+| Searching and sorting | @algorithms |
 | Python, Go and Rust from the start | from @first-program, overview in @building-blocks |
 | Concepts named and explained | every chapter, line "Concepts"; all together in @glossary |
 | Programming styles: imperative, procedural, object-oriented, functional | @styles |
@@ -801,6 +820,10 @@ Each person appears where their idea is explained, in a few sentences and withou
 | AI inside your own program | @understanding-ai, @semantic-search, @answers-with-sources |
 | Ideas from the Security Book | every chapter, line "Security Book"; brought together in @secure-programs |
 | From the idea to a first version | @scoping, @one-weekend |
+| Encryption, digital signatures, certificates | @secure-programs |
+| Login through another service, limits on attempts | @web-application |
+| Personal data and deleting for real | @semantic-search, @operations |
+| Privacy by design: answers instead of data | @architecture |
 | Cloud and containers | @containers, @cloud |
 | Delivery and operations | @delivery, @operations |
 | Glossary | @glossary |
@@ -825,23 +848,25 @@ Decided by Ralf:
 14. **Everything counts:** all topics are important, for working alone and with AI. There is no ranking and no shortcut through the book.
 15. **Completeness:** the book explains principles such as LSP and ISP one by one. All additions proposed on 28 December 2026 are in, among them the chapter @distributed-systems.
 16. **Two languages of the book:** it is written in English and then translated into German.
+17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, and answers instead of data are sections of their own, explained in full.
+18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
 
 Proposals, easy to change:
 
-17. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-18. **One leading language per chapter.** The others join where the comparison teaches something.
-19. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-20. **The example grows** from a script to a service on the network, then to the cloud and AI.
-21. **Its name** is Mnemo and the command is `mnemo`, from Mnemosyne, the Greek goddess of memory. "Memory" alone would be confused with the memory of the computer.
-22. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
-23. **Title:** "Art of Coding", after the name of the project, in both editions.
-24. **Readers:** part I starts without previous knowledge. Whoever programs already can start with @memory or part II.
-25. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
-26. **Length:** no page limit.
-27. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-28. **Further people** besides the four that Ralf named, see the overview above.
-29. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-30. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
+19. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+20. **One leading language per chapter.** The others join where the comparison teaches something.
+21. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+22. **The example grows** from a script to a service on the network, then to the cloud and AI.
+23. **Its name** is Mnemo and the command is `mnemo`, from Mnemosyne, the Greek goddess of memory. "Memory" alone would be confused with the memory of the computer.
+24. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
+25. **Title:** "Art of Coding", after the name of the project, in both editions.
+26. **Readers:** part I starts without previous knowledge. Whoever programs already can start with @memory or part II.
+27. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
+28. **Length:** no page limit.
+29. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+30. **Further people** besides the four that Ralf named, see the overview above.
+31. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+32. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
 
 ## 4. Tools
 
