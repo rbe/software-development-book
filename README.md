@@ -1,12 +1,12 @@
 # Art of Coding
 
-Ein deutschsprachiges Buch über Softwareentwicklung. Es beginnt mit solidem Wissen darüber, wie Programmieren und die Technik darunter funktionieren, und zeigt dann, wie sich Ideen mit Cloud und KI schnell umsetzen lassen. Geplant sind vier Teile: „Programmieren von Grund auf“, „Wie die Dinge zusammenhängen“, „Das Handwerk“ und „Ideen schnell umsetzen“.
+Ein deutschsprachiges Buch über Softwareentwicklung in drei Teilen, von Einsteiger bis Experte: „Programmieren von Grund auf“, „Vom Programm zum Dienst“ und „Ideen schnell umsetzen“. Es beginnt mit solidem Wissen darüber, wie Programmieren und die Technik darunter funktionieren, und zeigt dann, wie sich Ideen mit Cloud und KI schnell umsetzen lassen. Python, Go und Rust kommen von Anfang an vor, dazu C, wo es Probleme mit dem Speicher zeigt. Durch das Buch wächst ein eigenes KI-Gedächtnis, das Notizen und Dokumente durchsucht und Fragen dazu beantwortet.
 
 ## Stand
 
-- Das Gerüst steht: Bau, Prüfungen, Prompts und Glossar. Der Aufbau folgt dem [Security Book](https://github.com/rbe/security-book).
+- Das Gerüst steht: Bau, Prüfungen, Prompts und Glossar. Aufbau und viele Gedanken stammen aus dem [Security Book](https://github.com/rbe/security-book), auf das die Kapitel verweisen.
 - Noch ist kein Kapitel geschrieben. Das gebaute Buch enthält nur das leere Glossar.
-- Der [Buchplan](prompts/buchplan.md) mit Teilen und Kapiteln ist ein Vorschlag. Titel, Leser, Sprache der Beispiele und durchgehendes Beispiel sind vorläufig angenommen, siehe dort Abschnitt 3.
+- Die Leitlinien im [Buchplan](prompts/buchplan.md) sind entschieden, die einzelnen Kapitel sind ein Vorschlag. Abschnitt 3 dort trennt beides.
 - Mit `[PRÜFEN: ...]` markierte Stellen in den Kapiteln sind noch nicht bestätigt. `make open-marks` listet sie auf. Zurzeit gibt es eine: den Selbsttest im Glossar.
 
 ## Bauen
@@ -41,7 +41,7 @@ Alles, was zu einem Kapitel gehört, liegt in einem Verzeichnis. So wird das Kap
 ```text
 chapters/speicher/
 ├── content/speicher.md            Text mit Übung, Kontrollfragen und Quellen
-├── images/                        Diagramme, im Text als ../images/stapel.svg verlinkt
+├── images/                        Diagramme, im Text als ../images/stapel-und-halde.svg verlinkt
 └── scripts/diagrams.py            zeichnet die Diagramme dieses Kapitels
 ```
 
@@ -70,7 +70,7 @@ Die Reihenfolge der geschriebenen Kapitel und ihre Teile stehen in `chapters/ord
 |---|---|
 | `Kapitel @speicher` | Nummer des Kapitels in `chapters/speicher/` |
 | `Abschnitt @wert-und-verweis` | Nummer des Abschnitts mit der Überschrift „Wert und Verweis“ |
-| `Abbildung @stapel` | Nummer der Abbildung `stapel.svg` |
+| `Abbildung @stapel-und-halde` | Nummer der Abbildung `stapel-und-halde.svg` |
 
 Wer ein Kapitel verschiebt, ändert nur seine Zeile in `order.txt` und ruft danach `make diagrams` auf, weil Diagramme Kapitelnummern zeigen können. `make check` erinnert daran. Bei einem unbekannten oder mehrdeutigen Verweis bricht der Bau ab.
 

@@ -1,8 +1,6 @@
 # Teil I: Programmieren von Grund auf
 
-# Teil II: Wie die Dinge zusammenhängen
+# Teil II: Vom Programm zum Dienst
 
-# Teil III: Das Handwerk
-
-# Teil IV: Ideen schnell umsetzen
+# Teil III: Ideen schnell umsetzen
 glossar

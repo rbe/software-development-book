@@ -12,38 +12,43 @@ rest. A chapter writer reads Part A, step 3 and one file from `kapitel/`.
 | 5 | checked examples and sources, no open marks |
 | 6 | a book read from start to end, and a list of larger changes |
 
-State on 28 December 2026: step 2 is done. The plan of step 1 is a proposal that waits for Ralf. No
-chapter is written.
+State on 28 December 2026: step 2 is done. The guidelines of the plan are decided, its chapters are a
+proposal that waits for Ralf. No chapter is written.
 
 # Part A: for every step
 
 ## Goal
-The book teaches software development in German. Its author, Ralf, has programmed for more than
-40 years. It starts with sound knowledge: how programming works and how computers, systems and
-networks do what a program asks. Then it shows how to turn ideas into running software fast, with
-cloud and AI technology. The second half builds on the first, because only somebody who
-understands a program can judge what an AI wrote.
+The book teaches software development in German, in three parts from beginner to expert. Its author,
+Ralf, has programmed for more than 40 years. It starts with sound knowledge: how programming works
+and how computers, systems and networks do what a program asks. Then it shows how to turn ideas into
+running software fast, with cloud and AI technology. The later parts build on the first, because only
+somebody who understands a program can judge what an AI wrote.
 
 Each chapter brings the readers to a goal they can test: they can do something new, and they can
 prove that it works.
 
 ## Decisions
-Given by Ralf:
+Decided by Ralf. Do not reopen them:
 
 1. Foundations first, then fast implementation with cloud and AI.
 2. The repository is organized like the Security Book.
+3. Three parts, from beginner to expert.
+4. All three languages from the start. Memory problems in C and their solution in Rust stand directly
+   side by side.
+5. AI helps from part I.
+6. The chapters refer to the Security Book and take up its ideas and concepts.
+7. The example that runs through the book is the reader's own AI memory.
 
-Assumed for now, until Ralf decides. Section 3 of `buchplan.md` explains them:
+Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-3. The title is "Art of Coding".
-4. The book is in German and addresses the reader as "du".
-5. The readers want to learn programming seriously, or already program and want to know what happens
-   underneath. Part I needs no previous knowledge.
-6. Examples are in Python. C appears only where memory or the machine should become visible, SQL for
-   databases, JavaScript in the browser.
-7. One example, the *Ausleihe*, runs through the book.
-8. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-9. No page limit.
+8. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+   JavaScript in the browser.
+9. One language leads each chapter. The others join where the comparison teaches something.
+10. The role of the AI and the example grow with the parts, as described below.
+11. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+12. Part I needs no previous knowledge.
+13. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+14. No page limit.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -53,40 +58,41 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | | **Teil I: Programmieren von Grund auf** |
 | `erstes-programm` | Das erste Programm |
 | `bausteine` | Die Bausteine jeder Sprache |
+| `ki-als-lernhilfe` | Die KI als Lernhilfe |
 | `zahlen-und-text` | Zahlen und Text im Rechner |
+| `dateien-und-fehler` | Dateien, und was schiefgehen kann |
 | `speicher` | Wo die Daten liegen |
 | `datenstrukturen` | Daten ordnen |
 | `algorithmen` | Rechenwege und ihr Preis |
+| `erste-tests` | Tests, die etwas beweisen |
+| `versionen` | Versionen verwalten mit Git |
+| | **Teil II: Vom Programm zum Dienst** |
 | `quelltext-zur-maschine` | Vom Quelltext zur Maschine |
-| | **Teil II: Wie die Dinge zusammenhängen** |
 | `betriebssystem` | Was das Betriebssystem für dich tut |
 | `gleichzeitigkeit` | Mehreres zugleich |
 | `programme-im-netz` | Programme reden miteinander |
 | `datenbanken` | Daten, die bleiben |
 | `webanwendung` | Eine Webanwendung von vorn bis hinten |
-| | **Teil III: Das Handwerk** |
-| `lesbarer-code` | Code für den Nächsten |
-| `versionen` | Versionen verwalten mit Git |
-| `tests` | Tests, die etwas beweisen |
+| `mit-ki-programmieren` | Mit KI programmieren |
+| `entwurf` | Lesbar schreiben, sauber trennen |
 | `fehlersuche` | Fehler finden |
-| `entwurf` | Entwerfen: Teile und Grenzen |
 | `fremder-code` | Fremder und alter Code |
 | `sichere-programme` | Programme, die Angriffe aushalten |
-| | **Teil IV: Ideen schnell umsetzen** |
+| | **Teil III: Ideen schnell umsetzen** |
 | `idee-zuschneiden` | Von der Idee zum ersten Schnitt |
 | `ki-verstehen` | Was ein Sprachmodell tut |
-| `mit-ki-programmieren` | Mit KI programmieren |
+| `bedeutung-suchen` | Suchen nach Bedeutung |
+| `antworten-mit-quellen` | Antworten mit Quellen |
 | `ki-agenten` | Agenten, die selbst arbeiten |
 | `container` | Container: läuft überall gleich |
 | `cloud` | Die Cloud verstehen |
 | `ausliefern` | Automatisch ausliefern |
 | `betreiben` | Betreiben und beobachten |
-| `ki-im-produkt` | KI als Teil des Programms |
 | `ein-wochenende` | Eine Idee, ein Wochenende |
 | `glossar` | Glossar |
 
-Part I explains a single program, part II everything around it, part III how to work well, and part
-IV how to get from an idea to users quickly.
+Part I explains a single program, part II turns it into a service, part III brings AI and the cloud
+to it and gets ideas to users quickly.
 
 The label is also the name of the chapter's file in `kapitel/` and of its folder: the
 text is `chapters/LABEL/content/LABEL.md`.
@@ -94,13 +100,13 @@ text is `chapters/LABEL/content/LABEL.md`.
 ## Numbers are labels
 No file holds the number of a chapter, section or figure. The build counts them.
 - `chapters/order.txt` lists the labels of the written chapters in reading order. A line that starts
-  with `#` opens a part, for example `# Teil III: Das Handwerk`. To move a chapter, move its line.
+  with `#` opens a part, for example `# Teil II: Vom Programm zum Dienst`. To move a chapter, move its line.
   Afterwards run `make diagrams`, because figures may show chapter numbers; `make check` reminds you.
 - "Kapitel @speicher" becomes "Kapitel N". The label of a chapter is the name of its folder.
 - "Abschnitt @wert-und-verweis" becomes "Abschnitt N.M". The label of a section is its heading
   in lower case with hyphens. If two headings have the same text, give one its own label:
   `## Der Ablauf {#ablauf-beim-ausliefern}`.
-- "Abbildung @stapel" becomes the number of the figure `stapel.svg`.
+- "Abbildung @stapel-und-halde" becomes the number of the figure `stapel-und-halde.svg`.
 - In tables with a column "Kapitel" or "Abschnitt", the label stands alone: `@speicher`.
 - The build stops at a label that does not exist or fits several places. A chapter can therefore
   refer to a later one only after that one is written.
@@ -128,12 +134,23 @@ The files in `prompts/`, the plan included, use the same labels.
 - Never invent a memory, a project or an opinion for Ralf. Where a story would fit, write
   `[PRÜFEN: Erlebnis von Ralf zu ...]`. Mark invented scenes as invented below the sources.
 
+**Languages**
+- Name the leading language at the start of the chapter. Show another one only where the comparison
+  teaches something, and say what.
+- A comparison solves the same task, with the same input and the same output.
+- C code with a fault is marked as faulty. The Rust version stands next to it, with the real message
+  of the compiler. Say too what Rust does not prevent, and what `unsafe` switches off.
+- Every language is written the way its own community writes it. No Python in Go clothes.
+
 **AI and cloud**
 - Products, models, prices and menus change fast. Explain the principle in the text, and put what
   ages into the exercise with its date.
 - Show outputs of an AI as they came, shortened, with model and date. Show the mistakes too.
 - Every exercise in the cloud names its cost, sets a limit and ends with deleting everything.
 - An AI's result is accepted only after a check that does not depend on the same AI.
+- The AI's role grows. In part I it explains code and error messages, and the readers write
+  themselves. In part II it writes code that the readers check. In part III agents build whole
+  features, and the readers accept or refuse them.
 
 **Safety**
 - Attacks on programs run only against the reader's own practice application.
@@ -159,12 +176,38 @@ else happens, there is something to learn. Every claim about a program ends with
 (*Nachweis*): a test, a measurement or an output. Every test that should succeed has a
 counter-check (*Gegenprobe*) that should fail. The same habit carries over to code written by an AI.
 
-## The example that grows: the Ausleihe
-An association lends tools to its members: who has the drill, and since when? The program starts as
-a script with a fixed list in chapter @erstes-programm. It gets functions (@bausteine), a database
-(@datenbanken), a web interface (@webanwendung), tests (@tests), an image (@container), a public
-address (@cloud) and answers in plain language (@ki-im-produkt). A chapter leaves it in a state that
-the next one can use. Association, members and tools are invented.
+## The example that grows: the memory (*das Gedächtnis*)
+The readers build a memory of their own: it searches their notes and documents and later answers
+questions about them. The command is called `merk`.
+
+- **Part I:** a program for the command line. It stores notes, reads a folder, finds words and puts
+  the best hits first. It is useful without any AI service and without the cloud.
+- **Part II:** a service in Go with a database, a search page and a login. Several people use it, and
+  each one sees only their own notes. A component in Rust splits texts into words.
+- **Part III:** it finds by meaning, answers questions and names the notes it used, runs in the
+  cloud and is delivered automatically.
+
+The line "Gedächtnis" of each chapter in `buchplan.md` says how far it gets there. A chapter leaves it
+in a state that the next one can use.
+
+- The book brings an invented collection of notes with known answers, so that searches can be tested
+  and outputs printed. The readers add their own notes when they like.
+- Private notes stay on the reader's computer. Before a chapter sends anything to a service, it says
+  what is sent and to whom, and the exercise uses the invented collection.
+- *Gedächtnis* always means this example. The memory of a computer is *Speicher*.
+
+## Links to the Security Book
+The other book is "IT-Sicherheit für das eigene Netz", in `rbe/security-book`. It is only read from
+here, never changed.
+
+- Take up the idea in the reader's own code: the memory checks its input, gets few rights, is
+  attacked and restored. `buchplan.md` names the idea and the chapter for each chapter here.
+- Explain as much as the code needs and point to the other book for depth. Do not copy its text.
+- Refer to a chapter by its title, never by its number, because numbers there change:
+  `[„Fremde Eingaben und Cookies“](https://github.com/rbe/security-book/blob/main/chapters/fremde-eingaben/content/fremde-eingaben.md) im Security Book`.
+  Labels with `@` reach only chapters of this book.
+- Open the other chapter before you refer to it, and check that it still says so.
+- Use its terms and its idea of proof and counter-check (*Nachweis*, *Gegenprobe*).
 
 ## Names of technical terms
 Readers meet the English names in tools, manuals and talks with colleagues, so they must be
@@ -181,7 +224,8 @@ able to match both.
 - The English name in the text is the one in `glossary.txt`.
 
 ## Terms that must not vary
-Stapel (stack), Halde (heap), Verweis (reference), Hashtabelle, Speicherbereinigung (garbage
+Gedächtnis for the example, Speicher (memory), Stapel (stack), Halde (heap), Verweis (reference), Besitz
+(ownership), Hashtabelle, Speicherbereinigung (garbage
 collection), Übersetzer (compiler), Wettlauf (race condition), Sprachmodell, Gegenprobe. Add a term
 here as soon as two names for it appear.
 
@@ -197,7 +241,8 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each chapter: file name, title, learning goal, contents, prerequisites,
+1. For each chapter: file name, title, learning goal, contents, prerequisites, languages, the step of
+   the Gedächtnis, the related chapters of the Security Book with the idea taken from them,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit).
 2. A table: required item -> chapter.
@@ -211,7 +256,7 @@ Reihenfolge steckt."
 Not like this: "Der Leser lernt alles Wichtige über Threads. Diagramm: Threads."
 
 **Done when**
-1. The plan has all chapters in order, each with all eight details.
+1. The plan has all chapters in order, each with all eleven details.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. Ralf has approved the outline.
@@ -381,6 +426,9 @@ Read Part A and step 3 of `../buch.md` first.
 
 - **Learning goal:** Nach diesem Kapitel kannst du ...
 - **Prerequisites:** Kapitel @bausteine. ...
+- **Languages:** which one leads, which ones join and why
+- **Gedächtnis:** its state before and after the chapter
+- **Security Book:** `LABEL`: the idea taken up, and where
 - **Box "Zum Stand":** what was run on which version, and what was not
 
 ## Opening scene
@@ -448,7 +496,8 @@ Avoid these habits, because they make the text sound generated:
 - one phrase that returns in several chapters, also as the opening of "Ausblick"
 
 Code: a program is short enough to type. Names in it are English, texts for the user German.
-`$` is a normal user, `#` is root, `>>>` is the Python prompt. Outputs are real and shortened, never
+`$` is a normal user, `#` is root, `>>>` is the Python prompt. Above each program stands its language
+where a chapter shows more than one. Outputs are real and shortened, never
 invented.
 
 <example>
@@ -469,7 +518,7 @@ umfassend beherrschen sollte."
 **Report also**
 - which programs you ran on which system, and which you only took from sources
 - the open `[PRÜFEN]` marks and what each one needs, stories from Ralf first
-- the state of the Ausleihe at the end of the chapter, and added tools
+- the state of the Gedächtnis at the end of the chapter, and added tools
 
 # Step 4: the glossary
 
@@ -502,13 +551,13 @@ it, and the text says openly what was not checked.
    web, a certain system, a cloud account, an AI service, or a person.
 2. Resolve them one by one: check, correct the text where it is wrong, then remove the mark.
    Remove a mark only after you read the original source or ran the example.
-3. Run the Ausleihe from the first to the last chapter in one go, as a reader would.
+3. Run the Gedächtnis from the first to the last chapter in one go, as a reader would.
 4. Ask me about every mark that you cannot resolve, once and all together, with a
    recommendation for each.
 
 Look at these again before every new edition, because they move fastest: AI models and assistants,
-their prices and terms, cloud services, their prices and free tiers, the version of Python, and laws
-on AI and data protection.
+their prices and terms, cloud services, their prices and free tiers, the versions of Python, Go and
+Rust, the chapters of the Security Book that this book refers to, and laws on AI and data protection.
 
 **Done when**
 1. `make open-marks` finds nothing, or only marks that I decided to keep.
@@ -539,14 +588,14 @@ consistency shows only to somebody who has seen everything.
 **A clear error** (fix it):
 - a reference to the wrong section, figure, exercise or source
 - a statement that contradicts another chapter
-- an exercise that does not work with the Ausleihe as it stands at that point
+- an exercise that does not work with the Gedächtnis as it stands at that point
 - a proof that does not test what it claims to test
 - a claim that is clearly overstated or ambiguous
 - one thing with two names
 
 **A larger change** (list it):
 - new sections, moved or merged chapters, another emphasis
-- another design of the Ausleihe
+- another design of the Gedächtnis
 - anything that needs a new run in the cloud
 
 **Deliberate, leave as it is:**

@@ -6,7 +6,7 @@ local str   = pandoc.utils.stringify
 -- Numbers. The Markdown files hold labels, and this pass turns them into numbers.
 -- chapters/order.txt gives the order of the chapters and the parts they belong to.
 -- "@speicher" becomes the number of the chapter in chapters/speicher, "@some-heading" the number of
--- the section with this heading, and "@stapel" the number of the figure images/stapel.svg.
+-- the section with this heading, and "@ein-byte" the number of the figure images/ein-byte.svg.
 -- With "-M part=2", only this part remains, with the numbers of the whole book and a glossary of
 -- its own terms.
 local function read_order()
@@ -24,7 +24,7 @@ local function caption(b, prev)
          and str(b):match('^Abbildung') and prev and prev.t == 'Figure'
 end
 
--- The name of a part as order.txt gives it: "Teil IV" from "Teil IV: Ideen schnell umsetzen"
+-- The name of a part as order.txt gives it: "Teil III" from "Teil III: Ideen schnell umsetzen"
 local function part_name(title)
   return title:match('^[^:]+')
 end
