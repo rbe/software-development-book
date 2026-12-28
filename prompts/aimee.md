@@ -23,7 +23,7 @@ Several chapters are written at the same time. This file fixes what one chapter 
 |---|---|
 | @first-program | `aimee.py`, `aimee.go`, `aimee.rs`: ask for one note, append it to `notes.txt` |
 | @building-blocks | `python3 aimee.py TEXT...`, or it asks; refuses an empty note; says how many notes there are. Go and Rust only in small examples of their own |
-| @functions-and-lists | commands `add TEXT...`, `list`, `find WORD`, `words`. Functions `read_notes()`, `add_note(text)`, `find(notes, word)`, `count_words(notes)`. One line of `notes.txt` is one note |
+| @functions-and-lists | commands `add TEXT...`, `list`, `find WORD`, `words`. Functions `read_notes()`, `add_note(text)`, `find(notes, word)`, `count_words(notes)`, and the helpers `clean_word(word)` and `split_words(text)`, which the module `text.py` replaces later. One line of `notes.txt` is one note |
 | @numbers-and-text | module `text.py` with `normalize(text)` (Unicode NFC, then `casefold`) and `split(text)`, which returns the normalized words. A note may begin with a date `2026-05-14` |
 | @files-and-errors | module `notes.py`: `read_folder(path)` reads all `.txt` and `.md` files, reports unreadable ones and goes on; `save(path, text)` writes safely with a temporary file and a rename. The folder is an option: `python3 aimee.py --notes collection find terrace`, by default `notes`. `notes.txt` is retired |
 | @memory | `splitter/`: `split.c`, which crashes at a long word, and `split.rs`, which reads text from standard input and prints one normalized word per line. A Cargo project only from @faster on |

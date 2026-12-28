@@ -19,3 +19,13 @@ building-blocks|operator|Operator|A sign or word that combines or compares value
 building-blocks|string|Zeichenkette|A text in a program, that is, characters in a row.||en
 building-blocks|value|Wert|A piece of data that a program works with, such as a number or a text.||both
 building-blocks|variable|Variable|A name under which a program stores a value and finds it again.||
+functions-and-lists|function|Funktion|A named part of a program that does one task and can be called from many places.||both
+functions-and-lists|index|Position|The number of a place in a list, counted from 0 in most languages.||both
+functions-and-lists|key|Schlüssel|The value under which a map finds something, such as a word in a dictionary.||both
+functions-and-lists|list|Liste|Many values in a fixed order under one name.||both
+functions-and-lists|map|Map|A collection that finds a value by its key instead of by its position, called a dictionary in Python.||en
+functions-and-lists|parameter|Parameter|A name in a function for a value that the caller hands over.||
+functions-and-lists|recursion|Rekursion|A function that calls itself, each time with a smaller part of the task.||
+functions-and-lists|return value|Rückgabewert|The value that a function hands back to the place where it was called.||
+functions-and-lists|scope|Gültigkeitsbereich|The part of a program in which a name is valid.||en
+functions-and-lists|standard library|Standardbibliothek|The collection of ready-made functions and tools that comes with a programming language.||

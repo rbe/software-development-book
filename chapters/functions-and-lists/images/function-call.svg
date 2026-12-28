@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 356" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">What happens at a function call</title>
+<desc id="d">Left the main program, right the function shorten. The call shorten(note, 16) jumps to the function and hands over the text and the number 16. Inside, they are called text and length. return brings the shortened text back to the place of the call, where it is stored as short. Then the main program goes on with print.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="356" fill="#ffffff"/>
+<rect x="10" y="10" width="330" height="336" rx="7" fill="#f1f5f9"/>
+<text x="26" y="36" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Main program</text>
+<rect x="26" y="54" width="298" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="175" y="85.25" font-size="15" text-anchor="middle" fill="#0f172a">note = "The soup needs ..."</text>
+<rect x="26" y="132" width="298" height="88" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="175" y="170.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">short = shorten(note, 16)</text>
+<text x="175" y="191.75" font-size="15" text-anchor="middle" fill="#0f172a">waits until the function is done</text>
+<rect x="26" y="246" width="298" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="175" y="277.25" font-size="15" text-anchor="middle" fill="#0f172a">print(short)</text>
+<polyline points="175,106 175,130" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="175,220 175,244" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="450" y="10" width="300" height="336" rx="7" fill="#f1f5f9"/>
+<text x="466" y="36" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Function shorten</text>
+<rect x="466" y="54" width="268" height="74" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="600" y="85.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Parameters</text>
+<text x="600" y="106.75" font-size="15" text-anchor="middle" fill="#0f172a">text and length get their values</text>
+<rect x="466" y="158" width="268" height="52" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="600" y="189.25" font-size="15" text-anchor="middle" fill="#0f172a">if len(text) &lt;= length:</text>
+<rect x="466" y="240" width="268" height="74" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="600" y="271.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">return ...</text>
+<text x="600" y="292.75" font-size="15" text-anchor="middle" fill="#0f172a">the function ends here</text>
+<polyline points="600,128 600,156" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="600,210 600,238" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="324,150 386,150 386,91 464,91" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="395" y="48" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">1. jumps,</text>
+<text x="395" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">hands over</text>
+<polyline points="466,277 386,277 386,202 326,202" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="395" y="302" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">2. returns,</text>
+<text x="395" y="320" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">brings a value</text>
+</svg>
