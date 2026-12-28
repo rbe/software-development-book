@@ -1,0 +1,32 @@
+# Prompts
+
+The book is made with these prompts, and can be made again with them later. There are two kinds, and the book plan:
+
+| File | Content |
+|---|---|
+| [`book.md`](book.md) | The prompt for the whole book: Part A with rules, the two editions, the running example and links to the Security Book, then steps 1 to 7 from the plan to the final edit |
+| [`chapters/LABEL.md`](chapters/) | One prompt for each written chapter except the glossary: learning goal, outline with content, figures, exercise, terms and sources. There is none yet |
+| [`plan.md`](plan.md) | The book plan, the result of step 1 together with the [table of contents](../CONTENTS.md). A proposal for now |
+
+Only the current version of each prompt is here. Older ones are in the Git history.
+
+## Write a chapter
+
+This works best with a model that can write files and run commands, for example Claude Code:
+
+```text
+Read Part A and step 3 of prompts/book.md, then the entry for `first-program` in
+prompts/plan.md and in CONTENTS.md, and write its chapter file and the chapter.
+```
+
+## Translate a chapter
+
+After the English version is approved:
+
+```text
+Read Part A and step 4 of prompts/book.md, then translate chapter `first-program`.
+```
+
+## Keep them up to date
+
+When the book changes, the matching prompt changes in the same pull request, so that it describes the result: what concerns one chapter goes into its file, everything else into `book.md`. `make check` reports when the learning goal, prerequisites, outline or sources in a chapter file no longer match the chapter. Prompts for single changes and old versions are not added. Internal identifiers, links to sessions and email addresses do not belong here, because the repository may become public.

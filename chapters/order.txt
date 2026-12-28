@@ -1,0 +1,6 @@
+# Part I: Programming from the ground up | Teil I: Programmieren von Grund auf
+
+# Part II: From program to service | Teil II: Vom Programm zum Dienst
+
+# Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
+glossary

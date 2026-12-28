@@ -1,0 +1,14 @@
+# For both editions. Title and language are in metadata.en.yaml and metadata.de.yaml
+toc: true
+toc-depth: 2
+# PDF only
+documentclass: scrreprt
+papersize: a4
+fontsize: 11pt
+geometry: [margin=25mm]
+classoption: [numbers=noenddot]
+mainfont: "DejaVu Serif"
+sansfont: "DejaVu Sans"
+monofont: "DejaVu Sans Mono"
+monofontoptions: [Scale=0.8]
+colorlinks: true

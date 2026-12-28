@@ -1,0 +1,111 @@
+# Build the book: make help
+NAME     := art-of-coding
+OUT      := build
+# Two editions: English is the source, German the translation
+LANGS    := en de
+BOOK_en  := $(NAME)
+BOOK_de  := $(NAME)-de
+# Order of the chapters, and the numbers of the parts that already have chapters
+LABELS   := $(shell awk '/^[a-z]/' chapters/order.txt)
+PARTS    := $(shell awk '/^[^a-z]/ {n++} /^[a-z]/ && !seen[n]++ {print n}' chapters/order.txt)
+# The German edition shows the English text of a chapter that is not translated yet
+CHAPTERS_en := $(foreach label,$(LABELS),chapters/$(label)/content/$(label).md)
+CHAPTERS_de := $(foreach file,$(CHAPTERS_en),$(firstword $(wildcard $(file:.md=.de.md)) $(file)))
+CHAPTERS := $(sort $(CHAPTERS_en) $(CHAPTERS_de))
+IMAGES   := $(sort $(wildcard chapters/*/images/*.svg))
+DIAGRAMS := $(sort $(wildcard chapters/*/scripts/diagrams.py))
+GLOSSARY := chapters/glossary/scripts/glossary.py
+
+# Every tool runs in a container. The tag follows the content of the Containerfile,
+# so a change there builds a new image. "make RUN=" uses the tools of this machine instead.
+IMAGE    := localhost/$(NAME)-tools:$(firstword $(shell cksum < Containerfile))
+RUN      := podman run --rm --network=none --security-opt label=disable -v "$(CURDIR)":/book $(IMAGE)
+
+# rebase_relative_paths: image links are relative to the chapter file
+COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_paths \
+            --metadata-file=metadata.yaml --lua-filter=tools/book.lua \
+            --standalone
+DEPS     := chapters/order.txt chapters/glossary/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
+PDF      := --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex
+MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
+
+FORMATS  := html docx odt pdf
+.PHONY: all $(LANGS) $(FORMATS) parts image check status translated open-marks diagrams glossary release clean help
+.DELETE_ON_ERROR:
+
+all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
+en:                           ## Only the English edition
+de:                           ## Only the German edition
+html:                         ## One HTML file per edition, with embedded images
+docx:                         ## Word
+odt:                          ## LibreOffice
+pdf:                          ## PDF through LaTeX
+parts:                        ## One PDF per part, each with a glossary of its terms
+
+image:                        ## Build the container image with the tools, if it is missing
+ifneq ($(RUN),)
+	@podman image exists $(IMAGE) || podman build -t $(IMAGE) - < Containerfile
+endif
+
+$(OUT):
+	mkdir -p $@
+
+# The rules for one edition. $(1) is its language.
+define EDITION
+$(1): $(FORMATS:%=$(OUT)/$(BOOK_$(1)).%) $(PARTS:%=$(OUT)/$(BOOK_$(1))-part-%.pdf)
+html: $(OUT)/$(BOOK_$(1)).html
+docx: $(OUT)/$(BOOK_$(1)).docx
+odt: $(OUT)/$(BOOK_$(1)).odt
+pdf: $(OUT)/$(BOOK_$(1)).pdf
+parts: $(PARTS:%=$(OUT)/$(BOOK_$(1))-part-%.pdf)
+
+$(OUT)/$(BOOK_$(1)).html: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/book.css | $(OUT) image
+	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --embed-resources --css=tools/book.css -o $$@ $(CHAPTERS_$(1))
+
+# The style templates: open them in Word or LibreOffice and change the styles
+$(OUT)/$(BOOK_$(1)).docx $(OUT)/$(BOOK_$(1)).odt: $(OUT)/$(BOOK_$(1)).%: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/reference.% | $(OUT) image
+	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --reference-doc=tools/reference.$$* -o $$@ $(CHAPTERS_$(1))
+
+$(OUT)/$(BOOK_$(1)).pdf: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/pdf.tex | $(OUT) image
+	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml $$(PDF) -o $$@ $(CHAPTERS_$(1))
+
+$(PARTS:%=$(OUT)/$(BOOK_$(1))-part-%.pdf): $(OUT)/$(BOOK_$(1))-part-%.pdf: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/pdf.tex | $(OUT) image
+	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml $$(PDF) -M part=$$* -o $$@ $(CHAPTERS_$(1))
+endef
+$(foreach lang,$(LANGS),$(eval $(call EDITION,$(lang))))
+
+check: image                  ## Check chapters, contents, translations, sources, images and generated files
+	@$(RUN) sh -c 'export PYTHONPATH=tools CHECK=1; fail=0; \
+	  python3 tools/check.py || fail=1; \
+	  python3 $(GLOSSARY) || fail=1; \
+	  for script in $(DIAGRAMS); do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script" || fail=1; done; done; \
+	  for svg in $(IMAGES); do rsvg-convert "$$svg" >/dev/null || { echo "Broken SVG: $$svg"; fail=1; }; done; \
+	  exit $$fail'
+
+status: image                 ## List chapters whose German translation is missing or behind
+	@$(RUN) python3 tools/translation.py
+
+translated: image             ## CHAPTER=label: note that the German chapter follows the English one
+	@$(RUN) python3 tools/translation.py mark $(CHAPTER)
+
+open-marks:                   ## List open [CHECK] marks
+	@$(MARKS) || echo "No open marks"
+
+diagrams: image               ## Redraw the diagrams of both editions from the chapter scripts
+	@$(RUN) sh -ec 'export PYTHONPATH=tools; for script in "$$@"; do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script"; done; done' sh $(DIAGRAMS)
+
+glossary: image               ## Rebuild the glossary chapter of both editions and check its terms
+	@$(RUN) python3 $(GLOSSARY)
+
+release: check                ## Like all, but stops at open marks and missing translations
+	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi
+ifneq ($(filter de,$(LANGS)),)
+	@$(RUN) python3 tools/translation.py --strict || { echo "Stopped: translations. The English edition alone: make release LANGS=en"; exit 1; }
+endif
+	$(MAKE) all
+
+clean:                        ## Delete the results
+	rm -rf $(OUT)
+
+help:                         ## This overview
+	@grep -E '^[a-z-]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z-]+):.*## /\1|/' | awk -F'|' '{printf "  %-11s %s\n",$$1,$$2}'

@@ -1,1 +1,102 @@
-# software-development-book
+# Art of Coding
+
+A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Mnemo, the reader's own AI memory, which searches notes and documents and answers questions about them.
+
+The book is written in English and then translated into German. Both editions come from this repository.
+
+## State
+
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) are a proposal. Section 3 of the plan separates what is decided from what is proposed.
+- No chapter is written yet. The built book contains only the empty glossary.
+- The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which is in German and to which the chapters refer.
+- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now only the self-test in the glossary is open.
+
+## Build
+
+You need only `make` and [Podman](https://podman.io). All other tools (pandoc, XeLaTeX, `rsvg-convert`, Python, fonts) are in a container image that `Containerfile` describes. On macOS and Windows, Podman needs a running Linux machine: `podman machine init` once, then `podman machine start`.
+
+The first call builds the image. That takes some minutes and about 1 GB. After that, the build works without a network.
+
+```console
+$ make            # both editions as HTML, Word, LibreOffice and PDF in build/, and one PDF per part
+$ make en         # only the English edition: build/art-of-coding.*
+$ make de         # only the German edition: build/art-of-coding-de.*
+$ make pdf        # only one format, in both languages
+$ make parts      # one PDF per part, each with a glossary of its terms
+$ make check      # check chapters, contents, translations, sources, images and generated files
+$ make status     # which chapters are not translated yet, or behind
+$ make open-marks # show open marks
+$ make diagrams   # redraw the figures
+$ make glossary   # rebuild the glossary
+$ make image      # only build the image
+$ make help       # all targets
+$ make -j4        # everything, four files at the same time
+```
+
+`make release` stops as long as marks are open or translations are missing or behind. `make release LANGS=en` looks at the marks only and builds the English edition.
+
+The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
+
+With `make RUN=`, the tools installed on your machine are used instead.
+
+## Structure
+
+Everything that belongs to a chapter is in one folder. This is what chapter `memory` will look like:
+
+```text
+chapters/memory/
+├── content/memory.md              English text with exercise, review questions and sources
+├── content/memory.de.md           German text
+├── images/                        figures: stack-and-heap.svg and stack-and-heap.de.svg
+└── scripts/
+    ├── diagrams.py                draws the figures of this chapter
+    └── diagrams.de.txt            the German words in them
+```
+
+| Path | Content |
+|---|---|
+| `CONTENTS.md` | Table of contents: parts, chapters with German titles, sections |
+| `chapters/` | The chapters, one folder each |
+| `chapters/order.txt` | The parts of the book, and the written chapters in order |
+| `metadata*.yaml` | Titles of both editions, and settings for the formats |
+| `Containerfile` | The image with all tools for the build |
+| `ROADMAP.md` | Ideas for more topics, not part of the book |
+| `prompts/` | The prompts the book is made with, and the book plan `plan.md` |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py` |
+
+### A new chapter
+
+1. Write the prompt `prompts/chapters/LABEL.md`. The template is in step 3 of [`prompts/book.md`](prompts/book.md).
+2. Write the text in `chapters/LABEL/content/LABEL.md`, with `scripts/diagrams.py` and the folder `images/` where needed.
+3. Add `LABEL` to `chapters/order.txt` under its part.
+4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
+5. If the sections differ from `CONTENTS.md`, change it there.
+6. Run `make diagrams glossary check`, then `make`.
+
+### The German edition
+
+A chapter is translated after its English version is approved. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+
+1. Write the text in `content/LABEL.de.md`. Headings name the English label: `## Wert und Verweis {#value-and-reference}`. Programs stay the same.
+2. Put the German words of the figures into `scripts/diagrams.de.txt`, one `English = German` per line.
+3. Add the German explanations to `glossary.txt`.
+4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
+
+If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change. As long as a chapter is not translated, the German edition shows the English text with a note.
+
+### Order, parts and numbers
+
+There are no numbers in the texts. The build counts:
+
+| In the text | In the book |
+|---|---|
+| `chapter @memory`, `Kapitel @memory` | number of the chapter in `chapters/memory/` |
+| `section @value-and-reference` | number of the section with the English heading "Value and reference" |
+| `figure @stack-and-heap` | number of the figure `stack-and-heap.svg` |
+
+To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md` and `prompts/plan.md`, then run `make diagrams`, because figures can show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
+
+Two groups of files are generated and never changed by hand:
+
+- Figures: change `scripts/diagrams.py` or `scripts/diagrams.de.txt` in the chapter, then run `make diagrams`.
+- The glossary: change `chapters/glossary/scripts/glossary.txt`, then run `make glossary`. The script checks that the terms match the chapters.
