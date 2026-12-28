@@ -866,7 +866,7 @@ domain-specific language, regular expression, grammar, token, lexer, parser, abs
 
 ### What comes next
 
-You had to write a lexer and a parser before the tree was there. There is a family of languages in which the programmer types the tree directly, with all its parentheses, and in which a program can take another program apart like a list. The chapter "Guest: Lisp, Scheme and Racket" pays it a visit and builds your query language once more, in a fraction of the lines.
+You had to write a lexer and a parser before the tree was there. There is a family of languages in which the programmer types the tree directly, with all its parentheses, and in which a program can take another program apart like a list. Chapter @racket pays it a visit and builds your query language once more, in a fraction of the lines.
 
 ## Sources {-}
 

@@ -163,3 +163,8 @@ clean-code|refactoring|Refactoring|Changing the inner structure of a program wit
 clean-code|technical debt|Technische Schuld|The gap between the code as it is and the code as it should be, which makes every later change take longer.||
 clean-code|formatter|Formatierer|A program that rewrites the layout of source code according to fixed rules without changing its meaning.||
 clean-code|linter|Linter|A program that reads source code and reports suspicious places without running it.||
+racket|S-expression|S-Ausdruck|The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside.||
+racket|REPL|REPL|A program that reads what you type, evaluates it, prints the result and waits for the next line.||
+racket|closure|Closure|A function together with the variables that were around it when it was made; it keeps them as long as it lives.||
+racket|homoiconicity|Homoikonizität|The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs.||
+racket|macro|Makro|A rule that turns a piece of code into other code before the program runs.||

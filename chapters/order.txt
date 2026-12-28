@@ -16,6 +16,7 @@ versions
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 query-language
+racket
 clean-code
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen

@@ -370,7 +370,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 
 `coding-with-ai`, German: Mit KI programmieren
 
-- Forty lines in four seconds: who checks them?
+- Four minutes, 134 lines: who checks them?
 - Specification: say exactly what you want
 - Tests as a contract
 - Small steps, small commits

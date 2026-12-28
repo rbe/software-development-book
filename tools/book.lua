@@ -307,7 +307,8 @@ end
 --   ```python {file=aimee.py}     ```console {os="Linux, macOS"}     ```console {os=all}
 -- A paragraph that starts with "**Windows:**" gets the mark too, without the colon.
 local LANGUAGES = {python = 'Python', go = 'Go', rust = 'Rust', c = 'C', sql = 'SQL', javascript = 'JavaScript',
-                   haskell = 'Haskell', racket = 'Racket', smalltalk = 'Smalltalk', prolog = 'Prolog', html = 'HTML'}
+                   haskell = 'Haskell', racket = 'Racket', smalltalk = 'Smalltalk', prolog = 'Prolog', html = 'HTML',
+                   css = 'CSS', make = 'Make', yaml = 'YAML', toml = 'TOML', json = 'JSON', dockerfile = 'Containerfile'}
 local SYSTEMS = {Linux = true, macOS = true, Windows = true}
 
 -- The text of the mark and its color; nil if a name is not a system
@@ -325,15 +326,24 @@ end
 -- from pdf.tex and book.css, Word and LibreOffice from here.
 local COLORS = {program = '334155', all = '2F6B3A', some = '8A5A00', linux = '8A5A00', macos = '64748B', windows = '1D4E89'}
 local function mark(name, file, kind, before_code)
+  -- The margin has room for about 20 characters, so a long name goes on after a folder or a word
+  local files = {}
+  if file and #file > 20 then
+    local first, second = file:match('^(.*/)(.+)$')
+    if not first then first, second = file:match('^(.*_)(.+)$') end
+    files = first and {first, second} or {file}
+  elseif file then
+    files = {file}
+  end
   if latex then
     return pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}{%s}'):format(
-      kind, before_code and '11pt' or '-1pt', name, (file or ''):gsub('_', '\\_')))
+      kind, before_code and '11pt' or '-1pt', name, (table.concat(files, '\\\\'):gsub('_', '\\_'))))
   elseif odt then
     local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
     return pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor"><draw:frame ' ..
       'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
       '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
-      (file and line('Side_20_Mark', file) or '') .. '</draw:text-box></draw:frame></text:p>')
+      table.concat(pandoc.List(files):map(function(text) return line('Side_20_Mark', text) end)) .. '</draw:text-box></draw:frame></text:p>')
   elseif docx then
     local function line(text, color, ground)
       return '<w:p><w:pPr><w:pStyle w:val="SideMark"/><w:framePr w:w="1200" w:hSpace="120" w:wrap="around" ' ..
@@ -341,10 +351,11 @@ local function mark(name, file, kind, before_code)
         (ground and '<w:shd w:val="clear" w:color="auto" w:fill="' .. ground .. '"/>' or '') ..
         '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r></w:p>'
     end
-    return pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) .. (file and line(file, COLORS[kind]) or ''))
+    return pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) ..
+      table.concat(pandoc.List(files):map(function(text) return line(text, COLORS[kind]) end)))
   end
   local text = pandoc.Inlines{pandoc.Strong{pandoc.Str(name)}}
-  if file then text:extend{pandoc.LineBreak(), pandoc.Str(file)} end
+  for _, part in ipairs(files) do text:extend{pandoc.LineBreak(), pandoc.Str(part)} end
   return pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'}))
 end
 
