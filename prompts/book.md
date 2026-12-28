@@ -66,7 +66,8 @@ No file holds the number of a chapter, section or figure. The build counts them.
   line and its entries in `CONTENTS.md` and `plan.md`. Afterwards run `make diagrams`, because figures may show chapter numbers; `make check` reminds you.
 - "chapter @memory" becomes "chapter N". The label of a chapter is the name of its folder.
 - "section @value-and-reference" becomes "section N.M". The label of a section is its English heading
-  in lower case with hyphens. If two headings have the same text, give one its own label:
+  in lower case with hyphens. If two headings have the same text, or a long one
+  is referred to, give it its own label:
   `## The steps {#steps-of-delivery}`.
 - "figure @stack-and-heap" becomes the number of the figure `stack-and-heap.svg`.
 - In tables with a column "Chapter" or "Section", the label stands alone: `@memory`.
