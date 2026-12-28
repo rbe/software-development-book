@@ -135,7 +135,7 @@ print("Noted:", note)
 
 The four spaces before `file.write` belong to the program. In Python, they show that this line belongs to the one above.
 
-All programs of this book are also in the repository [art-of-coding-examples](https://github.com/rbe/art-of-coding-examples), in one folder per chapter. This one is in `first-program`. Look there when your program refuses to work and you cannot find the difference.
+All programs of this book are also in the repository [software-development-examples](https://github.com/rbe/software-development-examples), in one folder per chapter. This one is in `first-program`. Look there when your program refuses to work and you cannot find the difference.
 
 What you have just typed is **source code**: the text of a program as people write and read it. Before you start it, write down what you think will happen. One sentence on paper is enough. Then run it:
 

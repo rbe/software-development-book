@@ -855,7 +855,7 @@ Decided by Ralf:
 21. **Marks at the side:** every program shows its language and file, every command its operating system.
 22. **Tables** have a border around every cell.
 23. **Code in pieces:** no page full of code. Two languages are separated by explanations.
-24. **Programs in a repository of their own:** all code of the book is in `rbe/art-of-coding-examples`.
+24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`.
 
 Proposals, easy to change:
 
@@ -863,7 +863,7 @@ Proposals, easy to change:
 26. **One leading language per chapter.** The others join where the comparison teaches something.
 27. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
 28. **The example grows** from a script to a service on the network, then to the cloud and AI.
-29. **Translation:** a chapter is translated once Ralf has approved its English version. Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
+29. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
 30. **Title:** "Art of Coding", after the name of the project, in both editions.
 31. **Readers:** part I starts without previous knowledge. The parts build on each other.
 32. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.

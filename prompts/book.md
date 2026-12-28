@@ -9,13 +9,14 @@ its file in `chapters/` if there is one.
 | 1 | `prompts/plan.md` and `CONTENTS.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures, glossary and translation |
 | 3 | for each chapter `prompts/chapters/LABEL.md`, then the chapter itself in English |
-| 4 | the German edition of each approved chapter |
+| 4 | the German edition, after the whole English book |
 | 5 | chapter @glossary, the glossary |
 | 6 | checked examples and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
 State on 28 December 2026: step 2 is done. Section 3 of the plan says what is decided. The
-table of contents is approved. Chapter @first-program is written in English and waits for Ralf.
+table of contents is approved. Chapter @first-program is approved as the model. The other
+chapters are being written, all of them in English first.
 
 # Part A: for every step
 
@@ -42,8 +43,8 @@ mistake shows up while translating, correct the English chapter first.
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
 - Labels, file names, code and its comments are English in both editions, so that one set of programs
   is tested once. Texts that a program shows to its user are English too.
-- A chapter is translated after Ralf has approved its English version. Until then the German
-  edition shows the English text with a note.
+- The whole book is written in English first (decided by Ralf). The translation starts after that,
+  with chapter @first-program. Until then the German edition shows the English text with a note.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -454,11 +455,11 @@ the chapter. The German explanation stays empty until step 4. If the sections ch
 what you could not run.
 
 ## Order and subagents
-- Write chapter @first-program yourself first and show it to me. After my approval, it is the model
-  for style and depth, because separate agents otherwise drift apart.
+- Chapter @first-program is the model for style and depth, approved by Ralf. Later chapters do not wait for
+  an approval.
 - Write a chapter after the chapters named in its prerequisites are finished.
-- Then use one subagent per chapter, at most 4 at the same time, because each one adds cost.
-- Give each subagent Part A, step 3, its chapter file, chapter @first-program, and the terms and
+- Use one subagent per chapter, at most 4 at the same time, because each one adds cost.
+- Give each subagent Part A, step 3, `aimee.md`, its chapter file, chapter @first-program, and the terms and
   reports of the finished chapters, because it does not know this conversation.
 - Subagents return their glossary lines. You add them to `glossary.txt` and run the build,
   because several writers in one file get in each other's way.
@@ -568,8 +569,10 @@ systems on which it works. `make check` finds a block without them:
 - Show no more than about 15 lines of a program at once. Cut a longer one at its empty lines into pieces with the
   same `file`, and explain each piece before the next one. Never put two languages directly below each other
   without text between them.
-- Every program is also in the repository `rbe/art-of-coding-examples`, in the folder with the label of the chapter.
-  `make code` writes the files from the chapters. After a change, copy them there and run the tests there.
+- Every program is complete in `chapters/LABEL/code/`, with `test.py`, and the text shows exact excerpts of it.
+  `aimee.md` has the rules for this folder and says how the code of the chapters fits together. `make code`
+  collects the folders for the repository `rbe/software-development-examples`.
+- Run programs and tests in the image from `tools/lab/Containerfile`, Ubuntu 26.04 with all languages of the book.
 
 A block marked `text` holds words for the reader, such as a drawing or a request to an AI,
 and may be translated. Every other block is the same in both editions.
@@ -595,8 +598,8 @@ Not like this: "References are an important and powerful concept that every deve
 
 # Step 4: the German edition
 
-Translate a chapter after Ralf has approved the English one. The German reader should not notice that the
-text was translated.
+Start when the whole English book is written. The German reader should not notice that the text was
+translated.
 
 1. Read the whole English chapter first. Then write `content/LABEL.de.md` paragraph by paragraph: the same
    statements in the same order, in sentences that a German author would write. Split, join and turn
