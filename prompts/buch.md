@@ -45,17 +45,23 @@ Decided by Ralf. Do not reopen them:
 9. The readers build a small query language, with parser and interpreter, for searching the memory.
 10. Coupling and cohesion come before the patterns. About a dozen patterns that solve a real problem in
     the project, no full catalogue.
+11. The book takes up the idea of a language of the year and presents Smalltalk (Pharo, Squeak, Cuis),
+    Racket or Scheme, and Haskell. Smalltalk matters most: the virtual machine, test-driven
+    development, and the image instead of source files.
+12. Important people such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" (Robert C. Martin)
+    appear where they explain a core idea.
 
 Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-11. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+13. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
    JavaScript in the browser, and one short example in Prolog for logic programming.
-12. One language leads each chapter. The others join where the comparison teaches something.
-13. The role of the AI and the example grow with the parts, as described below.
-14. The title is "Art of Coding". The book is in German and addresses the reader as "du".
-15. Part I needs no previous knowledge.
-16. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-17. No page limit.
+14. One language leads each chapter. The others join where the comparison teaches something.
+15. The role of the AI and the example grow with the parts, as described below.
+16. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+17. Part I needs no previous knowledge.
+18. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+19. No page limit.
+20. The three guest languages get one short chapter each.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -77,9 +83,12 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `versionen` | Versionen verwalten mit Git |
 | | **Teil II: Vom Programm zum Dienst** |
 | `abfragesprache` | Eine eigene kleine Sprache |
+| `racket` | Zu Gast: Racket, Code als Daten |
 | `quelltext-zur-maschine` | Vom Quelltext zur Maschine |
+| `smalltalk` | Zu Gast: Smalltalk, die lebende Umgebung |
 | `betriebssystem` | Was das Betriebssystem für dich tut |
 | `gleichzeitigkeit` | Mehreres zugleich |
+| `haskell` | Zu Gast: Haskell, rein und faul |
 | `programme-im-netz` | Programme reden miteinander |
 | `datenbanken` | Daten, die bleiben |
 | `webanwendung` | Eine Webanwendung von vorn bis hinten |
@@ -160,6 +169,21 @@ The files in `prompts/`, the plan included, use the same labels.
 - Every concept in that line gets an entry in the glossary.
 - Describe styles and patterns with their price. None is the best one, and a pattern that solves no
   problem here is left out.
+
+**People**
+- Introduce a person where the idea is explained, in two or three sentences: who, when, which problem
+  the idea solved. No biographies, no hero worship. The plan lists who stands where.
+- Attribute an idea only after opening the original. Say so where several people had it, or where
+  somebody rediscovered it. Quote word for word with the source, or not at all.
+- Where an idea is disputed, give the strongest objection too. That holds for the rules of "Clean
+  Code", which John Ousterhout contradicts.
+
+**Guest languages**
+- A guest chapter shows one idea that is clearest in that language, and what Python, Go or Rust took
+  from it. It is no language course. It is short, and it says how to install as little as possible.
+- No later chapter depends on having done it.
+- A guest chapter brings a prototype or an idea for the Gedächtnis. The service stays in Python, Go
+  and Rust.
 
 **Languages**
 - Name the leading language at the start of the chapter. Show another one only where the comparison
@@ -272,7 +296,7 @@ what result, and what you did not check or only assume. Some steps ask for more.
 Write the plan in German to `prompts/buchplan.md`. Do not write chapters and do not
 draw diagrams yet.
 
-1. For each chapter: file name, title, learning goal, contents, concepts, prerequisites, languages, the step of
+1. For each chapter: file name, title, learning goal, contents, concepts, people, prerequisites, languages, the step of
    the Gedächtnis, the related chapters of the Security Book with the idea taken from them,
    practical exercise, diagrams (what each one shows and why it helps) and estimated page
    count (your own estimate, 1 page = about 300 words; for information, not a limit).
@@ -287,7 +311,7 @@ Reihenfolge steckt."
 Not like this: "Der Leser lernt alles Wichtige über Threads. Diagramm: Threads."
 
 **Done when**
-1. The plan has all chapters in order, each with all twelve details.
+1. The plan has all chapters in order, each with all details that apply.
 2. Every required item is assigned to at least one chapter, and every decision is listed.
 3. No chapter needs knowledge that only a later chapter explains.
 4. Ralf has approved the outline.

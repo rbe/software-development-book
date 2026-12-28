@@ -1,6 +1,6 @@
 # Art of Coding
 
-Ein deutschsprachiges Buch über Softwareentwicklung in drei Teilen, von Einsteiger bis Experte: „Programmieren von Grund auf“, „Vom Programm zum Dienst“ und „Ideen schnell umsetzen“. Es beginnt mit solidem Wissen darüber, wie Programmieren und die Technik darunter funktionieren, und zeigt dann, wie sich Ideen mit Cloud und KI schnell umsetzen lassen. Python, Go und Rust kommen von Anfang an vor, dazu C, wo es Probleme mit dem Speicher zeigt. Durch das Buch wächst ein eigenes KI-Gedächtnis, das Notizen und Dokumente durchsucht und Fragen dazu beantwortet.
+Ein deutschsprachiges Buch über Softwareentwicklung in drei Teilen, von Einsteiger bis Experte: „Programmieren von Grund auf“, „Vom Programm zum Dienst“ und „Ideen schnell umsetzen“. Es beginnt mit solidem Wissen darüber, wie Programmieren und die Technik darunter funktionieren, und zeigt dann, wie sich Ideen mit Cloud und KI schnell umsetzen lassen. Python, Go und Rust kommen von Anfang an vor, dazu C, wo es Probleme mit dem Speicher zeigt. Smalltalk, Racket und Haskell sind mit je einem kurzen Kapitel zu Gast. Durch das Buch wächst ein eigenes KI-Gedächtnis, das Notizen und Dokumente durchsucht und Fragen dazu beantwortet.
 
 ## Stand
 

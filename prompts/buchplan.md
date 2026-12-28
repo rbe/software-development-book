@@ -33,6 +33,47 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 | Kommando (command) | Eine gelöschte Notiz zurückholen |
 | Abhängigkeitsinjektion (dependency injection) | Im Test eine feste Uhr und eine Datenbank zum Wegwerfen einsetzen |
 
+### Zu Gast: die Sprache des Jahres
+
+Jedes Jahr eine neue Sprache zu lernen, um anders denken zu lernen: Der Rat stammt aus „The Pragmatic Programmer“, unter Programmierern heißt er LOTY (language of the year). Das Buch macht es vor. Python, Go und Rust bleiben die Hauptsprachen. Drei Gäste bekommen je ein kurzes Kapitel und zeigen die Idee, die bei ihnen am klarsten ist. Am Ende wählt der Leser die eigene Sprache des Jahres.
+
+| Gast | Zeigt am klarsten | Kapitel | Vertieft |
+|---|---|---|---|
+| Racket, mit Scheme als Verwandtem | Code als Daten, Makros | @racket | @abfragesprache |
+| Smalltalk mit Pharo, dazu Squeak und Cuis | Objekte als Nachrichten, virtuelle Maschine, Image statt Dateien, testgetriebene Entwicklung | @smalltalk | @denkweisen, @erste-tests, @quelltext-zur-maschine |
+| Haskell | reine Funktionen, Bedarfsauswertung, Typinferenz | @haskell | @typen, @denkweisen, @gleichzeitigkeit |
+
+Wer es eilig hat, kann ein Gastkapitel überspringen. Kein späteres Kapitel setzt eines voraus, außer beim Begriff der testgetriebenen Entwicklung, der dort in einem Satz wiederholt wird.
+
+### Die Menschen hinter den Ideen
+
+Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und ohne Lebenslauf. Ralf hat Bertrand Meyer, Alan Kay, Kent Beck und Robert C. Martin genannt, die übrigen sind Vorschläge. Titel und Jahre sind am 28. Dezember 2026 nachgeschlagen, meist nicht am Original. Vor dem Schreiben das Original öffnen, besonders vor jedem Zitat.
+
+| Wer | Idee | Quelle | Kapitel |
+|---|---|---|---|
+| Barbara Liskov | Abstrakte Datentypen | mit Stephen Zilles: Programming with Abstract Data Types, 1974 | @datenstrukturen |
+| Tony Hoare | Der Nullverweis, von ihm selbst „Milliardenfehler“ genannt | Vortrag „Null References: The Billion Dollar Mistake“, QCon London 2009 | @typen |
+| Robin Milner | Typinferenz mit Polymorphie | A Theory of Type Polymorphism in Programming, 1978 | @typen |
+| Edsger Dijkstra | Tests zeigen Fehler, nie ihre Abwesenheit | The Humble Programmer, 1972 | @erste-tests |
+| Alan Turing | Grenzen des Berechenbaren | On Computable Numbers, 1936 [PRÜFEN] | @abfragesprache |
+| John McCarthy | Lisp: Programme als Daten | Recursive Functions of Symbolic Expressions, 1960 | @racket |
+| Grace Hopper | Der Rechner schreibt den Maschinencode selbst | A-0, 1951 bis 1952; ob es der erste Übersetzer war, ist umstritten | @quelltext-zur-maschine |
+| Alan Kay | Objekte, die sich nur über Nachrichten kennen | The Early History of Smalltalk, 1993; Kay nennt dort Dan Ingalls und Adele Goldberg als die, die es zum Laufen brachten | @smalltalk |
+| Kent Beck | Testgetriebene Entwicklung, die Beck wiederentdeckt und bekannt gemacht hat | Test-Driven Development by Example, 2002; Simple Smalltalk Testing: With Patterns [PRÜFEN: Jahr] | @smalltalk |
+| Tony Hoare | Abläufe, die über Nachrichten zusammenarbeiten | Communicating Sequential Processes, 1978 | @gleichzeitigkeit |
+| John Hughes | Warum reine Funktionen und Bedarfsauswertung Programme besser zerlegen | Why Functional Programming Matters, 1989 | @haskell |
+| Edgar F. Codd | Das relationale Modell | A Relational Model of Data for Large Shared Data Banks, 1970 [PRÜFEN] | @datenbanken |
+| David Parnas | Geheimnisprinzip | On the Criteria To Be Used in Decomposing Systems into Modules, 1972 | @entwurf |
+| Edsger Dijkstra | Trennung der Belange | On the role of scientific thought (EWD447), 1974 | @entwurf |
+| Bertrand Meyer | Entwurf durch Vertrag, Offen-geschlossen-Prinzip | Object-Oriented Software Construction, 1988 [PRÜFEN: Offen-geschlossen-Prinzip dort] | @entwurf |
+| Barbara Liskov | Substitutionsprinzip | Data Abstraction and Hierarchy, 1988 | @entwurf |
+| Robert C. Martin („Uncle Bob“) | Die SOLID-Regeln und „Clean Code“ | Design Principles and Design Patterns, 2000; das Wort SOLID prägte Michael Feathers. Umstritten: John Ousterhout widerspricht bei kurzen Funktionen, Kommentaren und TDD, beide haben den Streit öffentlich geführt (aposd-vs-clean-code auf GitHub) | @entwurf |
+| Martin Fowler | Umbau in kleinen Schritten | Refactoring, 1999 | @entwurf |
+| Kent Beck und Ward Cunningham | Muster kommen in die Software | Using Pattern Languages for Object-Oriented Programs, 1987 | @entwurfsmuster |
+| Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides | Der bekannteste Katalog von Mustern | Design Patterns, 1994 [PRÜFEN] | @entwurfsmuster |
+| Robert C. Martin („Uncle Bob“) | Umkehr der Abhängigkeit im Großen | Clean Architecture, 2017 | @architektur |
+| Dave Thomas und Andy Hunt | Jedes Jahr eine neue Sprache lernen | The Pragmatic Programmer, 1999 [PRÜFEN: Jahr] | @ein-wochenende |
+
 ## 1. Kapitelplan
 
 **Teil I: Programmieren von Grund auf**
@@ -40,8 +81,8 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 ### Das erste Programm
 - Datei: chapters/erstes-programm/content/erstes-programm.md
 - Lernziel: Der Leser kann dasselbe kleine Programm in drei Sprachen starten und erklären, was zwischen dem Start und der Ausgabe geschieht.
-- Inhalte: Text wird zu Handlung, Interpreter und Übersetzer, Eingabe und Ausgabe, Fehlermeldungen lesen, Einrichten der Arbeitsumgebung, wofür jede der drei Sprachen gut ist
-- Begriffe: Quelltext (source code), Anweisung (statement), Syntax, Semantik (semantics), Interpreter, Übersetzer (compiler), Kommandozeile (command line)
+- Inhalte: Text wird zu Handlung, Interpreter und Übersetzer, Eingabe und Ausgabe, Fehlermeldungen lesen, Einrichten der Arbeitsumgebung, wofür jede der drei Sprachen gut ist, warum sich jedes Jahr eine neue Sprache lohnt
+- Begriffe: Quelltext (source code), Anweisung (statement), Syntax, Semantik (semantics), Interpreter, Übersetzer (compiler), Kommandozeile (command line), Sprache des Jahres (language of the year)
 - Voraussetzungen: keine
 - Sprachen: Python führt; dasselbe Programm in Go und Rust daneben
 - Gedächtnis: `merk` nimmt eine Notiz entgegen und legt sie in eine Textdatei
@@ -120,6 +161,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann für eine Aufgabe eine passende Datenstruktur wählen und die Wahl mit einer Messung begründen.
 - Inhalte: Liste, Stapel und Warteschlange, Hashtabelle, Baum, Graph, der umgekehrte Index, Zugriff über die Grenze hinaus in allen Sprachen
 - Begriffe: Liste (list), Feld (array), Warteschlange (queue), Hashtabelle (hash table), Baum (tree), Graph, Umgekehrter Index (inverted index), Abstrakter Datentyp (abstract data type)
+- Menschen: Barbara Liskov (Abstrakte Datentypen)
 - Voraussetzungen: Kapitel @speicher
 - Sprachen: Python führt; Go und Rust bei Hashtabelle und Zugriffen außerhalb der Grenzen
 - Gedächtnis: Ein Index sagt zu jedem Wort, in welchen Notizen es steht
@@ -133,6 +175,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann das Typsystem einer Sprache einordnen und Typen so wählen, dass falsche Zustände gar nicht erst entstehen.
 - Inhalte: Was ein Typ ist, statisch und dynamisch, stark und schwach, Typinferenz, zusammengesetzte Typen, Generics, fehlende Werte, gemeinsames Verhalten über Schnittstelle und Trait
 - Begriffe: Typ (type), Typsystem (type system), Statische Typisierung (static typing), Dynamische Typisierung (dynamic typing), Starke Typisierung (strong typing), Schwache Typisierung (weak typing), Typinferenz (type inference), Generischer Typ (generic type), Summentyp (sum type), Schnittstelle (interface), Trait, Strukturelle Typisierung (structural typing), Nullwert (null)
+- Menschen: Tony Hoare (Der Nullverweis, von ihm selbst „Milliardenfehler“ genannt); Robin Milner (Typinferenz mit Polymorphie)
 - Voraussetzungen: Kapitel @speicher, @datenstrukturen
 - Sprachen: Rust führt, weil sein Typsystem am meisten zeigt; Go und Python als Gegenstücke, C für die schwache Typisierung
 - Gedächtnis: Notiz, Dokument und Treffer bekommen eigene Typen; ein Treffer ohne Quelle lässt sich nicht mehr bauen
@@ -172,6 +215,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann Tests schreiben, die bei einem echten Fehler rot werden, und das zeigen.
 - Inhalte: Was ein Test beweist und was nicht, Erwartung zuerst, Grenzfälle, Gegenprobe, warum sich reine Funktionen leicht testen lassen, Testwerkzeuge der drei Sprachen
 - Begriffe: Unittest (unit test), Integrationstest (integration test), Zusicherung (assertion), Grenzfall (edge case), Regression, Gegenprobe (counter-check)
+- Menschen: Edsger Dijkstra (Tests zeigen Fehler, nie ihre Abwesenheit)
 - Voraussetzungen: Kapitel @algorithmen
 - Sprachen: Python führt; derselbe Test in Go und Rust
 - Gedächtnis: Eine kleine Sammlung mit bekannten Antworten prüft die Suche
@@ -200,6 +244,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann eine kleine Sprache entwerfen, ihre Eingaben in einen Baum verwandeln und ihn auswerten.
 - Inhalte: Grammatik, Lexer, Parser und Syntaxbaum, Auswertung durch einen selbst gebauten Interpreter, gute Fehlermeldungen, deklarativ von der anderen Seite; Turing-Vollständigkeit und Halteproblem: was alle großen Sprachen können, was keine kann, und warum die eigene Sprache mit Absicht weniger kann
 - Begriffe: Domänenspezifische Sprache (domain-specific language), Grammatik (grammar), Lexer, Parser, Syntaxbaum (abstract syntax tree), Auswertung (evaluation), Turing-Vollständigkeit (Turing completeness), Halteproblem (halting problem)
+- Menschen: Alan Turing (Grenzen des Berechenbaren)
 - Voraussetzungen: Kapitel @typen, @denkweisen, @erste-tests
 - Sprachen: Go führt, denn der Parser zieht später in den Dienst ein; Rust zeigt, wie Summentypen einen vergessenen Fall melden, Python die kürzeste Fassung
 - Gedächtnis: Das Gedächtnis versteht Anfragen wie `terrasse und nicht winter seit:2026-05`; `merk` ruft dafür den neuen Baustein in Go auf
@@ -208,17 +253,46 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Diagramme: syntaxbaum.svg zeigt eine Anfrage als Text, als Folge von Zeichen mit Bedeutung und als Baum, weil erst der Baum zeigt, was zusammengehört
 - Umfang: 20 Seiten
 
+### Zu Gast: Racket, Code als Daten
+- Datei: chapters/racket/content/racket.md
+- Lernziel: Der Leser kann ein kleines Racket-Programm lesen und mit einem Makro die Sprache selbst erweitern.
+- Inhalte: Ein kurzes Gastkapitel: Lisp, Scheme und Racket, Klammern als sichtbarer Syntaxbaum, Funktionen als Werte, die Sprache im Gespräch erkunden (REPL), Makros, Sprachen für einen Zweck bauen, wo Makros schaden
+- Begriffe: S-Ausdruck (S-expression), Homoikonizität (homoiconicity), Makro (macro), Closure, REPL (read-eval-print loop)
+- Menschen: John McCarthy (Lisp: Programme als Daten)
+- Voraussetzungen: Kapitel @denkweisen, @abfragesprache
+- Sprachen: Racket führt; Rust zeigt Makros in einer Sprache mit anderer Syntax, Python und Go kommen ohne sie aus
+- Gedächtnis: Die Abfragesprache entsteht in Racket noch einmal, in wenigen Zeilen; daraus kommt die Idee, häufige Anfragen unter einem Namen zu speichern
+- Security Book: „Fremde Eingaben und Cookies“ (`fremde-eingaben`), wer hält Text für einen Befehl? Warum man fremde Daten nie als Code auswertet
+- Übung: Ein Makro schreiben, das eine Anfrage benennt; vorher aufschreiben, zu welchem Code es wird, und es mit der Ausgabe vergleichen
+- Diagramme: code-als-daten.svg legt einen Racket-Ausdruck neben den Syntaxbaum aus dem Kapitel davor, weil beide dieselbe Form haben
+- Umfang: 10 Seiten
+
 ### Vom Quelltext zur Maschine
 - Datei: chapters/quelltext-zur-maschine/content/quelltext-zur-maschine.md
 - Lernziel: Der Leser kann den Weg vom Quelltext bis zum Prozessorbefehl beschreiben und erklären, warum zwei gleichwertige Programme verschieden schnell sind.
 - Inhalte: Wie Sprachen laufen: Go und Rust werden übersetzt, Python wird in Zwischencode verwandelt und interpretiert, JIT als dritter Weg; Maschinenbefehle, Register, Zwischenspeicher des Prozessors, wie eine Sprache die andere aufruft, was `unsafe` in Rust bedeutet
 - Begriffe: Maschinenbefehl (machine instruction), Assembler (assembly language), Register, Prozessorcache (CPU cache), Zwischencode (bytecode), JIT-Übersetzung (just-in-time compilation), Laufzeitumgebung (runtime), Fremdschnittstelle (foreign function interface)
+- Menschen: Grace Hopper (Der Rechner schreibt den Maschinencode selbst)
 - Voraussetzungen: Kapitel @speicher, @algorithmen, @abfragesprache
 - Sprachen: Rust führt; C für den Blick auf die Befehle, Python ruft Rust auf
 - Gedächtnis: Python benutzt den Zerleger aus Rust; der Gewinn wird gemessen
 - Security Book: „Häufige Angriffe verstehen“ (`haeufige-angriffe`), was das Betriebssystem gegen den Pufferüberlauf tut und wo das endet
 - Übung: Eine kleine Funktion übersetzen und ihre Befehle lesen; dieselbe Suche in Python und mit Rust messen
 - Diagramme: uebersetzung.svg stellt Übersetzer, Interpreter und JIT nebeneinander, weil die drei Wege oft verwechselt werden
+- Umfang: 16 Seiten
+
+### Zu Gast: Smalltalk, die lebende Umgebung
+- Datei: chapters/smalltalk/content/smalltalk.md
+- Lernziel: Der Leser kann in Pharo ein kleines Programm testgetrieben entwickeln und erklären, was ein Image von Quelltextdateien unterscheidet.
+- Inhalte: Ein kurzes Gastkapitel mit etwas mehr Platz als die anderen: Objekte, die nur Nachrichten austauschen; die virtuelle Maschine; das Image, in dem Programm, Werkzeuge und Daten zusammen leben, im Vergleich zu einzelnen Dateien; ein laufendes Programm ändern; testgetriebene Entwicklung in kleinen Schritten; wie Git und Image zusammenkommen; Pharo zum Installieren, Squeak und Cuis als Verwandte
+- Begriffe: Nachricht (message), Virtuelle Maschine (virtual machine), Smalltalk-Image (Smalltalk image), Live-Programmierung (live programming), Späte Bindung (late binding), Reflexion (reflection), Testgetriebene Entwicklung (test-driven development)
+- Menschen: Alan Kay (Objekte, die sich nur über Nachrichten kennen); Kent Beck (Testgetriebene Entwicklung, die Beck wiederentdeckt und bekannt gemacht hat)
+- Voraussetzungen: Kapitel @denkweisen, @erste-tests, @versionen, @quelltext-zur-maschine
+- Sprachen: Smalltalk führt; Go, Rust und Python als Gegenbild mit Dateien und Übersetzer oder Interpreter
+- Gedächtnis: Ein Prototyp in Pharo zeigt zu einer Notiz die verwandten Notizen; was sich bewährt, wandert später in den Dienst
+- Security Book: „Das Labor“ (`labor`), virtuelle Maschinen für ganze Rechner, im Unterschied zu der einer Sprache
+- Übung: Eine Funktion zuerst als roten Test schreiben und die fehlende Methode im Debugger ergänzen, während das Programm läuft; danach das Image schließen, öffnen und zeigen, was noch da ist
+- Diagramme: image-und-dateien.svg stellt das Image neben den Weg über Dateien, Übersetzer und Programm, weil der Unterschied sonst abstrakt bleibt
 - Umfang: 16 Seiten
 
 ### Was das Betriebssystem für dich tut
@@ -239,6 +313,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann einen Wettlauf zwischen zwei Abläufen herbeiführen, erklären und beheben.
 - Inhalte: Drei Modelle im Vergleich: Threads mit Sperren, Nachrichten über Kanäle, asynchrone Abläufe; Wettlauf und Verklemmung, unveränderliche Daten als einfachster Schutz, warum Rust den Datenwettlauf beim Übersetzen ablehnt, Grenzen für gleichzeitige Arbeit
 - Begriffe: Nebenläufigkeit (concurrency), Parallelität (parallelism), Thread, Goroutine, Gemeinsamer Speicher (shared memory), Nachrichtenaustausch (message passing), Kanal (channel), Wettlauf (race condition), Datenwettlauf (data race), Sperre (lock), Verklemmung (deadlock), Asynchrone Programmierung (asynchronous programming)
+- Menschen: Tony Hoare (Abläufe, die über Nachrichten zusammenarbeiten)
 - Voraussetzungen: Kapitel @betriebssystem
 - Sprachen: Go führt; C zeigt den Datenwettlauf, Rust verhindert ihn, Python zeigt asynchrone Abläufe
 - Gedächtnis: Viele Dokumente werden gleichzeitig eingelesen
@@ -246,6 +321,20 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Übung: Zwei Abläufe denselben Index ändern lassen, bis ein Eintrag verloren geht; dann beheben und den Versuch wiederholen
 - Diagramme: wettlauf.svg zeigt zwei Abläufe auf einer Zeitachse, weil der Fehler nur in der Reihenfolge steckt
 - Umfang: 16 Seiten
+
+### Zu Gast: Haskell, rein und faul
+- Datei: chapters/haskell/content/haskell.md
+- Lernziel: Der Leser kann ein kurzes Haskell-Programm lesen und erklären, was es gewinnt, wenn Funktionen keine Seiteneffekte haben.
+- Inhalte: Ein kurzes Gastkapitel: reine Funktionen als Regel, Seiteneffekte im Typ sichtbar, Bedarfsauswertung, Typinferenz in voller Stärke, Typklassen und Traits, eine Monade ohne Mystik, der Preis der Reinheit
+- Begriffe: Referenzielle Transparenz (referential transparency), Bedarfsauswertung (lazy evaluation), Musterabgleich (pattern matching), Currying, Typklasse (type class), Monade (monad)
+- Menschen: John Hughes (Warum reine Funktionen und Bedarfsauswertung Programme besser zerlegen)
+- Voraussetzungen: Kapitel @typen, @denkweisen, @gleichzeitigkeit
+- Sprachen: Haskell führt; Rust zeigt, was es davon übernommen hat, Python und Go, was sich auch dort nutzen lässt
+- Gedächtnis: Die Bewertung der Treffer wird aus kleinen reinen Funktionen zusammengesetzt; die Idee kehrt in Kapitel @bedeutung-suchen zurück
+- Security Book: „Kryptografie verstehen und anwenden“ (`kryptografie`), die Hashfunktion: gleiche Eingabe, gleiches Ergebnis, wie bei jeder reinen Funktion
+- Übung: Zu fünf Funktionen den Typ vorhersagen und mit der Antwort des Übersetzers vergleichen; eine unendliche Liste benutzen, ohne dass das Programm hängt
+- Diagramme: bedarfsauswertung.svg zeigt, welche Teile einer Liste wirklich berechnet werden, weil man es dem Programm nicht ansieht
+- Umfang: 12 Seiten
 
 ### Programme reden miteinander
 - Datei: chapters/programme-im-netz/content/programme-im-netz.md
@@ -265,6 +354,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann ein kleines Datenmodell entwerfen, in SQL abfragen und erklären, was eine Transaktion garantiert.
 - Inhalte: Warum keine Datei, Tabellen und Schlüssel, SQL, Index, Transaktion, Änderungen am Schema, Werte nie in den Befehl kleben
 - Begriffe: Relationale Datenbank (relational database), Schema, Primärschlüssel (primary key), Fremdschlüssel (foreign key), Normalisierung (normalization), Datenbankindex (database index), Transaktion (transaction), ACID, Vorbereitete Anweisung (prepared statement), Migration
+- Menschen: Edgar F. Codd (Das relationale Modell)
 - Voraussetzungen: Kapitel @datenstrukturen, @abfragesprache, @gleichzeitigkeit
 - Sprachen: Go führt, dazu SQL; dieselbe Abfrage in Python und Rust
 - Gedächtnis: Notizen, Dokumente und Index ziehen in eine Datenbank um; die Abfragesprache wird in SQL übersetzt
@@ -290,7 +380,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Datei: chapters/mit-ki-programmieren/content/mit-ki-programmieren.md
 - Lernziel: Der Leser kann eine Funktion von einer KI schreiben lassen und selbst belegen, dass sie stimmt.
 - Inhalte: Auftrag mit Ziel, Material und Abnahme, kleine Schritte, Tests als Vertrag, Durchsicht von erzeugtem Code, wie viel der Übersetzer in Go und Rust schon ablehnt, wann man selbst schreibt
-- Begriffe: Spezifikation (specification), Abnahmekriterium (acceptance criterion), Testgetriebene Entwicklung (test-driven development), Codeerzeugung (code generation)
+- Begriffe: Spezifikation (specification), Abnahmekriterium (acceptance criterion), Codeerzeugung (code generation)
 - Voraussetzungen: Kapitel @ki-als-lernhilfe, @erste-tests, @versionen
 - Sprachen: alle drei; dieselbe Aufgabe in Python, Go und Rust zeigt, welche Fehler wann auffallen
 - Gedächtnis: Die Einleser für weitere Dateiarten schreibt die KI, der Leser nimmt sie ab
@@ -302,21 +392,23 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 ### Lesbar schreiben, sauber trennen
 - Datei: chapters/entwurf/content/entwurf.md
 - Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft, und den Schnitt mit Fachbegriffen begründen.
-- Inhalte: Namen und kleine Funktionen, Umbau in Schritten, Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
-- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Eine Zuständigkeit (single responsibility), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition), Refactoring, Technische Schuld (technical debt)
+- Inhalte: Namen und kleine Funktionen, Umbau in Schritten, Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die SOLID-Regeln und der Streit darüber; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
+- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility), Offen-geschlossen-Prinzip (open-closed principle), Liskovsches Substitutionsprinzip (Liskov substitution principle), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition), Refactoring, Technische Schuld (technical debt)
+- Menschen: David Parnas (Geheimnisprinzip); Edsger Dijkstra (Trennung der Belange); Bertrand Meyer (Entwurf durch Vertrag, Offen-geschlossen-Prinzip); Barbara Liskov (Substitutionsprinzip); Robert C. Martin („Uncle Bob“) (Die SOLID-Regeln und „Clean Code“); Martin Fowler (Umbau in kleinen Schritten)
 - Voraussetzungen: Kapitel @typen, @denkweisen, @erste-tests, @webanwendung
 - Sprachen: Go führt, das ohne Vererbung auskommt; Module, Vererbung und Traits in Python und Rust im Vergleich
 - Gedächtnis: Einlesen, Suchen und Anzeigen werden getrennt
 - Security Book: „Webanwendungen und OWASP“ (`owasp`), A06, der unsichere Entwurf
 - Übung: Vorhersagen, welche Dateien eine Änderung trifft, sie einbauen und vergleichen
 - Diagramme: grenzen.svg zeigt die Teile des Gedächtnisses und ihre Abhängigkeiten, weil unerwünschte Pfeile dort auffallen
-- Umfang: 16 Seiten
+- Umfang: 22 Seiten
 
 ### Entwurfsmuster: Lösungen mit Namen
 - Datei: chapters/entwurfsmuster/content/entwurfsmuster.md
 - Lernziel: Der Leser kann häufige Entwurfsmuster im Code erkennen, benennen und entscheiden, ob eines hier hilft oder nur Umstände macht.
 - Inhalte: Was ein Muster ist und was nicht; zwölf Muster, jedes an einem Problem, das das Gedächtnis wirklich hat, siehe die Tabelle oben; wie jedes die Kopplung verringert; welche Muster in Go, Rust und Python zu einer Funktion oder einem Sprachmittel schrumpfen; Muster am falschen Platz
 - Begriffe: Entwurfsmuster (design pattern), Fabrik (factory), Adapter, Fassade (facade), Dekorierer (decorator), Stellvertreter (proxy), Kompositum (composite), Strategie (strategy), Beobachter (observer), Iterator, Besucher (visitor), Kommando (command), Abhängigkeitsinjektion (dependency injection), Antimuster (anti-pattern)
+- Menschen: Kent Beck und Ward Cunningham (Muster kommen in die Software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (Der bekannteste Katalog von Mustern)
 - Voraussetzungen: Kapitel @denkweisen, @abfragesprache, @entwurf
 - Sprachen: Go führt; dasselbe Muster in Python und Rust zeigt, was die Sprache schon mitbringt
 - Gedächtnis: Die Art der Suche wird austauschbar, jede Dateiart bekommt ihren Einleser, und der Baum der Abfragesprache wird sauber durchlaufen
@@ -330,6 +422,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Lernziel: Der Leser kann gängige Architekturmuster benennen, für ein Vorhaben eines wählen und die Entscheidung mit ihren Nachteilen festhalten.
 - Inhalte: Anforderungen, die man nicht sieht, Schichten, Anschlüsse und Adapter, Client und Server, Monolith und Microservices, Ereignisse und Warteschlangen, was Verteilung kostet, Entscheidungen festhalten
 - Begriffe: Softwarearchitektur (software architecture), Architekturmuster (architectural pattern), Schichtenarchitektur (layered architecture), Hexagonale Architektur (hexagonal architecture), Umkehr der Abhängigkeit (dependency inversion), Client-Server-Modell (client-server model), Monolith, Microservice, Ereignisgesteuerte Architektur (event-driven architecture), Architekturentscheidung (architecture decision record)
+- Menschen: Robert C. Martin („Uncle Bob“) (Umkehr der Abhängigkeit im Großen)
 - Voraussetzungen: Kapitel @entwurfsmuster, @programme-im-netz, @datenbanken
 - Sprachen: keine führt; die Zeichnung steht vor dem Code, Beispiele aus dem Dienst in Go
 - Gedächtnis: Das Gedächtnis bekommt eine begründete Architektur: ein Dienst, dessen Kern weder Datenbank noch Weboberfläche kennt
@@ -412,7 +505,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Begriffe: Embedding, Vektor (vector), Ähnlichkeitsmaß (similarity measure), Vektorindex (vector index), Hybride Suche (hybrid search), Genauigkeit (precision), Trefferquote (recall)
 - Voraussetzungen: Kapitel @ki-verstehen, @datenbanken
 - Sprachen: Python führt; der Vergleich der Zahlenreihen in Rust, eingebunden in den Dienst in Go
-- Gedächtnis: „Wo war das Lokal mit der Terrasse?“ findet die Notiz über den Biergarten
+- Gedächtnis: „Wo war das Lokal mit der Terrasse?“ findet die Notiz über den Biergarten; dazu stehen verwandte Notizen, wie im Prototyp aus @smalltalk
 - Security Book: „Datenschutz im Büro“ (`datenschutz`), was als personenbezogen gilt, auch wenn kein Name dasteht
 - Übung: Zwanzig Fragen mit bekannter Antwort; vergleichen, wie oft Wortsuche und Bedeutungssuche richtig liegen
 - Diagramme: bedeutung.svg zeigt Notizen als Punkte in einer Ebene, weil Ähnlichkeit als Abstand sofort einleuchtet
@@ -499,8 +592,9 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 ### Eine Idee, ein Wochenende
 - Datei: chapters/ein-wochenende/content/ein-wochenende.md
 - Lernziel: Der Leser hat eine eigene Idee gebaut, veröffentlicht und einem Menschen gezeigt, der sie benutzt.
-- Inhalte: Der ganze Weg an einer neuen Idee: zuschneiden, Sprache wählen, entwerfen, mit Agenten bauen, prüfen, ausliefern, beobachten; was danach kommt
+- Inhalte: Der ganze Weg an einer neuen Idee: zuschneiden, Sprache wählen, entwerfen, mit Agenten bauen, prüfen, ausliefern, beobachten; was danach kommt: die eigene Sprache des Jahres wählen und lernen
 - Begriffe: keine neuen, das Kapitel wendet die bekannten an
+- Menschen: Dave Thomas und Andy Hunt (Jedes Jahr eine neue Sprache lernen)
 - Voraussetzungen: Kapitel @idee-zuschneiden bis @betreiben
 - Sprachen: die Wahl des Lesers, mit Begründung
 - Gedächtnis: Das Gedächtnis hilft mit: Es enthält inzwischen die eigenen Aufzeichnungen aus dem ganzen Buch
@@ -518,7 +612,7 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 12 Seiten
 
-**Geschätzter Gesamtumfang: 574 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 618 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -539,6 +633,9 @@ Für Kapitel @entwurfsmuster. Ein Muster kommt nur vor, wenn es hier ein Problem
 | Grenzen des Berechenbaren und der Laufzeit | @abfragesprache (Turing-Vollständigkeit, Halteproblem), @algorithmen (O-Notation) |
 | Kopplung und Kohäsion vor den Mustern | @entwurf, danach @entwurfsmuster |
 | Eigene Abfragesprache mit Parser und Interpreter | @abfragesprache, benutzt in @datenbanken, @webanwendung, @entwurfsmuster und @antworten-mit-quellen |
+| Sprache des Jahres | @erstes-programm (Idee), @racket, @smalltalk, @haskell, @ein-wochenende (die eigene Wahl) |
+| Virtuelle Maschine, Image und testgetriebene Entwicklung | @smalltalk |
+| Menschen hinter den Ideen | Zeile „Menschen“ in den Kapiteln, Übersicht oben |
 | Entwurfsmuster | @entwurfsmuster |
 | Architekturmuster | @architektur |
 | Speicherfehler in C und ihre Lösung in Rust | @speicher, dazu @datenstrukturen, @quelltext-zur-maschine und @gleichzeitigkeit |
@@ -573,18 +670,22 @@ Von Ralf vorgegeben:
 9. **Weitere Themen:** wie Sprachen laufen, Strategien für den Speicher, Fehler als Konzept, Polymorphie und Komposition, Zustand und Seiteneffekte, Modelle der Nebenläufigkeit, Grenzen des Berechenbaren, Kopplung und Kohäsion vor den Mustern.
 10. **Eigene Abfragesprache:** Die Leser bauen Parser und Interpreter für die Suche im Gedächtnis.
 11. **Muster:** etwa ein Dutzend, die im Projekt ein echtes Problem lösen, statt eines vollständigen Katalogs.
+12. **Sprache des Jahres:** Das Buch nimmt die Idee auf und stellt weitere Sprachen vor: Smalltalk (Pharo, Squeak, Cuis), Racket oder Scheme, und Haskell. Smalltalk ist besonders wichtig, mit virtueller Maschine, testgetriebener Entwicklung und dem Image statt einzelner Quelltextdateien.
+13. **Menschen:** Wichtige Köpfe wie Bertrand Meyer, Alan Kay, Kent Beck und „Uncle Bob“ kommen vor, um Kernideen zu erklären.
 
 Vorschläge, leicht zu ändern:
 
-12. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL, für logische Programmierung ein kurzes Beispiel in Prolog.
-13. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
-14. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
-15. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
-16. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
-17. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
-18. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
-19. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
-20. **Umfang:** kein Seitenlimit.
+14. **Die drei Sprachen** sind Python, Go und Rust. C kommt dazu, um Probleme zu zeigen. Im Browser JavaScript, für Datenbanken SQL, für logische Programmierung ein kurzes Beispiel in Prolog.
+15. **Eine führende Sprache je Kapitel.** Die anderen kommen dazu, wo der Vergleich etwas lehrt.
+16. **Die KI wächst mit:** Sie erklärt in Teil I, schreibt in Teil II Code zum Prüfen und baut in Teil III als Agent ganze Funktionen.
+17. **Das Gedächtnis wächst** vom Skript über den Dienst im Netz zu Cloud und KI. Der Befehl heißt `merk`.
+18. **Titel:** „Art of Coding“, nach dem Namen des Projekts.
+19. **Sprache des Buchs:** Deutsch mit der Anrede „du“, wie im Security Book.
+20. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
+21. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
+22. **Umfang:** kein Seitenlimit.
+23. **Gastkapitel:** Smalltalk, Racket und Haskell bekommen je ein kurzes Kapitel, Pharo wird installiert. „Scheme“ ist Claudes Lesart von „Hakeem“.
+24. **Weitere Menschen** neben den vier genannten, siehe die Übersicht oben.
 
 ## 4. Werkzeuge
 
@@ -593,6 +694,9 @@ Versionen, Systeme und Lizenzen werden beim Schreiben des jeweiligen Kapitels ge
 | Werkzeug | Gruppe | Zweck | Systeme | Lizenz | Kapitel |
 |---|---|---|---|---|---|
 | Python | Sprache | Skripte, Auswertung, KI | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
+| Racket | Gastsprache | Code als Daten und Makros | [PRÜFEN] | [PRÜFEN] | @racket |
+| Pharo (Version 14 seit Oktober 2026) | Gastsprache | Smalltalk mit Image und virtueller Maschine | [PRÜFEN] | MIT, Teile Apache 2.0 | @smalltalk |
+| GHC | Gastsprache | Haskell übersetzen und ausprobieren | [PRÜFEN] | [PRÜFEN] | @haskell |
 | SWI-Prolog | Sprache | Ein kurzes Beispiel für logische Programmierung | [PRÜFEN] | [PRÜFEN] | @denkweisen |
 | Go | Sprache | Dienste im Netz | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
 | Rust mit Cargo | Sprache | Bausteine, die schnell und sicher sein müssen | [PRÜFEN] | [PRÜFEN] | ab @erstes-programm |
