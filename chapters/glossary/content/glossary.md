@@ -20,11 +20,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
+**assertion** (Zusicherung). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Chapter @first-tests*
+
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
 
 **atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
 
 ### B
+
+**backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
 
 **big O notation** (O-Notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Chapter @algorithms*
 
@@ -46,6 +50,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
+**class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
+
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
 
 **comment** (Kommentar). A line in a program that is there for people and that the computer skips. *Chapter @first-program*
@@ -58,11 +64,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
 
+**counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
+
 **cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
 
 ### D
 
 **data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
+
+**declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
 
@@ -72,7 +82,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### E
 
+**edge case** (Grenzfall). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Chapter @first-tests*
+
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
+
+**encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its methods and the inside can change. *Chapter @styles*
 
 **enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
@@ -86,9 +100,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### F
 
+**fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
+
 **floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
 
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
+
+**functional programming** (Funktionale Programmierung). A style in which a program consists of functions that calculate new values and change nothing. *Chapter @styles*
 
 ### G
 
@@ -110,13 +128,23 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **heuristic** (Heuristik). A rule that usually gives a good result quickly and does not promise the best one. *Chapter @algorithms*
 
+**higher-order function** (Funktion höherer Ordnung). A function that takes another function as an input or returns one. *Chapter @styles*
+
 ### I
 
+**immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
+
+**imperative programming** (Imperative Programmierung). A style in which a program is a series of steps that change variables. *Chapter @styles*
+
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
+
+**inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
 
 **integer** (Ganzzahl). A whole number, positive, negative or zero. *Chapter @numbers-and-text*
+
+**integration test** (Integrationstest). A test that checks whether several parts of a program work together. *Chapter @first-tests*
 
 **interface** (Schnittstelle). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Chapter @types*
 
@@ -138,6 +166,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
+**logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
+
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
 ### M
@@ -148,11 +178,19 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
 
+**mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**mutation testing** (Mutationstest). A way to judge tests: change the program in one small place and see whether the tests notice. *Chapter @first-tests*
+
 ### N
 
 **null** (Nullwert). A special value that stands for a missing one and that many languages accept in place of any reference. *Chapter @types*
 
 ### O
+
+**object** (Objekt). Data together with the functions that work on it, made from a class in most languages. *Chapter @styles*
+
+**object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
@@ -168,11 +206,23 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
 
+**polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
+
+**procedural programming** (Prozedurale Programmierung). An imperative style that divides the steps into functions with names, which call each other. *Chapter @styles*
+
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
+
+**programming paradigm** (Programmierparadigma). A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style. *Chapter @styles*
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
+**pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
+
 ### Q
+
+**query** (Abfrage). A question to a collection of data that describes the wanted answer. *Chapter @declarative*
+
+**query planner** (Abfrageplaner). The part of a database that chooses the steps with which a query is answered. *Chapter @declarative*
 
 **queue** (Warteschlange). A collection that hands out the value that has been waiting longest. *Chapter @data-structures*
 
@@ -184,9 +234,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
 
+**regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
+
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
+
+**rule** (Regel). In logic programming, a statement that is true if its conditions are true. *Chapter @declarative*
 
 ### S
 
@@ -196,6 +250,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
 
+**side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
+
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
 
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
@@ -203,6 +259,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
+
+**state** (Zustand). Everything a program remembers at one moment and that can change later. *Chapter @styles*
 
 **statement** (Anweisung). One step in a program that tells the computer to do something. *Chapter @first-program*
 
@@ -224,6 +282,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### T
 
+**test** (Test). A small program that runs a piece of another program and compares the result with an expected one. *Chapter @first-tests*
+
+**test double** (Testdoppel). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Chapter @first-tests*
+
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
@@ -239,6 +301,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### U
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
+
+**unification** (Unifikation). Finding values for variables so that two sides become the same. *Chapter @declarative*
+
+**unit test** (Unittest). A test that checks one small piece of a program by itself, usually a single function. *Chapter @first-tests*
 
 **use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back, where other data may lie by now. *Chapter @memory*
 

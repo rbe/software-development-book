@@ -11,6 +11,7 @@ types
 algorithms
 styles
 declarative
+first-tests
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

@@ -10,6 +10,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### A
 
+**Abfrage** (query). A question to a collection of data that describes the wanted answer. *Kapitel @declarative*
+
+**Abfrageplaner** (query planner). The part of a database that chooses the steps with which a query is answered. *Kapitel @declarative*
+
 **Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
 
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
@@ -52,6 +56,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
 
+**Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
+
 **Dynamische Programmierung** (dynamic programming). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Kapitel @algorithms*
 
 **Dynamische Typisierung** (dynamic typing). The types belong to the values and are checked while the program runs, at the moment of each operation. *Kapitel @types*
@@ -66,6 +72,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### F
 
+**Fakt** (fact). In logic programming, a statement that is taken as true without conditions. *Kapitel @declarative*
+
 **Fehlerweitergabe** (error propagation). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Kapitel @files-and-errors*
 
 **Fehlerwert** (error value). An ordinary value that a function returns to say what went wrong, as usual in Go. *Kapitel @files-and-errors*
@@ -74,9 +82,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
+**Funktion höherer Ordnung** (higher-order function). A function that takes another function as an input or returns one. *Kapitel @styles*
+
+**Funktionale Programmierung** (functional programming). A style in which a program consists of functions that calculate new values and change nothing. *Kapitel @styles*
+
 ### G
 
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
+
+**Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
 **Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
 
@@ -85,6 +99,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
 
 **Graph** (graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Kapitel @data-structures*
+
+**Grenzfall** (edge case). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Kapitel @first-tests*
 
 **Gültigkeitsbereich** (scope). The part of a program in which a name is valid. *Kapitel @functions-and-lists*
 
@@ -100,11 +116,19 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### I
 
+**Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
+
+**Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
+
 **Interpreter** (interpreter). A program that reads source code and carries it out right away, at every start. *Kapitel @first-program*
 
 ### K
 
+**Kapselung** (encapsulation). Hiding the inside of an object, so that others use only its methods and the inside can change. *Kapitel @styles*
+
 **KI-Assistent** (AI assistant). A program that answers questions and requests in ordinary language by writing a text that fits them. *Kapitel @ai-as-tutor*
+
+**Klasse** (class). The plan for objects of one kind: which fields they have and which methods they offer. *Kapitel @styles*
 
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
@@ -122,6 +146,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
+**Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
+
 ### M
 
 **Manuelle Speicherverwaltung** (manual memory management). The program itself must ask for memory and give each piece back exactly once, as in C. *Kapitel @memory*
@@ -129,6 +155,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Map** (map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Kapitel @functions-and-lists*
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
+
+**Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
+
+**Mutationstest** (mutation testing). A way to judge tests: change the program in one small place and see whether the tests notice. *Kapitel @first-tests*
 
 ### N
 
@@ -138,17 +168,27 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **O-Notation** (big O notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Kapitel @algorithms*
 
+**Objekt** (object). Data together with the functions that work on it, made from a class in most languages. *Kapitel @styles*
+
+**Objektorientierte Programmierung** (object-oriented programming). A style in which a program consists of objects that keep their own data and are asked to do things. *Kapitel @styles*
+
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
 ### P
 
 **Parameter** (parameter). A name in a function for a value that the caller hands over. *Kapitel @functions-and-lists*
 
+**Polymorphie** (polymorphism). The same call works with different kinds of objects, and each one answers in its own way. *Kapitel @styles*
+
 **Position** (index). The number of a place in a list, counted from 0 in most languages. *Kapitel @functions-and-lists*
 
 **Programm** (program). A list of instructions that a computer carries out. *Kapitel @first-program*
 
+**Programmierparadigma** (programming paradigm). A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style. *Kapitel @styles*
+
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
+
+**Prozedurale Programmierung** (procedural programming). An imperative style that divides the steps into functions with names, which call each other. *Kapitel @styles*
 
 **Pufferüberlauf** (buffer overflow). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Kapitel @memory*
 
@@ -158,9 +198,17 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### R
 
+**Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
+
+**Regression** (regression). A fault in which something that used to work stops working after a change. *Kapitel @first-tests*
+
+**Reine Funktion** (pure function). A function whose result depends only on its inputs and that changes nothing outside itself. *Kapitel @styles*
+
 **Rekursion** (recursion). A function that calls itself, each time with a smaller part of the task. *Kapitel @functions-and-lists*
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
+
+**Rücksetzverfahren** (backtracking). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Kapitel @declarative*
 
 ### S
 
@@ -173,6 +221,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Schnittstelle** (interface). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Kapitel @types*
 
 **Schwache Typisierung** (weak typing). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Kapitel @types*
+
+**Seiteneffekt** (side effect). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Kapitel @styles*
 
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
@@ -206,6 +256,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Teile und herrsche** (divide and conquer). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Kapitel @algorithms*
 
+**Test** (test). A small program that runs a piece of another program and compares the result with an expected one. *Kapitel @first-tests*
+
+**Testdoppel** (test double). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Kapitel @first-tests*
+
 **Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
 
 **Typ** (type). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Kapitel @types*
@@ -224,11 +278,19 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Kapitel @numbers-and-text*
 
+**Unifikation** (unification). Finding values for variables so that two sides become the same. *Kapitel @declarative*
+
+**Unittest** (unit test). A test that checks one small piece of a program by itself, usually a single function. *Kapitel @first-tests*
+
+**Unveränderlichkeit** (immutability). The property of a value that nobody can change after it was made. *Kapitel @styles*
+
 **UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Kapitel @numbers-and-text*
 
 ### V
 
 **Variable** (variable). A name under which a program stores a value and finds it again. *Kapitel @building-blocks*
+
+**Vererbung** (inheritance). Building a class from another one: it takes over all its methods and may replace some of them. *Kapitel @styles*
 
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
 
@@ -251,6 +313,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zeiger** (pointer). A variable whose value is an address in memory. *Kapitel @memory*
 
 **Zugriff nach Freigabe** (use after free). A program uses memory that it has already given back, where other data may lie by now. *Kapitel @memory*
+
+**Zusicherung** (assertion). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Kapitel @first-tests*
+
+**Zustand** (state). Everything a program remembers at one moment and that can change later. *Kapitel @styles*
 
 **Zuweisung** (assignment). A statement that stores a value under a name, written with = in many languages. *Kapitel @building-blocks*
 

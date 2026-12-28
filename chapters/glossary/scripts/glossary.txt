@@ -122,3 +122,13 @@ declarative|rule|Regel|In logic programming, a statement that is true if its con
 declarative|unification|Unifikation|Finding values for variables so that two sides become the same.||
 declarative|query planner|Abfrageplaner|The part of a database that chooses the steps with which a query is answered.||
 declarative|backtracking|Rücksetzverfahren|A way of searching that goes back to the last choice when it gets stuck and tries the next possibility.||
+first-tests|test|Test|A small program that runs a piece of another program and compares the result with an expected one.||both
+first-tests|assertion|Zusicherung|A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error.||de
+first-tests|unit test|Unittest|A test that checks one small piece of a program by itself, usually a single function.||
+first-tests|integration test|Integrationstest|A test that checks whether several parts of a program work together.||
+first-tests|edge case|Grenzfall|An input at a place where something begins, ends or is missing, such as an empty text or the last free day.||de
+first-tests|regression|Regression|A fault in which something that used to work stops working after a change.||
+first-tests|counter-check|Gegenprobe|A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all.||
+first-tests|test double|Testdoppel|A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day.||
+first-tests|mock object|Mock|A test double that knows which calls to expect and checks whether they were made.||
+first-tests|mutation testing|Mutationstest|A way to judge tests: change the program in one small place and see whether the tests notice.||
