@@ -34,3 +34,11 @@ ai-as-tutor|context|Kontext|Everything an AI has in front of it for an answer: t
 ai-as-tutor|hallucination|Halluzination|A statement by an AI that sounds plausible and is false.||
 ai-as-tutor|prompt|Prompt|The text that a person or a program sends to an AI, such as a question or an order.||en
 ai-as-tutor|sycophancy|Schmeichelei|The tendency of an AI to agree with the user even against the facts.||
+numbers-and-text|bit|Bit|The smallest piece of information in a computer, either 0 or 1.||de
+numbers-and-text|byte|Byte|A group of eight bits, which can hold 256 different patterns.||
+numbers-and-text|character encoding|Zeichenkodierung|An agreement about which bytes stand for which characters.||
+numbers-and-text|floating-point number|Gleitkommazahl|A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth.||
+numbers-and-text|integer|Ganzzahl|A whole number, positive, negative or zero.||
+numbers-and-text|overflow|Überlauf|What happens when the result of a calculation does not fit into the space reserved for it.||
+numbers-and-text|Unicode|Unicode|A standard that gives every character of every script a number of its own.||
+numbers-and-text|UTF-8|UTF-8|The usual encoding for Unicode, which stores each character in one to four bytes.||

@@ -10,13 +10,21 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### A
 
+**AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
+
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
 
 ### B
 
+**bit** (Bit). The smallest piece of information in a computer, either 0 or 1. *Chapter @numbers-and-text*
+
 **Boolean value** (Wahrheitswert). A value that is either true or false, for example the answer to a comparison. *Chapter @building-blocks*
 
+**byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
+
 ### C
+
+**character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
 
@@ -26,6 +34,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **condition** (Bedingung). An expression that is true or false and decides whether a part of the program runs. *Chapter @building-blocks*
 
+**context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
+
 ### E
 
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
@@ -34,13 +44,21 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### F
 
+**floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
+
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
+
+### H
+
+**hallucination** (Halluzination). A statement by an AI that sounds plausible and is false. *Chapter @ai-as-tutor*
 
 ### I
 
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
+
+**integer** (Ganzzahl). A whole number, positive, negative or zero. *Chapter @numbers-and-text*
 
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
 
@@ -64,11 +82,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
+**overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
+
 ### P
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
+
+**prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
 ### R
 
@@ -90,7 +112,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **string** (Zeichenkette). A text in a program, that is, characters in a row. *Chapter @building-blocks*
 
+**sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
+
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
+
+### U
+
+**Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
+
+**UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Chapter @numbers-and-text*
 
 ### V
 

@@ -18,6 +18,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
+**Bit** (bit). The smallest piece of information in a computer, either 0 or 1. *Kapitel @numbers-and-text*
+
+**Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
+
 ### E
 
 **Editor** (editor). A program for writing plain text without fonts or layout, such as source code. *Kapitel @first-program*
@@ -30,7 +34,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### G
 
+**Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
+
+**Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
+
 **Gültigkeitsbereich** (scope). The part of a program in which a name is valid. *Kapitel @functions-and-lists*
+
+### H
+
+**Halluzination** (hallucination). A statement by an AI that sounds plausible and is false. *Kapitel @ai-as-tutor*
 
 ### I
 
@@ -38,9 +50,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### K
 
+**KI-Assistent** (AI assistant). A program that answers questions and requests in ordinary language by writing a text that fits them. *Kapitel @ai-as-tutor*
+
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
 **Kommentar** (comment). A line in a program that is there for people and that the computer skips. *Kapitel @first-program*
+
+**Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
 ### L
 
@@ -62,6 +78,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Programm** (program). A list of instructions that a computer carries out. *Kapitel @first-program*
 
+**Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
+
 ### Q
 
 **Quelltext** (source code). The text of a program as people write and read it. *Kapitel @first-program*
@@ -78,6 +96,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schlüssel** (key). The value under which a map finds something, such as a word in a dictionary. *Kapitel @functions-and-lists*
 
+**Schmeichelei** (sycophancy). The tendency of an AI to agree with the user even against the facts. *Kapitel @ai-as-tutor*
+
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
@@ -88,7 +108,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### U
 
+**Überlauf** (overflow). What happens when the result of a calculation does not fit into the space reserved for it. *Kapitel @numbers-and-text*
+
 **Übersetzer** (compiler). A program that translates source code completely, before the program runs for the first time. *Kapitel @first-program*
+
+**Unicode**. A standard that gives every character of every script a number of its own. *Kapitel @numbers-and-text*
+
+**UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Kapitel @numbers-and-text*
 
 ### V
 
@@ -103,6 +129,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### Z
 
 **Zeichenkette** (string). A text in a program, that is, characters in a row. *Kapitel @building-blocks*
+
+**Zeichenkodierung** (character encoding). An agreement about which bytes stand for which characters. *Kapitel @numbers-and-text*
 
 **Zuweisung** (assignment). A statement that stores a value under a name, written with = in many languages. *Kapitel @building-blocks*
 
