@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">From the word to the notes</title>
+<desc id="d">On the left the words of the index: café, river, terrace, water. An arrow leads from terrace to a set of three file names, and from café to a set of two. The other notes of the collection stand on the right in gray, and nothing leads to them.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="80" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">words</text>
+<text x="330" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">names of the notes</text>
+<text x="640" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">the other notes</text>
+<rect x="20" y="50" width="120" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="80" y="77.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">café</text>
+<rect x="20" y="116" width="120" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="80" y="143.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">river</text>
+<rect x="20" y="182" width="120" height="44" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="80" y="209.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">terrace</text>
+<rect x="20" y="248" width="120" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="80" y="275.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">water</text>
+<rect x="210" y="44" width="250" height="64" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="335" y="70.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-03-04-cafe-lyon.txt</text>
+<text x="335" y="90.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-06-11-roof-cafe.txt</text>
+<rect x="210" y="172" width="250" height="84" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="335" y="198.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-01-25-winter-terrace.txt</text>
+<text x="335" y="218.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-05-23-terrace-boards.txt</text>
+<text x="335" y="238.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-06-11-roof-cafe.txt</text>
+<polyline points="142,72 206,74" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="142,204 206,210" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="535" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="50" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="71.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="535" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="92" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="535" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="134" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="155.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="535" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="176" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="197.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="535" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="218" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="239.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="535" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="548" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="571" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="584" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="607" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="620" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="643" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="656" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="679" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="692" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="715" y="260" width="26" height="32" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="728" y="281.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="640" y="318" font-size="13" text-anchor="middle" fill="#0f172a" font-style="italic">not opened for this search</text>
+</svg>

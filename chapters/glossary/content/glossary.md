@@ -10,9 +10,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### A
 
+**abstract data type** (Abstrakter Datentyp). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Chapter @data-structures*
+
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
+
+**array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
 
@@ -48,6 +52,12 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
 
+**cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
+
+### D
+
+**data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
+
 ### E
 
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
@@ -70,9 +80,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **garbage collection** (Speicherbereinigung). A part of the running program finds values that can no longer be reached and gives their memory back. *Chapter @memory*
 
+**graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
+
 ### H
 
 **hallucination** (Halluzination). A statement by an AI that sounds plausible and is false. *Chapter @ai-as-tutor*
+
+**hash table** (Hashtabelle). An array of places in which a number calculated from the key says where a value is stored. *Chapter @data-structures*
 
 **heap** (Halde). The area of memory for data that outlives a function call or whose size is not known in advance. *Chapter @memory*
 
@@ -86,6 +100,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
 
+**inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
+
 ### K
 
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
@@ -95,6 +111,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **language of the year** (Sprache des Jahres). The habit of learning one new programming language every year to get to know other ways of thinking. *Chapter @first-program*
 
 **lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
+
+**linked list** (Verkettete Liste). A list in which every value is stored together with a reference to the next one. *Chapter @data-structures*
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
@@ -128,7 +146,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
+### Q
+
+**queue** (Warteschlange). A collection that hands out the value that has been waiting longest. *Chapter @data-structures*
+
 ### R
+
+**record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
 
@@ -144,7 +168,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
 
+**set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
+
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
+
+**stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
 
@@ -152,9 +180,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **string** (Zeichenkette). A text in a program, that is, characters in a row. *Chapter @building-blocks*
 
+**struct** (Struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Chapter @data-structures*
+
 **sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
 
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
+
+### T
+
+**tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
 
 ### U
 

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">A hash table with eight buckets</title>
+<desc id="d">The key hail goes through the hash function, which gives 414. The remainder when divided by 8 is 6, so an arrow leads to bucket 6, where hail and frost lie together. Bucket 3 holds pears and spare. Buckets 0, 4 and 5 are empty.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="372" fill="#ffffff"/>
+<rect x="14" y="224" width="90" height="44" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="59" y="251.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">hail</text>
+<rect x="150" y="214" width="170" height="64" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="235" y="240.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">hash function</text>
+<text x="235" y="260.9" font-size="14" text-anchor="middle" fill="#0f172a">414, 414 % 8 = 6</text>
+<polyline points="106,246 146,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="480" y="26" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">buckets</text>
+<rect x="400" y="40" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="62.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">0</text>
+<rect x="400" y="80" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="102.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1</text>
+<rect x="456" y="80" width="130" height="34" rx="3" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="521" y="101.9" font-size="14" text-anchor="middle" fill="#0f172a">peas: 12</text>
+<rect x="400" y="120" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="142.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2</text>
+<rect x="456" y="120" width="130" height="34" rx="3" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="521" y="141.9" font-size="14" text-anchor="middle" fill="#0f172a">rain: 210</text>
+<rect x="400" y="160" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="182.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3</text>
+<rect x="456" y="160" width="130" height="34" rx="3" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="521" y="181.9" font-size="14" text-anchor="middle" fill="#0f172a">pears: 9</text>
+<rect x="596" y="160" width="130" height="34" rx="3" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="661" y="181.9" font-size="14" text-anchor="middle" fill="#0f172a">spare: 1</text>
+<rect x="400" y="200" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="222.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4</text>
+<rect x="400" y="240" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="262.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5</text>
+<rect x="400" y="280" width="44" height="34" rx="3" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="422" y="302.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6</text>
+<rect x="456" y="280" width="130" height="34" rx="3" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="521" y="301.9" font-size="14" text-anchor="middle" fill="#0f172a">hail: 3</text>
+<rect x="596" y="280" width="130" height="34" rx="3" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="661" y="301.9" font-size="14" text-anchor="middle" fill="#0f172a">frost: 48</text>
+<rect x="400" y="320" width="44" height="34" rx="3" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="422" y="342.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">7</text>
+<rect x="456" y="320" width="130" height="34" rx="3" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="521" y="341.9" font-size="14" text-anchor="middle" fill="#0f172a">snow: 31</text>
+<polyline points="322,246 360,246 360,297 396,297" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+</svg>

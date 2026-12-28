@@ -6,6 +6,7 @@ ai-as-tutor
 numbers-and-text
 files-and-errors
 memory
+data-structures
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

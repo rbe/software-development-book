@@ -62,3 +62,17 @@ memory|ownership|Besitz|Rust's rule that every value has exactly one owner and i
 memory|pointer|Zeiger|A variable whose value is an address in memory.||both
 memory|reference|Verweis|A value that leads to another value stored elsewhere, without letting you calculate with its address.||both
 memory|use after free|Zugriff nach Freigabe|A program uses memory that it has already given back, where other data may lie by now.||
+data-structures|data structure|Datenstruktur|A way of arranging data so that certain operations on it are fast.||
+data-structures|record|Datensatz|A value made of a fixed number of named fields that belong together.||both
+data-structures|struct|Struct|The record type of C, Go and Rust, whose fields lie one behind the other in memory.||
+data-structures|array|Feld|A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number.||de
+data-structures|linked list|Verkettete Liste|A list in which every value is stored together with a reference to the next one.||
+data-structures|stack|Stapel|A collection that hands out the value that was put in last.||both
+data-structures|queue|Warteschlange|A collection that hands out the value that has been waiting longest.||both
+data-structures|hash table|Hashtabelle|An array of places in which a number calculated from the key says where a value is stored.||
+data-structures|cryptographic hash function|Kryptografische Hashfunktion|A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result.||
+data-structures|set|Menge|A collection in which every value occurs only once.||both
+data-structures|tree|Baum|A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders.||both
+data-structures|graph|Graph|A structure of nodes and any connections between them, circles included, like a network of paths.||both
+data-structures|inverted index|Umgekehrter Index|A table that says for every word which documents contain it.||
+data-structures|abstract data type|Abstrakter Datentyp|A kind of data described only by its operations and what they promise, while the way it is stored stays hidden.||

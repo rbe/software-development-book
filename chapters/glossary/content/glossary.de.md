@@ -10,6 +10,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### A
 
+**Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
+
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
 
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
@@ -26,6 +28,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### B
 
+**Baum** (tree). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Kapitel @data-structures*
+
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
@@ -37,6 +41,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### D
 
 **Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
+
+**Datensatz** (record). A value made of a fixed number of named fields that belong together. *Kapitel @data-structures*
+
+**Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
 
 ### E
 
@@ -52,6 +60,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fehlerwert** (error value). An ordinary value that a function returns to say what went wrong, as usual in Go. *Kapitel @files-and-errors*
 
+**Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
+
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
 ### G
@@ -60,6 +70,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
 
+**Graph** (graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Kapitel @data-structures*
+
 **Gültigkeitsbereich** (scope). The part of a program in which a name is valid. *Kapitel @functions-and-lists*
 
 ### H
@@ -67,6 +79,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Halde** (heap). The area of memory for data that outlives a function call or whose size is not known in advance. *Kapitel @memory*
 
 **Halluzination** (hallucination). A statement by an AI that sounds plausible and is false. *Kapitel @ai-as-tutor*
+
+**Hashtabelle** (hash table). An array of places in which a number calculated from the key says where a value is stored. *Kapitel @data-structures*
 
 ### I
 
@@ -82,6 +96,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
+**Kryptografische Hashfunktion** (cryptographic hash function). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Kapitel @data-structures*
+
 ### L
 
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
@@ -93,6 +109,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Manuelle Speicherverwaltung** (manual memory management). The program itself must ask for memory and give each piece back exactly once, as in C. *Kapitel @memory*
 
 **Map** (map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Kapitel @functions-and-lists*
+
+**Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
 ### O
 
@@ -140,6 +158,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Standardbibliothek** (standard library). The collection of ready-made functions and tools that comes with a programming language. *Kapitel @functions-and-lists*
 
+**Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
+
+**Struct** (struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Kapitel @data-structures*
+
 **Syntax** (syntax). The rules for the form of a programming language, such as which brackets belong where. *Kapitel @first-program*
 
 ### U
@@ -147,6 +169,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Überlauf** (overflow). What happens when the result of a calculation does not fit into the space reserved for it. *Kapitel @numbers-and-text*
 
 **Übersetzer** (compiler). A program that translates source code completely, before the program runs for the first time. *Kapitel @first-program*
+
+**Umgekehrter Index** (inverted index). A table that says for every word which documents contain it. *Kapitel @data-structures*
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Kapitel @numbers-and-text*
 
@@ -156,11 +180,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Variable** (variable). A name under which a program stores a value and finds it again. *Kapitel @building-blocks*
 
+**Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
+
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
 ### W
 
 **Wahrheitswert** (Boolean value). A value that is either true or false, for example the answer to a comparison. *Kapitel @building-blocks*
+
+**Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
 
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
 
