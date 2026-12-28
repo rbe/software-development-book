@@ -51,19 +51,22 @@ Decided by Ralf. Do not reopen them:
 12. Important people such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" (Robert C. Martin)
     appear where they explain a core idea.
 13. All topics are important, for working alone and with AI. No ranking, no fast track.
+14. The book is complete in its principles: LSP, ISP and the like are explained one by one. All additions
+    proposed on 28 December 2026 are in, with a chapter on distributed systems.
 
 Proposals, easy to change. Section 3 of `buchplan.md` lists them too:
 
-14. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
+15. The three languages are Python, Go and Rust. C is added to show problems, SQL for databases,
    JavaScript in the browser, and one short example in Prolog for logic programming.
-15. One language leads each chapter. The others join where the comparison teaches something.
-16. The role of the AI and the example grow with the parts, as described below.
-17. The title is "Art of Coding". The book is in German and addresses the reader as "du".
-18. Part I needs no previous knowledge.
-19. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
-20. No page limit.
-21. The three guest languages get one short chapter each.
-22. Each chapter says briefly why its topic matters when working alone and when working with AI.
+16. One language leads each chapter. The others join where the comparison teaches something.
+17. The role of the AI and the example grow with the parts, as described below.
+18. The title is "Art of Coding". The book is in German and addresses the reader as "du".
+19. Part I needs no previous knowledge.
+20. Explanations hold for every cloud and AI provider. Exercises show one of each, still to be chosen.
+21. No page limit.
+22. The three guest languages get one short chapter each.
+23. Each chapter says briefly why its topic matters when working alone and when working with AI.
+24. Not in the book: apps for phone and desktop, the mathematics of machine learning, formal proofs.
 
 ## Chapters
 A proposal. If it changes, change this table and `buchplan.md` together.
@@ -81,12 +84,14 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `typen` | Typen: Fehler finden, bevor das Programm läuft |
 | `algorithmen` | Rechenwege und ihr Preis |
 | `denkweisen` | Denkweisen des Programmierens |
+| `deklarativ` | Sagen, was man will |
 | `erste-tests` | Tests, die etwas beweisen |
 | `versionen` | Versionen verwalten mit Git |
 | | **Teil II: Vom Programm zum Dienst** |
 | `abfragesprache` | Eine eigene kleine Sprache |
 | `racket` | Zu Gast: Lisp, Scheme und Racket |
 | `quelltext-zur-maschine` | Vom Quelltext zur Maschine |
+| `schneller` | Schneller, aber gemessen |
 | `smalltalk` | Zu Gast: Smalltalk, die lebende Umgebung |
 | `betriebssystem` | Was das Betriebssystem für dich tut |
 | `gleichzeitigkeit` | Mehreres zugleich |
@@ -97,8 +102,10 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `clean-code` | Clean Code: lesbar für den Nächsten |
 | `mit-ki-programmieren` | Mit KI programmieren |
 | `entwurf` | Entwurf: sauber trennen |
+| `solid` | SOLID: fünf Prinzipien und ihr Preis |
 | `entwurfsmuster` | Entwurfsmuster: Lösungen mit Namen |
 | `architektur` | Architektur: das Ganze ordnen |
+| `verteilte-systeme` | Verteilte Systeme: wenn ein Teil fehlt |
 | `fehlersuche` | Fehler finden |
 | `fremder-code` | Fremder und alter Code |
 | `sichere-programme` | Programme, die Angriffe aushalten |

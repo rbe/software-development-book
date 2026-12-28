@@ -24,6 +24,5 @@ Noch ist nichts ausgearbeitet.
 Vorschläge, die im Buchplan noch keinen Platz haben:
 
 - **40 Jahre im Rückblick.** Was sich beim Programmieren geändert hat und was gleich blieb, aus Ralfs Erfahrung. Platz: Einleitung oder kurze Kästen in den Kapiteln.
-- **Apps für Telefon und Schreibtisch.** Der Plan behandelt nur das Web.
 - **Arbeiten im Team.** Schätzen, Absprachen, Durchsicht. Git und Pull Requests stehen in `@versionen`.
 - **Barrierefreiheit und Bedienbarkeit.** Der Plan nennt nur die Bedienung ohne Maus. Platz: `@webanwendung`.
