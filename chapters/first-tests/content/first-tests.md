@@ -697,7 +697,7 @@ test, assertion, unit test, integration test, edge case, regression, counter-che
 
 ### What comes next
 
-Several times in this chapter, you broke a file and had to remember how to put it back. If you forgot the minus in `ranking.py`, your tests will tell you that something is wrong, but not what the file looked like an hour ago. The chapter "Git: keeping versions" gives your folder a memory of its own, in which every state that was once green can be found again.
+Several times in this chapter, you broke a file and had to remember how to put it back. If you forgot the minus in `ranking.py`, your tests will tell you that something is wrong, but not what the file looked like an hour ago. Chapter @versions gives your folder a memory of its own, in which every state that was once green can be found again.
 
 ## Sources {-}
 

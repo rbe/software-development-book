@@ -132,3 +132,11 @@ first-tests|counter-check|Gegenprobe|A trial that should fail, for example a fau
 first-tests|test double|Testdoppel|A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day.||
 first-tests|mock object|Mock|A test double that knows which calls to expect and checks whether they were made.||
 first-tests|mutation testing|Mutationstest|A way to judge tests: change the program in one small place and see whether the tests notice.||
+versions|version control system|Versionsverwaltung|A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back.||
+versions|repository|Repository|A folder whose history is kept by Git, together with that history.||
+versions|commit|Commit|A kept state of all files in a repository, with author, time, message and a reference to the state before it.||en
+versions|branch|Zweig|A line of work of its own in a repository, in fact a name that points to its latest commit.||both
+versions|merge|Zusammenführung|Bringing two lines of work in a repository together again.||both
+versions|conflict|Konflikt|A place that both sides of a merge have changed in different ways, so that a person must decide.||both
+versions|pull request|Pull Request|A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes.||
+versions|code review|Codedurchsicht|Reading a change to a program carefully before it is merged, usually by somebody other than its author.||

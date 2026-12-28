@@ -33,7 +33,7 @@ Several chapters are written at the same time. This file fixes what one chapter 
 | @styles | the functional version of the search stays: every function in `ranking.py` is pure. `correct(index, words)` moves there from `aimee.py` and returns `(words, messages)`; `aimee.py` prints the messages. Side effects only in `aimee.py` and in `read_folder`, `new_path` and `save` of `notes.py` |
 | @declarative | a side experiment, `related.pl` and `related.sql`; `aimee.py` stays the same |
 | @first-tests | the modules stay as they are. New: `test_text.py`, `test_ranking.py`, `test_questions.py` (the collection; three questions are expected failures), `test_aimee.py`, `test_add.py`, and `faults.py`, which puts known faults into a copy and counts how many the tests find. `python3 -m pytest` runs all tests |
-| @versions | the folder becomes a Git repository, with `.gitignore` for `notes/` |
+| @versions | the folder becomes a Git repository, with `.gitignore` for `notes/`. New: `README.md`, `test_more.py` (two tests from the exercise of @first-tests), a `USAGE` with one line per command in `aimee.py` and a test for it. The commands stay the same. `history.py` belongs to the exercise and not to Aimee |
 
 At the end of part I, the folder `aimee/` holds `aimee.py`, `text.py`, `notes.py`, `index.py`, `model.py`, `ranking.py`, the tests and `splitter/`.
 
@@ -43,7 +43,7 @@ One Go module, `example.org/aimee`. A folder appears when a chapter needs it:
 
 | From chapter | State |
 |---|---|
-| @query-language | package `query`: `Parse(text) (Node, error)`; an error has the position. Node types `Word`, `And`, `Or`, `Not`, `Since`, `Before`; `Match(node, note) bool`; `String()` prints the tree. Words next to each other mean `and`. `since:2026-05` includes that month, `before:2026-05` ends before it. `cmd/aimee-query` reads the folder of notes and prints one name per line; `aimee.py search` calls it |
+| @query-language | package `query`: `Parse(text) (Node, error)`; an error has the position. The error is a `*query.Error{Position, Message}`, counted in characters from 1; `Explain(text)` adds the query with a mark. Node types `Word{Text}`, `And{Left, Right}`, `Or{Left, Right}`, `Not{Inner}`, `Since{Date}`, `Before{Date}`; `Match(node, note) bool` with `NewNote(date, text)`; `String()` prints the tree in one line, which `Parse` reads again. `Split(text)` gives the normalized words. Words next to each other mean `and`. `since:2026-05` includes that month, `before:2026-05` ends before it. `cmd/aimee-query` reads the folder of notes and prints one name per line, with `--tree` in place of the folder the tree; `aimee.py search` calls `bin/aimee-query` and puts the names in order with `order` from `ranking.py` |
 | @source-to-machine | `Makefile`: `make` builds everything into `bin/`, `make test` tests everything |
 | @faster | `splitter/` becomes a Rust library with a C interface, which `text.py` loads with `ctypes`; without it, the Python version does the work |
 | @operating-system | `cmd/aimeed` watches the folder of notes by looking at intervals, prints new, changed and deleted notes, and stops cleanly at a signal |
@@ -51,7 +51,7 @@ One Go module, `example.org/aimee`. A folder appears when a chapter needs it:
 | @networking | `aimeed` answers on `127.0.0.1:8080`: `GET /search?q=...` and `GET /notes/{name}` return JSON, `POST /notes` stores a note. A search returns `{"query":..., "hits":[{"source":..., "title":..., "score":..., "excerpt":...}]}`. Timeouts, limits on size |
 | @databases | SQLite through `modernc.org/sqlite`. Package `store`: tables `documents(id, name, title, text, date)` and `words(word, document_id, count)`; `query.ToSQL(node) (string, []any)` with placeholders only |
 | @web-application | package `web`: pages with `html/template`, login with sessions, password hashes, limits on attempts, protection against cross-site requests. One user at first |
-| @clean-code | works on the Python search from part I |
+| @clean-code | the Python search from part I, with the same behavior: `ranking.py` gets docstrings, `test_ranking.py` a test for equal scores. New: `compare.py MODULE` compares `ranking.py` with an older version, and `README.md`. The messy and the other versions are only for this chapter |
 | @coding-with-ai | importers for `.md` with front matter, `.csv` and `.ics`, in Go, accepted after a check |
 | @design | packages `importer`, `store`, `search`, `web`; a document passes the states `new`, `read`, `indexed`, `searchable`, or ends in `failed` |
 | @solid | interfaces `store.Reader` and `store.Writer`; a store in memory and one in SQLite pass the same contract test |

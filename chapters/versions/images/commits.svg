@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The history of Aimee before and after a merge</title>
+<desc id="d">Above, before the merge: the commit README points back to the commit End of part I. Two commits point back to README: README again, to which the name main points, and Usage text, to which the name usage points. Below, after the merge: a new commit Merge points back to README again and to Usage text. The name main now points to Merge, the name usage still to Usage text.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="420" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">before the merge</text>
+<rect x="20" y="70.0" width="128" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="84" y="96.9" font-size="14" text-anchor="middle" fill="#0f172a">End of part I</text>
+<rect x="196" y="70.0" width="128" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="260" y="96.9" font-size="14" text-anchor="middle" fill="#0f172a">README</text>
+<rect x="372" y="70.0" width="128" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="436" y="96.9" font-size="14" text-anchor="middle" fill="#0f172a">README again</text>
+<rect x="372" y="138.0" width="128" height="44" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="436" y="164.9" font-size="14" text-anchor="middle" fill="#0f172a">Usage text</text>
+<polyline points="196,92 150,92" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="372,92 326,92" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="372,160 260,160 260,116" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="436" y="40" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">main</text>
+<polyline points="436,46 436,68" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<text x="556" y="177" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">usage</text>
+<polyline points="550,172 502,172" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<text x="20" y="239" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">after the merge</text>
+<rect x="20" y="285.0" width="128" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="84" y="311.9" font-size="14" text-anchor="middle" fill="#0f172a">End of part I</text>
+<rect x="196" y="285.0" width="128" height="44" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="260" y="311.9" font-size="14" text-anchor="middle" fill="#0f172a">README</text>
+<rect x="372" y="285.0" width="128" height="44" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="436" y="311.9" font-size="14" text-anchor="middle" fill="#0f172a">README again</text>
+<rect x="372" y="353.0" width="128" height="44" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="436" y="379.9" font-size="14" text-anchor="middle" fill="#0f172a">Usage text</text>
+<polyline points="196,307 150,307" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="372,307 326,307" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="372,375 260,375 260,331" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="548" y="285.0" width="128" height="44" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="612" y="311.9" font-size="14" text-anchor="middle" fill="#0f172a">Merge</text>
+<polyline points="548,307 502,307" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="612,329 612,363 502,363" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="612" y="255" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">main</text>
+<polyline points="612,261 612,283" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+<text x="556" y="392" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">usage</text>
+<polyline points="550,387 502,387" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#p)"/>
+</svg>
