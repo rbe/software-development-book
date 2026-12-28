@@ -48,3 +48,17 @@ files-and-errors|error value|Fehlerwert|An ordinary value that a function return
 files-and-errors|exception|Ausnahme|A report that a step could not be done, which interrupts the program until some place catches it.||both
 files-and-errors|path|Dateipfad|The description of where a file or folder is, with the names of the folders on the way.||en
 files-and-errors|result type|Ergebnistyp|A type whose value is either a result or an error, such as Result in Rust.||
+memory|address|Adresse|The number of a place in the computer's memory.||both
+memory|borrowing|Ausleihe|Handing over a reference to a value in Rust while its owner stays the owner.||both
+memory|buffer overflow|Pufferüberlauf|A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it.||
+memory|call stack|Aufrufstapel|The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns.||
+memory|computer memory|Speicher|The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power.||de
+memory|garbage collection|Speicherbereinigung|A part of the running program finds values that can no longer be reached and gives their memory back.||
+memory|heap|Halde|The area of memory for data that outlives a function call or whose size is not known in advance.||both
+memory|lifetime|Lebensdauer|The part of a program in which a reference may be used, because the value it leads to still exists.||both
+memory|manual memory management|Manuelle Speicherverwaltung|The program itself must ask for memory and give each piece back exactly once, as in C.||
+memory|memory leak|Speicherleck|Memory that is no longer needed is never given back, so the program uses more and more of it.||
+memory|ownership|Besitz|Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope.||both
+memory|pointer|Zeiger|A variable whose value is an address in memory.||both
+memory|reference|Verweis|A value that leads to another value stored elsewhere, without letting you calculate with its address.||both
+memory|use after free|Zugriff nach Freigabe|A program uses memory that it has already given back, where other data may lie by now.||

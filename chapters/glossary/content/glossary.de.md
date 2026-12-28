@@ -10,17 +10,25 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### A
 
+**Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
 
+**Aufrufstapel** (call stack). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Kapitel @memory*
+
 **Ausdruck** (expression). A piece of code that is worked out to one value, such as a sum or a comparison. *Kapitel @building-blocks*
+
+**Ausleihe** (borrowing). Handing over a reference to a value in Rust while its owner stays the owner. *Kapitel @memory*
 
 **Ausnahme** (exception). A report that a step could not be done, which interrupts the program until some place catches it. *Kapitel @files-and-errors*
 
 ### B
 
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
+
+**Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
 
 **Bit** (bit). The smallest piece of information in a computer, either 0 or 1. *Kapitel @numbers-and-text*
 
@@ -56,6 +64,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### H
 
+**Halde** (heap). The area of memory for data that outlives a function call or whose size is not known in advance. *Kapitel @memory*
+
 **Halluzination** (hallucination). A statement by an AI that sounds plausible and is false. *Kapitel @ai-as-tutor*
 
 ### I
@@ -74,9 +84,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### L
 
+**Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
+
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
 ### M
+
+**Manuelle Speicherverwaltung** (manual memory management). The program itself must ask for memory and give each piece back exactly once, as in C. *Kapitel @memory*
 
 **Map** (map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Kapitel @functions-and-lists*
 
@@ -93,6 +107,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Programm** (program). A list of instructions that a computer carries out. *Kapitel @first-program*
 
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
+
+**Pufferüberlauf** (buffer overflow). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Kapitel @memory*
 
 ### Q
 
@@ -114,6 +130,12 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
+**Speicher** (computer memory). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Kapitel @memory*
+
+**Speicherbereinigung** (garbage collection). A part of the running program finds values that can no longer be reached and gives their memory back. *Kapitel @memory*
+
+**Speicherleck** (memory leak). Memory that is no longer needed is never given back, so the program uses more and more of it. *Kapitel @memory*
+
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
 
 **Standardbibliothek** (standard library). The collection of ready-made functions and tools that comes with a programming language. *Kapitel @functions-and-lists*
@@ -134,6 +156,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Variable** (variable). A name under which a program stores a value and finds it again. *Kapitel @building-blocks*
 
+**Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
+
 ### W
 
 **Wahrheitswert** (Boolean value). A value that is either true or false, for example the answer to a comparison. *Kapitel @building-blocks*
@@ -145,6 +169,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zeichenkette** (string). A text in a program, that is, characters in a row. *Kapitel @building-blocks*
 
 **Zeichenkodierung** (character encoding). An agreement about which bytes stand for which characters. *Kapitel @numbers-and-text*
+
+**Zeiger** (pointer). A variable whose value is an address in memory. *Kapitel @memory*
+
+**Zugriff nach Freigabe** (use after free). A program uses memory that it has already given back, where other data may lie by now. *Kapitel @memory*
 
 **Zuweisung** (assignment). A statement that stores a value under a name, written with = in many languages. *Kapitel @building-blocks*
 

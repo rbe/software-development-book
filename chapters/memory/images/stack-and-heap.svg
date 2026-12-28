@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Stack and heap before and after free</title>
+<desc id="d">First, title on the stack leads to Terrace boards on the heap. After free, title still leads to the place, which is free. After the next malloc, title and code both lead to the place, which now holds bike lock 7391.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<rect x="10" y="10" width="240" height="280" rx="7" fill="#f1f5f9"/>
+<text x="130" y="36" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">1. before free</text>
+<text x="62" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Stack</text>
+<text x="188" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Heap</text>
+<rect x="24" y="90" width="76" height="46" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="62" y="118.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title</text>
+<rect x="138" y="138" width="102" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="189" y="163.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Terrace</text>
+<text x="189" y="184.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">boards</text>
+<polyline points="100,113 136,150" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="260" y="10" width="240" height="280" rx="7" fill="#f1f5f9"/>
+<text x="380" y="36" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">2. after free(title)</text>
+<text x="312" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Stack</text>
+<text x="438" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Heap</text>
+<rect x="274" y="90" width="76" height="46" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="312" y="118.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title</text>
+<rect x="388" y="138" width="102" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="439" y="174.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">free</text>
+<polyline points="350,113 386,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<rect x="510" y="10" width="240" height="280" rx="7" fill="#f1f5f9"/>
+<text x="630" y="36" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">3. after the next malloc</text>
+<text x="562" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Stack</text>
+<text x="688" y="66" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Heap</text>
+<rect x="524" y="90" width="76" height="46" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="562" y="118.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title</text>
+<rect x="524" y="200" width="76" height="46" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="562" y="228.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">code</text>
+<polyline points="600,223 636,186" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="638" y="138" width="102" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="689" y="163.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">bike lock</text>
+<text x="689" y="184.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">7391</text>
+<polyline points="600,113 636,150" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+</svg>

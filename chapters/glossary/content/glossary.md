@@ -10,6 +10,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### A
 
+**address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
+
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
 
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
@@ -22,9 +24,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **Boolean value** (Wahrheitswert). A value that is either true or false, for example the answer to a comparison. *Chapter @building-blocks*
 
+**borrowing** (Ausleihe). Handing over a reference to a value in Rust while its owner stays the owner. *Chapter @memory*
+
+**buffer overflow** (Pufferüberlauf). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Chapter @memory*
+
 **byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
 
 ### C
+
+**call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
 
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
@@ -33,6 +41,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **comment** (Kommentar). A line in a program that is there for people and that the computer skips. *Chapter @first-program*
 
 **compiler** (Übersetzer). A program that translates source code completely, before the program runs for the first time. *Chapter @first-program*
+
+**computer memory** (Speicher). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Chapter @memory*
 
 **condition** (Bedingung). An expression that is true or false and decides whether a part of the program runs. *Chapter @building-blocks*
 
@@ -56,9 +66,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
 
+### G
+
+**garbage collection** (Speicherbereinigung). A part of the running program finds values that can no longer be reached and gives their memory back. *Chapter @memory*
+
 ### H
 
 **hallucination** (Halluzination). A statement by an AI that sounds plausible and is false. *Chapter @ai-as-tutor*
+
+**heap** (Halde). The area of memory for data that outlives a function call or whose size is not known in advance. *Chapter @memory*
 
 ### I
 
@@ -78,13 +94,19 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **language of the year** (Sprache des Jahres). The habit of learning one new programming language every year to get to know other ways of thinking. *Chapter @first-program*
 
+**lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
+
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
 ### M
 
+**manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
+
 **map** (Map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Chapter @functions-and-lists*
+
+**memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
 
 ### O
 
@@ -92,11 +114,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
 
+**ownership** (Besitz). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Chapter @memory*
+
 ### P
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
+
+**pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
 
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
 
@@ -105,6 +131,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### R
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
+
+**reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
@@ -131,6 +159,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### U
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
+
+**use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back, where other data may lie by now. *Chapter @memory*
 
 **UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Chapter @numbers-and-text*
 
