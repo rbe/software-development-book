@@ -1,0 +1,58 @@
+# Coding with AI
+
+Read Part A and step 3 of `../book.md` first.
+
+- **Learning goal:** After this chapter you can have an AI write a function and prove yourself that it is right.
+- **Prerequisites:** chapters @ai-as-tutor, @first-tests, @versions and @clean-code, and your folder `aimee` with the Go module from chapter @query-language. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
+- **Why it matters:** Alone: you get done what would otherwise need a second person. With AI: a precise request and a check replace hoping.
+- **Languages:** Go leads, for the importers. One small task in Python, Go and Rust shows which faults each compiler reports.
+- **Aimee:** before: the module of @query-language. After: package `importer` for `.md`, `.csv` and `.ics`, and `cmd/aimee-import`, which the exercise completes.
+- **Security Book:** `own-scripts`: code from others, and package names that an AI invented. In the section on the review.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The code by the AI is real, from small local models, with name and date. No rented service, macOS or Windows.
+
+## Opening scene
+The book club has moved into a calendar app. One vague sentence brings 134 lines that never ran, and a package that does not exist. The summary returns to the club.
+
+## Outline and content
+- Four minutes, 134 lines: who checks them?
+  The vague request. "iCalendar is essentially a CSV". Two models, two invented packages. Code generation, old and new.
+- Specification: say exactly what you want
+  Goal, material, acceptance. Acceptance criterion. The type `Note`, front matter, seven rules.
+- Tests as a contract
+  Tests before the answer, some kept back. The 0 that means "not found". A function that refuses everything passes the tests for refusal. Tests by the AI.
+- Small steps, small commits
+  A second round changes nothing that matters. `splitFrontMatter` is right at the first attempt. A branch, a commit for each part. `entry` and the single quote.
+- Review what you did not write
+  Six points in a fixed order. The CSV answer goes the wrong way. Invented packages, with a study.
+- What the compiler already rejects
+  The same task in three languages. `20260514-05-14` compiles in Rust. A message silenced with `rune()`.
+- When you write it yourself
+  The answer that argues with itself. `unfold` in three lines. What to give away. Two studies on time. The alarm that the specification forgot. `Import`.
+- Exercise: the same function twice
+
+## Figures
+- `request-and-check.svg`: the cycle of request, result and check. Caption: "The AI sees the specification, the check does not see the AI. Under time pressure, people like to draw the arrow from "AI" straight to "Commit"."
+
+## Exercise
+- Part A: read before you run (10 minutes)
+- Part B: write it yourself (25 minutes)
+- Part C: have it written (25 minutes)
+- Part D: bring the book club home (10 minutes)
+
+## Take care
+- The answers in `code/answers` and the requests in `code/requests` are word for word. Do not polish them. `test.py` compiles and runs them again.
+- Models: Qwen3.5 4B (`ai/qwen3.5:4b-q4_K_M`) and Granite 4.1 8B (`ai/granite4.1:8b-q4_K_M`) from Docker Hub, llama.cpp b8681 from Ubuntu, temperature 0, seed 0, without thinking, at most 2200 tokens. There is no `ai/qwen2.5-coder` on Docker Hub.
+- Granite was asked only the vague question, and its answer is not in `answers`.
+- Name no single product as the one to use. Say that the models are small, and do not state how much better others are.
+- What is in Aimee from the model: `splitFrontMatter` without three dead lines, `unescape` with two repairs. The rest was written for the book.
+- The 19 percent of METR are from early 2025, and METR itself calls the later data weak. Name both.
+- Check the invented package names again before a release: somebody may have registered them. Do not tell readers to install them.
+
+## New terms
+specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
+
+## Sources
+- Joseph Spracklen and others: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", 2024, version of March 2025, <https://arxiv.org/abs/2406.10279>
+- Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
+- METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>
+- METR: "We are Changing our Developer Productivity Experiment Design", 24 February 2026, <https://metr.org/blog/2026-02-24-uplift-update/>

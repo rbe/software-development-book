@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Request, result and check</title>
+<desc id="d">You write the specification and the tests. The AI gets only the specification and writes code. The code passes three gates: compiler, tests, review. What passes all three becomes a commit. From each gate a way leads back: to a new or smaller request, or to a better specification.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="372" fill="#ffffff"/>
+<rect x="20" y="30" width="176" height="84" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="108" y="56.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Specification</text>
+<text x="108" y="77.25" font-size="15" text-anchor="middle" fill="#0f172a">goal, material,</text>
+<text x="108" y="98.25" font-size="15" text-anchor="middle" fill="#0f172a">acceptance</text>
+<rect x="20" y="246" width="176" height="84" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="108" y="272.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Your tests</text>
+<text x="108" y="293.25" font-size="15" text-anchor="middle" fill="#0f172a">expected results,</text>
+<text x="108" y="314.25" font-size="15" text-anchor="middle" fill="#0f172a">some kept back</text>
+<rect x="256" y="30" width="120" height="84" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="316" y="66.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">AI</text>
+<text x="316" y="87.75" font-size="15" text-anchor="middle" fill="#0f172a">writes code</text>
+<rect x="236" y="196" width="374" height="150" rx="7" fill="#f1f5f9"/>
+<rect x="250" y="246" width="104" height="84" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="302" y="282.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Compiler</text>
+<text x="302" y="303.75" font-size="15" text-anchor="middle" fill="#0f172a">form, types</text>
+<rect x="376" y="246" width="104" height="84" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="428" y="282.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Tests</text>
+<text x="428" y="303.75" font-size="15" text-anchor="middle" fill="#0f172a">results</text>
+<rect x="502" y="246" width="94" height="84" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="549" y="282.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Review</text>
+<text x="549" y="303.75" font-size="15" text-anchor="middle" fill="#0f172a">the rest</text>
+<rect x="646" y="246" width="100" height="84" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="696" y="282.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Commit</text>
+<text x="696" y="303.75" font-size="15" text-anchor="middle" fill="#0f172a">accepted</text>
+<text x="458" y="222" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">the check, which does not ask the AI</text>
+<polyline points="108,114 108,244" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="196,72 254,72" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="302,114 302,244" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="196,306 222,306" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="222,306 222,340" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="222,340 428,340" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="428,340 428,332" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="354,288 374,288" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="480,288 500,288" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="596,288 644,288" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="560,196 560,14" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polyline points="560,14 108,14" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polyline points="108,14 108,28" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<text x="572" y="84" font-size="15" text-anchor="start" fill="#9b2c1f">refused: ask again,</text>
+<text x="572" y="104" font-size="15" text-anchor="start" fill="#9b2c1f">ask for less,</text>
+<text x="572" y="124" font-size="15" text-anchor="start" fill="#9b2c1f">or say it better</text>
+</svg>

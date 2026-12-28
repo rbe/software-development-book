@@ -14,6 +14,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **abstract syntax tree** (Syntaxbaum). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Chapter @query-language*
 
+**acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
+
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
@@ -21,6 +23,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
+
+**assembly language** (Assembler). A way to write machine instructions with short names instead of numbers. *Chapter @source-to-machine*
 
 **assertion** (Zusicherung). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Chapter @first-tests*
 
@@ -48,7 +52,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **buffer overflow** (Pufferüberlauf). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Chapter @memory*
 
+**build system** (Bauwerkzeug). A tool that knows what each part of a program is made from and builds only what is necessary. *Chapter @source-to-machine*
+
 **byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
+
+**bytecode** (Zwischencode). A compact list of small steps into which source code is translated and which a virtual machine carries out. *Chapter @source-to-machine*
 
 ### C
 
@@ -59,6 +67,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
+
+**closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
+
+**code generation** (Codeerzeugung). Having source code or machine code written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
 
 **code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
 
@@ -89,6 +101,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
 
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
+
+**dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
 
@@ -160,6 +174,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **higher-order function** (Funktion höherer Ordnung). A function that takes another function as an input or returns one. *Chapter @styles*
 
+**homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
+
 ### I
 
 **immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
@@ -182,6 +198,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
 
+### J
+
+**just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine code while the program is running. *Chapter @source-to-machine*
+
 ### K
 
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
@@ -194,9 +214,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
 
+**library** (Bibliothek). A collection of finished code that other programs use. *Chapter @source-to-machine*
+
 **lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
 
 **linked list** (Verkettete Liste). A list in which every value is stored together with a reference to the next one. *Chapter @data-structures*
+
+**linker** (Binder). The tool that joins the translated pieces of a program into one file and fills in the addresses. *Chapter @source-to-machine*
 
 **linter** (Linter). A program that reads source code and reports suspicious places without running it. *Chapter @clean-code*
 
@@ -207,6 +231,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
 ### M
+
+**machine instruction** (Maschinenbefehl). A single step that a processor can carry out itself, stored as a number of a few bytes. *Chapter @source-to-machine*
+
+**macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
 
 **manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
 
@@ -280,11 +308,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
 
+**register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
+
 **regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
 
 **regular expression** (Regulärer Ausdruck). A pattern that describes texts, such as four digits, a hyphen and two digits. *Chapter @query-language*
 
+**REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Chapter @racket*
+
 **repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
+
+**reproducible build** (Reproduzierbarer Bau). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Chapter @source-to-machine*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
@@ -292,7 +326,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **rule** (Regel). In logic programming, a statement that is true if its conditions are true. *Chapter @declarative*
 
+**runtime** (Laufzeitumgebung). The code that a language needs to be present whenever one of its programs runs, for example to clear up memory. *Chapter @source-to-machine*
+
 ### S
+
+**S-expression** (S-Ausdruck). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
 
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
 
@@ -305,6 +343,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
 
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
+
+**specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
 
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 

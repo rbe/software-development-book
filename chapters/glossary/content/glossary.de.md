@@ -14,6 +14,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abfrageplaner** (query planner). The part of a database that chooses the steps with which a query is answered. *Kapitel @declarative*
 
+**Abhängigkeit** (dependency). Something that a program cannot be built or run without, often a library from other people. *Kapitel @source-to-machine*
+
+**Abnahmekriterium** (acceptance criterion). A condition with a clear yes or no that a result must meet before it is accepted. *Kapitel @coding-with-ai*
+
 **Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
 
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
@@ -21,6 +25,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
+
+**Assembler** (assembly language). A way to write machine instructions with short names instead of numbers. *Kapitel @source-to-machine*
 
 **Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
 
@@ -40,11 +46,17 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Baum** (tree). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Kapitel @data-structures*
 
+**Bauwerkzeug** (build system). A tool that knows what each part of a program is made from and builds only what is necessary. *Kapitel @source-to-machine*
+
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
 
+**Bibliothek** (library). A collection of finished code that other programs use. *Kapitel @source-to-machine*
+
 **Binäre Suche** (binary search). A search in sorted data that looks into the middle and rules out half of the rest with each step. *Kapitel @algorithms*
+
+**Binder** (linker). The tool that joins the translated pieces of a program into one file and fills in the addresses. *Kapitel @source-to-machine*
 
 **Bit** (bit). The smallest piece of information in a computer, either 0 or 1. *Kapitel @numbers-and-text*
 
@@ -54,7 +66,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Kapitel @clean-code*
 
+**Closure** (closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Kapitel @racket*
+
 **Codedurchsicht** (code review). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Kapitel @versions*
+
+**Codeerzeugung** (code generation). Having source code or machine code written by a program, by fixed rules or by an AI. *Kapitel @coding-with-ai*
 
 **Codegeruch** (code smell). Something on the surface of a program that often, but not always, points to a deeper problem. *Kapitel @clean-code*
 
@@ -138,6 +154,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Heuristik** (heuristic). A rule that usually gives a good result quickly and does not promise the best one. *Kapitel @algorithms*
 
+**Homoikonizität** (homoiconicity). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Kapitel @racket*
+
 ### I
 
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
@@ -145,6 +163,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
 
 **Interpreter** (interpreter). A program that reads source code and carries it out right away, at every start. *Kapitel @first-program*
+
+### J
+
+**JIT-Übersetzung** (just-in-time compilation). Translating the parts of a program that are used often into machine code while the program is running. *Kapitel @source-to-machine*
 
 ### K
 
@@ -170,6 +192,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Laufzeitkomplexität** (time complexity). How the running time of an algorithm depends on the size of its input. *Kapitel @algorithms*
 
+**Laufzeitumgebung** (runtime). The code that a language needs to be present whenever one of its programs runs, for example to clear up memory. *Kapitel @source-to-machine*
+
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
 
 **Lexer** (lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Kapitel @query-language*
@@ -182,9 +206,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### M
 
+**Makro** (macro). A rule that turns a piece of code into other code before the program runs. *Kapitel @racket*
+
 **Manuelle Speicherverwaltung** (manual memory management). The program itself must ask for memory and give each piece back exactly once, as in C. *Kapitel @memory*
 
 **Map** (map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Kapitel @functions-and-lists*
+
+**Maschinenbefehl** (machine instruction). A single step that a processor can carry out itself, stored as a number of a few bytes. *Kapitel @source-to-machine*
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
@@ -240,6 +268,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
 
+**Register** (register). A place inside the processor that holds one value for the calculation going on at the moment. *Kapitel @source-to-machine*
+
 **Regression** (regression). A fault in which something that used to work stops working after a change. *Kapitel @first-tests*
 
 **Regulärer Ausdruck** (regular expression). A pattern that describes texts, such as four digits, a hyphen and two digits. *Kapitel @query-language*
@@ -248,13 +278,19 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Rekursion** (recursion). A function that calls itself, each time with a smaller part of the task. *Kapitel @functions-and-lists*
 
+**REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Kapitel @racket*
+
 **Repository** (repository). A folder whose history is kept by Git, together with that history. *Kapitel @versions*
+
+**Reproduzierbarer Bau** (reproducible build). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Kapitel @source-to-machine*
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
 
 **Rücksetzverfahren** (backtracking). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Kapitel @declarative*
 
 ### S
+
+**S-Ausdruck** (S-expression). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Kapitel @racket*
 
 **Schleife** (loop). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Kapitel @building-blocks*
 
@@ -277,6 +313,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Speicherbereinigung** (garbage collection). A part of the running program finds values that can no longer be reached and gives their memory back. *Kapitel @memory*
 
 **Speicherleck** (memory leak). Memory that is no longer needed is never given back, so the program uses more and more of it. *Kapitel @memory*
+
+**Spezifikation** (specification). A description of what a program must do, precise enough to decide whether it does. *Kapitel @coding-with-ai*
 
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
 
@@ -385,6 +423,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zuweisung** (assignment). A statement that stores a value under a name, written with = in many languages. *Kapitel @building-blocks*
 
 **Zweig** (branch). A line of work of its own in a repository, in fact a name that points to its latest commit. *Kapitel @versions*
+
+**Zwischencode** (bytecode). A compact list of small steps into which source code is translated and which a virtual machine carries out. *Kapitel @source-to-machine*
 
 ## Selbsttest: Paare zum Verwechseln {#self-test-pairs-that-are-easy-to-confuse}
 

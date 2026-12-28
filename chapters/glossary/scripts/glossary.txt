@@ -179,3 +179,6 @@ source-to-machine|dependency|Abhängigkeit|Something that a program cannot be bu
 source-to-machine|build system|Bauwerkzeug|A tool that knows what each part of a program is made from and builds only what is necessary.||
 source-to-machine|linker|Binder|The tool that joins the translated pieces of a program into one file and fills in the addresses.||de
 source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the same file, byte for byte, whenever the same source code is built in the same way.||
+coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
+coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
+coding-with-ai|code generation|Codeerzeugung|Having source code or machine code written by a program, by fixed rules or by an AI.||

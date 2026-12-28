@@ -623,7 +623,7 @@ Clean Code, meaningful name, code smell, DRY principle, KISS principle, YAGNI pr
 
 ### What comes next
 
-So far, you wrote the code or cleaned up what was there. In the chapter "Coding with AI", a machine writes forty lines while you are still reading the first one. Whether they are any good is your decision, and neat they will certainly be.
+So far, you wrote the code or cleaned up what was there. In chapter @coding-with-ai, a machine writes forty lines while you are still reading the first one. Whether they are any good is your decision, and neat they will certainly be.
 
 ## Sources {-}
 

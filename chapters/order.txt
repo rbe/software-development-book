@@ -19,6 +19,7 @@ query-language
 racket
 source-to-machine
 clean-code
+coding-with-ai
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 glossary
