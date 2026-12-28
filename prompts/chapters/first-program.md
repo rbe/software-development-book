@@ -17,13 +17,13 @@ Water runs across the bathroom floor, and the note that says where the main valv
 - A note that got lost: what a program is for
   What a program is. The four steps of `aimee`. What the name stands for, once in the whole book. Why running matters, alone and with AI.
 - Set up your workshop: editor, command line, three languages
-  As little as possible: Python now, Go and Rust when they are needed. Five commands that also work in PowerShell. Checksum and signature, and what each one proves.
+  As little as possible: Python now, Go and Rust when they are needed. Five commands that also work in PowerShell. One paragraph for each operating system. Checksum and signature, and what each one proves.
 - Ten lines of Python: statements and output
   Predict, then run. The proof is a look into `notes.txt`. Statements line by line. No passwords in the file.
 - Comments
   Switching a line off. A comment gives the reason. Nobody checks a comment, also not the ones from an AI.
 - The same program in Go and Rust
-  The same four steps, one shared file. Why Go and Rust need more lines.
+  Each language in four pieces, with an explanation after each piece: tools, ask and read, append, confirm. One shared file. Why Go and Rust need more lines.
 - Interpreter and compiler: what happens between start and output
   Two times to translate. The proof: move the source code away. Python translates to bytecode too.
 - Reading error messages: syntax and semantics

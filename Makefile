@@ -30,7 +30,7 @@ PDF      := --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.t
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all $(LANGS) $(FORMATS) parts image check status translated open-marks diagrams glossary release clean help
+.PHONY: all $(LANGS) $(FORMATS) parts image check status translated open-marks diagrams glossary code release clean help
 .DELETE_ON_ERROR:
 
 all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
@@ -63,8 +63,9 @@ $(OUT)/$(BOOK_$(1)).html: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/book
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --embed-resources --css=tools/book.css -o $$@ $(CHAPTERS_$(1))
 
 # The style templates: open them in Word or LibreOffice and change the styles
-$(OUT)/$(BOOK_$(1)).docx $(OUT)/$(BOOK_$(1)).odt: $(OUT)/$(BOOK_$(1)).%: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/reference.% | $(OUT) image
+$(OUT)/$(BOOK_$(1)).docx $(OUT)/$(BOOK_$(1)).odt: $(OUT)/$(BOOK_$(1)).%: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/reference.% tools/odt.py | $(OUT) image
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml --reference-doc=tools/reference.$$* -o $$@ $(CHAPTERS_$(1))
+	$$(if $$(filter odt,$$*),$$(RUN) python3 tools/odt.py $$@)
 
 $(OUT)/$(BOOK_$(1)).pdf: $(CHAPTERS_$(1)) $(DEPS) metadata.$(1).yaml tools/pdf.tex | $(OUT) image
 	$$(RUN) pandoc $$(COMMON) --metadata-file=metadata.$(1).yaml $$(PDF) -o $$@ $(CHAPTERS_$(1))
@@ -96,6 +97,9 @@ diagrams: image               ## Redraw the diagrams of both editions from the c
 
 glossary: image               ## Rebuild the glossary chapter of both editions and check its terms
 	@$(RUN) python3 $(GLOSSARY)
+
+code: | $(OUT) image            ## Collect the programs of all chapters in build/code
+	@$(RUN) python3 tools/code.py
 
 release: check                ## Like all, but stops at open marks and missing translations
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi

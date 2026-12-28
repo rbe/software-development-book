@@ -1,14 +1,18 @@
 -- Adapts the Markdown of the book to the four output formats, for the English and the German edition.
 local html  = FORMAT:match('html')
 local latex = FORMAT:match('latex')
+local docx  = FORMAT:match('docx')
+local odt   = FORMAT:match('odt') or FORMAT:match('opendocument')
 local str   = pandoc.utils.stringify
 
 -- The words that the filter itself writes. The metadata file of the edition sets "lang".
 local WORDS = {
   en = {chapter = 'Chapter', glossary = 'Glossary', at_the_end = 'at the end', part = 'part',
+        all_systems = 'all systems',
         intro = 'These are the terms that occur in this part, with their German names and the chapter ' ..
                 'that explains them. The chapter numbers are those of the whole book.'},
   de = {chapter = 'Kapitel', glossary = 'Glossar', at_the_end = 'am Ende', part = 'Teil',
+        all_systems = 'alle Systeme',
         intro = 'Hier stehen die Begriffe, die in diesem Teil vorkommen, mit der englischen Bezeichnung und dem ' ..
                 'Kapitel, das sie erklärt. Die Kapitelnummern gelten für das ganze Buch.',
         untranslated = 'Dieses Kapitel ist noch nicht übersetzt. Hier steht der englische Text.'},
@@ -278,6 +282,10 @@ local function blocks(bs)
       out:insert(pandoc.Para{pandoc.Strong(b.content)}); wait = false
     elseif caption(b, prev) then
       out[#out] = pandoc.Figure(prev.content, {long = {pandoc.Plain(b.content[1].content)}}, prev.attr)
+    elseif latex and b.t == 'Table' and prev and prev.t == 'Header' then
+      -- Keep a heading with the table below it
+      out:insert(#out, pandoc.RawBlock('latex', '\\needspace{16\\baselineskip}'))
+      out:insert(b)
     else
       out:insert(b)
     end
@@ -292,6 +300,95 @@ local function image(i)
   i.src = i.src:gsub('[^/]+/%.%./', '')
   if not html and not i.attributes.width then i.attributes.width = '100%' end
   return i
+end
+
+-- Marks at the side say where something belongs: the language and the file of a program, or the
+-- operating systems of a command. The Markdown file names them:
+--   ```python {file=aimee.py}     ```console {os="Linux, macOS"}     ```console {os=all}
+-- A paragraph that starts with "**Windows:**" gets the mark too, without the colon.
+local LANGUAGES = {python = 'Python', go = 'Go', rust = 'Rust', c = 'C', sql = 'SQL', javascript = 'JavaScript',
+                   haskell = 'Haskell', racket = 'Racket', smalltalk = 'Smalltalk', prolog = 'Prolog', html = 'HTML'}
+local SYSTEMS = {Linux = true, macOS = true, Windows = true}
+
+-- The text of the mark and its color; nil if a name is not a system
+local function systems(text)
+  if text == 'all' then return words.all_systems, 'all' end
+  local count = 0
+  for name in text:gmatch('[^,]+') do
+    if not SYSTEMS[name:match('^%s*(.-)%s*$')] then return nil end
+    count = count + 1
+  end
+  if count > 0 then return text, count == 1 and text:lower() or 'some' end
+end
+
+-- The mark itself: a name on a colored ground, and below it the file. LaTeX and HTML take the color
+-- from pdf.tex and book.css, Word and LibreOffice from here.
+local COLORS = {program = '334155', all = '2F6B3A', some = '8A5A00', linux = '8A5A00', macos = '64748B', windows = '1D4E89'}
+local function mark(name, file, kind, before_code)
+  if latex then
+    return pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}{%s}'):format(
+      kind, before_code and '11pt' or '-1pt', name, (file or ''):gsub('_', '\\_')))
+  elseif odt then
+    local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
+    return pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor"><draw:frame ' ..
+      'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
+      '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
+      (file and line('Side_20_Mark', file) or '') .. '</draw:text-box></draw:frame></text:p>')
+  elseif docx then
+    local function line(text, color, ground)
+      return '<w:p><w:pPr><w:pStyle w:val="SideMark"/><w:framePr w:w="1200" w:hSpace="120" w:wrap="around" ' ..
+        'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="' .. (before_code and 30 or 130) .. '"/></w:pPr><w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
+        (ground and '<w:shd w:val="clear" w:color="auto" w:fill="' .. ground .. '"/>' or '') ..
+        '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r></w:p>'
+    end
+    return pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) .. (file and line(file, COLORS[kind]) or ''))
+  end
+  local text = pandoc.Inlines{pandoc.Strong{pandoc.Str(name)}}
+  if file then text:extend{pandoc.LineBreak(), pandoc.Str(file)} end
+  return pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'}))
+end
+
+local function side(block, kind, name, file)
+  local m = mark(name, file, kind, block.t == 'CodeBlock')
+  if html then return pandoc.Div({m, block}, pandoc.Attr('', {'side', kind})) end
+  return {m, block}
+end
+
+local function code(b)
+  local os, file = b.attributes.os, b.attributes.file
+  b.attributes.os, b.attributes.file = nil, nil
+  if os then
+    local name, kind = systems(os)
+    if not name then error('\nunknown system in {os="' .. os .. '"}') end
+    return side(b, kind, name)
+  elseif LANGUAGES[b.classes[1]] then
+    return side(b, 'program', LANGUAGES[b.classes[1]], file)
+  end
+end
+
+local function paragraph(p)
+  local first = p.content[1]
+  local name, kind = systems(first and first.t == 'Strong' and str(first):match('^(.+):$') or '')
+  if not name then return nil end
+  p.content:remove(1)
+  if p.content[1] and p.content[1].t == 'Space' then p.content:remove(1) end
+  return side(p, kind, name)
+end
+
+-- LaTeX draws a table without lines between the rows. This puts a border around every cell.
+local function grid(t)
+  local n = #t.colspecs
+  local s = pandoc.write(pandoc.Pandoc{t}, 'latex')
+  s = s:gsub('\\begin{longtable}(%b[]){@{}(.-)@{}}\n', function(position, columns)
+    columns = columns:gsub('\n%s*>', '|>'):gsub('^|?', '|'):gsub('%s*$', '|')
+    if not columns:find('>') then columns = '|' .. columns:gsub('|', ''):gsub('%a', '%0|') end
+    return '\\begin{longtable}' .. position .. '{' .. columns .. '}\n'
+  end, 1)
+  s = s:gsub('\\linewidth %- %d+\\tabcolsep', ('\\linewidth - %d\\tabcolsep - %d\\arrayrulewidth'):format(2 * n, n + 1))
+  s = s:gsub('\\toprule\\noalign{}\n', '\\hline\\rowcolor{tablehead}\n')
+  s = s:gsub('\\midrule\\noalign{}\n', ''):gsub('\\bottomrule\\noalign{}\n', '')
+  s = s:gsub(' \\\\\n', ' \\\\ \\hline\n')
+  return pandoc.RawBlock('latex', s)
 end
 
 -- Column widths follow the content: the longest word always fits, the rest is shared out.
@@ -328,9 +425,13 @@ local function tab(t)
   for c = 1, n do t.colspecs[c] = {t.colspecs[c][1], w[c] / sum} end
   if latex then
     local size = n >= 6 and '\\scriptsize' or '\\small'
-    return {pandoc.RawBlock('latex', '{' .. size), t, pandoc.RawBlock('latex', '}')}
+    -- A short table stays on one page
+    local rows = #t.head.rows
+    for _, body in ipairs(t.bodies) do rows = rows + #body.body end
+    local room = rows <= 8 and ('\\needspace{%d\\baselineskip}'):format(2 * rows) or ''
+    return {pandoc.RawBlock('latex', room .. '{' .. size), grid(t), pandoc.RawBlock('latex', '}')}
   end
   return t
 end
 
-return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab}}
+return {{Pandoc = number}, {Blocks = blocks}, {Image = image, Table = tab, CodeBlock = code, Para = paragraph}}
