@@ -8,6 +8,7 @@ files-and-errors
 memory
 data-structures
 types
+algorithms
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

@@ -16,6 +16,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
 
+**algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
+
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
@@ -23,6 +25,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
 
 ### B
+
+**big O notation** (O-Notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Chapter @algorithms*
+
+**binary search** (Binäre Suche). A search in sorted data that looks into the middle and rules out half of the rest with each step. *Chapter @algorithms*
 
 **bit** (Bit). The smallest piece of information in a computer, either 0 or 1. *Chapter @numbers-and-text*
 
@@ -58,9 +64,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
 
+**divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
+
+**dynamic programming** (Dynamische Programmierung). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Chapter @algorithms*
+
+**dynamic typing** (Dynamische Typisierung). The types belong to the values and are checked while the program runs, at the moment of each operation. *Chapter @types*
+
 ### E
 
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
+
+**enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
 **error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
 
@@ -80,7 +94,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **garbage collection** (Speicherbereinigung). A part of the running program finds values that can no longer be reached and gives their memory back. *Chapter @memory*
 
+**generic type** (Generischer Typ). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Chapter @types*
+
 **graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
+
+**greedy algorithm** (Gieriges Verfahren). An algorithm that takes what looks best at each step and never takes a decision back. *Chapter @algorithms*
 
 ### H
 
@@ -90,6 +108,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **heap** (Halde). The area of memory for data that outlives a function call or whose size is not known in advance. *Chapter @memory*
 
+**heuristic** (Heuristik). A rule that usually gives a good result quickly and does not promise the best one. *Chapter @algorithms*
+
 ### I
 
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
@@ -97,6 +117,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
 
 **integer** (Ganzzahl). A whole number, positive, negative or zero. *Chapter @numbers-and-text*
+
+**interface** (Schnittstelle). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Chapter @types*
 
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
 
@@ -125,6 +147,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **map** (Map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Chapter @functions-and-lists*
 
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
+
+### N
+
+**null** (Nullwert). A special value that stands for a missing one and that many languages accept in place of any reference. *Chapter @types*
 
 ### O
 
@@ -170,6 +196,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
 
+**sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
+
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
 
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
@@ -178,9 +206,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **statement** (Anweisung). One step in a program that tells the computer to do something. *Chapter @first-program*
 
+**static typing** (Statische Typisierung). The types are checked in the source code, before the program runs. *Chapter @types*
+
 **string** (Zeichenkette). A text in a program, that is, characters in a row. *Chapter @building-blocks*
 
+**strong typing** (Starke Typisierung). A language refuses an operation whose types do not fit together and does not convert silently. *Chapter @types*
+
 **struct** (Struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Chapter @data-structures*
+
+**structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
+
+**sum type** (Summentyp). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Chapter @types*
 
 **sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
 
@@ -188,7 +224,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### T
 
+**time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
+
+**trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
+
 **tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
+
+**type** (Typ). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Chapter @types*
+
+**type inference** (Typinferenz). The compiler works out the types that nobody wrote down from the way in which the values are used. *Chapter @types*
+
+**type system** (Typsystem). The rules by which a language gives every value or expression a type and refuses what does not fit. *Chapter @types*
 
 ### U
 
@@ -203,6 +249,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **value** (Wert). A piece of data that a program works with, such as a number or a text. *Chapter @building-blocks*
 
 **variable** (Variable). A name under which a program stores a value and finds it again. *Chapter @building-blocks*
+
+### W
+
+**weak typing** (Schwache Typisierung). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Chapter @types*
 
 ## Self-test: pairs that are easy to confuse
 

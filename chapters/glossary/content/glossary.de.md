@@ -14,11 +14,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
 
+**Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
 
 **Aufrufstapel** (call stack). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Kapitel @memory*
+
+**Aufzählung** (enumeration). A type whose few possible values are all listed by name. *Kapitel @types*
 
 **Ausdruck** (expression). A piece of code that is worked out to one value, such as a sum or a comparison. *Kapitel @building-blocks*
 
@@ -34,6 +38,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
 
+**Binäre Suche** (binary search). A search in sorted data that looks into the middle and rules out half of the rest with each step. *Kapitel @algorithms*
+
 **Bit** (bit). The smallest piece of information in a computer, either 0 or 1. *Kapitel @numbers-and-text*
 
 **Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
@@ -45,6 +51,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datensatz** (record). A value made of a fixed number of named fields that belong together. *Kapitel @data-structures*
 
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
+
+**Dynamische Programmierung** (dynamic programming). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Kapitel @algorithms*
+
+**Dynamische Typisierung** (dynamic typing). The types belong to the values and are checked while the program runs, at the moment of each operation. *Kapitel @types*
 
 ### E
 
@@ -68,6 +78,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
 
+**Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
+
+**Gieriges Verfahren** (greedy algorithm). An algorithm that takes what looks best at each step and never takes a decision back. *Kapitel @algorithms*
+
 **Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
 
 **Graph** (graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Kapitel @data-structures*
@@ -81,6 +95,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Halluzination** (hallucination). A statement by an AI that sounds plausible and is false. *Kapitel @ai-as-tutor*
 
 **Hashtabelle** (hash table). An array of places in which a number calculated from the key says where a value is stored. *Kapitel @data-structures*
+
+**Heuristik** (heuristic). A rule that usually gives a good result quickly and does not promise the best one. *Kapitel @algorithms*
 
 ### I
 
@@ -100,6 +116,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### L
 
+**Laufzeitkomplexität** (time complexity). How the running time of an algorithm depends on the size of its input. *Kapitel @algorithms*
+
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
@@ -112,7 +130,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
+### N
+
+**Nullwert** (null). A special value that stands for a missing one and that many languages accept in place of any reference. *Kapitel @types*
+
 ### O
+
+**O-Notation** (big O notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Kapitel @algorithms*
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
@@ -146,7 +170,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schmeichelei** (sycophancy). The tendency of an AI to agree with the user even against the facts. *Kapitel @ai-as-tutor*
 
+**Schnittstelle** (interface). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Kapitel @types*
+
+**Schwache Typisierung** (weak typing). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Kapitel @types*
+
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
+
+**Sortierverfahren** (sorting algorithm). An algorithm that brings values into order, for example by merging sorted parts. *Kapitel @algorithms*
 
 **Speicher** (computer memory). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Kapitel @memory*
 
@@ -160,9 +190,29 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
 
+**Starke Typisierung** (strong typing). A language refuses an operation whose types do not fit together and does not convert silently. *Kapitel @types*
+
+**Statische Typisierung** (static typing). The types are checked in the source code, before the program runs. *Kapitel @types*
+
 **Struct** (struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Kapitel @data-structures*
 
+**Strukturelle Typisierung** (structural typing). A type fits as soon as it has the demanded fields and operations, without declaring it. *Kapitel @types*
+
+**Summentyp** (sum type). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Kapitel @types*
+
 **Syntax** (syntax). The rules for the form of a programming language, such as which brackets belong where. *Kapitel @first-program*
+
+### T
+
+**Teile und herrsche** (divide and conquer). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Kapitel @algorithms*
+
+**Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
+
+**Typ** (type). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Kapitel @types*
+
+**Typinferenz** (type inference). The compiler works out the types that nobody wrote down from the way in which the values are used. *Kapitel @types*
+
+**Typsystem** (type system). The rules by which a language gives every value or expression a type and refuses what does not fit. *Kapitel @types*
 
 ### U
 
