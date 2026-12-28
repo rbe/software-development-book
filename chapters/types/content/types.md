@@ -447,7 +447,7 @@ class Document:
     text: str
 ```
 
-Above it stand `import datetime` and `from dataclasses import dataclass`. A *dataclass* is Python's way to write a record with types. `class` makes a new type, a word that the chapter "Programming styles: imperative, object-oriented, functional" explains fully. `frozen=True` forbids changing a field later, so nobody can swap the date of a finished note.
+Above it stand `import datetime` and `from dataclasses import dataclass`. A *dataclass* is Python's way to write a record with types. `class` makes a new type, a word that chapter @styles explains fully. `frozen=True` forbids changing a field later, so nobody can swap the date of a finished note.
 
 A note always has a date. A lease or a manual has none, so it is a `Document`. The alternative would be one type with a date that is sometimes `None`, and then every line that uses it would have to ask. Here the question is asked once, in `notes.py`:
 
@@ -693,7 +693,7 @@ type, type system, static typing, dynamic typing, strong typing, weak typing, ty
 
 ### What comes next
 
-Every `Hit` carries a score, and Aimee ignores it: the hits still come in the order of their file names. With three hits, you find the best one yourself. With three hundred, you want it at the top, and quickly. The chapter "Algorithms: ways to a result, and their price" is about such procedures, and about how to tell in advance which of them will still be fast with a hundred times as many notes.
+Every `Hit` carries a score, and Aimee ignores it: the hits still come in the order of their file names. With three hits, you find the best one yourself. With three hundred, you want it at the top, and quickly. Chapter @algorithms is about such procedures, and about how to tell in advance which of them will still be fast with a hundred times as many notes.
 
 ## Sources {-}
 

@@ -601,7 +601,7 @@ declarative programming, query, logic programming, fact, rule, unification, quer
 
 ### What comes next
 
-Three languages gave the same seven pairs, and you compared them by eye. At seven, that works. But `moved.pl` looked reasonable and answered `false`, and you noticed only because you knew what should have come. The chapter "Testing: tests that prove something" writes such knowledge down, so that a program compares it every time and does not get tired.
+Three languages gave the same seven pairs, and you compared them by eye. At seven, that works. But `moved.pl` looked reasonable and answered `false`, and you noticed only because you knew what should have come. Chapter @first-tests writes such knowledge down, so that a program compares it every time and does not get tired.
 
 ## Sources {-}
 

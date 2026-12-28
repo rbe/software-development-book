@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can estimate how the running time of a program grows with the data, and check the estimate by measuring.
 
-**Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from the chapter "Types: find mistakes before the program runs". Go and Rust are needed only for one comparison.
+**Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. The type hints of the new module were not checked with mypy. macOS and Windows were not tried out. State: December 2026.
 
@@ -655,7 +655,7 @@ algorithm, binary search, sorting algorithm, big O notation, time complexity, di
 
 ### What comes next
 
-`rank` collects its hits with a loop and a list that grows. The exercise built its list in a single line that only says which names belong in it. Both work, and they are written in two different ways of thinking. The chapter "Programming styles: imperative, object-oriented, functional" gives these ways their names and writes Aimee's search in four of them.
+`rank` collects its hits with a loop and a list that grows. The exercise built its list in a single line that only says which names belong in it. Both work, and they are written in two different ways of thinking. Chapter @styles gives these ways their names and writes Aimee's search in four of them.
 
 ## Sources {-}
 

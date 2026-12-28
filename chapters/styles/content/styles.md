@@ -634,7 +634,7 @@ programming paradigm, imperative programming, procedural programming, object-ori
 
 ### What comes next
 
-`map` and `filter` say what should happen to each value and leave the walking to somebody else. You can take this further, until only the description of the result is left and the computer looks for the way itself. The chapter "Declarative and logic programming: say what you want" tries this with a query in SQL and a few rules in Prolog.
+`map` and `filter` say what should happen to each value and leave the walking to somebody else. You can take this further, until only the description of the result is left and the computer looks for the way itself. Chapter @declarative tries this with a query in SQL and a few rules in Prolog.
 
 ## Sources {-}
 

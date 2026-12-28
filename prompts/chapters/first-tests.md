@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can write tests that turn red at a real fault, and you can show that they do.
-- **Prerequisites:** chapter @algorithms, and your folder `aimee` as the chapter "Programming styles: imperative, object-oriented, functional" left it, with the folder `collection` in it. Go and Rust are needed only for one comparison.
+- **Prerequisites:** chapter @algorithms, and your folder `aimee` as chapter @styles left it, with the folder `collection` in it. Go and Rust are needed only for one comparison.
 - **Why it matters:** Alone: tests are the second opinion when no other person is there. With AI: they check the result without you having to trust every line, but tests by the same AI repeat its misunderstanding.
 - **Languages:** Python leads, with pytest. The same table of cases once in Go (`go test`) and once in Rust (`rustc --test`, because Cargo comes later).
 - **Aimee:** before: the modules from the chapter on programming styles. After: the same modules, plus `test_text.py`, `test_ranking.py`, `test_questions.py`, `test_aimee.py`, `test_add.py` and `faults.py`. `more_tests.py` is the solution of the exercise.

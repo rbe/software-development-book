@@ -69,7 +69,7 @@ type Note struct {
 }
 ```
 
-You read a field with `note.Title`, and a misspelled field stops the compiler. In memory, the fields lie one behind the other, as you saw when a long word ran into its neighbor `count`. More about giving values a shape follows in the chapter "Types: find mistakes before the program runs".
+You read a field with `note.Title`, and a misspelled field stops the compiler. In memory, the fields lie one behind the other, as you saw when a long word ran into its neighbor `count`. More about giving values a shape follows in chapter @types.
 
 ## Arrays and dynamic lists
 
@@ -652,7 +652,7 @@ data structure, record, struct, array, linked list, stack, queue, hash table, cr
 
 ### What comes next
 
-`lookup` got a comment: the words must come from `split`. Nobody checks that. Whoever calls `lookup(index, "terrace")` with a string and not a list gets no error, only an empty answer, because Python looks for the letters t, e, r. A wish in a comment is a weak promise. The chapter "Types: find mistakes before the program runs" shows how to make a promise that a machine enforces.
+`lookup` got a comment: the words must come from `split`. Nobody checks that. Whoever calls `lookup(index, "terrace")` with a string and not a list gets no error, only an empty answer, because Python looks for the letters t, e, r. A wish in a comment is a weak promise. Chapter @types shows how to make a promise that a machine enforces.
 
 ## Sources {-}
 

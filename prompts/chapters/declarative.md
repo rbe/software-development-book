@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can express a task as a description of the result instead of a series of steps, and say what is given up for it.
-- **Prerequisites:** the chapter "Programming styles: imperative, object-oriented, functional". From chapter @algorithms you need the idea that work can grow with the square of the data. This chapter does not touch your folder `aimee`.
+- **Prerequisites:** chapter @styles. From chapter @algorithms you need the idea that work can grow with the square of the data. This chapter does not touch your folder `aimee`.
 - **Why it matters:** Alone: you describe the result and save yourself the way there. With AI: a request is also a description of a result, only without fixed rules for how it is understood.
 - **Languages:** SQL and Prolog lead with the same task, related notes. Python does it step by step beside them.
 - **Aimee:** unchanged. A side experiment with facts written by hand from the collection: `related.py`, `related.sql`, `related.pl`.

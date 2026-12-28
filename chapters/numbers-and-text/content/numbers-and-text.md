@@ -702,7 +702,7 @@ datetime.timedelta(days=224)
 ValueError: day 30 must be in range 1..28 for month 2 in year 2026
 ```
 
-A `timedelta` is a length of time. How a program catches this `ValueError` and goes on is shown in the chapter "Files and errors: what can go wrong".
+A `timedelta` is a length of time. How a program catches this `ValueError` and goes on is shown in chapter @files-and-errors.
 
 ### What time is it, and where?
 
@@ -880,7 +880,7 @@ bit, byte, integer, overflow, floating-point number, character encoding, Unicode
 
 ### What comes next
 
-Every program in this chapter has trusted that the file is there, that it can be read, and that the disk has room for one more line. One wrong byte is enough to stop Aimee with a `UnicodeDecodeError`, and if the power fails while it is writing, nobody knows what is in the file afterwards. The chapter "Files and errors: what can go wrong" deals with the day on which that happens. Your notes also move from one long file into a folder of their own.
+Every program in this chapter has trusted that the file is there, that it can be read, and that the disk has room for one more line. One wrong byte is enough to stop Aimee with a `UnicodeDecodeError`, and if the power fails while it is writing, nobody knows what is in the file afterwards. Chapter @files-and-errors deals with the day on which that happens. Your notes also move from one long file into a folder of their own.
 
 ## Sources {-}
 

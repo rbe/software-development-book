@@ -911,7 +911,7 @@ computer memory, address, pointer, reference, call stack, heap, buffer overflow,
 
 ### What comes next
 
-You now know that a list is an address, a length, and a row of values on the heap. That row is quick to walk along, but to find a word in it, Aimee has to walk along all of it, for every search, through every note. Forty notes forgive that. The chapter "Data structures: arrays, lists, hash tables, trees, graphs" asks how the same values can be arranged so that the program hardly has to search at all.
+You now know that a list is an address, a length, and a row of values on the heap. That row is quick to walk along, but to find a word in it, Aimee has to walk along all of it, for every search, through every note. Forty notes forgive that. Chapter @data-structures asks how the same values can be arranged so that the program hardly has to search at all.
 
 ## Sources {-}
 

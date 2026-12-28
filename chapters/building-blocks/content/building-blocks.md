@@ -71,7 +71,7 @@ Now predict the last line of this experiment before you type it:
 260
 ```
 
-`other_shop` was given the value that `price` had at that moment. No connection between the two names remains. If you expected 300, you read `=` as "is always equal to", as in a spreadsheet, where a cell follows another one. A variable does not follow. Between numbers and texts, this is all there is to it. For larger things such as lists, there is more to say, and the chapter "Memory: where the data lives" says it.
+`other_shop` was given the value that `price` had at that moment. No connection between the two names remains. If you expected 300, you read `=` as "is always equal to", as in a spreadsheet, where a cell follows another one. A variable does not follow. Between numbers and texts, this is all there is to it. For larger things such as lists, there is more to say, and chapter @memory says it.
 
 When you cannot see what a program does, put the variables in a table and walk through it with a pencil:
 
@@ -161,7 +161,7 @@ There is one more surprise that you should meet here and not in an invoice:
 0.30000000000000004
 ```
 
-Numbers with a decimal point are stored with limited accuracy. The chapter "Numbers and text in the machine" shows where the 4 at the end comes from. Until then, count money in cents, as a whole number.
+Numbers with a decimal point are stored with limited accuracy. Chapter @numbers-and-text shows where the 4 at the end comes from. Until then, count money in cents, as a whole number.
 
 ## Expressions and operators
 
@@ -564,7 +564,7 @@ Traceback (most recent call last):
 ValueError: invalid literal for int() with base 10: '35 euros'
 ```
 
-This is not nice, but it is honest. The program stops before it calculates with nonsense. How it can catch this error and ask again is a subject of the chapter "Files and errors: what can go wrong". There you will also deal with the end of input, at which Aimee still stops with an `EOFError`, as in the last exercise. It writes nothing then, so no harm is done.
+This is not nice, but it is honest. The program stops before it calculates with nonsense. How it can catch this error and ask again is a subject of chapter @files-and-errors. There you will also deal with the end of input, at which Aimee still stops with an `EOFError`, as in the last exercise. It writes nothing then, so no harm is done.
 
 The person at the keyboard means no harm, but types "35 euros", or nothing, or -5. You have now met all three. Once a program is used by strangers, some of them will try out on purpose what it does not expect. The habit is the same in both cases: at the place where something comes in, decide what you accept, and refuse the rest *before* you use it.
 
@@ -630,7 +630,7 @@ The biggest difference is not in the core. It is at the beginning, where the tex
     let monthly: i32 = line.trim().parse().expect("not a whole number");
 ```
 
-`parse` turns the text into a number, and `expect` ends the program with this message if that fails. `i32` is the type, a whole number of a fixed size. The size matters, and the chapter "Numbers and text in the machine" shows what happens when a number does not fit. Usually Go and Rust find out the type themselves, as with `months`. Here Rust has to be told what `parse` is supposed to produce.
+`parse` turns the text into a number, and `expect` ends the program with this message if that fails. `i32` is the type, a whole number of a fixed size. The size matters, and chapter @numbers-and-text shows what happens when a number does not fit. Usually Go and Rust find out the type themselves, as with `months`. Here Rust has to be told what `parse` is supposed to produce.
 
 What is this good for? Suppose you forget the conversion. In Python, that is `monthly = input("Saved per month: ")`. The program starts, asks both questions, and stops with a `TypeError` at the first line that compares `monthly` with a number. If that line is in a part that is rarely used, the mistake waits there until somebody needs it. The same mistake in Go:
 
@@ -823,7 +823,7 @@ value, variable, assignment, string, Boolean value, expression, operator, condit
 
 ### What comes next
 
-Aimee can count your notes, but it cannot show you the ones you are looking for, and each `line` is gone as soon as the next one arrives. And `saving.go` contains the same six lines twice, once to read the price and once for the monthly sum. The chapter "Functions, lists and maps" solves both: with one name for many values, and with one name for many statements.
+Aimee can count your notes, but it cannot show you the ones you are looking for, and each `line` is gone as soon as the next one arrives. And `saving.go` contains the same six lines twice, once to read the price and once for the monthly sum. Chapter @functions-and-lists solves both: with one name for many values, and with one name for many statements.
 
 ## Sources {-}
 

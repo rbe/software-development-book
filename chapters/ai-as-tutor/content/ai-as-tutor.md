@@ -527,7 +527,7 @@ AI assistant, hallucination, prompt, context, sycophancy. Short explanations are
 
 ### What comes next
 
-One riddle from this chapter is still unsolved. How can half of an `é` be left over? The answer is in the chapter "Numbers and text in the machine", which looks at how a computer stores a letter in the first place. There, too, two things that look the same on the screen will turn out to be different.
+One riddle from this chapter is still unsolved. How can half of an `é` be left over? The answer is in chapter @numbers-and-text, which looks at how a computer stores a letter in the first place. There, too, two things that look the same on the screen will turn out to be different.
 
 ## Sources {-}
 

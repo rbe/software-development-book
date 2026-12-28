@@ -264,7 +264,7 @@ You did not have to know beforehand which drinks there are. With one variable pe
 | "What comes in which order?", "Give me all of them" | a list |
 | "What belongs to this name?", "How many of each?" | a map |
 
-How a map finds a key without searching through everything is explained in the chapter "Data structures: arrays, lists, hash tables, trees, graphs". Until then, it is a tool that works.
+How a map finds a key without searching through everything is explained in chapter @data-structures. Until then, it is a tool that works.
 
 ## Functions: parameters and return values
 
@@ -468,7 +468,7 @@ total = add_one(total)
 
 Now you can see at the call what goes in and what changes.
 
-> **Careful:** A list that you hand over is not copied. If the function calls `append` on its parameter, the list of the caller grows too. That fits the behavior of `append` you have seen, but it surprises everybody once. What is behind it is shown in the chapter "Memory: where the data lives". Until then: a function that gets a list builds a new one, as `split_words` does, or says in its name that it changes the old one.
+> **Careful:** A list that you hand over is not copied. If the function calls `append` on its parameter, the list of the caller grows too. That fits the behavior of `append` you have seen, but it surprises everybody once. What is behind it is shown in chapter @memory. Until then: a function that gets a list builds a new one, as `split_words` does, or says in its name that it changes the old one.
 
 Names that Python brings along, such as `list` or `len`, can be covered up in the same way. After `list = ["shelf"]`, the name `list` no longer means what the next section needs. Call it `tasks`, or whatever is in it.
 
@@ -666,7 +666,7 @@ Why is the line break repaired, but the empty note refused? Because with the lin
 
 This hole was small. Its big relatives work in the same way: a program puts foreign text into a place where certain characters have a meaning, here the line break, and does not think of that. What strangers do with it in a web application is the subject of the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
 
-Something else is not caught yet. If `notes.txt` does not exist, `list` ends with a `FileNotFoundError`. That is for the chapter "Files and errors: what can go wrong".
+Something else is not caught yet. If `notes.txt` does not exist, `list` ends with a `FileNotFoundError`. That is for chapter @files-and-errors.
 
 ## Functions, lists and maps in Go and Rust
 
@@ -707,7 +707,7 @@ fn count(names: &[&str]) -> HashMap<String, i32> {
 }
 ```
 
-The first line has the same content: a list of strings goes in, a map from strings to whole numbers comes out. The long line in the loop reads: find the entry for this name, insert 0 if there is none, and add 1 to it [11]. The last line has no semicolon, and that makes it the return value. What the `&` and the `*` mean is part of the chapter "Memory: where the data lives".
+The first line has the same content: a list of strings goes in, a map from strings to whole numbers comes out. The long line in the loop reads: find the entry for this name, insert 0 if there is none, and add 1 to it [11]. The last line has no semicolon, and that makes it the return value. What the `&` and the `*` mean is part of chapter @memory.
 
 When reading a map, Rust goes a third way:
 
@@ -917,7 +917,7 @@ list, index, map, key, function, parameter, return value, scope, recursion, stan
 
 ### What comes next
 
-Your most frequent word is probably "the", which says little about your life. More about ranking words comes later. First, somebody should look over your shoulder. You can now read a function and say what goes in and what comes out, and that is enough to have your own code explained to you by a tutor who never gets tired, knows every language, and is sometimes wrong without blushing. The chapter "AI as your tutor" shows how to learn from it anyway.
+Your most frequent word is probably "the", which says little about your life. More about ranking words comes later. First, somebody should look over your shoulder. You can now read a function and say what goes in and what comes out, and that is enough to have your own code explained to you by a tutor who never gets tired, knows every language, and is sometimes wrong without blushing. Chapter @ai-as-tutor shows how to learn from it anyway.
 
 ## Sources {-}
 

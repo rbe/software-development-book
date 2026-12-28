@@ -921,7 +921,7 @@ path, exception, error value, result type, error propagation, atomic operation. 
 
 ### What comes next
 
-An exception is a polite failure. It has a name, it says where it happened, and the program can answer. In C there is a kind that has no manners at all: a word that is one letter too long is written over whatever lies next to it, and the program carries on for a while with damaged data. To understand that, you have to know where a program keeps its values, and who clears them away. That is the subject of the chapter "Memory: where the data lives".
+An exception is a polite failure. It has a name, it says where it happened, and the program can answer. In C there is a kind that has no manners at all: a word that is one letter too long is written over whatever lies next to it, and the program carries on for a while with damaged data. To understand that, you have to know where a program keeps its values, and who clears them away. That is the subject of chapter @memory.
 
 ## Sources {-}
 
