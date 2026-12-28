@@ -4,6 +4,7 @@ building-blocks
 functions-and-lists
 ai-as-tutor
 numbers-and-text
+files-and-errors
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
 

@@ -42,3 +42,9 @@ numbers-and-text|integer|Ganzzahl|A whole number, positive, negative or zero.||
 numbers-and-text|overflow|Überlauf|What happens when the result of a calculation does not fit into the space reserved for it.||
 numbers-and-text|Unicode|Unicode|A standard that gives every character of every script a number of its own.||
 numbers-and-text|UTF-8|UTF-8|The usual encoding for Unicode, which stores each character in one to four bytes.||
+files-and-errors|atomic operation|Atomarer Vorgang|An operation that happens completely or not at all, so that nobody ever sees it half done.||
+files-and-errors|error propagation|Fehlerweitergabe|The way of an error from the function where it happens to its caller, and on until somebody handles it.||
+files-and-errors|error value|Fehlerwert|An ordinary value that a function returns to say what went wrong, as usual in Go.||
+files-and-errors|exception|Ausnahme|A report that a step could not be done, which interrupts the program until some place catches it.||both
+files-and-errors|path|Dateipfad|The description of where a file or folder is, with the names of the folders on the way.||en
+files-and-errors|result type|Ergebnistyp|A type whose value is either a result or an error, such as Result in Rust.||

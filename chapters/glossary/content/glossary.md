@@ -14,6 +14,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
 
+**atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
+
 ### B
 
 **bit** (Bit). The smallest piece of information in a computer, either 0 or 1. *Chapter @numbers-and-text*
@@ -39,6 +41,12 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### E
 
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
+
+**error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
+
+**error value** (Fehlerwert). An ordinary value that a function returns to say what went wrong, as usual in Go. *Chapter @files-and-errors*
+
+**exception** (Ausnahme). A report that a step could not be done, which interrupts the program until some place catches it. *Chapter @files-and-errors*
 
 **expression** (Ausdruck). A piece of code that is worked out to one value, such as a sum or a comparison. *Chapter @building-blocks*
 
@@ -88,6 +96,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
+**path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
+
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
@@ -95,6 +105,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### R
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
+
+**result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
 

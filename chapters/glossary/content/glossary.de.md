@@ -12,7 +12,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
+**Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
+
 **Ausdruck** (expression). A piece of code that is worked out to one value, such as a sum or a comparison. *Kapitel @building-blocks*
+
+**Ausnahme** (exception). A report that a step could not be done, which interrupts the program until some place catches it. *Kapitel @files-and-errors*
 
 ### B
 
@@ -22,13 +26,23 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
 
+### D
+
+**Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
+
 ### E
 
 **Editor** (editor). A program for writing plain text without fonts or layout, such as source code. *Kapitel @first-program*
 
 **Eingabe und Ausgabe** (input and output). Everything that comes into a program from outside, and everything that it gives away. *Kapitel @building-blocks*
 
+**Ergebnistyp** (result type). A type whose value is either a result or an error, such as Result in Rust. *Kapitel @files-and-errors*
+
 ### F
+
+**Fehlerweitergabe** (error propagation). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Kapitel @files-and-errors*
+
+**Fehlerwert** (error value). An ordinary value that a function returns to say what went wrong, as usual in Go. *Kapitel @files-and-errors*
 
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
