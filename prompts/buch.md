@@ -83,7 +83,7 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `versionen` | Versionen verwalten mit Git |
 | | **Teil II: Vom Programm zum Dienst** |
 | `abfragesprache` | Eine eigene kleine Sprache |
-| `racket` | Zu Gast: Racket, Code als Daten |
+| `racket` | Zu Gast: Lisp, Scheme und Racket |
 | `quelltext-zur-maschine` | Vom Quelltext zur Maschine |
 | `smalltalk` | Zu Gast: Smalltalk, die lebende Umgebung |
 | `betriebssystem` | Was das Betriebssystem für dich tut |
@@ -92,8 +92,9 @@ A proposal. If it changes, change this table and `buchplan.md` together.
 | `programme-im-netz` | Programme reden miteinander |
 | `datenbanken` | Daten, die bleiben |
 | `webanwendung` | Eine Webanwendung von vorn bis hinten |
+| `clean-code` | Clean Code: lesbar für den Nächsten |
 | `mit-ki-programmieren` | Mit KI programmieren |
-| `entwurf` | Lesbar schreiben, sauber trennen |
+| `entwurf` | Entwurf: sauber trennen |
 | `entwurfsmuster` | Entwurfsmuster: Lösungen mit Namen |
 | `architektur` | Architektur: das Ganze ordnen |
 | `fehlersuche` | Fehler finden |

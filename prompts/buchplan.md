@@ -39,7 +39,7 @@ Jedes Jahr eine neue Sprache zu lernen, um anders denken zu lernen: Der Rat stam
 
 | Gast | Zeigt am klarsten | Kapitel | Vertieft |
 |---|---|---|---|
-| Racket, mit Scheme als Verwandtem | Code als Daten, Makros | @racket | @abfragesprache |
+| Racket, als jüngstes Glied der Linie Lisp, Scheme, Racket | Code als Daten, Makros | @racket | @abfragesprache |
 | Smalltalk mit Pharo, dazu Squeak und Cuis | Objekte als Nachrichten, virtuelle Maschine, Image statt Dateien, testgetriebene Entwicklung | @smalltalk | @denkweisen, @erste-tests, @quelltext-zur-maschine |
 | Haskell | reine Funktionen, Bedarfsauswertung, Typinferenz | @haskell | @typen, @denkweisen, @gleichzeitigkeit |
 
@@ -57,18 +57,21 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 | Edsger Dijkstra | Tests zeigen Fehler, nie ihre Abwesenheit | The Humble Programmer, 1972 | @erste-tests |
 | Alan Turing | Grenzen des Berechenbaren | On Computable Numbers, 1936 [PRÜFEN] | @abfragesprache |
 | John McCarthy | Lisp: Programme als Daten | Recursive Functions of Symbolic Expressions, 1960 | @racket |
+| Guy L. Steele und Gerald Jay Sussman | Scheme: ein kleiner Kern, aus dem sich alles andere bauen lässt | Scheme, 1975 [PRÜFEN: erste Veröffentlichung] | @racket |
 | Grace Hopper | Der Rechner schreibt den Maschinencode selbst | A-0, 1951 bis 1952; ob es der erste Übersetzer war, ist umstritten | @quelltext-zur-maschine |
 | Alan Kay | Objekte, die sich nur über Nachrichten kennen | The Early History of Smalltalk, 1993; Kay nennt dort Dan Ingalls und Adele Goldberg als die, die es zum Laufen brachten | @smalltalk |
 | Kent Beck | Testgetriebene Entwicklung, die Beck wiederentdeckt und bekannt gemacht hat | Test-Driven Development by Example, 2002; Simple Smalltalk Testing: With Patterns [PRÜFEN: Jahr] | @smalltalk |
 | Tony Hoare | Abläufe, die über Nachrichten zusammenarbeiten | Communicating Sequential Processes, 1978 | @gleichzeitigkeit |
 | John Hughes | Warum reine Funktionen und Bedarfsauswertung Programme besser zerlegen | Why Functional Programming Matters, 1989 | @haskell |
 | Edgar F. Codd | Das relationale Modell | A Relational Model of Data for Large Shared Data Banks, 1970 [PRÜFEN] | @datenbanken |
+| Robert C. Martin („Uncle Bob“) | Regeln für lesbaren Code | Clean Code, 2008 [PRÜFEN: Jahr, neuere Auflage] | @clean-code |
+| John Ousterhout | Der Einwand: wenige tiefe Funktionen statt vieler kleiner, und mehr Kommentare | A Philosophy of Software Design [PRÜFEN: Jahr]; Streitgespräch mit Martin, September 2024 bis Februar 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
+| Martin Fowler | Umbau in kleinen Schritten | Refactoring, 1999 | @clean-code |
 | David Parnas | Geheimnisprinzip | On the Criteria To Be Used in Decomposing Systems into Modules, 1972 | @entwurf |
 | Edsger Dijkstra | Trennung der Belange | On the role of scientific thought (EWD447), 1974 | @entwurf |
 | Bertrand Meyer | Entwurf durch Vertrag, Offen-geschlossen-Prinzip | Object-Oriented Software Construction, 1988 [PRÜFEN: Offen-geschlossen-Prinzip dort] | @entwurf |
 | Barbara Liskov | Substitutionsprinzip | Data Abstraction and Hierarchy, 1988 | @entwurf |
-| Robert C. Martin („Uncle Bob“) | Die SOLID-Regeln und „Clean Code“ | Design Principles and Design Patterns, 2000; das Wort SOLID prägte Michael Feathers. Umstritten: John Ousterhout widerspricht bei kurzen Funktionen, Kommentaren und TDD, beide haben den Streit öffentlich geführt (aposd-vs-clean-code auf GitHub) | @entwurf |
-| Martin Fowler | Umbau in kleinen Schritten | Refactoring, 1999 | @entwurf |
+| Robert C. Martin („Uncle Bob“) | Die SOLID-Regeln | Design Principles and Design Patterns, 2000; das Wort SOLID prägte Michael Feathers | @entwurf |
 | Kent Beck und Ward Cunningham | Muster kommen in die Software | Using Pattern Languages for Object-Oriented Programs, 1987 | @entwurfsmuster |
 | Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides | Der bekannteste Katalog von Mustern | Design Patterns, 1994 [PRÜFEN] | @entwurfsmuster |
 | Robert C. Martin („Uncle Bob“) | Umkehr der Abhängigkeit im Großen | Clean Architecture, 2017 | @architektur |
@@ -253,19 +256,19 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Diagramme: syntaxbaum.svg zeigt eine Anfrage als Text, als Folge von Zeichen mit Bedeutung und als Baum, weil erst der Baum zeigt, was zusammengehört
 - Umfang: 20 Seiten
 
-### Zu Gast: Racket, Code als Daten
+### Zu Gast: Lisp, Scheme und Racket
 - Datei: chapters/racket/content/racket.md
-- Lernziel: Der Leser kann ein kleines Racket-Programm lesen und mit einem Makro die Sprache selbst erweitern.
-- Inhalte: Ein kurzes Gastkapitel: Lisp, Scheme und Racket, Klammern als sichtbarer Syntaxbaum, Funktionen als Werte, die Sprache im Gespräch erkunden (REPL), Makros, Sprachen für einen Zweck bauen, wo Makros schaden
+- Lernziel: Der Leser kann ein kleines Racket-Programm lesen, mit einem Makro die Sprache selbst erweitern und sagen, was andere Sprachen von Lisp übernommen haben.
+- Inhalte: Ein kurzes Gastkapitel: die Familie von Lisp (McCarthy, ab 1958) über Scheme (Steele und Sussman, 1975) zu Racket (bis 2010 PLT Scheme), dazu Common Lisp und Clojure als Verwandte; was heute fast jede Sprache davon hat: Speicherbereinigung, bedingte Ausdrücke, Rekursion, Funktionen als Werte, das Ausprobieren im Gespräch (REPL); Klammern als sichtbarer Syntaxbaum, Closures und der Gültigkeitsbereich in Scheme, Makros, Sprachen für einen Zweck bauen, wo Makros schaden
 - Begriffe: S-Ausdruck (S-expression), Homoikonizität (homoiconicity), Makro (macro), Closure, REPL (read-eval-print loop)
-- Menschen: John McCarthy (Lisp: Programme als Daten)
+- Menschen: John McCarthy (Lisp: Programme als Daten); Guy L. Steele und Gerald Jay Sussman (Scheme: ein kleiner Kern, aus dem sich alles andere bauen lässt)
 - Voraussetzungen: Kapitel @denkweisen, @abfragesprache
 - Sprachen: Racket führt; Rust zeigt Makros in einer Sprache mit anderer Syntax, Python und Go kommen ohne sie aus
 - Gedächtnis: Die Abfragesprache entsteht in Racket noch einmal, in wenigen Zeilen; daraus kommt die Idee, häufige Anfragen unter einem Namen zu speichern
 - Security Book: „Fremde Eingaben und Cookies“ (`fremde-eingaben`), wer hält Text für einen Befehl? Warum man fremde Daten nie als Code auswertet
 - Übung: Ein Makro schreiben, das eine Anfrage benennt; vorher aufschreiben, zu welchem Code es wird, und es mit der Ausgabe vergleichen
 - Diagramme: code-als-daten.svg legt einen Racket-Ausdruck neben den Syntaxbaum aus dem Kapitel davor, weil beide dieselbe Form haben
-- Umfang: 10 Seiten
+- Umfang: 12 Seiten
 
 ### Vom Quelltext zur Maschine
 - Datei: chapters/quelltext-zur-maschine/content/quelltext-zur-maschine.md
@@ -376,12 +379,26 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Diagramme: browser-und-server.svg zeigt, welcher Teil wo läuft, weil man es dem Quelltext nicht ansieht
 - Umfang: 20 Seiten
 
+### Clean Code: lesbar für den Nächsten
+- Datei: chapters/clean-code/content/clean-code.md
+- Lernziel: Der Leser kann ein unübersichtliches Programm in kleinen Schritten lesbar machen, ohne sein Verhalten zu ändern, und zu jeder Regel sagen, wann er sie bricht.
+- Inhalte: Das Buch „Clean Code“ und seine Kerngedanken: sprechende Namen, Funktionen mit einer Aufgabe, Kommentare für das Warum, Fehler sauber behandeln, keine Wiederholung, Aufräumen im Vorbeigehen; der Einwand: zu viele kleine Funktionen machen es schwerer, Kommentare sagen, was der Code nicht sagen kann; Umbau in Schritten; lesbar auch für eine KI
+- Begriffe: Clean Code, Sprechender Name (meaningful name), Codegeruch (code smell), Wiederholung vermeiden (don't repeat yourself), Pfadfinderregel (boy scout rule), Refactoring, Technische Schuld (technical debt), Formatierer (formatter), Linter
+- Menschen: Robert C. Martin („Uncle Bob“) (Regeln für lesbaren Code); John Ousterhout (Der Einwand: wenige tiefe Funktionen statt vieler kleiner, und mehr Kommentare); Martin Fowler (Umbau in kleinen Schritten)
+- Voraussetzungen: Kapitel @denkweisen, @erste-tests, @versionen
+- Sprachen: Python führt; derselbe Umbau in Go und Rust, wo Formatierer und Prüfwerkzeuge einen Teil der Regeln übernehmen
+- Gedächtnis: Die gewachsene Suche wird lesbar umgebaut, und die Tests bleiben nach jedem Schritt grün
+- Security Book: „pf betreiben“ (`pf-betreiben`), Aufräumen gehört dazu
+- Übung: Dieselbe Funktion einmal nach „Clean Code“ und einmal nach Ousterhout umbauen; jemand, der sie nicht kennt, sagt, welche schneller zu verstehen ist
+- Diagramme: keine, weil der Quelltext selbst das Beispiel ist
+- Umfang: 16 Seiten
+
 ### Mit KI programmieren
 - Datei: chapters/mit-ki-programmieren/content/mit-ki-programmieren.md
 - Lernziel: Der Leser kann eine Funktion von einer KI schreiben lassen und selbst belegen, dass sie stimmt.
 - Inhalte: Auftrag mit Ziel, Material und Abnahme, kleine Schritte, Tests als Vertrag, Durchsicht von erzeugtem Code, wie viel der Übersetzer in Go und Rust schon ablehnt, wann man selbst schreibt
 - Begriffe: Spezifikation (specification), Abnahmekriterium (acceptance criterion), Codeerzeugung (code generation)
-- Voraussetzungen: Kapitel @ki-als-lernhilfe, @erste-tests, @versionen
+- Voraussetzungen: Kapitel @ki-als-lernhilfe, @erste-tests, @versionen, @clean-code
 - Sprachen: alle drei; dieselbe Aufgabe in Python, Go und Rust zeigt, welche Fehler wann auffallen
 - Gedächtnis: Die Einleser für weitere Dateiarten schreibt die KI, der Leser nimmt sie ab
 - Security Book: „Schwachstellen und Warnmeldungen“ (`schwachstellen`), fremde Bausteine auf bekannte Lücken prüfen
@@ -389,19 +406,19 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Diagramme: auftrag-und-pruefung.svg zeigt den Kreislauf aus Auftrag, Ergebnis und Prüfung, weil die Prüfung sonst wegfällt
 - Umfang: 16 Seiten
 
-### Lesbar schreiben, sauber trennen
+### Entwurf: sauber trennen
 - Datei: chapters/entwurf/content/entwurf.md
 - Lernziel: Der Leser kann ein Programm so aufteilen, dass eine absehbare Änderung nur einen Teil trifft, und den Schnitt mit Fachbegriffen begründen.
-- Inhalte: Namen und kleine Funktionen, Umbau in Schritten, Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die SOLID-Regeln und der Streit darüber; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
-- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility), Offen-geschlossen-Prinzip (open-closed principle), Liskovsches Substitutionsprinzip (Liskov substitution principle), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition), Refactoring, Technische Schuld (technical debt)
-- Menschen: David Parnas (Geheimnisprinzip); Edsger Dijkstra (Trennung der Belange); Bertrand Meyer (Entwurf durch Vertrag, Offen-geschlossen-Prinzip); Barbara Liskov (Substitutionsprinzip); Robert C. Martin („Uncle Bob“) (Die SOLID-Regeln und „Clean Code“); Martin Fowler (Umbau in kleinen Schritten)
-- Voraussetzungen: Kapitel @typen, @denkweisen, @erste-tests, @webanwendung
+- Inhalte: Kopplung und Kohäsion als Maß für jeden Schnitt, Module und Schnittstellen, Verträge zwischen Programmteilen, die SOLID-Regeln und der Streit darüber; Polymorphie auf vier Wegen: Vererbung, Schnittstelle, Trait und Generics; warum Komposition oft besser ist als Vererbung; wann ein Grundsatz schadet
+- Begriffe: Modul (module), Abstraktion (abstraction), Geheimnisprinzip (information hiding), Kopplung (coupling), Kohäsion (cohesion), Trennung der Belange (separation of concerns), Entwurf durch Vertrag (design by contract), SOLID-Prinzipien (SOLID principles), Eine Zuständigkeit (single responsibility), Offen-geschlossen-Prinzip (open-closed principle), Liskovsches Substitutionsprinzip (Liskov substitution principle), Subtyp-Polymorphie (subtype polymorphism), Parametrische Polymorphie (parametric polymorphism), Komposition (composition)
+- Menschen: David Parnas (Geheimnisprinzip); Edsger Dijkstra (Trennung der Belange); Bertrand Meyer (Entwurf durch Vertrag, Offen-geschlossen-Prinzip); Barbara Liskov (Substitutionsprinzip); Robert C. Martin („Uncle Bob“) (Die SOLID-Regeln)
+- Voraussetzungen: Kapitel @typen, @denkweisen, @webanwendung, @clean-code
 - Sprachen: Go führt, das ohne Vererbung auskommt; Module, Vererbung und Traits in Python und Rust im Vergleich
 - Gedächtnis: Einlesen, Suchen und Anzeigen werden getrennt
 - Security Book: „Webanwendungen und OWASP“ (`owasp`), A06, der unsichere Entwurf
 - Übung: Vorhersagen, welche Dateien eine Änderung trifft, sie einbauen und vergleichen
 - Diagramme: grenzen.svg zeigt die Teile des Gedächtnisses und ihre Abhängigkeiten, weil unerwünschte Pfeile dort auffallen
-- Umfang: 22 Seiten
+- Umfang: 18 Seiten
 
 ### Entwurfsmuster: Lösungen mit Namen
 - Datei: chapters/entwurfsmuster/content/entwurfsmuster.md
@@ -612,7 +629,7 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 - Diagramme: keine, weil eine Begriffsliste dadurch nicht klarer wird
 - Umfang: 12 Seiten
 
-**Geschätzter Gesamtumfang: 618 Seiten**, nur zur Information.
+**Geschätzter Gesamtumfang: 632 Seiten**, nur zur Information.
 
 ## 2. Abdeckung der Pflichtinhalte
 
@@ -644,7 +661,8 @@ Jede Person kommt dort vor, wo ihre Idee erklärt wird, in wenigen Sätzen und o
 | Betriebssystem und Netz | @dateien-und-fehler, @betriebssystem, @gleichzeitigkeit, @programme-im-netz |
 | Datenbanken und SQL | @datenbanken |
 | Webanwendungen | @webanwendung |
-| Lesbarer Code und Entwurf | @entwurf |
+| Clean Code: Kerngedanken und Einwände | @clean-code, angewandt in @mit-ki-programmieren |
+| Entwurf | @entwurf |
 | Git und Zusammenarbeit | @versionen, @fremder-code |
 | Tests und Fehlersuche | @erste-tests, @fehlersuche |
 | KI ab Teil I | @ki-als-lernhilfe (erklären), @mit-ki-programmieren (schreiben lassen), @ki-agenten (übergeben) |
@@ -684,7 +702,7 @@ Vorschläge, leicht zu ändern:
 20. **Leser:** Teil I beginnt ohne Vorkenntnisse. Wer schon programmiert, kann mit @speicher oder Teil II anfangen.
 21. **Cloud und KI:** Erklärungen gelten für alle Anbieter, die Übungen zeigen je einen. Welche das sind, ist offen.
 22. **Umfang:** kein Seitenlimit.
-23. **Gastkapitel:** Smalltalk, Racket und Haskell bekommen je ein kurzes Kapitel, Pharo wird installiert. „Scheme“ ist Claudes Lesart von „Hakeem“.
+23. **Gastkapitel:** Smalltalk, Racket und Haskell bekommen je ein kurzes Kapitel, Pharo wird installiert. Die Linie von Lisp über Scheme zu Racket steht in @racket.
 24. **Weitere Menschen** neben den vier genannten, siehe die Übersicht oben.
 
 ## 4. Werkzeuge
