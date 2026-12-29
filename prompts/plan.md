@@ -1,6 +1,6 @@
 # Book plan: Art of Coding
 
-As of 29 December 2026. All chapters are written in English. The single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
+As of 29 December 2026. All chapters are written in English. The table of contents is approved, and Ralf's later wishes are in. The details of the single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
 
 The table of contents with the sections of every chapter is in [`CONTENTS.md`](../CONTENTS.md). This plan says what each chapter must achieve.
 
@@ -97,6 +97,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides | The best-known catalog of patterns | Design Patterns, October 1994 | @design-patterns |
 | Robert C. Martin ("Uncle Bob") | Dependency inversion on a large scale | Clean Architecture, 2017 | @architecture |
 | Eric Evans | Domain-driven design | Domain-Driven Design, 2004 by Evans's own count; it was on sale in 2003 [CHECK] | @architecture |
+| Fred Brooks | More people make a late project later | The Mythical Man-Month, 1975 | @teams |
+| Meir Lehman | Laws of software evolution | Programs, Life Cycles, and Laws of Software Evolution, September 1980 | @teams |
 | Leslie Lamport | Order without a common clock | Time, Clocks, and the Ordering of Events in a Distributed System, July 1978 | @distributed-systems |
 | Eric Brewer | The CAP theorem | Talk, 2000 [CHECK: title]; proof by Seth Gilbert and Nancy Lynch, 2002 | @distributed-systems |
 
@@ -109,7 +111,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can run the same small program in three languages and explain what happens between the start and the output.
 - Why: Alone: If you can start and try things yourself, you need nobody to set up your machine. With AI: a suggestion from an AI is worth something only once you have run it.
 - Must cover: installing as little as possible; reading an error message from top to bottom; what each of the three languages is good at; the idea of learning a language every year
-- Concepts: source code (Quelltext), comment (Kommentar), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres)
+- Concepts: source code (Quelltext), comment (Kommentar), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres), editor
 - People: Dave Thomas and Andy Hunt (Learn a new language every year)
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
@@ -166,7 +168,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can have an AI explain code and error messages, and finds out whether the explanation is right.
 - Why: Alone: There is no colleague beside you to ask. With AI: you learn early to tell a convincing explanation from a correct one.
 - Must cover: why the readers still write the code themselves here; what not to paste into an AI service
-- Concepts: AI assistant (KI-Assistent), prompt, context (Kontext), hallucination (Halluzination)
+- Concepts: AI assistant (KI-Assistent), prompt, context (Kontext), hallucination (Halluzination), sycophancy (Schmeichelei)
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; the AI translates a known function to Go and Rust, and the reader checks it
 - Aimee: `aimee` itself stays free of AI; the AI only explains its code
@@ -193,7 +195,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/files-and-errors/content/files-and-errors.md
 - Learning goal: The reader can read and write files so that nothing is lost when something fails and the message helps.
 - Why: Alone: Nobody else will rescue the lost file. With AI: an AI tends to write the smooth path first, so you have to ask about the failures.
-- Must cover: expected failures and programming mistakes are different things; pass on or handle; replace safely instead of overwriting
+- Must cover: expected failures and programming mistakes are different things; pass on or handle; names that say that a function can fail (`maybe`, `try`, `must`); replace safely instead of overwriting
 - Concepts: path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (Ergebnistyp), error propagation (Fehlerweitergabe), atomic operation (Atomarer Vorgang)
 - Prerequisites: chapter @numbers-and-text
 - Languages: Python leads; Go and Rust return errors as values, and Rust does not let you overlook them
@@ -208,7 +210,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can cause three typical memory errors in C, explain them, and show how Rust rejects them at compile time.
 - Why: Alone: Crashes and creeping faults can be explained only with a picture of memory in mind. With AI: you cannot see whether generated C is safe; with Rust the compiler checks too.
 - Must cover: buffer overflow, use after free and double free; three strategies and their price: by hand in C, garbage collection in Python and Go, ownership in Rust; what Rust does not prevent
-- Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), call stack (Aufrufstapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung)
+- Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), call stack (Aufrufstapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung), memory leak (Speicherleck)
 - Prerequisites: chapters @functions-and-lists, @files-and-errors
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
 - Aimee: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
@@ -222,7 +224,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can choose a fitting data structure for a task and justify the choice with a measurement.
 - Why: Alone: The right structure saves more work than any later improvement. With AI: you can prescribe the structure instead of taking the first one offered.
 - Must cover: each structure with what it is good at and what it costs; what lists and maps from chapter @functions-and-lists do inside; walking through a tree with recursion; access beyond the end in all languages; why the hash function of a hash table is no cryptographic one
-- Concepts: record (Datensatz), struct, array (Feld), linked list (Verkettete Liste), stack (Stapel), queue (Warteschlange), hash table (Hashtabelle), set (Menge), tree (Baum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp)
+- Concepts: record (Datensatz), struct, array (Feld), linked list (Verkettete Liste), stack (Stapel), queue (Warteschlange), hash table (Hashtabelle), set (Menge), tree (Baum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp), cryptographic hash function (Kryptografische Hashfunktion)
 - People: Barbara Liskov (Abstract data types)
 - Prerequisites: chapter @memory
 - Languages: Python leads; Go and Rust for hash tables and access out of bounds
@@ -236,7 +238,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/types/content/types.md
 - Learning goal: The reader can place the type system of a language and choose types so that wrong states cannot arise.
 - Why: Alone: The compiler is the colleague who reads every line. With AI: types are rules that the AI has to follow too.
-- Must cover: static and dynamic, strong and weak as two separate axes; shared behavior through interface and trait
+- Must cover: static and dynamic, strong and weak as two separate axes; shared behavior through interface and trait; null as the "billion dollar mistake", Kotlin's nullable types, and where a value may be missing in an interface; `maybe` as a prefix where the language has no type for it
 - Concepts: type (Typ), type system (Typsystem), static typing (Statische Typisierung), dynamic typing (Dynamische Typisierung), strong typing (Starke Typisierung), weak typing (Schwache Typisierung), type inference (Typinferenz), generic type (Generischer Typ), enumeration (Aufzählung), sum type (Summentyp), interface (Schnittstelle), trait, structural typing (Strukturelle Typisierung), null (Nullwert), optional type (Optionaler Typ)
 - People: Tony Hoare (The null reference, which Hoare called a "billion dollar mistake"); Robin Milner (Type inference with polymorphism)
 - Prerequisites: chapters @memory, @data-structures
@@ -280,7 +282,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can express a task as a description of the result instead of a sequence of steps, and say what is given up for it.
 - Why: Alone: You describe the result and save yourself the way there. With AI: a request to an AI is also a description of a result, only without fixed rules for how it is understood.
 - Must cover: one short example each in SQL and Prolog; who finds the way, and when to prescribe it after all
-- Concepts: declarative programming (Deklarative Programmierung), logic programming (Logische Programmierung), fact (Fakt), rule (Regel), unification (Unifikation)
+- Concepts: declarative programming (Deklarative Programmierung), logic programming (Logische Programmierung), fact (Fakt), rule (Regel), unification (Unifikation), query (Abfrage), query planner (Abfrageplaner), backtracking (Rücksetzverfahren)
 - Prerequisites: chapter @styles
 - Languages: SQL and Prolog lead with one short example each; the same task step by step in Python beside them
 - Aimee: Rules say which notes belong together without saying how to find them
@@ -294,7 +296,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can write tests that turn red at a real fault, and show it.
 - Why: Alone: Tests are the second opinion when no other person is there. With AI: they check the result without you having to trust every line.
 - Must cover: expectation first; why pure functions are easy to test; when mocks deceive
-- Concepts: unit test (Unittest), integration test (Integrationstest), assertion (Zusicherung), edge case (Grenzfall), regression, counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock)
+- Concepts: unit test (Unittest), integration test (Integrationstest), assertion (Zusicherung), edge case (Grenzfall), regression, counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock), mutation testing (Mutationstest)
 - People: Edsger Dijkstra (Tests show the presence of faults, never their absence)
 - Prerequisites: chapter @algorithms
 - Languages: Python leads; the same test in Go and Rust
@@ -309,7 +311,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can work with Git, undo a mistake and find the change that introduced it.
 - Why: Alone: You can try anything and always get back. With AI: small commits make every change by an AI visible and reversible.
 - Must cover: what never belongs in a repository
-- Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request, code review (Codedurchsicht)
+- Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request, code review (Codedurchsicht), version control system (Versionsverwaltung)
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
 - Aimee: The source code gets a history; your own notes stay out of it
@@ -325,7 +327,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can design a small language, turn its input into a tree and evaluate it.
 - Why: Alone: Once you have built a parser, no file format scares you. With AI: a narrow language of your own limits what a model can ask for, and some questions no program can answer.
 - Must cover: good error messages with the place of the mistake; why the language is not Turing complete, on purpose; Turing completeness: what all big languages can do
-- Concepts: domain-specific language (Domänenspezifische Sprache), regular expression (Regulärer Ausdruck), grammar (Grammatik), lexer, parser, abstract syntax tree (Syntaxbaum), evaluation (Auswertung), Turing completeness (Turing-Vollständigkeit), halting problem (Halteproblem)
+- Concepts: domain-specific language (Domänenspezifische Sprache), regular expression (Regulärer Ausdruck), grammar (Grammatik), lexer, parser, abstract syntax tree (Syntaxbaum), evaluation (Auswertung), Turing completeness (Turing-Vollständigkeit), halting problem (Halteproblem), Turing machine (Turingmaschine)
 - People: Alan Turing (Limits of the computable)
 - Prerequisites: chapters @types, @declarative, @first-tests
 - Languages: Go leads, because the parser moves into the service later; Rust shows how sum types report a forgotten case, Python the shortest version
@@ -370,7 +372,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can find the slowest place in a program by measuring, improve it and prove the gain.
 - Why: Alone: Nobody tells you that you are working on the wrong place, except the measurement. With AI: an AI makes code faster on request, and only the comparison shows whether that is true.
 - Must cover: running time and its spread; what `unsafe` means in Rust; when to stop
-- Concepts: profiler, benchmark (Vergleichsmessung), CPU cache (Prozessorcache), locality (Lokalität), foreign function interface (Fremdschnittstelle)
+- Concepts: profiler, benchmark (Vergleichsmessung), CPU cache (Prozessorcache), locality (Lokalität), foreign function interface (Fremdschnittstelle), Amdahl's law (Amdahlsches Gesetz)
 - Prerequisites: chapters @memory, @algorithms, @source-to-machine
 - Languages: Rust leads; Python calls Rust, the profilers of Go and Python for comparison
 - Aimee: Python uses the splitter written in Rust, and the gain is measured
@@ -399,7 +401,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can watch a running program and explain which files, rights and processes it uses.
 - Why: Alone: You run the service yourself and must be able to watch it. With AI: rights limit what a generated program can do.
 - Must cover: combining small tools on the command line
-- Concepts: kernel (Betriebssystemkern), process (Prozess), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte)
+- Concepts: kernel (Betriebssystemkern), process (Prozess), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte), signal, file permissions (Dateirechte), shell, pipe
 - Prerequisites: chapter @source-to-machine
 - Languages: Go leads; Python and Rust when comparing the system calls
 - Aimee: A small service in Go notices new notes by itself
@@ -412,7 +414,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/concurrency/content/concurrency.md
 - Learning goal: The reader can cause a race between two activities, explain it and fix it.
 - Why: Alone: These faults come rarely, and never while you are looking. With AI: you notice a race neither by reading nor in a simple test.
-- Must cover: three models compared; why Rust rejects the data race at compile time; immutable data as the simplest protection
+- Must cover: three models compared; "let it crash" in Elixir, in short; why Rust rejects the data race at compile time; immutable data as the simplest protection
 - Concepts: concurrency (Nebenläufigkeit), parallelism (Parallelität), thread, goroutine, shared memory (Gemeinsamer Speicher), message passing (Nachrichtenaustausch), channel (Kanal), race condition (Wettlauf), data race (Datenwettlauf), lock (Sperre), deadlock (Verklemmung), asynchronous programming (Asynchrone Programmierung)
 - People: Tony Hoare (Activities that work together through messages)
 - Prerequisites: chapter @operating-system
@@ -443,7 +445,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can make a web request by hand, explain every line of the answer and change an interface without breaking others.
 - Why: Alone: When something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too: they answer slowly, wrongly or not at all.
 - Must cover: TCP in brief; TLS as an overview; time limits
-- Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität)
+- Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität), client, server, DNS
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
 - Aimee: Aimee answers over the network, at first only on your own machine
@@ -472,7 +474,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can build a small web application and say for every line whether it runs in the browser or on the server.
 - Why: Alone: One person can build everything today, from page to database, if they keep the overview. With AI: an interface is generated quickly, but you cannot see whether the server checks anything.
 - Must cover: HTML, CSS and JavaScript as an overview; secure cookies; what another service learns and vouches for when it does the login; slow down guessing without locking out the owner
-- Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung)
+- Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung), cross-site scripting (Cross-Site-Scripting), cross-site request forgery (Cross-Site-Request-Forgery)
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
 - Aimee: Aimee gets a search page with a login that also understands the query language
@@ -485,7 +487,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/clean-code/content/clean-code.md
 - Learning goal: The reader can make a messy program readable in small steps without changing what it does, and say for each rule when to break it.
 - Why: Alone: In half a year you are the stranger who reads the code. With AI: you are the only human who judges generated code, and the AI works better with clear code too.
-- Must cover: the book and its core ideas; the objection that too many small functions make it harder and that comments say what code cannot
+- Must cover: what "human readable code" means; the book and its core ideas; naming as one of the two hard things; the objection that too many small functions make it harder and that comments say what code cannot
 - Concepts: Clean Code, meaningful name (Sprechender Name), code smell (Codegeruch), DRY principle (DRY-Prinzip), KISS principle (KISS-Prinzip), YAGNI principle (YAGNI-Prinzip), documentation (Dokumentation), boy scout rule (Pfadfinderregel), refactoring, technical debt (Technische Schuld), formatter (Formatierer), linter
 - People: Robert C. Martin ("Uncle Bob") (Rules for readable code); John Ousterhout (The objection: a few deep functions instead of many small ones, and more comments); Phil Karlton (the two hard things, naming); Martin Fowler (Refactoring in small steps)
 - Prerequisites: chapters @styles, @first-tests, @versions
@@ -500,7 +502,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/coding-with-ai/content/coding-with-ai.md
 - Learning goal: The reader can have an AI write a function and prove themselves that it is right.
 - Why: Alone: You get more done than one person otherwise could. With AI: a precise request and an acceptance check replace hoping.
-- Must cover: request with goal, material and acceptance; how much the compilers of Go and Rust already reject
+- Must cover: request with goal, material and acceptance; how much the compilers of Go and Rust already reject; a million lines at once: the case of Bun, with the objection
 - Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
@@ -560,7 +562,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can name common architectural patterns, choose one for a project and record the decision with its drawbacks.
 - Why: Alone: There is nobody to share the burden of an expensive decision later. With AI: an AI builds any architecture; which one fits, and why, you record yourself.
 - Must cover: requirements you cannot see; ports and adapters as dependency inversion on a large scale; one part answers a question instead of handing over the data; a random identifier for each purpose, so that stolen data sets cannot simply be joined
-- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung), pseudonym
+- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung), pseudonym, privacy by design (Datenschutz durch Technikgestaltung)
 - People: Robert C. Martin ("Uncle Bob") (Dependency inversion on a large scale); Eric Evans (Domain-driven design)
 - Prerequisites: chapters @design-patterns, @networking, @databases
 - Languages: none leads; the drawing comes before the code, examples from the service in Go
@@ -574,7 +576,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/distributed-systems/content/distributed-systems.md
 - Learning goal: The reader can predict what a distributed system does during an outage, and build it so that a repetition does no harm.
 - Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
-- Must cover: what the CAP theorem does not say
+- Must cover: what the CAP theorem does not say; cache invalidation as the other hard thing
 - Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
 - People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation)
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
@@ -590,7 +592,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can narrow down a fault by plan instead of guessing, and proves the cause.
 - Why: Alone: You cannot pass the fault on to anybody. With AI: when the AI guesses in circles, only a planned experiment helps.
 - Must cover: the AI as a second opinion
-- Concepts: debugger, breakpoint (Haltepunkt), stack trace (Stacktrace), logging (Protokollierung), fuzzing (Zufallstest), root cause (Fehlerursache)
+- Concepts: debugger, breakpoint (Haltepunkt), stack trace (Stacktrace), logging (Protokollierung), fuzzing (Zufallstest), root cause (Fehlerursache), minimal example (Minimalbeispiel), delta debugging (Delta-Debugging)
 - Prerequisites: chapter @design
 - Languages: Go leads; one typical fault each from Python, C and Rust
 - Aimee: The search misses a note, and the reader finds out why
@@ -604,7 +606,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can find their way into a foreign project and decide about a foreign library with reasons.
 - Why: Alone: Every library is a promise that you have to keep up yourself. With AI: an AI suggests libraries quickly, also outdated ones or some that do not exist.
 - Must cover: package managers of the three languages; changing old systems without breaking them
-- Concepts: framework, package manager (Paketverwaltung), semantic versioning (Semantische Versionierung), license (Lizenz), open source, legacy system (Altsystem), supply chain (Lieferkette)
+- Concepts: framework, package manager (Paketverwaltung), semantic versioning (Semantische Versionierung), license (Lizenz), open source, legacy system (Altsystem), supply chain (Lieferkette), copyleft, characterization test (Charakterisierungstest)
 - Prerequisites: chapters @design, @debugging
 - Languages: all three for package management; old C as an example of a legacy system
 - Aimee: A foreign library reads PDF files, after a choice with reasons
@@ -618,7 +620,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can draw up a threat model for their own program and show a test for every threat, and choose between hash, encryption and signature with reasons.
 - Why: Alone: No security team looks it over again. With AI: generated code can look good and still have a hole.
 - Must cover: storing passwords; secrets outside the source code; encrypt data at rest and on the way, and where the key lives; what a certificate proves and what it does not; all explained in full, because the German reference is no help to an English reader
-- Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat)
+- Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat), side channel (Seitenkanal), coordinated disclosure (Koordinierte Offenlegung)
 - Prerequisites: chapters @web-application, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Aimee: Several people use Aimee, and each sees only their own notes
@@ -626,6 +628,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check; then change one byte of a signed file and show that the check of the signature fails
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
 - Length: 20 pages
+
+### Writing software in a team: stable and maintainable programs (Software im Team schreiben: stabile und wartbare Programme)
+- File: chapters/teams/content/teams.md
+- Learning goal: The reader can organize work on a program so that several people change it without breaking it for each other, and say what makes a program stable and what keeps it maintainable.
+- Why: Alone: In half a year you are the colleague who has forgotten everything. With AI: it starts every task without having been there, and writes faster than anybody can understand.
+- Must cover: what stable and maintainable mean, and what threatens both, with pointers to the chapters that explain the protection; agreements that a program checks, among them the prefix `maybe`; small changes merged often; review as a conversation; ownership, pairs and new people; changing what others use
+- Concepts: maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
+- People: Fred Brooks (More people make a late project later); Meir Lehman (Laws of software evolution)
+- Prerequisites: chapters @versions, @clean-code, @other-peoples-code
+- Languages: Python leads; Rust and Go only for the mark "deprecated"
+- Aimee: unchanged; the chapter uses `rounds`, a small program with a history by four people
+- Exercise: Raise the bus factor of a file, keep an agreement that a program checks, change a unit without a red test in between, and hand a program of your own to somebody else
+- Figures: semantic-conflict.svg shows two green branches and their red merge, because Git reports no conflict; ways.svg shows how the number of pairs grows with the team
+- Length: 18 pages
 
 **Part III: Turning ideas into software fast** (Teil III: Ideen schnell umsetzen)
 
@@ -648,7 +664,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can explain how a language model produces text, and predict where it goes wrong.
 - Why: Alone: You can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
 - Must cover: model at a provider or on your own machine; copyright; fine-tuning in brief
-- Concepts: machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung)
+- Concepts: machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung), tokenizer, weight (Gewicht), attention
 - Prerequisites: chapters @algorithms, @networking
 - Languages: Python leads; a tiny word model to rebuild
 - Aimee: A tiny word model learns from your own notes and invents new ones, visibly wrong
@@ -690,7 +706,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can hand a larger task to an agent, limit its rights and accept or refuse the result.
 - Why: Alone: Several tasks run while you work on one. With AI: without limits and acceptance you take over work that nobody has checked.
 - Must cover: instructions in the repository; several tasks side by side
-- Concepts: AI agent (KI-Agent), tool use (Werkzeugaufruf), agent loop (Agentenschleife), sandbox (Abgeschottete Umgebung), human in the loop (Mensch in der Schleife), Model Context Protocol (MCP)
+- Concepts: AI agent (KI-Agent), tool use (Werkzeugaufruf), agent loop (Agentenschleife), sandbox (Abgeschottete Umgebung), human in the loop (Mensch in der Schleife), Model Context Protocol (MCP), prompt injection (Prompt-Injection)
 - Prerequisites: chapters @coding-with-ai, @secure-programs
 - Languages: all three, depending on the part of Aimee
 - Aimee: Through MCP, Aimee becomes a tool for other assistants, read-only at first; an agent builds a whole feature as a pull request, such as reminders for dates in the notes
@@ -817,6 +833,15 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Databases and SQL | @databases |
 | Web applications | @web-application |
 | Clean Code: core ideas and objections | @clean-code, applied in @coding-with-ai |
+| Human readable code: what the term means | @clean-code |
+| The two hard things: naming, and cache invalidation | @clean-code, @distributed-systems |
+| Writing software in teams | @teams, with @versions (pull requests, reviews) and @architecture (decision records) |
+| Stable and maintainable programs | @teams, which points to the chapters with the single protections |
+| Null, the "billion dollar mistake", and interfaces without null | @types |
+| Names that warn: `maybe`, `try`, `must` | @types (missing values), @files-and-errors (errors), checked by a program in @teams |
+| Famous failures and their common causes | @operations |
+| "Let it crash" in Elixir | @concurrency |
+| A large rewrite by an AI: Bun | @coding-with-ai |
 | Law of Demeter, command-query separation, invariants, state machines | @design |
 | DRY, KISS, YAGNI, documentation | @clean-code |
 | Divide and conquer, greedy algorithms, dynamic programming | @algorithms |
@@ -831,7 +856,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Bias, responsibility, fine-tuning or retrieval | @understanding-ai, comparison in @answers-with-sources |
 | Aimee as a tool for other assistants (MCP) | @ai-agents |
 | SOLID: SRP, OCP, LSP, ISP, DIP | @solid, DIP on a large scale in @architecture |
-| Git and working together | @versions, @other-peoples-code |
+| Git and working together | @versions, @other-peoples-code, @teams |
 | Tests and finding faults | @first-tests, @debugging |
 | AI from part I | @ai-as-tutor (explains), @coding-with-ai (writes), @ai-agents (takes over tasks) |
 | AI inside your own program | @understanding-ai, @semantic-search, @answers-with-sources |
@@ -873,23 +898,32 @@ Decided by Ralf:
 22. **Tables** have a border around every cell.
 23. **Code in pieces:** no page full of code. Two languages are separated by explanations.
 24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`. It has the MIT license (decided by Ralf on 29 December 2026).
-25. **Later additions (29 December 2026):** a chapter on reading and understanding the syntax of any language (@reading-code), famous software failures (@operations), "maybe" as a prefix (@types), and the two hard things (@clean-code, @distributed-systems).
+25. **Later additions (29 December 2026),** all wished for by Ralf and written:
+    - a chapter on reading and understanding the syntax of any language (@reading-code)
+    - a chapter on writing software in teams, and on stable and maintainable programs (@teams)
+    - null as the "billion dollar mistake", with Kotlin's nullable types and interfaces without null (@types)
+    - `maybe` as a prefix for values that may be missing (@types), and names that warn of errors (@files-and-errors)
+    - what "human readable code" means (@clean-code)
+    - the two hard things (@clean-code, @distributed-systems)
+    - famous software failures and their common causes (@operations)
+    - "let it crash" in Elixir (@concurrency)
+    - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
 
 Proposals, easy to change:
 
-25. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-26. **One leading language per chapter.** The others join where the comparison teaches something.
-27. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-28. **The example grows** from a script to a service on the network, then to the cloud and AI.
-29. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
-30. **Title:** "Art of Coding", after the name of the project, in both editions.
-31. **Readers:** part I starts without previous knowledge. The parts build on each other.
-32. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
-33. **Length:** no page limit.
-34. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-35. **Further people** besides the four that Ralf named, see the overview above.
-36. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-37. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
+26. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+27. **One leading language per chapter.** The others join where the comparison teaches something.
+28. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+29. **The example grows** from a script to a service on the network, then to the cloud and AI.
+30. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
+31. **Title:** "Art of Coding", after the name of the project, in both editions.
+32. **Readers:** part I starts without previous knowledge. The parts build on each other.
+33. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
+34. **Length:** no page limit.
+35. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+36. **Further people** besides the four that Ralf named, see the overview above.
+37. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+38. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
 
 ## 4. Tools
 

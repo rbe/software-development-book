@@ -16,6 +16,8 @@ An AI suggests that `not since:2026-06` is the same as `before:2026-06`. Five te
 ## Outline and content
 - Nothing ever changes: programming without assignment
   The scene, installation, `=` as an equation: `numbers = 0 : numbers`. Recursion in place of a loop.
+  - Install it
+  - An equation is no order
 - Pure functions as the rule
   Referential transparency. The hash function. Hughes: two kinds of glue.
 - Side effects are visible in the type
@@ -26,12 +28,14 @@ An AI suggests that `not since:2026-06` is the same as `before:2026-06`. Five te
   The most general type of `swap` and `count`. What a type says about a function.
 - Pattern matching and currying
   The query tree and `matches`. One input at a time. A small ranking from pure functions, with a fault for the exercise.
+  - One input at a time
 - Type classes and traits
   `Label` again, now as a class. `deriving`. Choice by the type of the result.
 - Monads without mystery
   `Maybe`, `IO` and lists: one operator, three rules.
 - Property-based tests: let the machine find the counterexample
   `simplify`, equal on forty notes; QuickCheck finds the note without a date. Shrinking. A generator without missing dates finds nothing.
+  - What a hundred green cases say
 - The price of purity
   The memory of a lazy sum. What other languages can use.
 - Exercise: types, endless lists and a ranking with a fault

@@ -20,10 +20,18 @@ The electricity bill has doubled. The new television is suspected, the power met
   One run says little. Many runs in turn, fastest, middle, slowest. The twin as counter-check. Traps.
 - Reading a profile
   `cProfile`, own time and total time. The profiler distorts. Amdahl's law with our numbers. Sampling in Go.
+  - The profiler changes what it measures
+  - Asking from time to time
 - The processor cache: close is fast
   Rows and columns, with the small table as counter-check. Cache lines, locality.
 - One language calls another: Python and Rust
   Cargo project, C interface, `ctypes`, fallback. The first version gains almost nothing. The way for plain ASCII. The test over all characters. The price of each call.
+  - A library with Cargo
+  - The first version
+  - The Python side
+  - The result, and a disappointment
+  - Are the words still the same?
+  - Every call has a price
 - What unsafe means in Rust
   What it allows, what stays on, the contract, giving memory back twice.
 - When to stop

@@ -18,16 +18,31 @@ Water runs across the bathroom floor, and the note that says where the main valv
   What a program is. The four steps of `aimee`. What the name stands for, once in the whole book. Why running matters, alone and with AI.
 - Set up your workshop: editor, command line, three languages
   As little as possible: Python now, Go and Rust when they are needed. Five commands that also work in PowerShell. One paragraph for each operating system. Checksum and signature, and what each one proves.
+  - The editor
+  - The command line
+  - The three languages
+  - Check first, then run
 - Ten lines of Python: statements and output
   Predict, then run. The proof is a look into `notes.txt`. Statements line by line. No passwords in the file.
+  - Line by line
 - Comments
   Switching a line off. A comment gives the reason. Nobody checks a comment, also not the ones from an AI.
 - The same program in Go and Rust
   Each language in four pieces, with an explanation after each piece: tools, ask and read, append, confirm. One shared file. Why Go and Rust need more lines.
+  - Go, piece by piece
+  - Rust, piece by piece
+  - One file, three writers
+  - What is the same, what is different
 - Interpreter and compiler: what happens between start and output
   Two times to translate. The proof: move the source code away. Python translates to bytecode too.
+  - The proof: take the source code away
+  - It is not quite that simple
 - Reading error messages: syntax and semantics
   One missing bracket, one misspelled name, `"w"` instead of `"a"`. Each one in all languages where it teaches something. How to ask an AI: explain, do not solve.
+  - When the form is wrong
+  - When a name has no meaning
+  - When the meaning is wrong
+  - Ask an AI about the message
 - What Python, Go and Rust are good at
   What each was built for, with sources, and what you pay with, marked as an opinion.
 - A new language every year

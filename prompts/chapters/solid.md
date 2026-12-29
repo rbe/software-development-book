@@ -16,12 +16,14 @@ A page that prints a waiting list has the whole list object in its hands and emp
 ## Outline and content
 - Five letters: where SOLID comes from
   The scene. The five questions in a table. Martin, Feathers, and what is older. Before the new state: what `search` needs, measured with `go list -deps`. How to get the new state.
+  - Before you take over the new state
 - S: single responsibility
   `read` in `parts/jobs` makes a date pretty and breaks the search. People as reasons. In Aimee: `follower` comes out of `run`. Price: jumps while reading.
 - O: open for extension, closed for change
   A `switch` over kinds of files against a map of functions. Meyer. In Aimee: `search` did not change for a second store; the `switch` in `importer.Import` stays. Price: you must know the direction of growth.
 - L: Liskov substitution
   A frozen store that pretends to be a normal one. Liskov 1987, the square. The contract as a test for both stores. The gap that the second store revealed in the first. Price and limit of tests.
+  - A contract that can be run
 - I: interface segregation
   The page that could delete, before and now. Least privilege. The views of one object. Price: names.
 - D: dependency inversion

@@ -18,14 +18,23 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
   What a build is. It must stand in a file and not in somebody's memory.
 - Compiler, interpreter, bytecode, JIT
   One function through several languages. Bytecode with `dis`, a virtual machine with a stack in Python as proof, what it buys and costs. JIT with Node, and `--jitless` as the counter-check. The chapter on Smalltalk builds on this.
+  - Bytecode, and a machine made of software
+  - JIT: translate what is worth it
 - Machine instructions and registers
   Assembly language of the same function on x86-64 and ARM. The agreement about registers. Cross compilation with Go.
+  - Another processor, another language
 - Linking: many files, one program
   Object files, `nm`, the linker. Grace Hopper. A wrong announcement that nobody notices. Protections against the buffer overflow and their limits.
+  - The linker believes in names
+  - What a build does against a buffer overflow
 - Libraries and dependencies
   Static and dynamic, a library that is missing at the start. Runtime. Dependencies of dependencies, files with exact versions.
+  - What is there while the program runs
+  - Code from other people
 - Build tools for Python, Go, Rust and C
   Table of the tools. A Makefile for Aimee, step by step. macOS and Windows. Messages read from the inside out. What make does not see.
+  - A Makefile for Aimee
+  - What make does not see
 - Reproducible builds
   Time and folder as hidden inputs. Aimee built in two folders.
 - Exercise: take the build apart

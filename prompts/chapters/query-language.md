@@ -22,10 +22,15 @@ Friends come on a warm weekend in June. Aimee offers a terrace with heat lamps, 
   Four rules and the signs of EBNF. Precedence is a decision. The rule `query` is a place kept free for the exercise.
 - Lexer: from characters to tokens
   Module and package, `go mod init`. Tokens with positions. Typing mistakes in filters are refused.
+  - A module and a package
+  - Cut the text into pieces
 - Parser: from tokens to a syntax tree
   Node types, `String`, recursive descent with one function for each rule, tokens that are left over.
+  - One function for each rule
 - Interpreter: evaluate the tree
   `Match`, dates compared as strings, `go test`. The forgotten case in Python, Go and Rust. The way from Python to Go, and the proof that plain words find what they found before.
+  - The forgotten case
+  - Aimee asks the new program
 - Error messages that help
   Position, mark under the query, right spelling. Useful for a model as well.
 - Turing completeness: what every language can do
@@ -34,6 +39,7 @@ Friends come on a warm weekend in June. Aimee offers a terrace with heat lamps, 
   Collatz as an open question, the contrary program, what the proof does not say.
 - Why your language does less, on purpose
   Comparison with `eval`. Guarantees. Injection into the reader's own language, and trees instead of texts.
+  - Your language can be injected into
 - Exercise: teach your language "or"
   See below.
 

@@ -20,12 +20,15 @@ Aunt Ottilie's garden diary, ten thousand pages, and the question when there was
   `namedtuple`, `struct` in Go. Record or map.
 - Arrays and dynamic lists
   Calculate the address. A growing list, `getsizeof`. Costs at the front and at the end. Access beyond the end in four languages.
+  - Beyond the end
 - Linked lists
   Pairs in Python. Cheap at the front, slow to reach a place.
 - Stacks and queues
   `list`, `deque`. A queue that grows without end.
 - Hash tables: what is inside a map
   `buckets.py`, collisions, growing. Keys must not change. No cryptographic hash function.
+  - Keys must not change
+  - No fingerprint
 - Sets: every value once
 - Trees
   Folders and recursion. A sorted tree in two sentences.
@@ -33,6 +36,8 @@ Aunt Ottilie's garden diary, ten thousand pages, and the question when there was
   A map of lists, the shortest way with a queue, and the memory of visited places.
 - Build an inverted index for the notes
   `index.py`, `search` in Aimee, and what the index costs.
+  - Aimee gets `search`
+  - What the index costs
 - Abstract data types: what a structure promises
   Barbara Liskov. The promise and the stored form.
 - Which structure for which task?

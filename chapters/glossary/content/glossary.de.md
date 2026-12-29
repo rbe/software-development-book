@@ -22,6 +22,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abhängigkeitsinjektion** (dependency injection). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Kapitel @design-patterns*
 
+**Abkündigung** (deprecation). Marking something as still working but no longer to be used, because it will be removed. *Kapitel @teams*
+
 **Abnahmekriterium** (acceptance criterion). A condition with a clear yes or no that a result must meet before it is accepted. *Kapitel @coding-with-ai*
 
 **Abrufgestützte Erzeugung** (retrieval-augmented generation). A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short. *Kapitel @answers-with-sources*
@@ -132,6 +134,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Block** (block). A group of statements that belong together, marked by brackets, indentation or parentheses. *Kapitel @reading-code*
 
+**Bus-Faktor** (bus factor). The number of people who would have to leave before a project is in serious trouble. *Kapitel @teams*
+
 **Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
 
 ### C
@@ -153,6 +157,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Closure** (closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Kapitel @racket*
 
 **Cloud** (cloud). Computers and services of a provider that you rent over the network within minutes and pay for by use. *Kapitel @cloud*
+
+**Code-Eigentum** (code ownership). The agreement in a team about who may change which part of a program, and who looks after it. *Kapitel @teams*
 
 **Codedurchsicht** (code review). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Kapitel @versions*
 
@@ -229,6 +235,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Editor** (editor). A program for writing plain text without fonts or layout, such as source code. *Kapitel @first-program*
 
 **Eigenschaftsbasierter Test** (property-based testing). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Kapitel @haskell*
+
+**Einarbeitung** (onboarding). The way of a new person in a team to the first change of their own. *Kapitel @teams*
 
 **Eine Zuständigkeit** (single responsibility principle). The rule that a part of a program should have only one reason to change. *Kapitel @solid*
 
@@ -536,6 +544,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### P
 
+**Paarprogrammierung** (pair programming). Two people work on the same change at the same time, one typing, the other watching and thinking ahead. *Kapitel @teams*
+
 **Paketverwaltung** (package manager). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Kapitel @other-peoples-code*
 
 **Parallelität** (parallelism). Several activities are carried out at the same instant, for example on several cores, the calculating units of a processor. *Kapitel @concurrency*
@@ -668,6 +678,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Semantische Versionierung** (semantic versioning). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Kapitel @other-peoples-code*
 
+**Semantischer Konflikt** (semantic conflict). Two changes that can be merged as text without a complaint, but contradict each other in their meaning. *Kapitel @teams*
+
 **Serialisierung** (serialization). Turning data from memory into a sequence of bytes that can be sent or stored. *Kapitel @networking*
 
 **Server** (server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Kapitel @networking*
@@ -709,6 +721,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Sprechender Name** (meaningful name). A name in a program that tells the reader what is behind it without having to look. *Kapitel @clean-code*
 
 **SQL-Injection** (SQL injection). Input that was meant as a value is carried out by the database as a part of the command. *Kapitel @databases*
+
+**Stabilität** (stability). How far users can rely on a program: it copes with trouble, and what it does changes only on purpose. *Kapitel @teams*
 
 **Stacktrace** (stack trace). A list of the function calls that are under way at one moment, with file and line, often printed when a program crashes. *Kapitel @debugging*
 
@@ -865,6 +879,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### W
 
 **Wahrheitswert** (Boolean value). A value that is either true or false, for example the answer to a comparison. *Kapitel @building-blocks*
+
+**Wartbarkeit** (maintainability). How easily a person who did not write a program can understand it, change it and show that the change is right. *Kapitel @teams*
 
 **Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
 

@@ -20,14 +20,19 @@ A toy library charges late fees. An AI wrote the function and four green tests, 
   Install pytest, a test that is red at first because of a wrong expectation, reading the message, the rules for names.
 - Write down the expectation first
   A table on paper becomes a parametrized test. Regression. Kent Beck and test-driven development in one paragraph, because the chapter on Smalltalk shows it. An AI must not change the tests.
+  - The fault that comes back
 - Edge cases
   Five questions, tried on `late_fee` and `split`. The same test in Go and Rust.
+  - The same test in Go and Rust
 - The counter-check: a test must be able to fail
   A loop over nothing, a fault in `text.py`, a table of tests that prove little.
 - Unit tests and integration tests
   Why pure functions are easy to test. `rank` with three small notes, the twenty questions of the collection with three known gaps, the whole program in a temporary folder.
+  - Do the parts fit together?
+  - The whole program
 - Test doubles and mocks
   A fixed day, stub, fake and mock. A mock stays green while notes are lost.
+  - When a mock deceives
 - Break it on purpose
   The twenty questions miss a reversed order. Mutation testing with `faults.py`.
 - Exercise: how many faults do your tests find?

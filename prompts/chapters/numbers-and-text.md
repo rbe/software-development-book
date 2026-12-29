@@ -20,16 +20,27 @@ The stove is cold, Müller came on another day than expected, and the search sho
   256 patterns, place values, hexadecimal, `open(..., "rb")`. A byte means what its reader takes it for.
 - Integers and overflow
   Sizes of types. Installing and calling the C compiler. `days` in C, Go and Rust: 24, 25 and 50 days in milliseconds. `grows.c`: the opposite answer with `-O2`. `-fsanitize=undefined`. `checked_mul`. Python has no limit.
+  - In C: anything
+  - In Go: wrapped, but always the same
+  - In Rust: it depends on how you build it
+  - In Python: no limit, for a price
 - Floating-point numbers: why 0.1 + 0.2 is not 0.3
   One third in decimal, one tenth in binary. The stored values with 20 digits. The loop that misses 1.0. `int(19.99 * 100)`. Cents, `Decimal`, tolerance.
+  - Where it hurts
 - Character encoding: Unicode and UTF-8
   ASCII, one-byte encodings, code points, UTF-8 and its origin. Garbage and `UnicodeDecodeError`. Three rules. `look.py` finds the separate dots.
+  - How Müller turns into garbage
+  - Look at it the way the machine does
 - Working with strings: cut, join, compare, format
   A table of tools. NFC and NFD, `casefold`, categories. `text.py`, and Aimee with it. Keep the original, compare a normalized copy.
+  - Compare what is meant
+  - The module text.py
 - Characters that look alike
   Latin and Cyrillic, invisible characters. No normalization helps, and Aimee does not repair them.
 - Dates and time zones
   `2026-05-14` sorts as a string. `date_of`, `sorted` with `key`. UTC, zones, the day with 23 hours, what to store, the year 2038.
+  - Aimee sorts by date
+  - What time is it, and where?
 - Exercise: the guest list from the old computer
   See below.
 

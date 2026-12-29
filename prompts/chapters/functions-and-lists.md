@@ -18,22 +18,35 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
   The loop of the last chapter forgets every line. The four commands. `notes.txt` with twenty notes from the repository, so that outputs match.
 - Lists: many values in order
   Index from 0, `IndexError`, -1, slices (explains `sys.argv[1:]`), `append` changes the list and returns `None`.
+  - A list can change
 - Looping through a list
   `show.py`: build a list, `enumerate`. Searching with `in`: a part of a string, a complete value of a list. `split`.
+  - Looking for something
 - Maps: find a value by its key
   Lent things. A key exists once. A missing key: ask, or `get`. Counting with a map. When a list, when a map.
+  - When the key is not there
+  - Counting with a map
 - Functions: parameters and return values
   `shorten`. Returning is not printing. Aimee gets `read_notes`, `add_note`, `clean_word`, `split_words`.
+  - Returning is not printing
+  - Aimee in functions
+  - Functions that use functions
 - Scope: where a name is valid
   A local variable with the same name, `NameError`, `UnboundLocalError`. Values go in as parameters and out with `return`. A list as a parameter is not copied.
+  - Looking out, but not reaching out
 - Recursion: a function that calls itself
   Boxes in boxes. The end, `RecursionError`, two questions. When a loop is better.
+  - Every recursion needs an end
 - Standard library: use what is already there
   `string.punctuation`, `textwrap.shorten`, `Counter`. A function that sounds right and does not exist. A file with the name of a library part. `__name__`.
+  - Finding out whether it exists
+  - Your own files can be imported too
 - Checking input before you use it
   `main` with `match` on the list of words: name what is allowed. The line break from the last chapter. Repair or refuse.
+  - Repair or refuse
 - Functions, lists and maps in Go and Rust
   `drinks`: the first line of a function, the missing key, one type per list, the order of a map.
+  - What fixed types change
 - Exercise: find the drill
   See below.
 

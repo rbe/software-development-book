@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Ways between people</title>
+<desc id="d">Three groups of dots on circles, each dot joined with every other. 3 people have 3 lines, 5 people have 10 lines, 10 people have 45 lines.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<polyline points="130,27 212,169" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="130,27 48,170" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="212,169 48,170" fill="none" stroke="#334155" stroke-width="1.2"/>
+<circle cx="130" cy="27" r="10" fill="#0f172a"/>
+<circle cx="212" cy="169" r="10" fill="#0f172a"/>
+<circle cx="48" cy="170" r="10" fill="#0f172a"/>
+<text x="130" y="262" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">3 people</text>
+<text x="130" y="284" font-size="15" text-anchor="middle" fill="#0f172a">3 lines</text>
+<polyline points="380,27 470,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="380,27 436,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="380,27 324,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="380,27 290,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="470,93 436,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="470,93 324,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="470,93 290,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="436,199 324,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="436,199 290,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="324,199 290,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<circle cx="380" cy="27" r="10" fill="#0f172a"/>
+<circle cx="470" cy="93" r="10" fill="#0f172a"/>
+<circle cx="436" cy="199" r="10" fill="#0f172a"/>
+<circle cx="324" cy="199" r="10" fill="#0f172a"/>
+<circle cx="290" cy="93" r="10" fill="#0f172a"/>
+<text x="380" y="262" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">5 people</text>
+<text x="380" y="284" font-size="15" text-anchor="middle" fill="#0f172a">10 lines</text>
+<polyline points="630,27 686,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 720,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 720,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 686,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 630,217" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,27 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 720,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 720,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 686,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 630,217" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,45 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 720,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 686,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 630,217" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,93 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 686,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 630,217" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="720,151 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,199 630,217" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,199 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,199 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,199 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="686,199 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,217 574,199" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,217 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,217 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="630,217 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="574,199 540,151" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="574,199 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="574,199 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="540,151 540,93" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="540,151 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<polyline points="540,93 574,45" fill="none" stroke="#334155" stroke-width="1.2"/>
+<circle cx="630" cy="27" r="10" fill="#0f172a"/>
+<circle cx="686" cy="45" r="10" fill="#0f172a"/>
+<circle cx="720" cy="93" r="10" fill="#0f172a"/>
+<circle cx="720" cy="151" r="10" fill="#0f172a"/>
+<circle cx="686" cy="199" r="10" fill="#0f172a"/>
+<circle cx="630" cy="217" r="10" fill="#0f172a"/>
+<circle cx="574" cy="199" r="10" fill="#0f172a"/>
+<circle cx="540" cy="151" r="10" fill="#0f172a"/>
+<circle cx="540" cy="93" r="10" fill="#0f172a"/>
+<circle cx="574" cy="45" r="10" fill="#0f172a"/>
+<text x="630" y="262" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">10 people</text>
+<text x="630" y="284" font-size="15" text-anchor="middle" fill="#0f172a">45 lines</text>
+</svg>

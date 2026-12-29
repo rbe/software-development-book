@@ -442,6 +442,55 @@ The program with `readlin` treated a mistake of the second kind like one of the 
 
 For expected failures, one question decides: **does this function know what to do?** If yes, it handles the error. If not, it passes it on to its caller, who knows more. Somewhere at the top is `main`. It knows that a person sits in front of the screen, and it is the last one who can say something sensible.
 
+### Let the name say that it can fail
+
+The caller can only decide if they know that there is something to decide. In Go and Rust, the first line of the function tells them. In Python nothing does, so tell them yourself: in a comment, and where it matters, in the name. This is the price from the savings program again, in two versions:
+
+```python {file=price.py}
+def parse_price(text):
+    # Raises ValueError if the text is not a whole number.
+    return int(text)
+
+
+def maybe_price(text):
+    # The price, or None if the text is not a whole number.
+    try:
+        return parse_price(text)
+    except ValueError:
+        return None
+```
+
+The prefix `maybe` says: you may get nothing. So whoever writes `price = maybe_price(text)` is reminded to ask before calculating:
+
+```python {file=price.py}
+    price = maybe_price(text)
+    if price is None:
+        print(f"Not a price: {text}", file=sys.stderr)
+    else:
+        print("Price:", price)
+```
+
+```console {os=all}
+$ python3 price.py 240 0 "35 euros"
+Price: 240
+Price: 0
+Not a price: 35 euros
+```
+
+What would change if the check were `if not price`? The free ticket would be refused, because `0` counts as "no" too. Ask for `None` by name.
+
+Other languages have made such names a habit of the whole community:
+
+| Prefix | What it tells the caller | Where you meet it |
+|---|---|---|
+| `maybe` | the result may be missing | an agreement in your own code |
+| `try` | it may fail, and you are told by the return value | `TryParse` in C#, the sister of `Parse`, which throws an exception [12]; `try_from` in Rust, which returns a `Result` [13] |
+| `must` | if it fails, the program stops | `regexp.MustCompile` in Go, the sister of `Compile`, which returns an error [14] |
+
+Two languages go further and let the compiler do the reminding. In Java, a method has to list certain exceptions after the word `throws`, and the caller must handle them or list them too [15]. In Swift, `throws` stands in the first line of the function, and every call needs the word `try` in front [16].
+
+A name is weaker than that. Nothing stops a caller who ignores it, and it lies as soon as the function changes and the name does not. So choose one meaning for each prefix, write it down, and use it everywhere. In Go and Rust you rarely need it, because there the type already says so. Chapter @types returns to `maybe` for values that are missing, and chapter @teams lets a program check that everybody keeps the agreement.
+
 ### Aimee reads a folder
 
 Here is the new module `notes.py`. What should it do with a note that cannot be read? Stopping would be wrong, because one damaged file would block the other thirty-nine. Skipping in silence would be worse, because a search that leaves something out and does not say so is lying. So it goes on *and* reports:
@@ -589,7 +638,7 @@ Skipped: guests.txt: 'utf-8' codec can't decode byte 0xeb in position 2: invalid
 
 The hits are in `hits.txt`, and the warning still reaches you. If it had gone into the file too, some other program would sooner or later take it for a note.
 
-Besides the text, every program leaves behind a number, the *exit code*. 0 means that all went well, and anything else means that it did not. `sys.exit` with a text writes the text to standard error and sets the code to 1. An exception that nobody catches does the same with its traceback [12]. You can ask for the code of the last command:
+Besides the text, every program leaves behind a number, the *exit code*. 0 means that all went well, and anything else means that it did not. `sys.exit` with a text writes the text to standard error and sets the code to 1. An exception that nobody catches does the same with its traceback [17]. You can ask for the code of the last command:
 
 ```console {os="Linux, macOS"}
 $ python3 aimee.py --notes collection find banana
@@ -608,7 +657,7 @@ People read the sentence. Programs that start other programs read the number. An
 
 ### When in doubt, no
 
-Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [13]. The rule against it is short: if you cannot check, refuse. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten.
+Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [18]. The rule against it is short: if you cannot check, refuse. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten.
 
 ## Replace a file safely
 
@@ -617,7 +666,7 @@ Back to the kitchen. The program destroyed the old version before the new one wa
 ![Two sequences over time. Overwriting: dentist.txt is old, then empty, then half written, then new. Replacing: dentist.txt.tmp is half written, then complete, while dentist.txt stays old. At the switch, dentist.txt becomes new, and the temporary file is gone.](../images/safe-replace.svg)
 *Figure: Pull the plug at any point. In the upper row, two of the four states are damaged. In the lower one, `dentist.txt` is complete in every state, the old version or the new one.*
 
-All of it depends on the switch in the lower row. An **atomic operation** is one that happens completely or not at all. Nobody can see it half done, and nothing can interrupt it in the middle. Renaming a file is such an operation on Linux and macOS: if the new name is already taken, the file behind it is replaced in one step, and at no moment is the name without a file [14]. The contents are not moved at all. Only the entry in the folder, which says what belongs to this name, is changed.
+All of it depends on the switch in the lower row. An **atomic operation** is one that happens completely or not at all. Nobody can see it half done, and nothing can interrupt it in the middle. Renaming a file is such an operation on Linux and macOS: if the new name is already taken, the file behind it is replaced in one step, and at no moment is the name without a file [19]. The contents are not moved at all. Only the entry in the folder, which says what belongs to this name, is changed.
 
 This goes into `notes.py`, with `import os` at the top:
 
@@ -643,10 +692,10 @@ Every line has a reason:
 | `with_name(...)` | the second file lies in the same folder. A rename from one disk to another is not possible in one step |
 | `.tmp` at the end | Aimee reads only `.txt` and `.md`, so a leftover is never taken for a note |
 | `flush()` | empties Python's buffer. Now the operating system has the text |
-| `os.fsync(...)` | asks the operating system to bring the text to the disk now. It has a buffer of its own [15] |
+| `os.fsync(...)` | asks the operating system to bring the text to the disk now. It has a buffer of its own [20] |
 | `os.replace(...)` | the switch |
 
-`finally` is new. Its block runs in any case, after a success, after an error, and also when `return` leaves the function [16]. It does not catch the exception, which goes on to the caller afterwards. So `save` cleans up and passes on. It does not know whether to ask again or to give up. `unlink` deletes a file, and `missing_ok=True` says that it is all right if there is none.
+`finally` is new. Its block runs in any case, after a success, after an error, and also when `return` leaves the function [21]. It does not catch the exception, which goes on to the caller afterwards. So `save` cleans up and passes on. It does not know whether to ask again or to give up. `unlink` deletes a file, and `missing_ok=True` says that it is all right if there is none.
 
 If the disk is full, `write` or `flush` fails, the half-written file is deleted, the old note stays untouched, and `main` says `That did not work: ...`. After a power failure, a `.tmp` file may be left over, because nobody was there to run `finally`. It does no harm, and the next `save` for this note overwrites it.
 
@@ -654,8 +703,8 @@ If the disk is full, `write` or `flush` fails, the half-written file is deleted,
 
 - It needs room for both versions, and `fsync` waits for the disk. For a note, you will not notice. For a million small files, you would.
 - The new file is a new file. Special permissions of the old one are lost, and if the name was only a link to another file, the link is replaced and not the file behind it.
-- On Windows, the promise is weaker. Python's manual calls the replacement atomic and names the standard for Unix systems as the reason [17], and Go's manual says outright that renaming is not atomic outside of Unix [18]. The order is still right there: the new text is complete before the old one goes.
-- On macOS, `fsync` hands the data to the disk, but the disk may keep it in a buffer of its own for a while [19]. Databases use a stricter command there.
+- On Windows, the promise is weaker. Python's manual calls the replacement atomic and names the standard for Unix systems as the reason [22], and Go's manual says outright that renaming is not atomic outside of Unix [23]. The order is still right there: the new text is complete before the old one goes.
+- On macOS, `fsync` hands the data to the disk, but the disk may keep it in a buffer of its own for a while [24]. Databases use a stricter command there.
 - It protects against half a file. It does not protect you from a complete file with the wrong content.
 
 The last point is often confused with safety in general. If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably. If the folder is synchronized with other devices, they all have it a moment later, and a deleted note is deleted everywhere. A synchronized folder is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The Day the Photos Are Gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.
@@ -798,7 +847,7 @@ Compare the last number with the number of notes in the old file, and look for a
 
 You will interrupt programs at the worst moment, on purpose, and show what is left. You need `change.py` with `copy.txt` from the beginning of the chapter, the finished `notes.py`, and a fresh copy of the collection. To get one, delete the folder `practice` in your file manager, or with `rm -r practice`, which asks no questions and has no trash can. Then type `cp -r collection practice`.
 
-Pulling a real plug is bad for the computer. Python has a function that comes close: `os._exit(1)` ends the program at once. No `finally`, no `with`, no buffer gets another chance [17].
+Pulling a real plug is bad for the computer. Python has a function that comes close: `os._exit(1)` ends the program at once. No `finally`, no `with`, no buffer gets another chance [22].
 
 ### Part A: the empty file (10 minutes)
 
@@ -936,13 +985,18 @@ An exception is a polite failure. It has a name, it says where it happened, and 
 9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Recoverable Errors with Result", <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html>
 10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "To panic! or Not to panic!", <https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html>
 11. Ding Yuan and others: "Simple Testing Can Prevent Most Critical Failures", OSDI 2014, <https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan>
-12. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
-13. OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
-14. Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>
-15. Linux manual page fsync(2), <https://man7.org/linux/man-pages/man2/fsync.2.html>
-16. Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
-17. Python documentation, "os: Miscellaneous operating system interfaces", <https://docs.python.org/3/library/os.html>
-18. Go documentation, package `os`, function `Rename`, <https://pkg.go.dev/os#Rename>
-19. Apple, manual page fsync(2) of macOS, <https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fsync.2>
+12. Microsoft, .NET documentation, "Exceptions and Performance", section "Try-Parse Pattern", <https://learn.microsoft.com/dotnet/standard/design-guidelines/exceptions-and-performance>
+13. Rust, standard library, trait `TryFrom`, <https://doc.rust-lang.org/std/convert/trait.TryFrom.html>
+14. Go documentation, package `regexp`, function `MustCompile`, <https://pkg.go.dev/regexp#MustCompile>
+15. The Java Language Specification, Java SE 25, section 11.2, "Compile-Time Checking of Exceptions", <https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html>
+16. The Swift Programming Language, "Error Handling", <https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/>
+17. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
+18. OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
+19. Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>
+20. Linux manual page fsync(2), <https://man7.org/linux/man-pages/man2/fsync.2.html>
+21. Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
+22. Python documentation, "os: Miscellaneous operating system interfaces", <https://docs.python.org/3/library/os.html>
+23. Go documentation, package `os`, function `Rename`, <https://pkg.go.dev/os#Rename>
+24. Apple, manual page fsync(2) of macOS, <https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fsync.2>
 
 The kitchen, the vacuum cleaner, Jana and all notes are invented.

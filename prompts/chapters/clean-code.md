@@ -16,6 +16,8 @@ The reader curses the author of `ranking.py`, asks Git, and finds their own name
 ## Outline and content
 - Who wrote this? What makes code readable
   A messy ranking.py, green tests, the author is the reader. What readable means. The book and Martin in a few sentences.
+  - What "human readable code" means
+    Weak sense: words in an editor. Strong sense: written for people. The two-minute check with another person.
 - Names that say it
   A table of names from the mess, the same lines with good names, questions that help, when a short name is right.
   - One of the two hard things
@@ -26,14 +28,22 @@ The reader curses the author of `ranking.py`, asks Git, and finds their own name
   Judge the comments of the mess: echo, lie, dead code. One comment that earns its place.
 - DRY, KISS, YAGNI
   DRY is about knowledge: two equal lines that must stay apart. KISS from engineering. YAGNI with its limit. Security Book: tidying up.
+  - DRY: don't repeat yourself
+  - KISS: keep it simple, stupid
+  - YAGNI: you aren't gonna need it
 - Code smells and technical debt
   A table of smells in the mess. Cunningham, Fowler on interest, the boy scout rule.
 - Refactoring in small steps
   compare.py as a second proof, four steps with tests, and a step that the tests do not notice.
+  - A stronger check
+  - The steps
+  - The step that goes wrong
 - The other side: Ousterhout's objections
   The same search chopped too far, deep and shallow, entangled, comments. What both said, and a table that says when to break each rule.
+  - What the two said to each other
 - Formatters and linters
   black and flake8 on the mess: what they find and what they miss. gofmt, go vet, rustfmt, clippy on the same small function.
+  - The same in Go and Rust
 - Documentation somebody reads
   Who asks what. Docstring, doctest with counter-check, README.md.
 - Readable for an AI too
@@ -60,6 +70,8 @@ The reader curses the author of `ranking.py`, asks Git, and finds their own name
 Clean Code, meaningful name (Sprechender Name), code smell (Codegeruch), DRY principle (DRY-Prinzip), KISS principle (KISS-Prinzip), YAGNI principle (YAGNI-Prinzip), documentation (Dokumentation), boy scout rule (Pfadfinderregel), refactoring, technical debt (Technische Schuld), formatter (Formatierer), linter
 
 ## Sources
+- Harold Abelson, Gerald Jay Sussman, Julie Sussman: "Structure and Interpretation of Computer Programs", 1985, preface, quoted by the MIT Libraries, <https://libraries.mit.edu/150books/2011/05/11/1985/>
+- Martin Fowler: "Refactoring: Doing Design", in: Distributed Computing, September 1998, <https://www.martinfowler.com/distributedComputing/refactoring.pdf>
 - John Ousterhout, Robert C. Martin: "A Philosophy of Software Design vs Clean Code", discussion from September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code>
 - Pearson: "Clean Code: A Handbook of Agile Software Craftsmanship, 2nd Edition" by Robert C. Martin, description and table of contents, <https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239/9780135398548>
 - Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>

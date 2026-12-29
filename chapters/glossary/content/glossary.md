@@ -110,6 +110,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **build system** (Bauwerkzeug). A tool that knows what each part of a program is made from and builds only what is necessary. *Chapter @source-to-machine*
 
+**bus factor** (Bus-Faktor). The number of people who would have to leave before a project is in serious trouble. *Chapter @teams*
+
 **byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
 
 **bytecode** (Zwischencode). A compact list of small steps into which source code is translated and which a virtual machine carries out. *Chapter @source-to-machine*
@@ -147,6 +149,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **cloud** (Cloud). Computers and services of a provider that you rent over the network within minutes and pay for by use. *Chapter @cloud*
 
 **code generation** (Codeerzeugung). Having source code or machine instructions written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
+
+**code ownership** (Code-Eigentum). The agreement in a team about who may change which part of a program, and who looks after it. *Chapter @teams*
 
 **code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
 
@@ -239,6 +243,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **dependency injection** (Abhängigkeitsinjektion). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Chapter @design-patterns*
 
 **dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that technical parts such as a database are built to fit it. *Chapter @solid*
+
+**deprecation** (Abkündigung). Marking something as still working but no longer to be used, because it will be removed. *Chapter @teams*
 
 **design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
 
@@ -492,6 +498,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
 
+**maintainability** (Wartbarkeit). How easily a person who did not write a program can understand it, change it and show that the change is right. *Chapter @teams*
+
 **managed service** (Verwalteter Dienst). A finished program, such as a database, that a provider runs, updates and repairs for you. *Chapter @cloud*
 
 **manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
@@ -552,6 +560,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **observer** (Beobachter). A part that is told when something happens, without the reporting part knowing who it is. *Chapter @design-patterns*
 
+**onboarding** (Einarbeitung). The way of a new person in a team to the first change of their own. *Chapter @teams*
+
 **open source** (Open Source). Software under a license that lets everybody get the source, change it and pass it on, for any purpose. *Chapter @other-peoples-code*
 
 **open-closed principle** (Offen-geschlossen-Prinzip). The rule that a part of a program should be built so that it can be extended without changing what exists. *Chapter @solid*
@@ -571,6 +581,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 ### P
 
 **package manager** (Paketverwaltung). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Chapter @other-peoples-code*
+
+**pair programming** (Paarprogrammierung). Two people work on the same change at the same time, one typing, the other watching and thinking ahead. *Chapter @teams*
 
 **parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several cores, the calculating units of a processor. *Chapter @concurrency*
 
@@ -726,6 +738,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **secret** (Geheimnis). A short text such as a password or key that gives power to whoever has it. *Chapter @secure-programs*
 
+**semantic conflict** (Semantischer Konflikt). Two changes that can be merged as text without a complaint, but contradict each other in their meaning. *Chapter @teams*
+
 **semantic versioning** (Semantische Versionierung). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Chapter @other-peoples-code*
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
@@ -771,6 +785,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
 
 **SQL injection** (SQL-Injection). Input that was meant as a value is carried out by the database as a part of the command. *Chapter @databases*
+
+**stability** (Stabilität). How far users can rely on a program: it copes with trouble, and what it does changes only on purpose. *Chapter @teams*
 
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 

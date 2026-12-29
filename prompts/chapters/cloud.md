@@ -42,6 +42,7 @@ Fenna keeps bees and stands in front of hive 7, 40 kilometers from home. The ans
   Distance and law, and all the places where a note can lie.
 - Vendor lock-in: moving out again
   What is easy and what is hard to take along, the Data Act, the volume as a file.
+  - A checklist for choosing
 - Exercise: in public, and gone again
 
 ## Figures

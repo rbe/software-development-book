@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Two green branches, one red merge</title>
+<desc id="d">Two branches leave main. On the branch meters, the function distance changes its unit, and the tests are green. On the branch minutes, a new file relies on kilometers, and the tests are green. After the merge there is no conflict in Git, and the tests are red.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="300" fill="#ffffff"/>
+<rect x="10" y="118" width="120" height="64" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="70" y="144.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">main</text>
+<text x="70" y="165.75" font-size="15" text-anchor="middle" fill="#0f172a">in kilometers</text>
+<rect x="200" y="30" width="250" height="74" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="325" y="51.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">branch meters</text>
+<text x="325" y="72.25" font-size="15" text-anchor="middle" fill="#0f172a">distance now gives meters</text>
+<text x="325" y="93.25" font-size="15" text-anchor="middle" fill="#0f172a">4 tests green</text>
+<rect x="200" y="196" width="250" height="74" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="325" y="217.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">branch minutes</text>
+<text x="325" y="238.25" font-size="15" text-anchor="middle" fill="#0f172a">a new file expects kilometers</text>
+<text x="325" y="259.25" font-size="15" text-anchor="middle" fill="#0f172a">5 tests green</text>
+<rect x="540" y="104" width="210" height="92" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="645" y="123.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">merge</text>
+<text x="645" y="144.75" font-size="15" text-anchor="middle" fill="#0f172a">no conflict in Git</text>
+<text x="645" y="165.75" font-size="15" text-anchor="middle" fill="#0f172a">meters used as kilometers</text>
+<text x="645" y="186.75" font-size="15" text-anchor="middle" fill="#0f172a">1 test red</text>
+<polyline points="130,138 165,138 165,67 198,67" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="130,162 165,162 165,233 198,233" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="450,67 495,67 495,130 538,130" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="450,233 495,233 495,170 538,170" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+</svg>

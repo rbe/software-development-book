@@ -428,3 +428,11 @@ operations|recovery|Wiederherstellung|The way from a loss back to a service that
 operations|postmortem|Nachbetrachtung|A written review after an outage: what happened, what made it possible, and who changes what by when.||
 operations|deletion policy|Löschkonzept|A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it.||
 operations|canary release|Canary Release|A new version goes to a few computers or users first, and to the others only if these stay well.||
+teams|maintainability|Wartbarkeit|How easily a person who did not write a program can understand it, change it and show that the change is right.||
+teams|stability|Stabilität|How far users can rely on a program: it copes with trouble, and what it does changes only on purpose.||
+teams|bus factor|Bus-Faktor|The number of people who would have to leave before a project is in serious trouble.||
+teams|semantic conflict|Semantischer Konflikt|Two changes that can be merged as text without a complaint, but contradict each other in their meaning.||
+teams|deprecation|Abkündigung|Marking something as still working but no longer to be used, because it will be removed.||
+teams|code ownership|Code-Eigentum|The agreement in a team about who may change which part of a program, and who looks after it.||
+teams|pair programming|Paarprogrammierung|Two people work on the same change at the same time, one typing, the other watching and thinking ahead.||
+teams|onboarding|Einarbeitung|The way of a new person in a team to the first change of their own.||

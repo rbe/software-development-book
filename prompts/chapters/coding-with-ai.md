@@ -20,14 +20,18 @@ The book club has moved into a calendar app. One vague sentence brings 134 lines
   Goal, material, acceptance. Acceptance criterion. The type `Note`, front matter, seven rules.
 - Tests as a contract
   Tests before the answer, some kept back. The 0 that means "not found". A function that refuses everything passes the tests for refusal. Tests by the AI.
+  - What about tests written by the AI?
 - Small steps, small commits
   A second round changes nothing that matters. `splitFrontMatter` is right at the first attempt. A branch, a commit for each part. `entry` and the single quote.
 - Review what you did not write
   Six points in a fixed order. The CSV answer goes the wrong way. Invented packages, with a study.
+  - Packages that do not exist
 - What the compiler already rejects
   The same task in three languages. `20260514-05-14` compiles in Rust. A message silenced with `rune()`.
+  - Do not silence the compiler
 - When you write it yourself
   The answer that argues with itself. `unfold` in three lines. What to give away. Two studies on time. The alarm that the specification forgot. `Import`.
+  - The gap in our own specification
   - A million lines at once: the case of Bun
   Rules, a trial, and tests that existed before. 19 faults with all tests green, `debug_assert!`. Kelley's objection. Say who has an interest: Anthropic owns Bun and makes the model, Kelley makes Zig (Ralf, 29 December 2026).
 - Exercise: the same function twice

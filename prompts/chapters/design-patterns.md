@@ -19,14 +19,27 @@ Two volunteers write the program of a small toy museum. Oda describes a wrapper 
   - Twelve patterns, and what each one hides
 - Creating: factory and dependency injection
   Each pattern: problem, name, code, price or "when not".
+  - Factory: who chooses?
+  - Dependency injection: bring your own clock
 - Connecting: adapter, facade, decorator, proxy, composite
   Decorator and proxy have the same shape and another intention. The cache gives an old answer.
+  - Adapter: make it fit
+  - Facade: one door for many rooms
+  - Decorator: around it, and nobody notices
+  - Proxy: the stand-in who decides
+  - Composite: a whole made of the same parts
 - Acting: strategy, observer, iterator, visitor, command
   Strategy with the figure. The visitor makes the compiler name what is missing. The command brings a deleted note back.
+  - Strategy: the same question, another way
+  - Observer: tell me when something happens
+  - Iterator: one at a time, please
+  - Visitor: a new question for an old tree
+  - Command: do it, and be able to undo it
 - Patterns the language swallowed
   Norvig, a table for Python, Go and Rust, `match` in Rust, the misleading name of Python's `@`.
 - Anti-patterns: the pattern nobody needed
   The label printer, the singleton, four questions, the bill for our own rebuilding.
+  - Four questions before you build one
 - Exercise: find three, remove one
 
 ## Figures

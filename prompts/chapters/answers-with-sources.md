@@ -18,20 +18,31 @@ Henrike wants to lend the disk in the drawer and asks Aimee whether the photos a
   The scene with a real answer. The goals from chapter @scoping.
 - Call a model from your program
   One request by hand, the interface `core.Model`, the package `chat`. The rented model, shown with Mistral: who may use it, spending limit, key in a file, three settings, fitting models with date and price, place, time and training. A table of what differs with another service.
+  - One narrow door
+  - If you rent the model
+  - And with another service?
 - System prompt and structured output
   Rules ask, the form is enforced. Two surprises: spaces, and the order of the fields.
+  - Two surprises
 - Retrieval: hand it the right pieces
   The figure. Five notes. The model writes a query with a date, and the parser refuses nonsense; measured with and without.
+  - The model writes a query
 - Retrieval or fine-tuning?
   A table, and one study.
 - Name the source, and allow "I don't know"
   Ordinary code checks number and quote. What a source does not prove.
+  - What a source does not prove
 - Prompt injection: planted instructions
   Short, because chapter @ai-agents explains the attack: what a planted note can do to an answer, and no links from the model.
 - Measure the answers
   Search, source, content and honesty counted separately. Where the program that counts is wrong. Fresh questions. Five models.
+  - Now read them
+  - Questions that the prompt has never seen
+  - Which model?
 - When the service is down or gets expensive
   What remains without the model, a time limit of its own, tokens and a limit for each day.
+  - Ten seconds were too few
+  - What does it cost?
 - Exercise: a note that gives orders
 
 ## Figures

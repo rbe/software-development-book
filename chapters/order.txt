@@ -37,6 +37,7 @@ distributed-systems
 debugging
 other-peoples-code
 secure-programs
+teams
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping

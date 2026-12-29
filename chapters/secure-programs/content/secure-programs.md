@@ -556,7 +556,7 @@ threat model, trust boundary, access control, side channel, password hash, encry
 
 ### What comes next
 
-You can now build a program that withstands something. Whether anybody needs it is another question. Part III is about speed: AI, the cloud, and ideas that reach their users within days. Chapter @scoping begins without a line of code, with the question what you can leave out.
+Your program now withstands strangers. It must also withstand its friends: several people who change it at the same time, and one of them who leaves and takes the most important sentence along. Chapter @teams is about working on one program together, so that it stays stable and can still be changed in three years.
 
 ## Sources {-}
 

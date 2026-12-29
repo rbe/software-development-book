@@ -20,10 +20,16 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
   Rules by hand or numbers set by examples. No mathematics.
 - Build a tiny language model
   Claude Shannon by hand, then `learn`, `choose`, `write`. One word before gives nonsense, two give a false sentence that sounds true, three recite.
+  - Why not simply look back further?
 - Tokens, probability and temperature
   A local model with llama.cpp. Tokens and what they explain. The same knob for temperature in both models.
+  - Set up a model of your own
+  - Tokens
+  - Probability
+  - Temperature
 - Training and fine-tuning
   Weights, training in four steps, attention in words, inference. From continuing to answering. When fine-tuning pays.
+  - From continuing to answering
 - The context window
   The note in the context changes 0.4 to 91.5 percent. The limit, and no learning from a conversation.
 - Why models make things up
@@ -34,6 +40,8 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
   A table, the need for memory, open weights and licenses, what is sent to whom.
 - Cost, data and copyright
   A calculation with a dated price. Three questions about copyright, no legal advice.
+  - What an answer costs
+  - Whose text is it?
 - Exercise: ten questions, and you bet first
   See below.
 
