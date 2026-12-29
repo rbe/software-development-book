@@ -363,3 +363,13 @@ distributed-systems|exponential backoff|Wartezeit mit Zuwachs|Waiting longer aft
 distributed-systems|cache|Zwischenspeicher|A copy kept nearby so that the slow way to the original is needed less often; it may be out of date.||
 distributed-systems|message queue|Nachrichtenwarteschlange|A store between two programs in which one leaves messages or jobs and the other takes them out when it has time.||
 distributed-systems|logical clock|Logische Uhr|A counter that orders events by who could have known of what, without asking the time of day.||
+secure-programs|threat model|Bedrohungsmodell|An ordered answer to the question who could do harm to a program, in which way, and what stops it.||
+secure-programs|trust boundary|Vertrauensgrenze|The line around everything you control yourself; whatever crosses it from outside has to be checked.||
+secure-programs|access control|Zugriffskontrolle|Deciding for every request who may do what with which thing.||
+secure-programs|side channel|Seitenkanal|A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes.||
+secure-programs|password hash|Passwort-Hash|The result of a slow one-way calculation, which is stored in place of the password and is enough to check it.||
+secure-programs|encryption|Verschlüsselung|Turning data into something unreadable that only the right key turns back.||
+secure-programs|digital signature|Digitale Signatur|A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged.||
+secure-programs|certificate|Zertifikat|A statement, signed by an authority, that a public key belongs to a certain name for a certain time.||both
+secure-programs|secret|Geheimnis|A short text such as a password or key that gives power to whoever has it.||both
+secure-programs|coordinated disclosure|Koordinierte Offenlegung|An agreement to report a hole in private first and to publish the details once the repair is out.||

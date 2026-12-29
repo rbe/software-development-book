@@ -178,7 +178,7 @@ If all is well, the answer is a `303 See Other` that leads to the new note. The 
 
 ## Login, sessions and cookies
 
-Two questions are often mixed up. **Authentication** asks who you are. **Authorization** asks what you may do. A login answers the first. In Aimee, the second still has a short answer: whoever is logged in may see everything. Notes that belong to one person come in the chapter "Security: programs that withstand attacks".
+Two questions are often mixed up. **Authentication** asks who you are. **Authorization** asks what you may do. A login answers the first. In Aimee, the second still has a short answer: whoever is logged in may see everything. Notes that belong to one person come in chapter @secure-programs.
 
 ### The password
 

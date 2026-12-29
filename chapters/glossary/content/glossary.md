@@ -18,6 +18,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
 
+**access control** (Zugriffskontrolle). Deciding for every request who may do what with which thing. *Chapter @secure-programs*
+
 **accessibility** (Barrierefreiheit). People can use a program whatever they see, hear or type with. *Chapter @web-application*
 
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
@@ -108,6 +110,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **CAP theorem** (CAP-Theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Chapter @distributed-systems*
 
+**certificate** (Zertifikat). A statement, signed by an authority, that a public key belongs to a certain name for a certain time. *Chapter @secure-programs*
+
 **channel** (Kanal). A connection through which one activity hands values to another, one after the other. *Chapter @concurrency*
 
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
@@ -162,6 +166,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
 
+**coordinated disclosure** (Koordinierte Offenlegung). An agreement to report a hole in private first and to publish the details once the repair is out. *Chapter @secure-programs*
+
 **copyleft** (Copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Chapter @other-peoples-code*
 
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
@@ -208,6 +214,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **design pattern** (Entwurfsmuster). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Chapter @design-patterns*
 
+**digital signature** (Digitale Signatur). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Chapter @secure-programs*
+
 **distributed system** (Verteiltes System). Several computers that work on something together and can talk only by sending messages. *Chapter @distributed-systems*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
@@ -235,6 +243,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
 
 **encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its methods and the inside can change. *Chapter @styles*
+
+**encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
 
 **enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
@@ -512,6 +522,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **partial failure** (Teilausfall). One part of a distributed system fails while the others go on, and they cannot see which part it was. *Chapter @distributed-systems*
 
+**password hash** (Passwort-Hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Chapter @secure-programs*
+
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
 
 **pattern matching** (Musterabgleich). Choosing a case by the shape of a value and giving names to its parts in the same step. *Chapter @haskell*
@@ -624,6 +636,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
 
+**secret** (Geheimnis). A short text such as a password or key that gives power to whoever has it. *Chapter @secure-programs*
+
 **semantic versioning** (Semantische Versionierung). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Chapter @other-peoples-code*
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
@@ -643,6 +657,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **shared memory** (Gemeinsamer Speicher). Memory that several activities read and change. *Chapter @concurrency*
 
 **shell** (Shell). The program that reads the commands you type and starts other programs for them. *Chapter @operating-system*
+
+**side channel** (Seitenkanal). A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes. *Chapter @secure-programs*
 
 **side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
 
@@ -720,6 +736,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **thread** (Thread). One of several activities inside a running program, which all use the same variables. *Chapter @concurrency*
 
+**threat model** (Bedrohungsmodell). An ordered answer to the question who could do harm to a program, in which way, and what stops it. *Chapter @secure-programs*
+
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
 **timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
@@ -737,6 +755,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **transaction** (Transaktion). A group of changes that takes effect as a whole or not at all. *Chapter @databases*
 
 **tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
+
+**trust boundary** (Vertrauensgrenze). The line around everything you control yourself; whatever crosses it from outside has to be checked. *Chapter @secure-programs*
 
 **Turing completeness** (Turing-Vollständigkeit). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Chapter @query-language*
 

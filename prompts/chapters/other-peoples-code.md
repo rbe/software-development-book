@@ -3,10 +3,10 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can find your way into a foreign project and decide about a foreign library with reasons.
-- **Prerequisites:** chapters @design and @debugging, with the repaired `lexer.go` in your `aimee`. You need Go, Delve and gcc, and Python for the exercise.
+- **Prerequisites:** chapters @design-patterns and @debugging. Start with your state from chapter @distributed-systems, with the repaired `lexer.go` from chapter @debugging in it. You need Go, Delve and gcc, and Python for the exercise.
 - **Why it matters:** Alone: every library is a promise that you have to keep yourself. With AI: it proposes a library in seconds, often an outdated one, and does not say what comes along.
 - **Languages:** Go leads, with a PDF library for Aimee. Python and Rust join for package management, Python also in the exercise. Old C is the legacy system.
-- **Aimee:** before: the state of chapter @design with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and three changed lines in `importer.Import`. `choice/` and `legacy/` belong to the chapter and are not carried over.
+- **Aimee:** before: the state of chapter @distributed-systems (without its `trials/line.py` and `trials/jobs.py`) with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and one entry, `".pdf": PDF`, in the map `formats` of @design-patterns, without `text(...)`, because a PDF is bytes. `importer.Import` stays as it is. `choice/` and `legacy/` belong to the chapter and are not carried over.
 - **Security Book:** `vulnerabilities`: CVE names, CVSS measures severity and not risk, in the section on versions; `common-attacks`: the detour through the supplier, in the same section.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. govulncheck used a database built from the repository golang/vulndb, because `vuln.go.dev` was not reachable. AI answers from Qwen3 4B. No macOS, no Windows.
 

@@ -96,6 +96,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
+**Bedrohungsmodell** (threat model). An ordered answer to the question who could do harm to a program, in which way, and what stops it. *Kapitel @secure-programs*
+
 **Beobachter** (observer). A part that is told when something happens, without the reporting part knowing who it is. *Kapitel @design-patterns*
 
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
@@ -174,6 +176,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Dienst** (service). A program that runs in the background without a terminal and is started and watched by the system. *Kapitel @operating-system*
 
+**Digitale Signatur** (digital signature). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Kapitel @secure-programs*
+
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Kapitel @networking*
 
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
@@ -247,6 +251,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
+
+**Geheimnis** (secret). A short text such as a password or key that gives power to whoever has it. *Kapitel @secure-programs*
 
 **Geheimnisprinzip** (information hiding). Giving each decision that may change to one module, so that no other part of the program relies on it. *Kapitel @design*
 
@@ -351,6 +357,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
 **Kontextfenster** (context window). The largest number of tokens that a language model can take into account at once, including its own answer. *Kapitel @understanding-ai*
+
+**Koordinierte Offenlegung** (coordinated disclosure). An agreement to report a hole in private first and to publish the details once the repair is out. *Kapitel @secure-programs*
 
 **Kopplung** (coupling). How much one part of a program has to know about another, and so how easily a change in one breaks the other. *Kapitel @design*
 
@@ -470,6 +478,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Parser** (parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Kapitel @query-language*
 
+**Passwort-Hash** (password hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Kapitel @secure-programs*
+
 **Pfadfinderregel** (boy scout rule). The habit of leaving the code a little cleaner with every change than you found it. *Kapitel @clean-code*
 
 **Pipe** (pipe). A connection that passes the output of one running program to the next one as its input. *Kapitel @operating-system*
@@ -569,6 +579,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Schwache Typisierung** (weak typing). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Kapitel @types*
 
 **Seiteneffekt** (side effect). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Kapitel @styles*
+
+**Seitenkanal** (side channel). A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes. *Kapitel @secure-programs*
 
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
@@ -726,9 +738,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verklemmung** (deadlock). Several activities wait for each other, so that none of them ever continues. *Kapitel @concurrency*
 
+**Verschlüsselung** (encryption). Turning data into something unreadable that only the right key turns back. *Kapitel @secure-programs*
+
 **Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
 
 **Verteiltes System** (distributed system). Several computers that work on something together and can talk only by sending messages. *Kapitel @distributed-systems*
+
+**Vertrauensgrenze** (trust boundary). The line around everything you control yourself; whatever crosses it from outside has to be checked. *Kapitel @secure-programs*
 
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
@@ -766,9 +782,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Zeitgrenze** (timeout). The longest time that a program waits for something before it gives up. *Kapitel @networking*
 
+**Zertifikat** (certificate). A statement, signed by an authority, that a public key belongs to a certain name for a certain time. *Kapitel @secure-programs*
+
 **Zufallstest** (fuzzing). Running a program with masses of generated input until something breaks. *Kapitel @debugging*
 
 **Zugriff nach Freigabe** (use after free). A program uses memory that it has already given back, where other data may lie by now. *Kapitel @memory*
+
+**Zugriffskontrolle** (access control). Deciding for every request who may do what with which thing. *Kapitel @secure-programs*
 
 **Zusammenführung** (merge). Bringing two lines of work in a repository together again. *Kapitel @versions*
 

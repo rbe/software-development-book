@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can find your way into a foreign project and decide about a foreign library with reasons.
 
-**Prerequisites:** chapters @design and @debugging, with the repaired `lexer.go` in your `aimee`. You need Go, Delve and gcc, and Python for the exercise.
+**Prerequisites:** chapters @design-patterns and @debugging. Start with your state from chapter @distributed-systems, with the repaired `lexer.go` from chapter @debugging in it. You need Go, Delve and gcc, and Python for the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Delve 1.28.0, govulncheck 1.11.0, gcc 15.2 and Python 3.14.4, with one difference: the test machine could not reach `vuln.go.dev`, so govulncheck used a database built from the public repository behind that address, as of 16 December 2026. The answers of the AI come from Qwen3 4B on our own computer, on 29 December 2026. macOS and Windows were not tried out. State: December 2026.
 
@@ -165,7 +165,18 @@ The adapter also translates the errors, in `Text`:
 		return "", ErrDamaged
 ```
 
-PDFium's "3: incorrect format" becomes our "not a PDF file, or damaged". Nobody outside has to know a foreign error, and the next library will have others. Further down, one case is an error only for us: a file without any text gives `ErrNoText`, "no text in it, perhaps a scan". In `importer`, a new file `pdf.go` makes a note out of the text, and `Import` gets one more `case`.
+PDFium's "3: incorrect format" becomes our "not a PDF file, or damaged". Nobody outside has to know a foreign error, and the next library will have others. Further down, one case is an error only for us: a file without any text gives `ErrNoText`, "no text in it, perhaps a scan". In `importer`, a new file `pdf.go` makes a note out of the text. `Import` itself stays as it is. The map of formats from chapter @design-patterns gets the one line it was made for:
+
+```go {file=importer/importer.go}
+var formats = map[string]format{
+	".md":  text(one(Markdown)),
+	".csv": text(CSV),
+	".ics": text(ICS),
+	".pdf": PDF, // bytes, not text
+}
+```
+
+The line has no wrapper `text(...)`, because that accepts only UTF-8, and a PDF is not UTF-8. Now build and import:
 
 ```console {os="Linux, macOS"}
 $ make
@@ -207,7 +218,7 @@ splitter v0.1.0 (/home/you/aimee/splitter)
 
 `tinyvec` is nobody's choice. It came along with a library of a library. (The star means "shown above already".)
 
-Two libraries can want different versions of a third. go-pdfium asks for `golang.org/x/sys` 0.50.0, and SQLite for 0.51.0. Go takes 0.51.0, the lowest version that satisfies everybody, even if a newer one exists [5]. pip and cargo prefer the newest one that is allowed. That gives you repairs sooner, and surprises too, unless a file holds the versions fast.
+Two libraries can want different versions of a third. go-pdfium asks for `golang.org/x/sys` 0.50.0, and `golang.org/x/crypto`, which hashes our passwords, for 0.51.0. Go takes 0.51.0, the lowest version that satisfies everybody, even if a newer one exists [5]. pip and cargo prefer the newest one that is allowed. That gives you repairs sooner, and surprises too, unless a file holds the versions fast.
 
 The largest difference is hard to see. Fetching and building a Go module never runs its code. That is a declared goal of the Go project [6]. Cargo compiles and runs a file `build.rs` of a library before building it [7]. pip may run foreign code during the installation, unless you allow only ready-made packages with `--only-binary :all:` [8]. So with these two, trying a library out "just to look" already means trusting it.
 
@@ -505,7 +516,7 @@ framework, package manager, semantic versioning, supply chain, license, open sou
 
 ### What comes next
 
-PDFium sits behind a fence because we do not trust the files that it reads. Who else sends us something, and what do they get to see? At the moment, everybody who can log in to Aimee reads everybody's notes. The chapter "Security: programs that withstand attacks" begins with exactly this hole.
+PDFium sits behind a fence because we do not trust the files that it reads. Who else sends us something, and what do they get to see? At the moment, everybody who can log in to Aimee reads everybody's notes. Chapter @secure-programs begins with exactly this hole.
 
 ## Sources {-}
 

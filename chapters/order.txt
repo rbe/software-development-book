@@ -35,6 +35,7 @@ architecture
 distributed-systems
 debugging
 other-peoples-code
+secure-programs
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping
