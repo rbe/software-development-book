@@ -338,16 +338,6 @@ design-patterns|visitor|Besucher|An operation on a tree, with one method for eac
 design-patterns|command|Kommando|An action kept as a value, so that it can be stored, carried out later or taken back.||both
 design-patterns|dependency injection|Abhängigkeitsinjektion|A part receives from outside what it needs, such as a clock or a database, and does not get it itself.||
 design-patterns|anti-pattern|Antimuster|A solution that looks good at first, is chosen again and again, and does more harm than good.||
-distributed-systems|distributed system|Verteiltes System|Several computers that work on something together and can talk only by sending messages.||
-distributed-systems|partial failure|Teilausfall|One part of a distributed system fails while the others go on, and they cannot see which part it was.||
-distributed-systems|replication|Replikation|Keeping the same data in several places, so that it is near and survives the loss of one place.||
-distributed-systems|CAP theorem|CAP-Theorem|If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer.||
-distributed-systems|eventual consistency|Letztendliche Konsistenz|The promise that all copies become the same in the end, once nobody changes anything and messages get through again.||
-distributed-systems|idempotence|Idempotenz|The property of an operation that doing it several times has the same effect as doing it once.||
-distributed-systems|exponential backoff|Wartezeit mit Zuwachs|Waiting longer after every failed attempt, usually twice as long, up to a limit.||
-distributed-systems|cache|Zwischenspeicher|A copy kept nearby so that the slow way to the original is needed less often; it may be out of date.||
-distributed-systems|message queue|Nachrichtenwarteschlange|A store between two programs in which one leaves messages or jobs and the other takes them out when it has time.||
-distributed-systems|logical clock|Logische Uhr|A counter that orders events by who could have known of what, without asking the time of day.||
 architecture|software architecture|Softwarearchitektur|The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back.||
 architecture|architectural pattern|Architekturmuster|A proven arrangement for a whole system, such as layers or services.||
 architecture|client-server model|Client-Server-Modell|An arrangement in which one side has the data and the rules, and any number of others ask it.||
@@ -363,3 +353,13 @@ architecture|domain-driven design|Domänengetriebener Entwurf|Building the code 
 architecture|ubiquitous language|Allgegenwärtige Sprache|The same words for the same things in conversations about the subject and in the code.||
 architecture|bounded context|Abgegrenzter Kontext|The area in which a word of the subject has exactly one meaning.||
 architecture|architecture decision record|Architekturentscheidung|A short text beside the code that records a decision with its reasons and its drawbacks.||
+distributed-systems|distributed system|Verteiltes System|Several computers that work on something together and can talk only by sending messages.||
+distributed-systems|partial failure|Teilausfall|One part of a distributed system fails while the others go on, and they cannot see which part it was.||
+distributed-systems|replication|Replikation|Keeping the same data in several places, so that it is near and survives the loss of one place.||
+distributed-systems|CAP theorem|CAP-Theorem|If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer.||
+distributed-systems|eventual consistency|Letztendliche Konsistenz|The promise that all copies become the same in the end, once nobody changes anything and messages get through again.||
+distributed-systems|idempotence|Idempotenz|The property of an operation that doing it several times has the same effect as doing it once.||
+distributed-systems|exponential backoff|Wartezeit mit Zuwachs|Waiting longer after every failed attempt, usually twice as long, up to a limit.||
+distributed-systems|cache|Zwischenspeicher|A copy kept nearby so that the slow way to the original is needed less often; it may be out of date.||
+distributed-systems|message queue|Nachrichtenwarteschlange|A store between two programs in which one leaves messages or jobs and the other takes them out when it has time.||
+distributed-systems|logical clock|Logische Uhr|A counter that orders events by who could have known of what, without asking the time of day.||

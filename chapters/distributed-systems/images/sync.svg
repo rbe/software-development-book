@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Two devices, one conflict</title>
+<desc id="d">Two lines run from left to right in time, above the workshop, below the train. At first both have change workshop-1. Then the connection is cut, shown as a gray area. In it, the workshop makes change workshop-4 and the train change train-4. Neither knows the other. After the connection is back, the train fetches workshop-4, finds the conflict, and delivers two notes. In the end, both devices have both texts.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="222" y="62" width="250" height="276" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="1.5" stroke-dasharray="7 5"/>
+<text x="347" y="206" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">no connection</text>
+<text x="20" y="34" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Workshop</text>
+<text x="20" y="380" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Train</text>
+<polyline points="20,110 745,110" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="20,290 745,290" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="30" y="84" width="150" height="52" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="105" y="104.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">442 Hz</text>
+<text x="105" y="125.75" font-size="15" text-anchor="middle" fill="#0f172a">workshop 1</text>
+<rect x="30" y="264" width="150" height="52" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="105" y="284.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">442 Hz</text>
+<text x="105" y="305.75" font-size="15" text-anchor="middle" fill="#0f172a">workshop 1</text>
+<polyline points="105,136 105,262" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<rect x="250" y="84" width="190" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="345" y="104.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">442 Hz, 3 March</text>
+<text x="345" y="125.75" font-size="15" text-anchor="middle" fill="#0f172a">workshop 4</text>
+<rect x="250" y="264" width="190" height="52" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="345" y="284.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">440 Hz</text>
+<text x="345" y="305.75" font-size="15" text-anchor="middle" fill="#0f172a">train 4</text>
+<polyline points="490,110 520,288" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="516" y="176" font-size="14" text-anchor="start" fill="#0f172a">fetch</text>
+<polyline points="560,290 590,112" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="586" y="230" font-size="14" text-anchor="start" fill="#0f172a">deliver</text>
+<rect x="600" y="74" width="135" height="72" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="667.5" y="94.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">both texts</text>
+<text x="667.5" y="115.25" font-size="15" text-anchor="middle" fill="#0f172a">workshop 4</text>
+<text x="667.5" y="136.25" font-size="15" text-anchor="middle" fill="#0f172a">train 4</text>
+<rect x="600" y="254" width="135" height="72" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="667.5" y="274.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">both texts</text>
+<text x="667.5" y="295.25" font-size="15" text-anchor="middle" fill="#0f172a">workshop 4</text>
+<text x="667.5" y="316.25" font-size="15" text-anchor="middle" fill="#0f172a">train 4</text>
+</svg>
