@@ -68,7 +68,13 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Who | Idea | Source | Chapter |
 |---|---|---|---|
 | Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999; second edition 2019 | @first-program |
+| Guido van Rossum | Python, a successor to ABC | Foreword to Programming Python, 1996 | @first-program |
+| Robert Griesemer, Rob Pike, Ken Thompson | Go | Go FAQ, "What is the history of the project?" | @first-program |
+| Graydon Hoare | Rust | rust-prehistory, 2016 | @first-program |
 | Peter Landin | Syntactic sugar | The Mechanical Evaluation of Expressions, 1964 | @reading-code |
+| Niklaus Wirth | Stepwise refinement | Program Development by Stepwise Refinement, April 1971 | @building-blocks |
+| Ada Lovelace | The cycle, and a plan for a machine that repeats steps | Notes E and G on the Analytical Engine, 1843; whether it was the first program is disputed | @building-blocks |
+| Konrad Zuse | A program-controlled machine with binary floating-point numbers | Z3, 1941; after the IEEE Computer Society | @numbers-and-text |
 | Barbara Liskov | Abstract data types | with Stephen Zilles: Programming with Abstract Data Types, 1974 | @data-structures |
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
@@ -76,12 +82,14 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Alan Turing | Limits of the computable | On Computable Numbers, 1936 | @query-language |
 | John McCarthy | Lisp: programs as data | Recursive Functions of Symbolic Expressions, 1960 | @racket |
 | Guy L. Steele and Gerald Jay Sussman | Scheme: a small core from which everything else can be built | SCHEME: An Interpreter for Extended Lambda Calculus, AI Memo 349, December 1975 | @racket |
+| John von Neumann | The stored program | First Draft of a Report on the EDVAC, 1945, not opened itself; Eckert, Mauchly and others had the idea too | @source-to-machine |
 | Grace Hopper | The machine writes the machine code itself | A-0, 1951 to 1952; whether it was the first compiler is disputed | @source-to-machine |
 | Alan Kay | Objects that know each other only through messages | The Early History of Smalltalk, 1993; Kay names Dan Ingalls and Adele Goldberg there as those who made it work | @smalltalk |
 | Kent Beck | Test-driven development, which Beck rediscovered and made known | Test-Driven Development by Example, 2002; Simple Smalltalk Testing: With Patterns [CHECK: year] | @smalltalk |
 | Tony Hoare | Activities that work together through messages | Communicating Sequential Processes, 1978 | @concurrency |
 | John Hughes | Why pure functions and lazy evaluation divide programs better | Why Functional Programming Matters, 1989 | @haskell |
 | Koen Claessen and John Hughes | Property-based tests | QuickCheck, ICFP 2000 | @haskell |
+| Tim Berners-Lee | The web and HTTP | Proposal at CERN, March 1989; The Original HTTP as defined in 1991 | @networking |
 | Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, June 1970 | @databases |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
@@ -101,6 +109,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Meir Lehman | Laws of software evolution | Programs, Life Cycles, and Laws of Software Evolution, September 1980 | @teams |
 | Leslie Lamport | Order without a common clock | Time, Clocks, and the Ordering of Events in a Distributed System, July 1978 | @distributed-systems |
 | Eric Brewer | The CAP theorem | Talk, 2000 [CHECK: title]; proof by Seth Gilbert and Nancy Lynch, 2002 | @distributed-systems |
+| Geoffrey Hinton, with David Rumelhart and Ronald Williams | Backpropagation for neural networks | Learning representations by back-propagating errors, 1986; the calculation itself is by Seppo Linnainmaa, 1970 | @understanding-ai |
+| Margaret Hamilton | Software that recovers and drops the less important | Computer Got Loaded, letter in Datamation, 1 March 1971, read only as quoted; the priorities were designed by Hal Laning | @operations |
 
 ## 1. Chapters
 
@@ -112,7 +122,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: If you can start and try things yourself, you need nobody to set up your machine. With AI: a suggestion from an AI is worth something only once you have run it.
 - Must cover: installing as little as possible; reading an error message from top to bottom; what each of the three languages is good at; the idea of learning a language every year
 - Concepts: source code (Quelltext), comment (Kommentar), statement (Anweisung), syntax, semantics (Semantik), interpreter, compiler (Übersetzer), command line (Kommandozeile), language of the year (Sprache des Jahres), editor
-- People: Dave Thomas and Andy Hunt (Learn a new language every year)
+- People: Dave Thomas and Andy Hunt (Learn a new language every year); Guido van Rossum (Python); Robert Griesemer, Rob Pike and Ken Thompson (Go); Graydon Hoare (Rust)
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
 - Aimee: `aimee` takes a note and puts it into a text file
@@ -126,7 +136,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can solve a small task with variables, conditions and loops, and recognizes these blocks in all three languages.
 - Why: Alone: A few building blocks are enough for every small task. With AI: recognizing them in three languages means being able to read generated code.
 - Must cover: comparison and logical operators; how a loop ends, and what an endless one looks like; conversion between text and number; arguments on the command line; what fixed types change in Go and Rust
-- Concepts: variable, assignment (Zuweisung), value (Wert), Boolean value (Wahrheitswert), string (Zeichenkette), expression (Ausdruck), operator, condition (Bedingung), loop (Schleife), input and output (Eingabe und Ausgabe)
+- Concepts: stepwise refinement (schrittweise Verfeinerung), variable, assignment (Zuweisung), value (Wert), Boolean value (Wahrheitswert), string (Zeichenkette), expression (Ausdruck), operator, condition (Bedingung), loop (Schleife), input and output (Eingabe und Ausgabe)
+- People: Niklaus Wirth (Stepwise refinement); Ada Lovelace (The cycle)
 - Prerequisites: chapter @first-program
 - Languages: Python leads; Go and Rust show what fixed types change
 - Aimee: `aimee` asks for a note, refuses an empty one and counts the notes in the text file
@@ -183,6 +194,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: These faults show up only with real data, and then you search alone. With AI: generated code works with the sample data and fails at the first umlaut.
 - Must cover: overflow in C, Go and Rust compared; characters that look alike and are different
 - Concepts: bit, byte, integer (Ganzzahl), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode, UTF-8
+- People: Konrad Zuse (Binary floating-point numbers in a program-controlled machine)
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; C, Go and Rust for overflow
 - Aimee: Notes with umlauts and dates are read, found and sorted correctly
@@ -357,8 +369,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can describe the way from source code to processor instruction and build a program of several parts from scratch.
 - Why: Alone: If you know what happens during a build, your program also runs on the next machine. With AI: you understand the messages of compiler and build tool yourself when the AI gets stuck on them.
 - Must cover: Go and Rust are compiled, Python turns into bytecode and is interpreted, JIT is the third way
-- Concepts: machine instruction (Maschinenbefehl), assembly language (Assembler), register, bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
-- People: Grace Hopper (The machine writes the machine code itself)
+- Concepts: stored program (Speicherprogrammierung), machine instruction (Maschinenbefehl), assembly language (Assembler), register, bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
+- People: John von Neumann (The stored program); Grace Hopper (The machine writes the machine code itself)
 - Prerequisites: chapters @memory, @algorithms, @query-language
 - Languages: Go leads; C shows compiling and linking as single steps, Rust and Python show their build tools
 - Aimee: `aimee` and its component in Go are built with a single command
@@ -446,6 +458,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: When something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too: they answer slowly, wrongly or not at all.
 - Must cover: TCP in brief; TLS as an overview; time limits
 - Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität), client, server, DNS
+- People: Tim Berners-Lee (The web and HTTP)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
 - Aimee: Aimee answers over the network, at first only on your own machine
@@ -664,7 +677,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can explain how a language model produces text, and predict where it goes wrong.
 - Why: Alone: You can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
 - Must cover: model at a provider or on your own machine; copyright; fine-tuning in brief
-- Concepts: machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung), tokenizer, weight (Gewicht), attention
+- Concepts: backpropagation (Fehlerrückführung), machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung), tokenizer, weight (Gewicht), attention
+- People: Geoffrey Hinton, with David Rumelhart and Ronald Williams (Backpropagation)
 - Prerequisites: chapters @algorithms, @networking
 - Languages: Python leads; a tiny word model to rebuild
 - Aimee: A tiny word model learns from your own notes and invents new ones, visibly wrong
@@ -761,8 +775,9 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/operations/content/operations.md
 - Learning goal: The reader learns about an outage before the users do, and finds the cause in the records.
 - Why: Alone: You cannot watch all the time, so the service has to report to you. With AI: some faults in generated code and in answers show up only in operation.
-- Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore; famous failures (Therac-25, Ariane 5, Patriot, Mars Climate Orbiter, Knight Capital, CrowdStrike) and their common causes
+- Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore; famous failures (Therac-25, Ariane 5, Patriot, Mars Climate Orbiter, Knight Capital, CrowdStrike), Apollo 11 as the case that held, and their common causes
 - Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept), canary release (Canary Release)
+- People: Margaret Hamilton (Software that recovers and drops the less important)
 - Prerequisites: chapters @delivery, @debugging
 - Languages: Go leads; Python for the analysis
 - Aimee: Aimee reports outages, rising cost and answers that get worse
@@ -907,6 +922,7 @@ Decided by Ralf:
     - the two hard things (@clean-code, @distributed-systems)
     - famous software failures and their common causes (@operations)
     - "let it crash" in Elixir (@concurrency)
+    - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.

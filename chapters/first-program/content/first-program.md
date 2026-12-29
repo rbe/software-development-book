@@ -614,6 +614,8 @@ Three languages for one file full of notes are two too many. They are in this bo
 | You pay with | mistakes that appear only while the program runs | more lines, above all for errors | a strict compiler and a longer time to learn |
 | In this book | leads in part I | leads in part II | joins wherever speed or memory matter |
 
+Behind each of them stand people who were missing something. Guido van Rossum was looking for a hobby project for the week around Christmas in 1989, and began a successor to ABC, a language for teaching that could not be extended easily. That became Python [12]. Robert Griesemer, Rob Pike and Ken Thompson wrote the goals for Go on a whiteboard at Google in September 2007 [10]. Rust began in 2006 as a private project of Graydon Hoare, who worked for Mozilla, and Mozilla took it on in 2009 [13]. None of the three stayed the work of so few: by now, large communities develop them.
+
 The row "You pay with" is an opinion, though one that you have just been able to check in three small programs. Every language costs something, and people who claim otherwise are usually selling theirs.
 
 So which one is best? Best for what? For our four steps, it is Python: ten lines, no waiting. If the same program should run on a hundred computers without Python, that looks different. Later chapters say each time which language takes the lead and why.
@@ -622,9 +624,9 @@ The choice stays yours when an AI writes the code. Ask it for "a program that st
 
 ## A new language every year
 
-In 1999, Andy Hunt and Dave Thomas gave programmers a piece of advice in their book "The Pragmatic Programmer": learn a new programming language every year [12][13]. They compare knowledge to money that you invest: regularly, in different things, and with an eye on what has become outdated.
+In 1999, Andy Hunt and Dave Thomas gave programmers a piece of advice in their book "The Pragmatic Programmer": learn a new programming language every year [14][15]. They compare knowledge to money that you invest: regularly, in different things, and with an eye on what has become outdated.
 
-A group of programmers took it up together. They called it the **language of the year**, LOTY for short, and in 2002 they learned Haskell [13].
+A group of programmers took it up together. They called it the **language of the year**, LOTY for short, and in 2002 they learned Haskell [15].
 
 A new language every year sounds like collecting stamps. The gain lies somewhere else. You saw it in this chapter: only when you had seen Go and Rust did it become visible what Python had kept quiet about, namely that opening a file can fail. You go back to your old language with other eyes.
 
@@ -759,7 +761,9 @@ Aimee accepts everything, even nothing, and it cannot do anything twice. In the 
 9. Python tutorial, "Whetting Your Appetite", <https://docs.python.org/3/tutorial/appetite.html>
 10. Go documentation, "Frequently Asked Questions", <https://go.dev/doc/faq>
 11. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Introduction", <https://doc.rust-lang.org/book/ch00-00-introduction.html>
-12. Andrew Hunt, David Thomas: The Pragmatic Programmer, Addison-Wesley, 1999, second edition 2019, topic "Your Knowledge Portfolio"
-13. Pat Eyler: "New Year, New Language", Linux Journal, 2 January 2003, <https://www.linuxjournal.com/node/6536>
+12. Guido van Rossum: foreword to "Programming Python", first edition, 1996, <https://python.org/doc/essays/foreword/>
+13. Graydon Hoare: "rust-prehistory", the early history of Rust, published in 2016, <https://github.com/graydon/rust-prehistory>; for Hoare's work at Mozilla, Clive Thompson: "How Rust went from a side project to the world's most-loved programming language", MIT Technology Review, 14 February 2023, <https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/>
+14. Andrew Hunt, David Thomas: The Pragmatic Programmer, Addison-Wesley, 1999, second edition 2019, topic "Your Knowledge Portfolio"
+15. Pat Eyler: "New Year, New Language", Linux Journal, 2 January 2003, <https://www.linuxjournal.com/node/6536>
 
 The scene with the washing machine and all notes are invented.

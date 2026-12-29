@@ -262,6 +262,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fassade** (facade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Kapitel @design-patterns*
 
+**Fehlerrückführung** (backpropagation). A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it. *Kapitel @understanding-ai*
+
 **Fehlerursache** (root cause). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Kapitel @debugging*
 
 **Fehlerweitergabe** (error propagation). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Kapitel @files-and-errors*
@@ -668,6 +670,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schnittstelle** (interface). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Kapitel @types*
 
+**Schrittweise Verfeinerung** (stepwise refinement). To replace each instruction of a rough plan by more detailed ones, until everything can be said in a programming language. *Kapitel @building-blocks*
+
 **Schwache Typisierung** (weak typing). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Kapitel @types*
 
 **Seiteneffekt** (side effect). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Kapitel @styles*
@@ -709,6 +713,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Speicherbereinigung** (garbage collection). A part of the running program finds values that can no longer be reached and gives their memory back. *Kapitel @memory*
 
 **Speicherleck** (memory leak). Memory that is no longer needed is never given back, so the program uses more and more of it. *Kapitel @memory*
+
+**Speicherprogrammierung** (stored program). A program that lies in memory as numbers, like its data, so that another program can write or load it. *Kapitel @source-to-machine*
 
 **Sperre** (lock). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Kapitel @concurrency*
 

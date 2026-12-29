@@ -30,6 +30,8 @@ Say the number.
 
 Everything this chapter teaches is in these five lines. The number in your head is a *variable*. "If there is something" is a *condition*. "For each line" is a *loop*. The indentation shows what belongs to what.
 
+Taking a task apart like this has a name, **stepwise refinement**. Niklaus Wirth, who also created the language Pascal, described it in 1971 with a puzzle on a chessboard: in each step, you replace one or several instructions by more detailed ones, until all of them can be said in a programming language [1]. "Count the notes" was such an instruction. Now it is five lines, and each of them is almost Python.
+
 If you work alone, these few blocks carry you a long way, because every small task can be taken apart into them. If an AI writes the program, they are what you look for first when you read it: what does it remember, what does it decide, what does it repeat, and when does it stop?
 
 ## Variables and assignment
@@ -178,7 +180,7 @@ The signs that combine values are called **operators**. For numbers there are th
 
 If you save 35 a month for a telescope that costs 240, then after 6 months 30 are still missing. `//` and `%` tell you this in two short expressions.
 
-Multiplication comes before addition, as in school, so `2 + 3 * 4` is 14 and `(2 + 3) * 4` is 20. The complete order fills a long table in the manual [1]. Nobody has to know it by heart. Put brackets where you would hesitate, because the next reader will hesitate in the same place.
+Multiplication comes before addition, as in school, so `2 + 3 * 4` is 14 and `(2 + 3) * 4` is 20. The complete order fills a long table in the manual [2]. Nobody has to know it by heart. Put brackets where you would hesitate, because the next reader will hesitate in the same place.
 
 ### Comparing
 
@@ -258,7 +260,7 @@ if note == "":
 
 `note.strip()` gives you the text without the spaces at its two ends. It does not change `note`, it hands over a new string, and so the result has to be assigned. The spaces between the words stay.
 
-Then comes the question. After `if` stands a condition, and after it a colon. The indented lines below belong to it. They run only if the condition is true. `sys.exit(...)` shows a message and ends the program at once [2], so nothing after it gets a chance to write into the file.
+Then comes the question. After `if` stands a condition, and after it a colon. The indented lines below belong to it. They run only if the condition is true. `sys.exit(...)` shows a message and ends the program at once [3], so nothing after it gets a chance to write into the file.
 
 Predict what happens with only Enter, and what happens with three spaces. Then run it:
 
@@ -313,7 +315,7 @@ if note == "":
 sys.exit()
 ```
 
-The second version ends *always*, whatever the note says, because the last line no longer belongs to the `if`. The Python tutorial recommends four spaces and no tabs [3]. Most editors insert them when you press Tab in a `.py` file.
+The second version ends *always*, whatever the note says, because the last line no longer belongs to the `if`. The Python tutorial recommends four spaces and no tabs [4]. Most editors insert them when you press Tab in a `.py` file.
 
 ### match: one value, many cases
 
@@ -332,7 +334,7 @@ match day:
         print("Not today.")
 ```
 
-Python compares `day` with each `case` and carries out the first one that fits. The `|` means "or", and here the short form is right. `_` fits everything, so it stands last and catches what is left over [3].
+Python compares `day` with each `case` and carries out the first one that fits. The `|` means "or", and here the short form is right. `_` fits everything, so it stands last and catches what is left over [4].
 
 ```console {os=all}
 $ python3 bins.py
@@ -348,6 +350,8 @@ The second answer is wrong, and the bins stay full for another week. To the prog
 ## Loops: for, while and when to stop
 
 A **loop** repeats a part of the program. There are two kinds, and the difference is a question you can ask before writing: is it clear beforehand what is to be gone through?
+
+The idea is older than any computer that could run it. In 1843, Ada Lovelace wrote notes on the Analytical Engine, a calculating machine that Charles Babbage had designed and never finished. In them, a *cycle* is "any set of operations which is repeated more than once", and a plan for calculating certain numbers, the Bernoulli numbers, goes through the same steps again for every further number [5]. Many call this plan the first program. Historians argue about that title, because Babbage had sketched simpler ones before [6].
 
 ### for: once for each
 
@@ -498,7 +502,7 @@ else:
     note = input("> ")
 ```
 
-`sys.argv` holds the words you typed after `python3`, in their order [2]. It is a *list*, and the next chapter is about lists. For now, three things are enough:
+`sys.argv` holds the words you typed after `python3`, in their order [3]. It is a *list*, and the next chapter is about lists. For now, three things are enough:
 
 | Code | What it gives |
 |---|---|
@@ -549,7 +553,7 @@ That `>` looks like Aimee, but Aimee has not even started. The command line itse
 | `*` | the note consists of the names of all files in the folder |
 | `"New hose: $15"` | the note is `New hose: 5`, because `$1` stands for something else, which is empty here |
 
-The last line is the worst, because it looks right. Put a note with such characters into quotes: into `"..."` if it contains a `'`, and into `'...'` if it contains a `$`. PowerShell also replaces what follows a `$` within double quotes, and leaves single quotes alone [4]. If the note contains both, start Aimee without an argument and type it at the question. There, nobody reads along.
+The last line is the worst, because it looks right. Put a note with such characters into quotes: into `"..."` if it contains a `'`, and into `'...'` if it contains a `$`. PowerShell also replaces what follows a `$` within double quotes, and leaves single quotes alone [7]. If the note contains both, start Aimee without an argument and type it at the question. There, nobody reads along.
 
 ### Input is text, and it can be anything
 
@@ -587,7 +591,7 @@ Now the telescope once more in the two other languages. You will not write these
 	fmt.Println("Months:", months)
 ```
 
-Two assignments, a loop with its condition, two additions, one output. Go has no `while`. The word `for` does both jobs, and with only a condition behind it, it is Python's `while` [5]. `months++` adds 1. Curly brackets show what belongs to the loop, and the indentation is only for people. And `:=` creates a new variable, whereas a plain `=` changes one that exists. This difference would have saved many a Python program, where a misspelled name on the left side of `=` silently creates a second variable.
+Two assignments, a loop with its condition, two additions, one output. Go has no `while`. The word `for` does both jobs, and with only a condition behind it, it is Python's `while` [8]. `months++` adds 1. Curly brackets show what belongs to the loop, and the indentation is only for people. And `:=` creates a new variable, whereas a plain `=` changes one that exists. This difference would have saved many a Python program, where a misspelled name on the left side of `=` silently creates a second variable.
 
 The core of `saving.rs`:
 
@@ -602,7 +606,7 @@ The core of `saving.rs`:
     println!("Months: {months}");
 ```
 
-You can read this without help. `let` creates a variable. `mut` you know from the last chapter: without it, a variable keeps its first value forever [6]. Leave it out at `months`, and the compiler objects:
+You can read this without help. `let` creates a variable. `mut` you know from the last chapter: without it, a variable keeps its first value forever [9]. Leave it out at `months`, and the compiler objects:
 
 ```console {os=all}
 $ rustc --edition 2024 saving.rs
@@ -674,7 +678,7 @@ $ rustc --edition 2024 bins.rs
 error[E0004]: non-exhaustive patterns: `&_` not covered
 ```
 
-*Exhaustive* means that every possible case is dealt with [7]. There are more strings than anybody can list, so Rust insists on a line for the rest. It cannot know whether the answer in that line is any good. It only makes sure that you thought about it for as long as it takes to type the line.
+*Exhaustive* means that every possible case is dealt with [10]. There are more strings than anybody can list, so Rust insists on a line for the rest. It cannot know whether the answer in that line is any good. It only makes sure that you thought about it for as long as it takes to type the line.
 
 ### The blocks side by side
 
@@ -819,7 +823,7 @@ The next time the doorbell rings and you press Enter on nothing, Aimee says so, 
 
 ### New terms
 
-value, variable, assignment, string, Boolean value, expression, operator, condition, loop, input and output. Short explanations are in the glossary (chapter @glossary).
+stepwise refinement, value, variable, assignment, string, Boolean value, expression, operator, condition, loop, input and output. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -827,12 +831,15 @@ Aimee can count your notes, but it cannot show you the ones you are looking for,
 
 ## Sources {-}
 
-1. Python Language Reference, "Expressions", section "Operator precedence", <https://docs.python.org/3/reference/expressions.html>
-2. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
-3. Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
-4. Microsoft, PowerShell documentation, "about_Quoting_Rules", <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules>
-5. The Go Programming Language Specification, "For statements", <https://go.dev/ref/spec#For_statements>
-6. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Variables and Mutability", <https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html>
-7. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "The match Control Flow Construct", <https://doc.rust-lang.org/book/ch06-02-match.html>
+1. Niklaus Wirth: "Program Development by Stepwise Refinement", Communications of the ACM, volume 14, number 4, April 1971, <https://john.cs.olemiss.edu/~hcc/csci658/notes/localcopy/WirthStepwiseRefinement.pdf>
+2. Python Language Reference, "Expressions", section "Operator precedence", <https://docs.python.org/3/reference/expressions.html>
+3. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
+4. Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
+5. Ada Lovelace: notes E and G to her translation of L. F. Menabrea, "Sketch of the Analytical Engine Invented by Charles Babbage", Scientific Memoirs, volume 3, 1843, <https://www.yorku.ca/pclassic/Lovelace/lovelace.htm>
+6. Wikipedia, "Note G", <https://en.wikipedia.org/wiki/Note_G>; against the title, and for Lovelace as the author, Thomas J. Misa: comment on "Was Ada Lovelace Actually the First Programmer?", 2022, <https://arxiv.org/pdf/2402.00749>
+7. Microsoft, PowerShell documentation, "about_Quoting_Rules", <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules>
+8. The Go Programming Language Specification, "For statements", <https://go.dev/ref/spec#For_statements>
+9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Variables and Mutability", <https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html>
+10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "The match Control Flow Construct", <https://doc.rust-lang.org/book/ch06-02-match.html>
 
 The scene in the library, the telescope and all notes are invented.

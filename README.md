@@ -55,7 +55,7 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | III | Images and containers | `containers` |
 | III | Rented computers and services, cost, choice of provider | `cloud` |
 | III | Continuous delivery, infrastructure as code, feature flags, rollback | `delivery` |
-| III | Logs, metrics, alarms, backups, postmortems, famous failures | `operations` |
+| III | Logs, metrics, alarms, backups, postmortems, famous failures, and Apollo 11 | `operations` |
 | III | A project of your own from idea to users | `one-weekend` |
 
 Terms from all chapters, in English and German, are in `glossary`.

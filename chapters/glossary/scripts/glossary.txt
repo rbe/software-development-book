@@ -19,6 +19,7 @@ building-blocks|operator|Operator|A sign or word that combines or compares value
 building-blocks|string|Zeichenkette|A text in a program, that is, characters in a row.||en
 building-blocks|value|Wert|A piece of data that a program works with, such as a number or a text.||both
 building-blocks|variable|Variable|A name under which a program stores a value and finds it again.||
+building-blocks|stepwise refinement|Schrittweise Verfeinerung|To replace each instruction of a rough plan by more detailed ones, until everything can be said in a programming language.||
 functions-and-lists|function|Funktion|A named part of a program that does one task and can be called from many places.||both
 functions-and-lists|index|Position|The number of a place in a list, counted from 0 in most languages.||both
 functions-and-lists|key|Schlüssel|The value under which a map finds something, such as a word in a dictionary.||both
@@ -186,6 +187,7 @@ source-to-machine|dependency|Abhängigkeit|Something that a program cannot be bu
 source-to-machine|build system|Bauwerkzeug|A tool that knows what each part of a program is made from and builds only what is necessary.||
 source-to-machine|linker|Binder|The tool that joins the translated pieces of a program into one file and fills in the addresses.||de
 source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the same file, byte for byte, whenever the same source code is built in the same way.||
+source-to-machine|stored program|Speicherprogrammierung|A program that lies in memory as numbers, like its data, so that another program can write or load it.||
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
 coding-with-ai|code generation|Codeerzeugung|Having source code or machine instructions written by a program, by fixed rules or by an AI.||
@@ -223,6 +225,7 @@ understanding-ai|temperature|Temperatur|A setting that decides how often a langu
 understanding-ai|fine-tuning|Nachtrainieren|Training a finished model a little further with examples for one purpose.||
 understanding-ai|context window|Kontextfenster|The largest number of tokens that a language model can take into account at once, including its own answer.||
 understanding-ai|bias|Verzerrung|A lean to one side in the results of a model, usually taken over from its training texts.||
+understanding-ai|backpropagation|Fehlerrückführung|A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it.||
 concurrency|concurrency|Nebenläufigkeit|Several activities are under way in the same period of time and may take turns.||
 concurrency|parallelism|Parallelität|Several activities are carried out at the same instant, for example on several cores, the calculating units of a processor.||
 concurrency|thread|Thread|One of several activities inside a running program, which all use the same variables.||en

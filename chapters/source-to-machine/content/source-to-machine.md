@@ -166,6 +166,8 @@ minutes:
 
 Each line is one **machine instruction**, a single step that the processor itself can carry out. In memory it is a number of a few bytes. This way of writing it, with a short name for each instruction, is called **assembly language**, and the program that turns it into numbers is an *assembler*.
 
+That an instruction is a number in memory, just like the data, is what lets a compiler write a program as if it were a text. The idea is called the **stored program**. John von Neumann described it in 1945 in a report on a planned computer, the EDVAC, and many books speak of the *von Neumann architecture*. But J. Presper Eckert, John Mauchly and others had discussed the idea in the same project, and the draft went around with von Neumann's name alone [4].
+
 `edi`, `esi` and `eax` are **registers**: places for a single value inside the processor. A 64-bit PC has sixteen of them for general use. They have no address, and nothing is closer to where the calculation takes place, so compilers try to keep everything in them that is needed at the moment. `rdi` and `rsi` are the same places as `edi` and `esi`, seen in their full width of 64 bits.
 
 | Instruction | What it does |
@@ -248,7 +250,7 @@ $ ./show
 
 ### The linker believes in names
 
-In 1952, Grace Hopper presented a paper with the title "The Education of a Computer" [4]. Programs were assembled from proven pieces of code, and every address in a piece had to fit its new place. That took weeks and invited mistakes. Hopper gave the work to the machine itself. From a short description, it fetched the pieces from a library, corrected the addresses, and put a finished program together: "the compiling routine is the programmer" [4]. Hopper called this compiling. In today's words, much of it is the work of a linker.
+In 1952, Grace Hopper presented a paper with the title "The Education of a Computer" [5]. Programs were assembled from proven pieces of code, and every address in a piece had to fit its new place. That took weeks and invited mistakes. Hopper gave the work to the machine itself. From a short description, it fetched the pieces from a library, corrected the addresses, and put a finished program together: "the compiling routine is the programmer" [5]. Hopper called this compiling. In today's words, much of it is the work of a linker.
 
 A machine that joins pieces does not understand them. In C you can see how little it knows. This file is faulty on purpose, because it announces `minutes` with only one parameter:
 
@@ -271,7 +273,7 @@ No message at all. The compiler saw only the announcement, and the linker compar
 
 ### What a build does against a buffer overflow
 
-Chapter @memory ended a buffer overflow with the message `stack smashing detected`. The guard behind that is put in by the compiler [5]. Let us build Bruno's splitter without it:
+Chapter @memory ended a buffer overflow with the message `stack smashing detected`. The guard behind that is put in by the compiler [6]. Let us build Bruno's splitter without it:
 
 ```console {os=Linux}
 $ cd ../splitter
@@ -336,7 +338,7 @@ A language brings some code that has to be present whenever a program runs: it s
 |---|---|---|
 | C | a little code around `main` and the C library | mostly on the system |
 | Rust | also small, no garbage collection | in the program |
-| Go | garbage collection, goroutines (a later topic), checks | in every program [6] |
+| Go | garbage collection, goroutines (a later topic), checks | in every program [7] |
 | Python | the virtual machine and the garbage collection | in `python3`, which must be installed |
 
 That explains the sizes on our machine: `show` has 16 kilobytes, `aimee-query` 2.8 megabytes. It also explains Thea's trouble. With Python, the *user* needs the runtime. With Go and Rust, only whoever *builds* needs the tools.
@@ -350,7 +352,7 @@ $ python3 -c "from importlib.metadata import requires; print(requires('pytest'))
 [..., 'iniconfig>=1.0.1', 'packaging>=22', 'pluggy<2,>=1.5', 'pygments>=2.7.2', ...]
 ```
 
-You wanted one package and got five. `>=22` means "version 22 or newer", so the same command brings something else next year. That is why tools keep two files. In one, you write what you want. In the other, the tool notes the exact versions it chose. In Rust they are `Cargo.toml` and `Cargo.lock` [7]. In Go, `go.mod` holds the exact versions, and `go.sum` the checksums of what was fetched [8]. Both belong in the repository, so that others build with the same pieces.
+You wanted one package and got five. `>=22` means "version 22 or newer", so the same command brings something else next year. That is why tools keep two files. In one, you write what you want. In the other, the tool notes the exact versions it chose. In Rust they are `Cargo.toml` and `Cargo.lock` [8]. In Go, `go.mod` holds the exact versions, and `go.sum` the checksums of what was fetched [9]. Both belong in the repository, so that others build with the same pieces.
 
 Aimee in Go and Rust has got by with the standard libraries so far. Each new dependency saves work and lets somebody else write part of your program, at their pace and with their mistakes. An AI adds one with a single line. Ask what it is needed for before you accept that line.
 
@@ -367,7 +369,7 @@ A **build system** knows the parts of a program, what each one is made from, and
 
 `venv` makes a folder with its own set of packages for one project, so that two projects can need different versions. Aimee needs no package while it runs, so it can wait. So can Cargo, since our splitter is a single file for now.
 
-Aimee has parts in three languages, and no tool of a single language covers them all. **make** does not care about languages. It appeared at Bell Laboratories in the 1970s, where Stuart Feldman wrote it because people lost track of which files had to be compiled again after a change [9].
+Aimee has parts in three languages, and no tool of a single language covers them all. **make** does not care about languages. It appeared at Bell Laboratories in the 1970s, where Stuart Feldman wrote it because people lost track of which files had to be compiled again after a change [10].
 
 **Linux:** `sudo apt install make` installs it.
 
@@ -472,7 +474,7 @@ Make compares times and nothing else. If you change an option in the `Makefile` 
 
 ## Reproducible builds
 
-Thea has a program now. Can Thea check that it was really made from the source code in the repository, with nothing added? Yes, if everybody who builds the same source code in the same way gets the same file, byte for byte. That is a **reproducible build** [10].
+Thea has a program now. Can Thea check that it was really made from the source code in the repository, with nothing added? Yes, if everybody who builds the same source code in the same way gets the same file, byte for byte. That is a **reproducible build** [11].
 
 You might expect that of any compiler. Try it with `parts/built.c`, whose `main` has one interesting line:
 
@@ -491,7 +493,7 @@ $ sha256sum parts/built
 2e2c08b1f76e366f650f50ef10b883fb8ab0db3b0648e5f203a2dd64fb7b5faf  parts/built
 ```
 
-Same source code, same compiler, two programs. The time was an input that nobody had thought of. The folder is another: Go writes the paths of the source files into the program, so that error messages can name them. Your `/home/you/aimee` is then in there, and Thea's folder has another name. `-trimpath` leaves the paths out. The developers of Go removed such hidden inputs from their own build one after another, until everybody could rebuild their published files exactly [11].
+Same source code, same compiler, two programs. The time was an input that nobody had thought of. The folder is another: Go writes the paths of the source files into the program, so that error messages can name them. Your `/home/you/aimee` is then in there, and Thea's folder has another name. `-trimpath` leaves the paths out. The developers of Go removed such hidden inputs from their own build one after another, until everybody could rebuild their published files exactly [12].
 
 Is Aimee reproducible? Copy the whole folder, build in both places, and compare:
 
@@ -619,7 +621,7 @@ Thea installs Go and Rust, types `make`, and searches for "toaster". There are e
 
 ### New terms
 
-machine instruction, assembly language, register, bytecode, just-in-time compilation, runtime, library, dependency, build system, linker, reproducible build. Short explanations are in the glossary (chapter @glossary).
+machine instruction, assembly language, stored program, register, bytecode, just-in-time compilation, runtime, library, dependency, build system, linker, reproducible build. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -630,14 +632,15 @@ Now `make` builds a fast splitter that Aimee never calls. Would it help? Python 
 1. Python documentation, "Glossary", entries "bytecode" and "virtual machine", <https://docs.python.org/3/glossary.html>
 2. Ross McIlroy: "Firing up the Ignition interpreter", V8, 23 August 2016, <https://v8.dev/blog/ignition-interpreter>
 3. Python documentation, "What's new in Python 3.14", section "Binary releases for the experimental just-in-time compiler", <https://docs.python.org/3/whatsnew/3.14.html>
-4. Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
-5. GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
-6. Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>
-7. The Cargo Book, "Cargo.toml vs Cargo.lock", <https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html>
-8. Go documentation, "Managing dependencies", <https://go.dev/doc/modules/managing-dependencies>
-9. Stuart I. Feldman: "Make: A Program for Maintaining Computer Programs", Bell Laboratories, 1978, <https://john.cs.olemiss.edu/~hcc/csci450/notes/localcopy/make.pdf>
-10. Reproducible Builds, "Definitions", <https://reproducible-builds.org/docs/definition/>
-11. Russ Cox: "Perfectly Reproducible, Verified Go Toolchains", The Go Blog, 28 August 2023, <https://go.dev/blog/rebuild>
+4. IEEE Computer Society, Computer Pioneers, "John Louis von Neumann", <https://history.computer.org/pioneers/von-neumann.html>; on the report and the dispute, Wikipedia, "First Draft of a Report on the EDVAC", <https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC>
+5. Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
+6. GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
+7. Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>
+8. The Cargo Book, "Cargo.toml vs Cargo.lock", <https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html>
+9. Go documentation, "Managing dependencies", <https://go.dev/doc/modules/managing-dependencies>
+10. Stuart I. Feldman: "Make: A Program for Maintaining Computer Programs", Bell Laboratories, 1978, <https://john.cs.olemiss.edu/~hcc/csci450/notes/localcopy/make.pdf>
+11. Reproducible Builds, "Definitions", <https://reproducible-builds.org/docs/definition/>
+12. Russ Cox: "Perfectly Reproducible, Verified Go Toolchains", The Go Blog, 28 August 2023, <https://go.dev/blog/rebuild>
 
 Further reading: GNU Make manual, "Rule Syntax", <https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html>
 

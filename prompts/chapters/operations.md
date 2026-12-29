@@ -49,6 +49,8 @@ Wiebke looks after Aimee for an animal shelter. On Friday, a volunteer mentions 
   - CrowdStrike: everywhere at once
   - Expensive without a crash
     Pentium, the year 2000, the English health service.
+  - Apollo 11: the computer that let go of the right things
+    The counterpart that held: priorities, restart, Margaret Hamilton, with Hal Laning's design.
   - The same causes, again and again
     A table with the chapters that help, canary release, invariants checked in a second place.
 - Exercise: break it, and bring it back
@@ -94,3 +96,5 @@ observability (Beobachtbarkeit), metric (Messwert), trace (Trace), alert (Alarm)
 - Intel, annual report for 1994, <https://www.intel.com/content/www/us/en/history/history-1994-annual-report.html>; for the cause, Ken Shirriff: "Intel's $475 million error: the silicon behind the Pentium division bug", December 2024, <https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html>
 - United States Department of Commerce: "The Economics of Y2K and the Impact on the United States", 17 November 1999, <https://2017-2021.commerce.gov/sites/default/files/migrated/reports/y2k_1.pdf>
 - National Audit Office: "The National Programme for IT in the NHS: an update on the delivery of detailed care records systems", 18 May 2011, <https://www.nao.org.uk/wp-content/uploads/2011/05/1012888.pdf>
+- Don Eyles: "Tales from the Lunar Module Guidance Computer", 2004, <https://klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004_z.htm>
+- Computer History Museum: "2017 CHM Fellow Margaret Hamilton", <https://computerhistory.org/blog/2017-chm-fellow-margaret-hamilton/>; the letter is "Computer Got Loaded", Datamation, 1 March 1971, quoted in Wikipedia, "Margaret Hamilton (software engineer)", <https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)>
