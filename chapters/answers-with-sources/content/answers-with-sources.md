@@ -112,7 +112,7 @@ Not everybody speaks chat completions, and OpenAI itself recommends its newer fo
 
 For a service of this kind, you change `complete` in `chat/chat.go`, some forty lines. The core stays as it is.
 
-Before you send a note of your own to anybody, read what happens to it there. In OpenAI's Responses, for example, a request is stored for at least 30 days unless you send `"store": false` [4]. The chapter ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book has a list of what you can ask such a machine and what you had better leave out. Its English edition is still being written, so for now you will find the German text there; the same holds for the other link in this chapter. With the invented collection, you can try anything.
+Before you send a note of your own to anybody, read what happens to it there. In OpenAI's Responses, for example, a request is stored for at least 30 days unless you send `"store": false` [4]. The chapter ["What Others Know About You"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book has a list of what you can ask such a machine and what you had better leave out. With the invented collection, you can try anything.
 
 ## System prompt and structured output
 
@@ -299,7 +299,7 @@ So count on it that a planted note can spoil the answer to a question for which 
 
 The third line is less harmless than it looks. If a page showed the model's answer as HTML or Markdown, a note could make it write a picture with the address `https://evil.example/?` and your PIN at the end. The browser would fetch the picture at once, and the PIN would be out, without a click. So links in our page come only from Aimee and lead only to notes. The Content Security Policy from chapter @web-application is the second net: it forbids pictures altogether.
 
-`TestAnswersOnThePages` plays the worst model that we could think of. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book puts the attack into the row of its relatives, from SQL to spreadsheets.
+`TestAnswersOnThePages` plays the worst model that we could think of. The chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book puts the attack into the row of its relatives, from SQL to spreadsheets.
 
 ## Measure the answers
 

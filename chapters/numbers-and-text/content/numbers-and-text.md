@@ -628,7 +628,7 @@ U+0430  d0 b0  CYRILLIC SMALL LETTER A
 
 The Latin `a` and the Cyrillic `а` come from different scripts and are different letters that happen to look the same in most fonts. Unicode calls such characters *confusable* and uses this very word as an example [15]. No normalization makes them equal, and that is right: in a Russian text, replacing them would be damage.
 
-For your notes this is rarely more than a nuisance. In an address it can be a trap, because somebody can register a name that looks like your bank's and belongs to somebody else. Browsers and registries have rules against it, but you should not count on your eyes. The chapter ["The urgent mail"](https://github.com/rbe/security-book/blob/main/chapters/urgent-mail/content/urgent-mail.md) of the Security Book draws the practical conclusion: do not judge the address in a message at all. Go to the site on your own way, through your bookmark or the app. Its English edition is still being written, so for now you will find the German text there.
+For your notes this is rarely more than a nuisance. In an address it can be a trap, because somebody can register a name that looks like your bank's and belongs to somebody else. Browsers and registries have rules against it, but you should not count on your eyes. The chapter ["The Mail That Is in a Hurry"](https://github.com/rbe/security-book/blob/main/chapters/urgent-mail/content/urgent-mail.md) of the Security Book draws the practical conclusion: do not judge the address in a message at all. Go to the site on your own way, through your bookmark or the app.
 
 Then there are characters that look like nothing:
 

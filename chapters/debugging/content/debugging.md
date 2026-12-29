@@ -104,7 +104,7 @@ In chapter @algorithms you found an entry in a sorted list by looking in the mid
 
 A note takes this way: log, `Put`, the lists of the index, the search for each word, the joining of both results, the answer. The middle is the lists. Each word alone finds the note, so its name stands in both lists. The first half *seems* to be in order, and the note gets lost after it. Remember the word "seems".
 
-The same method finds a fault between two computers. There, the stations are cable, firewall and server, and you measure at each of them whether the message still arrives. The Security Book shows it in the chapters ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) and ["Analyzing network traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md), with the advice to note time, place and result at every step. For now you will find the German text there.
+The same method finds a fault between two computers. There, the stations are cable, firewall and server, and you measure at each of them whether the message still arrives. The Security Book shows it in the chapters ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) and ["Analyzing Network Traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md), with the advice to note time, place and result at every step.
 
 ### The input
 

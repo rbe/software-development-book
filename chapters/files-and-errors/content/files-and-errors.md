@@ -608,7 +608,7 @@ People read the sentence. Programs that start other programs read the number. An
 
 ### When in doubt, no
 
-Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [13]. The rule against it is short: if you cannot check, refuse. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten. Its English edition is still being written, so for now you will find the German text there.
+Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [13]. The rule against it is short: if you cannot check, refuse. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten.
 
 ## Replace a file safely
 
@@ -658,7 +658,7 @@ If the disk is full, `write` or `flush` fails, the half-written file is deleted,
 - On macOS, `fsync` hands the data to the disk, but the disk may keep them in a buffer of its own for a while [19]. Databases use a stricter command there.
 - It protects against half a file. It does not protect you from a complete file with the wrong content.
 
-The last point is often confused with safety in general. If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably. If the folder is synchronized with other devices, they all have it a moment later, and a deleted note is deleted everywhere. A synchronized folder is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The day the photos are gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.
+The last point is often confused with safety in general. If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably. If the folder is synchronized with other devices, they all have it a moment later, and a deleted note is deleted everywhere. A synchronized folder is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The Day the Photos Are Gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.
 
 ### A file name from foreign text
 

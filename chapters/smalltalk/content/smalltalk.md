@@ -162,7 +162,7 @@ Python hides its machine inside `python3`. In Smalltalk, the border was drawn on
 
 Even the machine is mostly written in Smalltalk. A team around Ingalls and Kay did that for Squeak in 1996: they wrote the machine in Smalltalk, tested it there, and let a translator make C from it [6]. Pharo's machine is still made in this way [4].
 
-The word has a second meaning. The Security Book builds its [lab](https://github.com/rbe/security-book/blob/main/chapters/lab/content/lab.md) from virtual machines that imitate a whole computer, with disk and network card, so that an operating system runs inside. Its English edition is still being written, so for now you will find the German text there. The machine of a language imitates a computer that nobody ever built, and it runs one program.
+The word has a second meaning. The Security Book builds its [lab](https://github.com/rbe/security-book/blob/main/chapters/lab/content/lab.md) from virtual machines that imitate a whole computer, with disk and network card, so that an operating system runs inside. The machine of a language imitates a computer that nobody ever built, and it runs one program.
 
 ## The image: a living world instead of source files
 

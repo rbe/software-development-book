@@ -67,8 +67,8 @@ class Drawing:
                 print(f"WARNING {self.title}: '{line}' {width:.0f} > {w}", file=sys.stderr)
             self._text(x + w / 2, y0 + i * line_height, line, font_size, bold=i < bold)
 
-    def text(self, x, y, text, **style):
-        self._text(x, y, translate(text), **style)
+    def text(self, x, y, text, *style, **named):
+        self._text(x, y, translate(text), *style, **named)
 
     def _text(self, x, y, text, size=15, bold=False, anchor="middle", color="black", italic=False):
         style = (' font-weight="bold"' if bold else "") + (' font-style="italic"' if italic else "")

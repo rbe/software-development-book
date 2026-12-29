@@ -197,7 +197,7 @@ Our first version passed with 300 runs. With more of them, it failed after over 
 
 ### A sync is no backup
 
-Deletions are changes, too. A deleted note stays in the journal of `aimee-sync` as an entry without text, because otherwise a device that was away for a month would bring it back as news. The consequence: delete all notes on the train by mistake, and at the next exchange they are gone in the workshop. The chapter ["The day the photos are gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book tells the same story with pictures and shows what a real backup needs. (Its English edition is being written; for now you will find the German text.)
+Deletions are changes, too. A deleted note stays in the journal of `aimee-sync` as an entry without text, because otherwise a device that was away for a month would bring it back as news. The consequence: delete all notes on the train by mistake, and at the next exchange they are gone in the workshop. The chapter ["The Day the Photos Are Gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book tells the same story with pictures and shows what a real backup needs.
 
 ## The CAP theorem, and what it does not say
 

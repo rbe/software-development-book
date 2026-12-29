@@ -83,7 +83,7 @@ The Linux kernel had these means for years before many people used them. That ch
 
 One thing often frightens people: `podman run --rm docker.io/library/ubuntu:22.04 id -un` answers `root`. With Podman as a normal user, this root is you, seen from outside, and has no more rights than you have. With Docker, whose service runs as root unless you set it up differently [6], it is a real root behind a thin wall. We will give our programs a user without any rights in both cases.
 
-The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book measures what a container may do by default and closes one door after another. Its English edition is still being written, so for now you will find the German text there; the same holds for the other link in this chapter.
+The chapter ["Confining Services and Containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book measures what a container may do by default and closes one door after another.
 
 ## Write the Containerfile
 
@@ -503,7 +503,7 @@ This is the beginning of such a description, for our service for vectors: three 
 
 Could we write `replicas: 3` for `aimee`? `embed` remembers nothing, so three of them are as good as one, only faster. `aimeed` has its notes in an SQLite file on one computer. Three copies on three computers would have three different truths, and you know from chapter @distributed-systems what that leads to. First the data has to move into a database server. No orchestrator takes that off your hands.
 
-Do you need it? A cluster has to be installed, updated, secured and understood, and all that for a program that would be content with an old laptop. For Aimee, one computer and Compose are plenty. Kubernetes pays off when many programs, many computers or many teams come together, or when you rent it ready to use. The chapter ["Kubernetes: many containers, one cluster"](https://github.com/rbe/security-book/blob/main/chapters/kubernetes/content/kubernetes.md) of the Security Book builds a small cluster and shows how many doors it has.
+Do you need it? A cluster has to be installed, updated, secured and understood, and all that for a program that would be content with an old laptop. For Aimee, one computer and Compose are plenty. Kubernetes pays off when many programs, many computers or many teams come together, or when you rent it ready to use. The chapter ["Kubernetes: Many Containers, One Cluster"](https://github.com/rbe/security-book/blob/main/chapters/kubernetes/content/kubernetes.md) of the Security Book builds a small cluster and shows how many doors it has.
 
 ## Exercise: pack, delete, find it again
 

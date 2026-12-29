@@ -396,7 +396,7 @@ The second row is good for more than privacy. To replace your notes with two inv
 
 The other way is to let the model come to you. Small models run on your own computer, as they did for this chapter, and then nothing leaves it. You have seen the price: they are wrong more often. In part III, Aimee will be able to work with either kind.
 
-What happens with things you type into an AI service, and how to object to it, is also a topic in the chapter ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
+What happens with things you type into an AI service, and how to object to it, is also a topic in the chapter ["What Others Know About You"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book.
 
 Aimee itself stays without any AI for the whole of part I. It sends nothing to anybody, and its answers can be checked with a look into a text file. Before that changes, the book will say what is sent and to whom.
 

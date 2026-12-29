@@ -293,7 +293,7 @@ It does not even crash. The word is cut off, because the overflow has changed th
 | Compiler and system | code, stack and heap at a new random place at each start | knowing where to jump to |
 | Linker and system | data cannot be carried out as code | bringing instructions along in the input |
 
-None of them repairs the mistake. The guard notices the damage only when the function ends, and in `neighbor.c` it noticed nothing, because the overflow stayed inside the struct. An attack turns into a crash, and for a service that others rely on, a crash is damage too. How attackers proceed, and what is left to do then, is in the chapter ["Understanding common attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
+None of them repairs the mistake. The guard notices the damage only when the function ends, and in `neighbor.c` it noticed nothing, because the overflow stayed inside the struct. An attack turns into a crash, and for a service that others rely on, a crash is damage too. How attackers proceed, and what is left to do then, is in the chapter ["Understanding Common Attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md) of the Security Book.
 
 ## Libraries and dependencies
 

@@ -183,7 +183,7 @@ No file is different, and still the number has changed from `526d59d` to `a08fe1
 
 The number of a commit covers its tree and its parent, and the parent covers its own parent. If somebody changes a file in an old commit, its number changes, and with it the numbers of all commits after it. Nobody can change the past without a trace, as long as you know the number of the latest commit.
 
-There are two limits. Git still uses SHA-1 for this, an old hash function for which attacks are known. Git has protections against those, and version 3.0 is going to use SHA-256 for new repositories [5]. And the numbers do not prove *who* made a commit. The name in it is whatever somebody typed into `git config`. For that there is the digital signature. With `git commit -S`, you sign a commit with your secret key, and others can check it with the public one [6]. The chapter ["Understanding and using cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains both tools. Its English edition is still being written, so for now you will find the German text there.
+There are two limits. Git still uses SHA-1 for this, an old hash function for which attacks are known. Git has protections against those, and version 3.0 is going to use SHA-256 for new repositories [5]. And the numbers do not prove *who* made a commit. The name in it is whatever somebody typed into `git config`. For that there is the digital signature. With `git commit -S`, you sign a commit with your secret key, and others can check it with the public one [6]. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains both tools.
 
 ## Branches
 
@@ -601,7 +601,7 @@ $ git show ae822be:service.py
 KEY = "k-7f3a-not-a-real-key"
 ```
 
-The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of your own that give nothing away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [13]. Tidying up comes later, if at all.
+The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [13]. Tidying up comes later, if at all.
 
 ## Exercise: cause a conflict, then find a fault
 

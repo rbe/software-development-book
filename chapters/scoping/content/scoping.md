@@ -186,7 +186,7 @@ For data about people, leaving out can also be a duty. The data protection law o
 | the question, and who asked it | only until it is answered | not stored |
 | how many questions got an answer | no, but for judging the first version | a number, without name and text |
 
-What you do not have, nobody can steal, and you never have to delete it. The Security Book goes through all seven principles for an office in the chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md). Its English edition is still being written, so for now you will find the German text there.
+What you do not have, nobody can steal, and you never have to delete it. The Security Book goes through all seven principles for an office in the chapter ["Data Protection in the Office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md).
 
 ## Build or take
 

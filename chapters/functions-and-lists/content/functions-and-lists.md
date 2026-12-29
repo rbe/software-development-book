@@ -664,7 +664,7 @@ Notes so far: 23
 
 Why is the line break repaired, but the empty note refused? Because with the line break, there is no doubt what you meant, and you see the result in `Noted:`. With an empty note, any repair would be an invention. If you have to guess, refuse and say why.
 
-This hole was small. Its big relatives work in the same way: a program puts foreign text into a place where certain characters have a meaning, here the line break, and does not think of that. What strangers do with it in a web application is the subject of the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
+This hole was small. Its big relatives work in the same way: a program puts foreign text into a place where certain characters have a meaning, here the line break, and does not think of that. What strangers do with it in a web application is the subject of the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
 Something else is not caught yet. If `notes.txt` does not exist, `list` ends with a `FileNotFoundError`. That is for chapter @files-and-errors.
 

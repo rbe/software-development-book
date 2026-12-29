@@ -751,7 +751,7 @@ $ go run ./cmd/aimee-query --tree "not bank and terrace or bank"
 (((not bank) and terrace) or bank)
 ```
 
-The bank is back. The input was meant as a value and changed the sentence around it. This is called *injection*. The Security Book shows it for databases, command lines and web pages, in the section "Injection speaks many languages" of the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md). Its English edition is still being written, so for now you will find the German text there. Your language is now one of the many.
+The bank is back. The input was meant as a value and changed the sentence around it. This is called *injection*. The Security Book shows it for databases, command lines and web pages, in the section "Injection speaks many languages" of the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md). Your language is now one of the many.
 
 Parentheses around the input do not help, because a visitor can type those too: `terrace) or (bank`. The remedy is to join trees and never texts. Parse the input alone, then put its tree into a new one:
 
