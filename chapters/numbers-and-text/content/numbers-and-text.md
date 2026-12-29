@@ -275,6 +275,8 @@ $ ./days_checked 25
 | Rust | stops the program, or wraps around if built with `-O` |
 | Python | does not occur |
 
+A number that did not fit into its place cost the first Ariane 5 rocket. Its story is in chapter @operations, with other famous failures.
+
 For your own programs, two habits are enough. Take the 8-byte type unless there is a reason against it. And test with the largest value that can really come, as well as with the 5 that comes to mind first.
 
 ## Floating-point numbers: why 0.1 + 0.2 is not 0.3
@@ -369,6 +371,8 @@ Decimal('0.3')
 ```
 
 Mind the quotes. `Decimal(0.1)` without them receives the number after the damage is done, and faithfully keeps all of it.
+
+Tiny errors add up when a program runs for long. In chapter @operations, a tenth of a second that was cut off a little too early has deadly consequences.
 
 | You have | Take |
 |---|---|

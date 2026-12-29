@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in the section on traces was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, macOS and Windows.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in the section on traces was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. The famous failures are told from the reports named under "Sources", and only the calculations in them were repeated. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, macOS and Windows.
 
 ## Nobody told me: how you learn about an outage
 
@@ -414,6 +414,142 @@ A review ends in changes, each with a name and a date. For the shelter, these ar
 
 One proposal was turned down, and the review says why. Should `/health` try to write something, so that it notices a full disk? Chapter @delivery uses the answer to decide whether a new version stays. With a full disk, every new version would be "not well", also the one that repairs the fault, and the old one would be no better. So `/health` says whether the program works, and the rule for failed requests says whether people get what they want.
 
+## Famous failures, and what they have in common
+
+At the shelter, some notes were lost. Other failures killed people or cost hundreds of millions. We can learn from them, because somebody investigated and the reports are public. Here are six, each with the question that you can ask of your own program.
+
+Be careful with the sums of money that are told with such stories. They often differ by a factor of two, because one counts the rocket and another the whole mission. So we give a sum only where we know who calculated it.
+
+### Therac-25: the locks that were taken out
+
+The Therac-25 was a machine that treated cancer with radiation. Between June 1985 and January 1987, it gave six patients far too much of it, and three of them died of the overdose [10]. Two different faults were found in the software. Both are old acquaintances.
+
+The first was a race condition (chapter @concurrency). If the operator corrected an entry on the screen within eight seconds, while the magnets were still being set, one part of the program did not notice the correction. Slow operators never saw the fault, and practiced ones did.
+
+The second was an overflow. A variable said whether a certain part still had to be checked: 0 meant no, everything else yes. To say yes, the program did not set it to 1, it added 1 each time. The variable had one byte:
+
+```go {file=parts/failures/passes.go}
+	var toCheck uint8 // 0 means: nothing to check
+	for pass := 1; pass <= 600; pass++ {
+		toCheck++ // meant as: set it to something other than 0
+		if toCheck == 0 {
+			fmt.Println("pass", pass, "- the check is skipped")
+		}
+	}
+```
+
+At which passes does it print something?
+
+```console {os=all}
+$ go run parts/failures/passes.go
+pass 256 - the check is skipped
+pass 512 - the check is skipped
+```
+
+Whoever pressed the button in just that moment got the beam without the check.
+
+But these two lines are not the real cause. The older model, the Therac-20, had the first fault too. There, it hurt nobody, because separate circuits in the hardware did not let the beam start. The only sign was a blown fuse now and then. The new model relied on software for much of this. Hospitals reported burns, and the maker answered that the machine could not have caused them. Nancy Leveson and Clark Turner, who investigated the accidents, warn against repairing one fault after the other: there will always be another one. **Ask: what stops the damage if this program is wrong?**
+
+### Ariane 5: code that had always worked
+
+On 4 June 1996, the first Ariane 5 broke up about 40 seconds after its start, with four research satellites on board [11]. The part of the software that failed came from Ariane 4 and had done its work there for years.
+
+It turned a floating-point number of 64 bits into an integer of 16 bits. The number grew with the horizontal speed, and Ariane 5 flies a different path and gets faster sideways. The value no longer fitted. In Rust, you can see three possible ends of this story:
+
+```rust {file=parts/failures/bias.rs}
+fn to_i16(value: f64) -> Option<i16> {
+    if value >= -32768.0 && value <= 32767.0 { Some(value as i16) } else { None }
+}
+```
+
+```console {os="Linux, macOS"}
+$ rustc --edition 2024 parts/failures/bias.rs
+$ ./bias
+20000: as gives 20000, checked Some(20000)
+40000: as gives 32767, checked None
+```
+
+`as` quietly delivers the largest number there is. `to_i16` says that there is no answer, and the caller has to decide. The third end is that of Ariane: the program reported an error, and the rule for errors was to switch the computer off. The backup computer had done the same a moment before, for the same reason, because it ran the same program. The main computer then took the error report for flight data and turned the engines as far as they would go.
+
+Three details are worth remembering. The team had looked at seven such conversions and protected four. For the other three, they had assumed that the values stay small, which was true for Ariane 4. The calculation was of no use at all after the start of an Ariane 5; it ran on because it always had. And nobody had tested the part with the flight path of the new rocket. **Ask: which assumptions come along with code that I reuse, and where are they written down?** That is a precondition from chapter @design. The question also fits code from an AI, which has seen the solution somewhere else and does not tell you what was true there.
+
+### Patriot: a tenth of a second, cut off
+
+On 25 February 1991, a Patriot battery in Saudi Arabia did not fire at an approaching missile, which hit a barracks. 28 soldiers died [12]. The battery had been running for more than 100 hours.
+
+Its clock counted tenths of a second, exactly, as an integer. To calculate with them, the program multiplied by 0.1, and you know from chapter @numbers-and-text that a tenth has no end in the binary system. It is often said that a rounding error of floating-point numbers was to blame. It was simpler: the value was *cut off* to fit into 24 bits. That can be repeated:
+
+```python {file=parts/failures/tenth.py}
+PLACES = 2**23
+stored = int(0.1 * PLACES) / PLACES  # int cuts off and does not round
+
+for hours in (1, 8, 20, 100):
+    tenths = hours * 60 * 60 * 10
+    print(f"after {hours:3} hours: {tenths * (0.1 - stored):.4f} seconds behind")
+```
+
+```console {os=all}
+$ python3 parts/failures/tenth.py
+after   1 hours: 0.0034 seconds behind
+after   8 hours: 0.0275 seconds behind
+after  20 hours: 0.0687 seconds behind
+after 100 hours: 0.3433 seconds behind
+```
+
+These are the numbers in the report. A third of a second is little, unless you are looking for something that flies more than a kilometer in each second. After about 20 hours, the radar looked in the wrong place.
+
+The fault was known. The users had been warned that "very long" running times were a problem, but nobody had said how long that is. A restart would have helped and takes about a minute. The repaired software arrived on the day after. **Ask: what changes in my program if it runs for a month?** The shelter's disk is the harmless version.
+
+### Mars Climate Orbiter: a number without a unit
+
+In September 1999, NASA's Mars Climate Orbiter came much too close to Mars and was lost. The plan had been a height of 226 kilometers, and a later calculation gave 57 [13]. One program on the ground wrote its numbers in pound-seconds, and the next one read them as newton-seconds, as agreed. The factor between them is 4.45.
+
+The number was right in one program and wrong in the other, and nothing in the file said so. A type of its own for each unit would have refused the mix-up inside *one* program (chapter @types). Between two programs, only a name such as `impulse_newton_seconds` helps, or a test that sends real data all the way through. That test was missing. And there had been signs: navigators had noticed for months that something did not fit, and reported it only informally. **Ask: what do my numbers mean, and does it say so where they leave the program?**
+
+### Knight Capital: seven servers out of eight
+
+On 1 August 2012, the trading company Knight Capital lost more than 460 million dollars in 45 minutes [14]. New code was to go to eight servers, and it reached seven. Nobody checked.
+
+The new code used a flag again that had belonged to an old function. The old function had not been used since 2003, and it was still there. On the eighth server, the flag now woke it up. It was supposed to stop as soon as an order was filled, but the part that counted had been moved in 2005, without a test. So it bought and sold without an end: 212 orders became more than four million trades.
+
+Before the stock exchange opened, a system had sent 97 e-mails with an error message. They were not meant as an alarm, and nobody acted on them. Then came the attempt to go back: the new code was removed from the seven good servers, while the flag was still set, and now all eight did the wrong thing.
+
+You have met every part of this: servers that differ, a flag that nobody cleaned up, dead code, an alarm without a reader, a rollback that had never been tried. **Ask: do all my servers run the same version, and who tells me if not?**
+
+### CrowdStrike: everywhere at once
+
+On 19 July 2024, at 4:09 UTC, the security company CrowdStrike sent a new file with rules to computers all over the world. At 5:27, it withdrew the file. By then, millions of Windows computers had crashed [15], 8.5 million by Microsoft's count [16]. Many had to be repaired by hand, one by one. An insurance analyst estimated the damage for the 500 largest American companies at 5.4 billion dollars, without Microsoft [16].
+
+The rules used 21 values, and the program supplied 20. It reached for the 21st, beyond the end of the array, as in chapter @memory. The tests had not noticed, because there the 21st value was always "anything goes" and was never looked at. The program that checked such files expected 21 values as well, and let it pass.
+
+Every one of these mistakes could happen to you. The size of the damage has another reason: the file went to everybody at the same time. The remedy has a name. In a **canary release**, a few computers get the new version first. If they stay well, more follow, and then the rest. The name comes from the birds that miners took along, because gas harmed the birds before the people. For Aimee, a flag that is on for fenna only does the same in small (chapter @delivery). It also applies to what does not look like a program: a file with rules or settings can break as much as code. **Ask: how many people does my next change reach in the first minute?**
+
+### Expensive without a crash
+
+Three more cases show other ways of losing money.
+
+- **Rare.** In 1994, Intel's Pentium processor divided wrongly for certain numbers, because a few entries were missing in a table. Intel had found the fault itself, and called it extremely minor when a professor of mathematics made it known. The anger grew, Intel exchanged the processors, and put the cost at 475 million dollars [17]. How often a fault occurs is one question. Whether people still trust you is another.
+- **Known for decades.** Programs that stored years with two digits would have taken 2000 for 1900. The repair before the turn of the year cost about 100 billion dollars in the United States alone, by an estimate of their government from 1999 [18]. Little happened that night. How much of that was thanks to the work, nobody can measure: prevention that succeeds is invisible. The next date is in chapter @numbers-and-text, in 2038.
+- **Too large.** From 2002, the English health service wanted one electronic record for every patient, in a program of 11.4 billion pounds. In 2011, the auditors found that this aim would not be reached, and that the 2.7 billion spent on these records until then were not worth the money [19]. No line of code was to blame. Chapter @scoping is about cutting such a wish into pieces that prove themselves one at a time.
+
+### The same causes, again and again
+
+None of the six programs was attacked. Nobody did anything strange either. Lay the reports side by side, and the same causes return:
+
+| Cause | Where | What helps | Chapter |
+|---|---|---|---|
+| an assumption that was true elsewhere | Ariane, Therac-25 | write it down as a precondition, and test with the new data | @design |
+| a number without a unit or a limit | Orbiter, Ariane, Patriot | types, checked conversions, integers for time | @types, @numbers-and-text |
+| servers that are not alike | Knight Capital | one image, and a comparison after each delivery | @delivery |
+| dead code and old flags | Knight Capital, Ariane | delete them | @clean-code |
+| a test that does not look | CrowdStrike | a counter-check: can this test fail? | @first-tests |
+| a change for everybody at once | CrowdStrike | canary release, and a tried way back | @delivery |
+| warnings that nobody acts on | Therac-25, Patriot, Orbiter, Knight Capital | alarms with a reader and an action | here |
+
+What helps against the faults that nobody has thought of? An **invariant**, which you know from chapter @design: a statement that must always hold, whatever happens. "The dose is never above this limit." "We never hold shares for more than this sum." Check it in a second place that shares no code with the first, and let it stop the program. Knight had limits, but not at the point where the orders went out. Tests can look for a broken invariant too, with thousands of random inputs, as in chapter @haskell.
+
+And if you build something that can hurt people, a chapter is not enough. There are rules and experts for such software, and they exist because of cases like these.
+
 ## Exercise: break it, and bring it back
 
 ### Part A: how long until it rings? (30 minutes)
@@ -477,6 +613,7 @@ At the end, stop the watcher and the telephone with Ctrl+C. The practice server 
 - Copies are never changed and never get old. A list of random numbers keeps deleted notes from coming back with them.
 - Watch "I don't know" and the tokens per question, and ask questions with known answers once a week.
 - A review looks for what made the outage possible, and it ends in changes with names and dates.
+- Famous failures have ordinary causes: assumptions that came along with old code, numbers without a unit, servers that differ, and changes that reach everybody at once. Ask what stops the damage if the program is wrong.
 
 At the shelter, the telephone rang in December, on a Tuesday at ten: 9 percent of the disk was free. Somebody had put photos of the donkey on the server. Wiebke moved them before lunch, and no volunteer ever heard of it. She brought cake anyway.
 
@@ -488,6 +625,7 @@ At the shelter, the telephone rang in December, on a Tuesday at ten: 9 percent o
 4. The nightly copy has arrived every day for a year. What do you know about your backup?
 5. Why are deleted notes not removed from the old copies as well?
 6. "The cause was human error." What is wrong with this sentence in a review?
+7. Ariane 5 had a second computer in case the first one failed. Why did it not help?
 
 <details>
 <summary>Answers</summary>
@@ -498,12 +636,13 @@ At the shelter, the telephone rang in December, on a Tuesday at ten: 9 percent o
 4. That a file arrived. Whether you can work with it again shows only when you restore it.
 5. The copies protect against deleting by mistake and by attackers. If deletions reached them, they would not. So they expire, and the deletions are repeated at a restore.
 6. It ends the search too early. People will always make slips. The question is why this one could get as far as the users.
+7. It ran the same program with the same input, so it had the same fault. A second computer helps against broken hardware. Against a mistake in the program, you need a second way that is different.
 
 </details>
 
 ### New terms
 
-observability, metric, trace, alert, availability, recovery, postmortem, deletion policy. Short explanations are in the glossary (chapter @glossary).
+observability, metric, trace, alert, availability, recovery, postmortem, deletion policy, canary release. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -520,5 +659,15 @@ Aimee is complete: it finds, it answers, it runs on a server, and it calls you w
 7. SQLite, "VACUUM", <https://www.sqlite.org/lang_vacuum.html>
 8. European Data Protection Board, report on the right to erasure, coordinated enforcement of 2025, <https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf>
 9. John Allspaw: "Blameless PostMortems and a Just Culture", 22 May 2012, <https://www.etsy.com/codeascraft/blameless-postmortems>
+10. Nancy G. Leveson, Clark S. Turner: "An Investigation of the Therac-25 Accidents", IEEE Computer, July 1993, <https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html> and the following parts
+11. J. L. Lions and others: "Ariane 5: Flight 501 Failure", report by the inquiry board, 19 July 1996, <https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html>
+12. United States General Accounting Office: "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia", February 1992, <https://www.gao.gov/assets/imtec-92-26.pdf>
+13. NASA: "Mars Climate Orbiter Mishap Investigation Board, Phase I Report", 10 November 1999, <https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf>
+14. United States Securities and Exchange Commission: order against Knight Capital Americas LLC, 16 October 2013, <https://contracts.justia.com/companies/kcg-holdings-inc-18985/contract/555902>; press release, <https://www.sec.gov/news/press-release/2013-222>
+15. CrowdStrike: "Channel File 291 Incident: Root Cause Analysis", 6 August 2024, <https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf>; for the times, "Preliminary Post Incident Review", <https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/>
+16. Microsoft: "Helping our customers through the CrowdStrike outage", 20 July 2024, <https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/>; for the estimate by Parametrix, ITPro, <https://www.itpro.com/software/millions-of-devices-bricked-and-dollar54-billion-in-losses-the-cost-of-the-crowdstrike-outage-continues-to-mount>
+17. Intel, annual report for 1994, <https://www.intel.com/content/www/us/en/history/history-1994-annual-report.html>; for the cause, Ken Shirriff: "Intel's $475 million error: the silicon behind the Pentium division bug", December 2024, <https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html>
+18. United States Department of Commerce: "The Economics of Y2K and the Impact on the United States", 17 November 1999, <https://2017-2021.commerce.gov/sites/default/files/migrated/reports/y2k_1.pdf>
+19. National Audit Office: "The National Programme for IT in the NHS: an update on the delivery of detailed care records systems", 18 May 2011, <https://www.nao.org.uk/wp-content/uploads/2011/05/1012888.pdf>
 
 Wiebke, the shelter, its donkey, Bramble's note and the assistant's change are invented, and so are the four weeks of questions. The logs, times and messages are real, from our practice server.

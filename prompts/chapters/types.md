@@ -30,6 +30,8 @@ Forty posters for a summer party with the date as the title. Both values were st
   `nil` in Go, Tony Hoare, the outage of Google's cloud in 2025, `Option`, `Note?` in Kotlin, `date | None`. A table of the four, and the ways around the check. Kotlin is a comparison, not a guest (Ralf, 29 December 2026).
 - Designing functions: where may a value be missing?
   Five rules for an API. `upcoming.py` checks once at the border, `latest.go` returns two values. What types do not decide.
+  - When the language has no word for it: call it "maybe"
+    `maybe.c`: a prefix for functions and variables, and its limits.
 - Generics: one function for many types
 - Interfaces and traits: shared behavior
   Structural typing in Go and with `Protocol`, declared in Rust.

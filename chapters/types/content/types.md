@@ -361,7 +361,7 @@ An optional type makes the caller think about the missing value. If every functi
 2. **Say "perhaps" only where nothing is normal.** An empty folder has no latest note, and that is no fault. A file that cannot be read *is* one, so return an error that says why, as in chapter @files-and-errors.
 3. **Do not accept null.** A function that needs a date asks for a date. Then the check stands once, where the value comes in, and not in every function below.
 4. **Give "nothing" one meaning.** If `None` can mean "not found", "not loaded yet" and "no permission", the caller has to guess. Three reasons are three cases of a sum type.
-5. **Make the case hard to overlook.** An optional type does that, and in Go a second result.
+5. **Make the case hard to overlook.** An optional type does that, and in Go a second result. Where the language has neither, use the name, as you will see below.
 
 Rules 1 and 3 together look like this. `days_left` insists on a `date`, and the only check is in the function that reads the notes:
 
@@ -394,7 +394,33 @@ func latest(notes []Note) (Note, bool) {
 
 Whoever writes `note := latest(notes)` learns from the compiler that two values come back. The second one can still be thrown away with `_`, but that has to be written down, where a reviewer sees it.
 
-Does this make programs more stable? It removes one kind of crash, or moves it to a place where you see it before the start. It does not decide *what* should happen when something is missing. That was the other half of the trouble at Google: when a check itself fails, should the service refuse everything, or let requests pass? Google chose the second for the future [8]. For a login, it would be the wrong answer. No compiler knows that.
+### When the language has no word for it: call it "maybe"
+
+C has neither an optional type nor a second result, and Python without hints does not tell you either. There you can put the warning into the name. A prefix such as `maybe` reminds the caller, and you too in half a year:
+
+```c {file=maybe.c}
+// The latest note, or NULL if there is none.
+const char *maybe_latest(const char *notes[], int count) {
+    if (count == 0) {
+        return NULL;
+    }
+    return notes[count - 1];
+}
+```
+
+Give the variable the same prefix, and it warns at every place where it is used:
+
+```c {file=maybe.c}
+        const char *maybe_note = maybe_latest(notes, count);
+        if (maybe_note != NULL) {
+            printf("%s\n", maybe_note);
+```
+
+Now `printf("%s\n", maybe_note)` without the `if` looks wrong at first sight, to you, to a reviewer and to an AI that continues your code. After the check, you can store the value under the name `note`, and the "maybe" is gone. The library of Kotlin does something similar: `lastOrNull`, which you saw above, has a sister called `last` that throws an exception if the list is empty.
+
+The price: only people read names. No compiler complains if somebody leaves the check out, or if a function learns to return `NULL` one day and keeps its old name. So the prefix works only if *all* such functions have it, because then a name without it is a promise as well. And where the type already says it, as in Rust, Kotlin or Python with mypy, leave the prefix out. It would say the same thing twice.
+
+Do these rules make programs more stable? They remove one kind of crash, or move it to a place where you see it before the start. They do not decide *what* should happen when something is missing. That was the other half of the trouble at Google: when a check itself fails, should the service refuse everything, or let requests pass? Google chose the second for the future [8]. For a login, it would be the wrong answer. No compiler knows that.
 
 ## Generics: one function for many types
 
@@ -648,7 +674,7 @@ This pattern, a thin type around another one, works wherever text could be taken
 
 ### What types do not find
 
-`Hit(source=title, score=score, excerpt=name)` passes every check in Aimee, because title and name are both strings. A score that is added up wrongly is still a `float`. You could go on and give each string a type of its own, and at some point you would write more types than program. Spend the effort where a mix-up is likely or expensive.
+`Hit(source=title, score=score, excerpt=name)` passes every check in Aimee, because title and name are both strings. A score that is added up wrongly is still a `float`. You could go on and give each string a type of its own, and at some point you would write more types than program. Spend the effort where a mix-up is likely or expensive. Units of measurement are such a place: two of them were mixed up, and NASA lost a spacecraft (chapter @operations).
 
 > **Remember:** A type check proves that the pieces fit together. It does not prove that you have built the right thing. For that you still predict, run and look.
 
@@ -742,7 +768,7 @@ fn message(parcel: &Parcel) -> String {
 - Static or dynamic says when types are checked. Strong or weak says what happens if they do not fit.
 - With type inference, the compiler works out what you leave out. The types are there all the same.
 - A sum type is one of several cases, and `match` makes sure that you answer for all of them. `Option` is one of them and replaces null.
-- Null belongs to every reference type and shows in none. An optional type says where a value may be missing. Good functions need it rarely: they return empty lists, ask for what they need, and check once, at the border.
+- Null belongs to every reference type and shows in none. An optional type says where a value may be missing. Good functions need it rarely: they return empty lists, ask for what they need, and check once, at the border. Where the type cannot say it, a prefix such as `maybe` in the name can.
 - A generic type has a gap for another type. An interface or trait says what a type must be able to do.
 - Turn loose text into fitting types at the border, and choose the types so that nonsense cannot be written.
 

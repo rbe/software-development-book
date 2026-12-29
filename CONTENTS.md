@@ -608,6 +608,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Personal data in backups and logs: a plan for deleting
 - Watch the cost and the answers
 - Postmortem: learn from an outage
+- Famous failures, and what they have in common
 
 ### One idea, one weekend
 

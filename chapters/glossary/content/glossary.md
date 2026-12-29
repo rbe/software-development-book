@@ -120,6 +120,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
 
+**canary release** (Canary Release). A new version goes to a few computers or users first, and to the others only if these stay well. *Chapter @operations*
+
 **CAP theorem** (CAP-Theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Chapter @distributed-systems*
 
 **certificate** (Zertifikat). A statement, signed by an authority, that a public key belongs to a certain name for a certain time. *Chapter @secure-programs*
