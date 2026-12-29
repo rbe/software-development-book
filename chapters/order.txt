@@ -30,6 +30,7 @@ clean-code
 coding-with-ai
 design
 solid
+design-patterns
 debugging
 other-peoples-code
 

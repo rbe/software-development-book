@@ -22,6 +22,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
 
+**adapter** (Adapter). A thin part between two others that do not fit together; it translates the calls of one into the form of the other. *Chapter @design-patterns*
+
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
@@ -29,6 +31,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
 **Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
+
+**anti-pattern** (Antimuster). A solution that looks good at first, is chosen again and again, and does more harm than good. *Chapter @design-patterns*
 
 **API** (Programmierschnittstelle). The agreed way in which one program uses another; short for application programming interface. *Chapter @networking*
 
@@ -114,6 +118,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **cohesion** (Kohäsion). How closely the things inside one part of a program belong together. *Chapter @design*
 
+**command** (Kommando). An action kept as a value, so that it can be stored, carried out later or taken back. *Chapter @design-patterns*
+
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
 
 **command-query separation** (Trennung von Frage und Befehl). The rule that a function either answers a question or changes something, but does not do both. *Chapter @design*
@@ -123,6 +129,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **commit** (Commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Chapter @versions*
 
 **compiler** (Übersetzer). A program that translates source code completely, before the program runs for the first time. *Chapter @first-program*
+
+**composite** (Kompositum). A structure in which a whole is made of parts of the same kind, so that both are treated alike. *Chapter @design-patterns*
 
 **composition** (Komposition). Building an object by giving it other objects as parts, in place of inheriting from them. *Chapter @solid*
 
@@ -172,13 +180,19 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
+**decorator** (Dekorierer). A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own. *Chapter @design-patterns*
+
 **delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
 
 **dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
 
+**dependency injection** (Abhängigkeitsinjektion). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Chapter @design-patterns*
+
 **dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that the technology follows this interface. *Chapter @solid*
 
 **design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
+
+**design pattern** (Entwurfsmuster). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Chapter @design-patterns*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
 
@@ -220,7 +234,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### F
 
+**facade** (Fassade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Chapter @design-patterns*
+
 **fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
+
+**factory** (Fabrik). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Chapter @design-patterns*
 
 **file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
 
@@ -309,6 +327,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
 
 **iteration** (Iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Chapter @scoping*
+
+**iterator** (Iterator). Something that hands out the elements of a collection one after the other, without showing how they are kept. *Chapter @design-patterns*
 
 ### J
 
@@ -426,6 +446,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
 
+**observer** (Beobachter). A part that is told when something happens, without the reporting part knowing who it is. *Chapter @design-patterns*
+
 **open source** (Open Source). Software under a license that lets everybody get the source, change it and pass it on, for any purpose. *Chapter @other-peoples-code*
 
 **open-closed principle** (Offen-geschlossen-Prinzip). The rule that a part of a program should be built so that it can be extended without changing what exists. *Chapter @solid*
@@ -487,6 +509,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **protocol** (Protokoll). An agreement about who sends what, when and in which form. *Chapter @networking*
 
 **prototype** (Prototyp). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Chapter @scoping*
+
+**proxy** (Stellvertreter). A stand-in that looks like the real thing and decides whether, when and how a call reaches it. *Chapter @design-patterns*
 
 **pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
 
@@ -608,6 +632,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **static typing** (Statische Typisierung). The types are checked in the source code, before the program runs. *Chapter @types*
 
+**strategy** (Strategie). One of several interchangeable ways to do the same job, chosen from outside. *Chapter @design-patterns*
+
 **string** (Zeichenkette). A text in a program, that is, characters in a row. *Chapter @building-blocks*
 
 **strong typing** (Starke Typisierung). A language refuses an operation whose types do not fit together and does not convert silently. *Chapter @types*
@@ -697,6 +723,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 
 **virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
+
+**visitor** (Besucher). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Chapter @design-patterns*
 
 ### W
 

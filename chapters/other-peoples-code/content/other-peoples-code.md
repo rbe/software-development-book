@@ -131,7 +131,7 @@ For Aimee we take go-pdfium: right text, a license that leaves us free, and a fe
 
 ### Put it behind an adapter
 
-Now copy the folders `pdf` and `importer` and the files `go.mod`, `go.sum`, `Makefile` and `README.md`. The rest of Aimee must not learn the name of the library. The package `pdf` has one public function, `Text(data []byte) (string, error)`, and is the only place that knows go-pdfium. Such a translator between a foreign interface and our own is an *adapter*, known from the chapter "Design patterns: solutions with names". This is its most important part:
+Now copy the folders `pdf` and `importer` and the files `go.mod`, `go.sum`, `Makefile` and `README.md`. The rest of Aimee must not learn the name of the library. The package `pdf` has one public function, `Text(data []byte) (string, error)`, and is the only place that knows go-pdfium. Such a translator between a foreign interface and our own is an *adapter*, known from chapter @design-patterns. This is its most important part:
 
 ```go {file=pdf/pdf.go}
 // start runs PDFium behind a fence: no files, no network, little memory.

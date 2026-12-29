@@ -16,6 +16,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abhängigkeit** (dependency). Something that a program cannot be built or run without, often a library from other people. *Kapitel @source-to-machine*
 
+**Abhängigkeitsinjektion** (dependency injection). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Kapitel @design-patterns*
+
 **Abnahmekriterium** (acceptance criterion). A condition with a clear yes or no that a result must meet before it is accepted. *Kapitel @coding-with-ai*
 
 **Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
@@ -25,6 +27,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Abwärtskompatibilität** (backward compatibility). A new version still works with everything that was made for the old one. *Kapitel @networking*
 
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Kapitel @databases*
+
+**Adapter** (adapter). A thin part between two others that do not fit together; it translates the calls of one into the form of the other. *Kapitel @design-patterns*
 
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
 
@@ -37,6 +41,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Anforderung** (requirement). A statement about what a program must do or be, written so that somebody can check whether it holds. *Kapitel @scoping*
 
 **Anfragebegrenzung** (rate limiting). Accepting only a certain number of requests in a certain time. *Kapitel @web-application*
+
+**Antimuster** (anti-pattern). A solution that looks good at first, is chosen again and again, and does more harm than good. *Kapitel @design-patterns*
 
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
@@ -80,7 +86,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
+**Beobachter** (observer). A part that is told when something happens, without the reporting part knowing who it is. *Kapitel @design-patterns*
+
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
+
+**Besucher** (visitor). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Kapitel @design-patterns*
 
 **Betriebssystemkern** (kernel). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Kapitel @operating-system*
 
@@ -142,6 +152,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
 
+**Dekorierer** (decorator). A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own. *Kapitel @design-patterns*
+
 **Delta-Debugging** (delta debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Kapitel @debugging*
 
 **Dienst** (service). A program that runs in the background without a terminal and is started and watched by the system. *Kapitel @operating-system*
@@ -172,13 +184,19 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
 
+**Entwurfsmuster** (design pattern). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Kapitel @design-patterns*
+
 **Erfolgsmaß** (success metric). A number that is chosen before building, together with the value from which on the result counts as a success. *Kapitel @scoping*
 
 **Ergebnistyp** (result type). A type whose value is either a result or an error, such as Result in Rust. *Kapitel @files-and-errors*
 
 ### F
 
+**Fabrik** (factory). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Kapitel @design-patterns*
+
 **Fakt** (fact). In logic programming, a statement that is taken as true without conditions. *Kapitel @declarative*
+
+**Fassade** (facade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Kapitel @design-patterns*
 
 **Fehlerursache** (root cause). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Kapitel @debugging*
 
@@ -268,6 +286,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Iteration** (iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Kapitel @scoping*
 
+**Iterator** (iterator). Something that hands out the elements of a collection one after the other, without showing how they are kept. *Kapitel @design-patterns*
+
 ### J
 
 **JavaScript**. The programming language that every web browser runs. *Kapitel @web-application*
@@ -292,11 +312,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kohäsion** (cohesion). How closely the things inside one part of a program belong together. *Kapitel @design*
 
+**Kommando** (command). An action kept as a value, so that it can be stored, carried out later or taken back. *Kapitel @design-patterns*
+
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
 **Kommentar** (comment). A line in a program that is there for people and that the computer skips. *Kapitel @first-program*
 
 **Komposition** (composition). Building an object by giving it other objects as parts, in place of inheriting from them. *Kapitel @solid*
+
+**Kompositum** (composite). A structure in which a whole is made of parts of the same kind, so that both are treated alike. *Kapitel @design-patterns*
 
 **Konflikt** (conflict). A place that both sides of a merge have changed in different ways, so that a person must decide. *Kapitel @versions*
 
@@ -555,6 +579,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Starke Typisierung** (strong typing). A language refuses an operation whose types do not fit together and does not convert silently. *Kapitel @types*
 
 **Statische Typisierung** (static typing). The types are checked in the source code, before the program runs. *Kapitel @types*
+
+**Stellvertreter** (proxy). A stand-in that looks like the real thing and decides whether, when and how a call reaches it. *Kapitel @design-patterns*
+
+**Strategie** (strategy). One of several interchangeable ways to do the same job, chosen from outside. *Kapitel @design-patterns*
 
 **Struct** (struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Kapitel @data-structures*
 

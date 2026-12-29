@@ -587,7 +587,7 @@ SOLID principles, single responsibility principle, open-closed principle, Liskov
 
 ### What comes next
 
-The `switch` in `importer.Import` is still there, and the store that passes everything on to another store returned in several places without being given a name. It has one. So has the map of formats, and the function handed over to `income`. Programmers have collected such solutions, and the chapter "Design patterns: solutions with names" goes through twelve of them, with the question of which ones Aimee needs.
+The `switch` in `importer.Import` is still there, and the store that passes everything on to another store returned in several places without being given a name. It has one. So has the map of formats, and the function handed over to `income`. Programmers have collected such solutions, and chapter @design-patterns goes through twelve of them, with the question of which ones Aimee needs.
 
 ## Sources {-}
 

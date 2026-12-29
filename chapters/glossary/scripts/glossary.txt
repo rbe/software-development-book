@@ -324,3 +324,17 @@ other-peoples-code|open source|Open Source|Software under a license that lets ev
 other-peoples-code|copyleft|Copyleft|A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source.||
 other-peoples-code|legacy system|Altsystem|Software that somebody depends on and that nobody dares to change any more, often because it has no tests.||
 other-peoples-code|characterization test|Charakterisierungstest|A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed.||
+design-patterns|design pattern|Entwurfsmuster|A proven solution for a problem of design that keeps returning, described with its name, its use and its price.||
+design-patterns|factory|Fabrik|The one place in a program that decides which thing is made or chosen, so that the others need not know.||both
+design-patterns|adapter|Adapter|A thin part between two others that do not fit together; it translates the calls of one into the form of the other.||both
+design-patterns|facade|Fassade|A simple entrance to several parts that belong together, so that a user need not know them one by one.||both
+design-patterns|decorator|Dekorierer|A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own.||
+design-patterns|proxy|Stellvertreter|A stand-in that looks like the real thing and decides whether, when and how a call reaches it.||de
+design-patterns|composite|Kompositum|A structure in which a whole is made of parts of the same kind, so that both are treated alike.||en
+design-patterns|strategy|Strategie|One of several interchangeable ways to do the same job, chosen from outside.||both
+design-patterns|observer|Beobachter|A part that is told when something happens, without the reporting part knowing who it is.||both
+design-patterns|iterator|Iterator|Something that hands out the elements of a collection one after the other, without showing how they are kept.||
+design-patterns|visitor|Besucher|An operation on a tree, with one method for each kind of node, that stands outside the nodes.||both
+design-patterns|command|Kommando|An action kept as a value, so that it can be stored, carried out later or taken back.||both
+design-patterns|dependency injection|Abhängigkeitsinjektion|A part receives from outside what it needs, such as a clock or a database, and does not get it itself.||
+design-patterns|anti-pattern|Antimuster|A solution that looks good at first, is chosen again and again, and does more harm than good.||
