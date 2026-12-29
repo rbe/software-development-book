@@ -90,6 +90,7 @@ types|interface|Schnittstelle|A list of the operations that a type must offer so
 types|trait|Trait|Rust's form of an interface, which a type has to declare expressly.||en
 types|structural typing|Strukturelle Typisierung|A type fits as soon as it has the required fields and operations, without declaring it.||
 types|null|Nullwert|A special value that stands for a missing one and that many languages accept in place of any reference.||en
+types|optional type|Optionaler Typ|A type that says openly that a value may be missing, so that the case cannot be forgotten.||
 algorithms|algorithm|Algorithmus|A series of exact steps that leads from an input to a result and comes to an end.||
 algorithms|binary search|Binäre Suche|A search in sorted data that looks into the middle and rules out half of the rest with each step.||
 algorithms|sorting algorithm|Sortierverfahren|An algorithm that brings values into order, for example by merging sorted parts.||

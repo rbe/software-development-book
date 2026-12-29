@@ -221,7 +221,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can place the type system of a language and choose types so that wrong states cannot arise.
 - Why: Alone: The compiler is the colleague who reads every line. With AI: types are rules that the AI has to follow too.
 - Must cover: static and dynamic, strong and weak as two separate axes; shared behavior through interface and trait
-- Concepts: type (Typ), type system (Typsystem), static typing (Statische Typisierung), dynamic typing (Dynamische Typisierung), strong typing (Starke Typisierung), weak typing (Schwache Typisierung), type inference (Typinferenz), generic type (Generischer Typ), enumeration (Aufzählung), sum type (Summentyp), interface (Schnittstelle), trait, structural typing (Strukturelle Typisierung), null (Nullwert)
+- Concepts: type (Typ), type system (Typsystem), static typing (Statische Typisierung), dynamic typing (Dynamische Typisierung), strong typing (Starke Typisierung), weak typing (Schwache Typisierung), type inference (Typinferenz), generic type (Generischer Typ), enumeration (Aufzählung), sum type (Summentyp), interface (Schnittstelle), trait, structural typing (Strukturelle Typisierung), null (Nullwert), optional type (Optionaler Typ)
 - People: Tony Hoare (The null reference, which Hoare called a "billion dollar mistake"); Robin Milner (Type inference with polymorphism)
 - Prerequisites: chapters @memory, @data-structures
 - Languages: Rust leads because its type system shows the most; Go and Python as counterparts, C for weak typing
