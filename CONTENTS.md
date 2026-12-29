@@ -503,6 +503,22 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Keeping secrets out of the code
 - Reporting and fixing holes
 
+### Writing software in a team: stable and maintainable programs
+
+`teams`, German: Software im Team schreiben: stabile und wartbare Programme
+
+- Do not change! When one person knows
+- Stable and maintainable: what the words mean
+- The bus factor: who knows what?
+- Agreements: decide once, then let a machine check
+- Small changes, merged often
+- Change what others use
+- Code review in a team
+- Ownership, pairs and new people
+- What makes a program stable
+- What keeps a program maintainable
+- An AI in the team
+
 ## Part III: Turning ideas into software fast
 
 *Teil III: Ideen schnell umsetzen*

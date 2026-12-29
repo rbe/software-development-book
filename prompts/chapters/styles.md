@@ -22,10 +22,16 @@ Jasper asks an AI for the same small search four times and gets four programs th
   The same steps in functions. Price: data and functions live apart.
 - Object-oriented: classes, objects, inheritance
   `Entry`, `Archive`, `Document`. Encapsulation, inheritance and polymorphism, each with its limit. Simula, and Alan Kay's messages.
+  - Encapsulation: hands off the inside
+  - Inheritance and polymorphism: same question, different answers
+  - Where objects come from
 - Functional: pure functions, map and filter
   Higher-order functions, the one-line form, pure functions, three protections.
+  - Pure functions
 - State, side effects and immutable data
   A function that turns the week around, frozen data, pure core and thin edge, then Aimee.
+  - Data that cannot change
+  - The edge does, the core calculates
 - Most languages mix the styles
   The family, and the same search in Go and Rust.
 - Choose a style for a task

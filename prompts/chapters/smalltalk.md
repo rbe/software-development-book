@@ -16,16 +16,25 @@ A pumpkin contest at a village fair. A small Python program dies at pumpkin 42, 
 ## Outline and content
 - A program that never stops
   The scene, Kay, Ingalls and Goldberg, install Pharo.
+  - Install Pharo
 - Everything is an object, everything is a message
   Three forms of messages, `ifTrue:ifFalse:` as a message, late binding with `7 applaud`, the first class `Contest`, reflection.
+  - Ask for something that does not exist
+  - Your first class
 - The virtual machine
   Bytecode of a method of one's own, the machine as a border drawn on purpose, the same image for all processors, a machine written in Smalltalk. The other meaning of the word.
 - The image: a living world instead of source files
   A number that survives the end of the program, with the counter-check without saving. The figure. `.sources` and `.changes`.
 - Debugging: change the program while it runs
   A loop that writes on while its method is changed; the demonstration of 1979; pumpkin forty-two. The warning about servers.
+  - Pumpkin forty-two
 - Test-driven development in small steps
   Beck, SUnit, JUnit, five steps. Related notes in three steps, each red first. An honest failure on the collection. The objection of Hansson.
+  - The task: related notes
+  - Step 1: a missing method is no accident
+  - Step 2: the order
+  - Step 3: "the" is no relationship
+  - What TDD costs, and where it ends
 - Image and Git
   Tonel and Iceberg. What does not come along. Images are for throwing away.
 - Pharo, Squeak, Cuis

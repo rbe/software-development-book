@@ -16,20 +16,31 @@ Oskar has five copies of the raffle program and ten minutes left. The section on
 ## Outline and content
 - final_v3_really_final: why you need versions
   What copies with new names lack. Git, 2005, Linus Torvalds and the Linux developers. Install, name and e-mail address.
+  - Install Git and introduce yourself
 - Commits: what they really are
   `.gitignore` comes before the first `git add`. Commit, message, staging area. The inside of a commit: tree, parent, author. The number comes from the content: `text.py` has the same number for every reader. `--amend` changes the number. SHA-1, SHA-256, signature.
+  - The second commit
+  - Look inside
+  - What the numbers protect, and what they do not
 - Branches
   A new usage text on a branch. A branch is a name that points to a commit.
 - Merging and conflicts
   A merge without a conflict and the figure. Then two changes of the same line, and a solution that neither side had.
+  - When both sides changed the same line
 - Undo a change
   `restore`, `--amend`, `revert`, `reflog`, by how far the mistake has come.
+  - Not committed yet
+  - The last commit, not shared yet
+  - A commit that others may have, or an older one
+  - A commit that seems lost
 - Find the guilty change with git bisect
   Oskar's history from `history.py`. First by hand, then with `git bisect run`.
 - Pull requests and code review
   What the services add to Git. Oskar's commit through the eyes of a reviewer. Review alone, and of the work of an AI.
+  - Review without a second person
 - What stays out of the repository
   A table with reasons, a clone as the proof, a key that stays in the history.
+  - A key that was in Git is burnt
 - Exercise: cause a conflict, then find a fault
 
 ## Figures

@@ -18,18 +18,35 @@ At the counter of the library, the note about the library card turns out to be a
   Three wishes for Aimee. Counting notes on a strip of paper, in words: variable, condition, loop.
 - Variables and assignment
   The prompt `>>>`. `=` stores and does not state equality. A second name does not follow the first. A table for walking through a program with a pencil. Names are promises.
+  - Names
 - Basic types: numbers, strings, true and false
   `240` and `"240"`. Conversion in both directions, `TypeError` and `ValueError`. 0.1 + 0.2 only as a warning.
+  - The same sign, another meaning
+  - From text to number and back
 - Expressions and operators
   `//` and `%`, brackets, comparison, `and`, `or`, `not`. The trap `day == "Saturday" or "Sunday"`.
+  - Comparing
+  - Combining: and, or, not
 - Conditions: if, else and match
   Aimee refuses an empty note: clean, check, use. Test at the border. Indentation is part of the program. `match` and the case for everything else.
+  - Two ways, or more
+  - What the indentation does
+  - match: one value, many cases
 - Loops: for, while and when to stop
   `for` over numbers and over the lines of a file, `while` for the telescope. Zero rounds. The endless loop, Ctrl and C, and the two questions that find it. Aimee counts lines, which is wrong on purpose until the exercise.
+  - for: once for each
+  - while: as long as
+  - When it does not stop
 - Input and output
   `sys.argv` only as far as needed. What the command line does with quotes and special characters. Input is text and can be anything.
+  - Arguments: say it when you start
+  - The command line reads first
+  - Input is text, and it can be anything
 - The same blocks in Go and Rust
   The core of `saving`, the conversion, what the compiler refuses, `match` without a gap, a table of the blocks.
+  - What fixed types change
+  - match in Rust: no case left out
+  - The blocks side by side
 - Exercise: how often, and does it stop?
   See below.
 

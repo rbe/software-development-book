@@ -1,13 +1,13 @@
 # Art of Coding
 
-A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
+A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. One chapter teaches how to read the syntax of any language, and one how teams write programs that stay stable and maintainable. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
 
 The book is written in English and then translated into German. Both editions come from this repository.
 
 ## State
 
-- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
-- All 46 chapters and the glossary are written in English. Each one was read again by a second reader, an AI like the author of the draft; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with two chapters that Ralf asked for later: `reading-code` and `teams`. Section 3 of the plan separates what is decided from what is proposed.
+- All 47 chapters and the glossary are written in English. Each one was read again by a second reader, an AI like the author of the draft; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, that is a story from Ralf in "Your first program".
@@ -64,6 +64,7 @@ chapters/memory/
 | `collection/` | The invented notes that Aimee searches in the book, with questions and known answers |
 | `metadata*.yaml` | Titles of both editions, and settings for the formats |
 | `Containerfile` | The image with all tools for the build |
+| `CLAUDE.md` | Rules for everybody who changes the book, above all: update docs and prompts with every change |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book is made with, the book plan `plan.md`, and `aimee.md`, which says how the code of the chapters fits together |
 | `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `odt.py` for table borders, and `lab/` with the machine for testing the programs |

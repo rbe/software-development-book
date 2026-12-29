@@ -20,10 +20,23 @@ Hedda sends two helpers to the hardware store: one with directions, one with a s
   The same seven pairs. What is left out is open: the order, doubles.
 - Logic programming: facts and rules in Prolog
   Questions in every direction, one answer per proof, unification.
+  - Facts
+  - Rules
+  - Unification: making two sides equal
 - Who finds the way?
   Query plan of SQLite, backtracking in Prolog, pf, Kowalski's "logic" and "control".
+  - SQLite makes a plan
+  - Prolog searches, and turns back
+  - A firewall reads what shall hold
+  - Logic and control
 - What you give up
   Cost (`slow.sql`), order (`A \= B` first), endless search (`connected.pl`) and `table`, silent `false`, when to prescribe, requests to an AI.
+  - You no longer see what it costs
+  - The order can matter after all
+  - It may never end
+  - Silence instead of an error
+  - When to prescribe the way after all
+  - A request to an AI is a description too
 - Exercise: rules about related notes
 
 ## Figures

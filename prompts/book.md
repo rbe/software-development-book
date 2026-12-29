@@ -16,7 +16,8 @@ its file in `chapters/` if there is one.
 
 State on 29 December 2026: step 2 is done, all chapters exist in English (step 3), and chapter
 @glossary has its English self-test (step 5). Section 3 of the plan says what is decided. Chapter
-@first-program is approved as the model. Ralf reads the others. Step 4, the German edition, is next.
+@first-program is approved as the model. Ralf reads the others, and corrections and additions go into the
+English book first. Step 4, the German edition, begins when Ralf has read it.
 
 # Part A: for every step
 
@@ -33,6 +34,8 @@ prove that it works.
 ## Decisions
 Section 3 of `plan.md` lists them, those of Ralf first. Do not reopen Ralf's decisions. The others are
 proposals and easy to change. If one changes, change `plan.md`, `CONTENTS.md` and this file together.
+A topic that is added later also goes into the entry of its chapter in `plan.md`, the table of required
+items, the prompt of the chapter and, for a new chapter, `README.md` and `aimee.md`.
 What a chapter writer needs of them is in the rules below.
 
 ## Two editions
@@ -148,13 +151,18 @@ The files in `prompts/`, the plan included, use the same labels.
 
 **Languages**
 - Python, Go and Rust are there from the first chapter. C joins to show problems, JavaScript in the browser,
-  SQL for databases, and Prolog for one short example.
+  SQL for databases, and Prolog for one short example. Chapter @reading-code shows the same program in seven
+  languages, only to read.
+- Elixir and Kotlin, and in a few words Java, Swift, C# and Zig, appear only as short comparisons where they
+  show an idea most clearly. They are no guest languages, and nothing has to be installed for them.
 - Name the leading language at the start of the chapter. Show another one only where the comparison
   teaches something, and say what.
 - A comparison solves the same task, with the same input and the same output.
 - C code with a fault is marked as faulty. The Rust version stands next to it, with the real message
   of the compiler. Say too what Rust does not prevent, and what `unsafe` switches off.
 - Every language is written the way its own community writes it. No Python in Go clothes.
+- The prefix `maybe` marks a value that may be missing, or a function that may return none, where the type
+  does not say it. Chapters @types and @files-and-errors explain it.
 
 **AI and cloud**
 - Products, models, prices and menus change fast. Explain the principle in the text, and put what
@@ -177,6 +185,8 @@ The files in `prompts/`, the plan included, use the same labels.
 - American spelling: color, behavior, license.
 
 **Files**
+- After every new idea or change, update the docs and prompts in the same pull request (rule by Ralf).
+  `CLAUDE.md` in the root lists the files to go through.
 - Everything of a chapter (content, images, scripts) lies in its folder.
 - Everything in the repository is in English, except the German edition: files with `.de.` in their
   name, German titles and terms, and titles of Security Book chapters.

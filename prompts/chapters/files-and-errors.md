@@ -18,18 +18,35 @@ A robot vacuum cleaner pulls the cable of a laptop without a battery, while a pr
   `change.py`, stopped with Ctrl and C at line 4 of 8. Half of the notes are gone, and the rest looks healthy.
 - Paths and folders
   Absolute and relative, `.` and `..`. The relative path starts where the program was started. The collection: where to get it, how it is built. `pathlib`.
+  - The collection
+  - Paths in Python
 - Reading and writing files
   The modes. `"w"` empties when it opens. The buffer, shown at the prompt. What `with` does.
+  - Written is not yet stored
 - Exceptions in Python
   `ask.py`: `ValueError` asks again, `EOFError` goes to the caller. The family of `OSError`. `except Exception` hides a misspelled name. `title.py`.
+  - On the way up
+  - Catch by name
 - Errors as values in Go
   `title.go`. `nil`, `fmt.Errorf`, `%w`. The underscore throws an error away.
+  - What Go lets you overlook
 - Result in Rust
   `title.rs`. `Ok`, `Err`, `?`. What the compiler refuses, what it only warns about, `unwrap`. A table of the three languages.
+  - Can you overlook it here?
 - Handle an error or pass it on
   Expected failure or programming mistake. `read_folder` reports and goes on. `glob` on a missing folder gives an empty list. The option `--notes`, the new `main`, messages, standard error, exit code. When in doubt, no.
+  - Let the name say that it can fail
+    `price.py`. The prefixes `maybe`, `try` and `must`, one meaning each. Java and Swift let the compiler remind the caller.
+  - Aimee reads a folder
+  - Aimee gets an option
+  - The last one who can say something
+  - Two outputs and a number
+  - When in doubt, no
 - Replace a file safely
   The temporary file, `flush`, `fsync`, `os.replace`, `finally`. The price and the limits. File names from foreign text. `add` and `move.py`.
+  - What it costs, and what it does not do
+  - A file name from foreign text
+  - Your own notes move
 - Exercise: pull the plug
   See below.
 
@@ -65,6 +82,11 @@ path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (E
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Recoverable Errors with Result", <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "To panic! or Not to panic!", <https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html>
 - Ding Yuan and others: "Simple Testing Can Prevent Most Critical Failures", OSDI 2014, <https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan>
+- Microsoft, .NET documentation, "Exceptions and Performance", section "Try-Parse Pattern", <https://learn.microsoft.com/dotnet/standard/design-guidelines/exceptions-and-performance>
+- Rust, standard library, trait `TryFrom`, <https://doc.rust-lang.org/std/convert/trait.TryFrom.html>
+- Go documentation, package `regexp`, function `MustCompile`, <https://pkg.go.dev/regexp#MustCompile>
+- The Java Language Specification, Java SE 25, section 11.2, "Compile-Time Checking of Exceptions", <https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html>
+- The Swift Programming Language, "Error Handling", <https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/>
 - Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 - OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
 - Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>

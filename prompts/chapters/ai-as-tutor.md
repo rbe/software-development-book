@@ -18,12 +18,15 @@ Read Part A and step 3 of `../book.md` first.
   SmolLM2 says that `clean_word("mother-in-law!")` gives `motherinlaw`. Two searches refute it. What an AI assistant is: it writes what fits, it runs nothing. Hallucination. Asking five times gives five wrong answers. A right result with a false reason (Qwen3 4B).
 - Prompts: ask so that you learn something
   Prompt and context. `tasks.py` with and without its context. Which kind of answer to ask for. Three models ignored "do not write the corrected program". Why the readers still write the code themselves, with a study.
+  - Why you still write the code yourself
 - Let it explain code and error messages
   What code does and what it is for. A repair that works with an explanation that is wrong. `print` before the failing line. Change one thing at a time.
 - Let it test you
   Three good questions, two wrong answers in the key. Python is the examiner.
 - Check an explanation by experiment
   Claim, prediction, run, counter-check. Confirmed, refuted, not decided. Sycophancy: "Are you sure?" A known function in Go and Rust. An output in an answer is only text.
+  - Do not ask it whether it is sure
+  - A known function in Go and Rust
 - What you do not paste
   Where a prompt goes, with a study. A table of what stays and what to send instead. Invented examples are the better question. Local models. Aimee stays free of AI.
 - Exercise: three claims on trial

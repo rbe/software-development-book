@@ -16,6 +16,8 @@ Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know 
 ## Outline and content
 - One small change, eleven files: why design matters
   The scene. A fourth field in `Note`, the question left by @coding-with-ai: what the compiler reports. How to get the new state.
+  - Count for yourself
+  - The new state
 - Coupling and cohesion
   Strengths of coupling, from the inside to a common form. The rule with two homes: file names of 50 and of 60 characters. The drawer `utils`.
 - Modules and information hiding
@@ -28,10 +30,13 @@ Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know 
   A check that loses notes. Meyer. Two justified exceptions in Aimee.
 - Design by contract: preconditions and invariants
   `store.Put` as a contract. Who is to blame. Mistakes of strangers against mistakes of the program. Insecure design.
+  - Written down or enforced?
 - State machines
   The five states, the map of steps, twenty cases. Rust's `enum`.
+  - In Rust, the compiler keeps the list
 - Where to cut Aimee
   The method in four steps, a table of changes before and after, the arrows. What was left out on purpose.
+  - What we did not do
 - Exercise: predict, change, count
 
 ## Figures

@@ -16,6 +16,7 @@ Five programmers draw their language of the year from a helmet. The reader gets 
 ## Outline and content
 - The Lisp family since 1958
   The scene, the language of the year, a table of relatives with years, the name PLT Scheme until 2010. Install Racket.
+  - Install it
 - S-expressions: the parentheses are the tree
   First expressions. The tree that `String` printed in chapter @query-language is an S-expression, and `read` turns it into a list. The figure.
 - The REPL: try it in conversation
@@ -24,8 +25,13 @@ Five programmers draw their language of the year from a helmet. The reader gets 
   Two counters. Scheme 1975, by Sussman and Steele.
 - Code as data
   Quote, `eval`, a program changed as a list. Homoiconicity, with Python's `ast` as the contrast. McCarthy's `eval`, and Russell who made it run. The query language in Racket, with its limits. `read` against `eval` for foreign text.
+  - Aimee's query language, once more
+  - Reading is harmless, evaluating is not
 - Macros: extend the language
   `show` prints code and value. The first version runs its code twice. `either` decides what is evaluated, and names do not clash. The same in Rust. The price of macros, and the comparison with code from an AI.
+  - The trap: code that runs twice
+  - What functions cannot do
+  - The same idea in another syntax
 - What other languages took from Lisp
   A table: idea, in Lisp, today.
 - Exercise: give a query a name

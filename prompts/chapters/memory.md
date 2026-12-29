@@ -16,6 +16,9 @@ Bruno, who programmed elevators, counted that no word has more than fourteen cha
 ## Outline and content
 - The word that was too long: a first buffer overflow
   Bruno's splitter works for the whole collection and fails at a word of 36 letters. Whether it crashes depends on length, compiler and options: a table. The neighbor in a struct gets a wrong value. Right beside it the same mistake in Rust, which stops while running.
+  - Whether it crashes is a matter of luck
+  - What the neighbor gets
+  - The same mistake in Rust
 - Addresses and pointers
   Memory as a row of numbered bytes, `&` and `*`, what `word[16]` calculates.
 - Stack and heap
@@ -24,14 +27,24 @@ Bruno, who programmed elevators, counted that no word has more than fourteen cha
   Pays the debts of @building-blocks and @functions-and-lists: two names, one list. Python, then Go. Rust is left open until the section on ownership.
 - Three ways to break memory in C
   The tools and what each one sees. Use after free and double free, each with the Rust version and the message of the compiler beside it. Why it is more than a crash, without instructions for attacks.
+  - The tools that look for you
+  - Use after free
+  - Double free
+  - Why this is more than a crash
 - Ownership: Rust's answer
   Three rules, move, `drop`, `clone`. One line in three languages.
 - Borrowing and lifetimes
   `&` and `&mut`. C and Rust side by side: a list that moves, a reference to a local variable. `first_word`, `'a`. Then `split.rs`, compared with `text.py`.
+  - A list that moves house
+  - How long a reference is valid
+  - The splitter in Rust
 - Garbage collection: Python and Go
   Reachable or not. Python counts and has a second collector for circles, Go searches. How such programs leak.
+  - Python counts
+  - Go searches
 - Three strategies, three prices
   The table. What Rust does not prevent, and what `unsafe` allows.
+  - What Rust does not prevent
 - Exercise: draw it, break it, let the compiler read it
   See below.
 

@@ -37,6 +37,9 @@ Forty posters for a summer party with the date as the title. Both values were st
   Structural typing in Go and with `Protocol`, declared in Rust.
 - Make wrong states impossible
   `model.py`, a hit without a source. HTML and text as separate types. What types do not find.
+  - Aimee gets types of its own
+  - Text is not a command
+  - What types do not find
 - Exercise: one typo, three languages
 
 ## Figures

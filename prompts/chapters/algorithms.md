@@ -18,10 +18,15 @@ Gesine looks for sheet music that a choir has bought twice. The program is quick
   `twice.py`: all pairs, or a set. Calculate the 40,000 titles in advance.
 - Searching: linear and binary
   A trace on paper, the fault reported by Joshua Bloch, `bisect`, and the comparison with Go and Rust.
+  - Small steps, old mistakes
+  - Does another language help?
 - Sorting
   Insertion sort, `sorted` with `key`, stable sorting.
 - Big O notation: how the work grows
   Table and figure, reading it from the code, hidden loops, doubling the data, what it leaves out, passwords.
+  - Estimate from the code
+  - What the notation leaves out
+  - When growth is on your side
 - Divide and conquer
   Merge sort, measured beside insertion sort and `sorted`.
 - Greedy algorithms: take the best now
@@ -30,8 +35,12 @@ Gesine looks for sheet music that a choir has bought twice. The program is quick
   The same stamps, with counted calls and a map of known answers.
 - Hard problems and heuristics: when nobody knows a fast way
   Round trip through eight places, factorial, P versus NP, nearest place first.
+  - Good enough
 - Ranking the hits, and finding a word with a typo
   TF-IDF, edit distance, and both in Aimee.
+  - TF-IDF: rare words count more
+  - One letter wrong
+  - Into Aimee
 - Exercise: the program that counts too often
 
 ## Figures

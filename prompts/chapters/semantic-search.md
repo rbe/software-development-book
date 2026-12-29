@@ -18,18 +18,24 @@ Marit at the tram stop looks for the place with the terrace by the water. The no
   0 of 20 from chapter @scoping, and the goal of 15.
 - Embeddings: text as a row of numbers
   Where the similarity comes from (Mikolov). Fetch the model, start the two servers, look at a vector.
+  - Three programs
 - Similarity: near means alike
   The figure, cosine similarity, three languages, and the counter-example with "not" and "inside".
 - Cut documents into pieces
   Measure how a vector is diluted. The cut at sentences. The table for the vectors.
+  - Where the vectors live
 - Vector index: find neighbors quickly
   Python, Go, Rust measured. A small index with cells, and what it misses. Why Aimee has none.
+  - Do not compare with all of them
 - Hybrid search: words and meaning together
   The showpiece hangs on a question mark. Where the meaning loses. Joining by places. Related notes.
 - Precision and recall: measure how good it is
   The table for the twenty questions, ten new questions, 3,000 parcels. The mixture is not better everywhere.
+  - Twenty questions are few
 - Personal data, and deleting for real: note, index, embeddings
   Personal data without a name. A table of all places. The race with the model. The bytes in the file, before and after.
+  - Where the note is
+  - The file remembers
 - Exercise: twenty questions, and one note that has to go
 
 ## Figures
