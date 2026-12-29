@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can cause a race between two activities, explain it and fix it.
-- **Prerequisites:** chapter @operating-system, with `aimeed` and its folder `watch`, and the splitter from chapter @faster. You need Go, Rust with Cargo, Python and a C compiler.
+- **Prerequisites:** chapter @operating-system, with `aimeed` and its folder `watch`, and the splitter from chapter @faster. You need Go, Rust with Cargo, Python and a C compiler. Elixir is needed for one short example only, which you can also just read.
 - **Why it matters:** Alone: these faults come rarely, and never while you are looking. With AI: neither reading nor a simple test shows a race.
 - **Languages:** Go leads. C shows the data race and what the compiler makes of it, Rust refuses it, Python shows `async` and `await`.
 - **Aimee:** before: `aimeed` prints changes and opens no note; the splitter is a Rust library in the other branch. After: both in one state. Package `reader` reads with a fixed number of workers, package `index` holds the inverted index behind a lock, `aimeed` keeps it up to date and answers queries from standard input. Setting `AIMEE_WORKERS`. `make race`.
@@ -30,6 +30,8 @@ Open day at the fire station. Two helpers add names to the same file, and Matteo
   Two locks in opposite orders. Go reports it only when everybody waits. The rule: one order for all.
 - Goroutines and channels: passing messages
   Hoare. One goroutine keeps the number. Who closes a channel. When a lock is better.
+  - Let it crash: processes and supervisors in Erlang and Elixir
+  A desk that dies of the word "two" and is replaced, without the old number. Compared with a panic in Go, a skipped note, and `Restart=on-failure`. Short: no guest chapter (Ralf, 29 December 2026).
 - Async and await: waiting without blocking
   Three seconds become one, and a blocking call makes three of them again. Table of the three models.
 - Why Rust refuses the data race
@@ -71,3 +73,7 @@ race condition (Wettlauf), concurrency (Nebenläufigkeit), parallelism (Parallel
 - Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
 - Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
 - The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
+- Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+- Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
+- Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
+- Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>

@@ -2,9 +2,9 @@
 
 **Learning goal:** After this chapter you can cause a race between two activities, explain it and fix it.
 
-**Prerequisites:** chapter @operating-system, with `aimeed` and its folder `watch`, and the splitter from chapter @faster. You need Go, Rust with Cargo, Python and a C compiler.
+**Prerequisites:** chapter @operating-system, with `aimeed` and its folder `watch`, and the splitter from chapter @faster. You need Go, Rust with Cargo, Python and a C compiler. Elixir is needed for one short example only, which you can also just read.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4 and gcc 15.2.0, on a machine with four CPUs that also had other work to do. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4, gcc 15.2.0 and Elixir 1.18.3, on a machine with four CPUs that also had other work to do. macOS and Windows were not tried out. State: December 2026.
 
 ## The entry that vanished: a first race condition
 
@@ -284,6 +284,42 @@ The map has no lock, and it needs none: only one goroutine ever touches it. The 
 `select`, which you have seen in `watch`, waits for several channels at once and takes the first one that is ready. `ctx.Done()` and `time.After` both return a channel.
 
 Is that better than a lock? For a number, a lock is shorter and faster, and the manual of Go says so itself: this approach "can be taken too far" [7]. Channels are good where work or data moves on from one to the next. Locks are good where many need short access to the same thing. Aimee uses both.
+
+### Let it crash: processes and supervisors in Erlang and Elixir
+
+What if somebody calls in nonsense, and the one person at the list faints? In Go, a panic in one goroutine that nobody catches ends the whole program, with all the others in it. So Aimee checks its input and returns errors, and a broken note is reported and skipped.
+
+Erlang was designed the other way round, and Elixir, a younger language, runs on the same virtual machine. All code there runs in *processes*. They have nothing to do with those of the operating system: they are far lighter, share no memory, and only send each other messages. When one of them dies, the state of the others is untouched [11]. Joe Armstrong, one of the makers of Erlang, gave the principle in 2003 as "let some other process fix the error" [12]. In short, people say *let it crash*.
+
+The other process is a **supervisor**: it does no work of its own, watches the workers and starts a new one when one dies [13]. Here a desk keeps the number of seats taken. It can add, and it expects numbers:
+
+```elixir {file=desk.exs}
+  def start_link(_), do: GenServer.start_link(__MODULE__, 0, name: Desk)
+  def init(taken), do: {:ok, taken}
+
+  def handle_cast({:book, seats}, taken), do: {:noreply, taken + seats}
+  def handle_call(:taken, _from, taken), do: {:reply, taken, taken}
+end
+
+{:ok, _} = Supervisor.start_link([Desk], strategy: :one_for_one)
+```
+
+`handle_cast` takes a message and returns the new state, `handle_call` answers a question, and `init` says that every desk begins with 0. The rest of the file books 2 seats, then `"two"` seats, then 3, and asks for the number after the first and the last booking. What does it print? (On Ubuntu, `sudo apt install elixir` brings what you need.)
+
+```console {os=all}
+$ elixir desk.exs
+taken: 2
+... [error] GenServer Desk terminating
+** (ArithmeticError) bad argument in arithmetic expression
+...
+taken: 3
+```
+
+The desk died of the word, and there is no line in the program that catches this. The supervisor started a new desk, and the third message was answered as if nothing had happened. But the two seats from before are gone.
+
+That is the price, and also the point. After an unexpected error, nobody knows what else in the state is wrong, so the new process begins with a clean one. Whatever must survive has to be kept elsewhere, in a file or a database. Against a fault that comes every time, a new start does not help either: after more than three within five seconds, Elixir's supervisor gives up by default and dies itself [14]. Then it is the turn of the supervisor above it.
+
+You know this pattern on a larger scale. `Restart=on-failure` makes systemd the supervisor of `aimeed`, which builds its index anew from the files. So expected errors are handled in the program, such as a note that is not in UTF-8. For the unexpected ones, a clean new start is often better than a guess.
 
 ## Async and await: waiting without blocking
 
@@ -566,7 +602,7 @@ Do not call `get` in there. It would wait for the lock that `add` holds, forever
 - A race condition is a result that depends on the order of the steps. A data race is about single accesses: two activities use the same memory without an order, and at least one of them writes.
 - A lock protects a sequence of steps. What belongs together, such as checking and acting, must happen under one lock.
 - Locks that are taken in different orders can end in a deadlock.
-- Channels hand data on, so that only one goroutine at a time has it. `async` lets one thread wait for many things.
+- Channels hand data on, so that only one goroutine at a time has it. A supervisor replaces a worker that died, and the new one starts with a clean state. `async` lets one thread wait for many things.
 - Data that nobody changes needs no protection.
 - Rust refuses a data race when compiling, Go finds it when it happens in a run with `-race`. Neither finds two clicks for one seat.
 - A fixed number of workers keeps the work in progress small.
@@ -612,5 +648,9 @@ Every race in this chapter had somebody who wrote. What if a language let nobody
 8. Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
 9. Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
 10. The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
+11. Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+12. Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
+13. Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
+14. Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>
 
 Greta, Yusuf, Matteo, Ida and the open day are invented, and so are the reports in `big`.

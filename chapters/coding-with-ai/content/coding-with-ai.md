@@ -460,6 +460,26 @@ func Import(name string, data []byte) ([]Note, error) {
 
 It also takes over what all three need: it refuses files that are too large or not in UTF-8, and it puts the name of the file in front of every error. It opens no file and writes none, so it is easy to test, and a web page can use it later just as well as a command.
 
+### A million lines at once: the case of Bun
+
+Does the procedure hold for something large? Bun, a program that runs JavaScript outside the browser, was written in Zig, a language in which you free memory by hand, as in C. In May 2026 it was moved to Rust, by one developer with an AI, in eleven days from the first line to the merge. This is what Jarred Sumner, who started Bun, reports [5].
+
+First, who is speaking? Bun belongs to Anthropic, the company that makes Claude, and the code was written with a Claude model. The report comes from the seller, so to speak. The draft of this chapter was written with a Claude model too.
+
+The reason was a long list of crashes and leaks, many of them memory used after it was freed, or never freed. Safe Rust refuses most of the first kind when compiling, as you saw in chapter @memory. The team had 535,496 lines of Zig. Look at what came before the first translated line:
+
+- **Rules.** A guide said which pattern in Zig becomes which one in Rust.
+- **A trial.** Three files of 1,448 were translated and checked before the others.
+- **A contract that already existed.** The tests, with over a million checks, are written in TypeScript. So they did not care in which language Bun is written, and they were older than the new code.
+
+At the peak, about 64 agents worked at the same time. Some wrote, and others had the single task of finding faults in the result. At API prices, all this would have cost about 165,000 dollars. The first Rust version, 1.4.0, came out in August.
+
+All tests were green, and still 19 known faults had come in, by the team's own count. One of them looks harmless. In Zig, the argument of `assert` is always calculated. In Rust, `debug_assert!(...)` disappears from the finished program, with everything in its brackets, and here an important call stood in them. The same words, another meaning: no compiler objects to that.
+
+Andrew Kelley, who created Zig, objected the next day [6]. The tests had not been enough to find the faults in the Zig code, so why should they be enough for a million lines that nobody had reviewed? Kelley also says that the features of the two languages had nothing to do with the matter. Kelley has an interest as well: Bun was a well-known user of Zig and gave money to its foundation, until the payments stopped. On the reviewing, the report says that Sumner checked how the agents did it and read a lot of the code as well. "A lot" is not all.
+
+You need not decide who is right. Take two things home: the tests came from before and from other heads, and that made the attempt possible at all. And whether a green test suite replaces a reader is a question that you answer anew for each program, by what happens if it is wrong.
+
 ## Exercise: the same function twice
 
 One part is missing: a note needs a file name. `FileName(note)` makes `2026-05-14-book-club.txt` from a date and a title. The complete specification is in `requests/name.txt`. The most important rules are these: small letters, each run of other characters becomes one hyphen, at most 60 characters, and nothing in the title may lead to another folder.
@@ -543,6 +563,7 @@ The small letters are forgotten. A function `cleanRunes`, which nobody asked for
 - Review the direction first. Look up every foreign package yourself.
 - The compiler checks types, tests check results, a review checks sense. None of them notices a gap in the specification. Real files do.
 - What is quicker to write than to describe, write yourself.
+- A large translation needs rules, a trial and tests that existed before. Even then, faults come in with all tests green.
 
 Aimee knows about the book club now. The next meeting is in the kitchen at Vera's, and something to eat would be welcome. Of the 134 lines from the beginning, not one is left.
 
@@ -581,5 +602,7 @@ The type `Note` was the one thing in this chapter that no model was asked about.
 2. Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
 3. METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>
 4. METR: "We are Changing our Developer Productivity Experiment Design", 24 February 2026, <https://metr.org/blog/2026-02-24-uplift-update/>
+5. Jarred Sumner: "Rewriting Bun in Rust", Bun Blog, 8 July 2026, <https://bun.com/blog/bun-in-rust>. The date of version 1.4.0 is from <https://registry.npmjs.org/bun>
+6. Andrew Kelley: "My Thoughts on the Bun Rust Rewrite", 9 July 2026, <https://andrewkelley.me/post/my-thoughts-bun-rust-rewrite.html>
 
 The book club, its members and all notes are invented.
