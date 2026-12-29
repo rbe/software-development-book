@@ -7,7 +7,7 @@ RUN apt-get update -qq \
     python3 python3-venv python3-pip python3-pytest python3-dev mypy bubblewrap \
     golang-go rustc cargo rust-clippy rustfmt \
     gcc g++ gdb clang valgrind strace ltrace binutils \
-    swi-prolog-nox sqlite3 racket ghc cabal-install libghc-quickcheck2-dev \
+    swi-prolog-nox sqlite3 racket elixir ghc cabal-install libghc-quickcheck2-dev \
     nodejs iproute2 iputils-ping netcat-openbsd dnsutils tcpdump openssl \
  && rm -rf /var/lib/apt/lists/* \
  && useradd --create-home --shell /bin/bash you \
