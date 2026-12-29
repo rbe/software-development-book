@@ -192,13 +192,6 @@ operating-system|shell|Shell|The program that reads the commands you type and st
 operating-system|pipe|Pipe|A connection that passes the output of one running program to the next one as its input.||en
 operating-system|service|Dienst|A program that runs in the background without a terminal and is started and watched by the system.||both
 operating-system|least privilege|Minimale Rechte|The rule that every person and every program gets only the rights that the task needs.||
-smalltalk|message|Nachricht|A request to an object, with a name and sometimes further objects; the object itself decides which code answers it.||both
-smalltalk|late binding|Späte Bindung|Which code a call leads to is decided only at the moment of the call, while the program runs.||
-smalltalk|reflection|Reflexion|The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods.||both
-smalltalk|virtual machine|Virtuelle Maschine|A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system.||
-smalltalk|Smalltalk image|Smalltalk-Image|A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved.||
-smalltalk|live programming|Live-Programmierung|Changing a program while it runs and seeing the effect at once, without a restart.||
-smalltalk|test-driven development|Testgetriebene Entwicklung|A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up.||
 understanding-ai|machine learning|Maschinelles Lernen|Setting the numbers in a program with the help of many examples, instead of writing the rules by hand.||
 understanding-ai|language model|Sprachmodell|A program that calculates, for a given text, how probable each possible next piece is.||
 understanding-ai|tokenizer|Tokenizer|The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number.||
@@ -216,3 +209,10 @@ faster|CPU cache|Prozessorcache|A small, fast memory in the processor that keeps
 faster|locality|Lokalität|The habit of programs to use the same data again soon, or data that lies close to it in memory.||
 faster|foreign function interface|Fremdschnittstelle|The way in which a program calls functions that were written in another language.||
 faster|Amdahl's law|Amdahlsches Gesetz|The rule that the part of a program that stays slow limits how much faster the whole can become.||
+smalltalk|message|Nachricht|A request to an object, with a name and sometimes further objects; the object itself decides which code answers it.||both
+smalltalk|late binding|Späte Bindung|Which code a call leads to is decided only at the moment of the call, while the program runs.||
+smalltalk|reflection|Reflexion|The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods.||both
+smalltalk|virtual machine|Virtuelle Maschine|A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system.||
+smalltalk|Smalltalk image|Smalltalk-Image|A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved.||
+smalltalk|live programming|Live-Programmierung|Changing a program while it runs and seeing the effect at once, without a restart.||
+smalltalk|test-driven development|Testgetriebene Entwicklung|A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up.||
