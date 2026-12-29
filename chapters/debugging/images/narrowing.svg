@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 372" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Narrowing down a fault</title>
+<desc id="d">A cycle of four stations: collect facts, make one guess that could be wrong, predict what an experiment will show, run it and write it down. If the guess is refuted, a new fact is there and the cycle starts again. If it is confirmed, one more question follows: can I switch the fault on and off? Only then the repair begins. A dashed red line leads from the guess straight to the repair: the shortcut that beginners take.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="372" fill="#ffffff"/>
+<rect x="24" y="36" width="190" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="119" y="68.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Facts</text>
+<text x="119" y="89.75" font-size="15" text-anchor="middle" fill="#0f172a">what I have seen</text>
+<rect x="284" y="36" width="190" height="76" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="379" y="68.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">One guess</text>
+<text x="379" y="89.75" font-size="15" text-anchor="middle" fill="#0f172a">that could be wrong</text>
+<rect x="284" y="176" width="190" height="76" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="379" y="208.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Experiment</text>
+<text x="379" y="229.75" font-size="15" text-anchor="middle" fill="#0f172a">prediction first</text>
+<rect x="24" y="176" width="190" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="119" y="208.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Notebook</text>
+<text x="119" y="229.75" font-size="15" text-anchor="middle" fill="#0f172a">result, one line</text>
+<rect x="546" y="176" width="190" height="76" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="641" y="208.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">On and off?</text>
+<text x="641" y="229.75" font-size="15" text-anchor="middle" fill="#0f172a">I can switch the fault</text>
+<rect x="546" y="36" width="190" height="76" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="641" y="68.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Repair</text>
+<text x="641" y="89.75" font-size="15" text-anchor="middle" fill="#0f172a">with a test</text>
+<polyline points="214,74 282,74" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="379,112 379,174" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="284,214 216,214" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="119,176 119,114" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="130" y="150" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">refuted: a new fact</text>
+<polyline points="119,252 119,312 641,312 641,254" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="334" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">confirmed</text>
+<polyline points="641,176 641,114" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="474,74 544,74" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<text x="510" y="24" font-size="14" text-anchor="middle" fill="#9b2c1f" font-style="italic">the shortcut</text>
+</svg>
