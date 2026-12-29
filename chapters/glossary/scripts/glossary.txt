@@ -182,17 +182,6 @@ source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
 coding-with-ai|code generation|Codeerzeugung|Having source code or machine code written by a program, by fixed rules or by an AI.||
-understanding-ai|machine learning|Maschinelles Lernen|Setting the numbers in a program with the help of many examples, instead of writing the rules by hand.||
-understanding-ai|language model|Sprachmodell|A program that calculates, for a given text, how probable each possible next piece is.||
-understanding-ai|tokenizer|Tokenizer|The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number.||
-understanding-ai|weight|Gewicht|One of the many numbers inside a model that are set during training and decide what it calculates.||both
-understanding-ai|training|Training|Changing the weights of a model step by step until its predictions fit the examples better.||both
-understanding-ai|attention|Attention|The part of a language model that works out, for each token, how much each earlier token matters to it.||en
-understanding-ai|inference|Inferenz|Using a finished model to calculate an answer, without changing its weights.||
-understanding-ai|temperature|Temperatur|A setting that decides how often a language model takes a less probable token instead of the most probable one.||both
-understanding-ai|fine-tuning|Nachtrainieren|Training a finished model a little further with examples for one purpose.||
-understanding-ai|context window|Kontextfenster|The largest number of tokens that a language model can take into account at once, including its own answer.||
-understanding-ai|bias|Verzerrung|A lean to one side in the results of a model, usually taken over from its training texts.||
 faster|profiler|Profiler|A tool that shows in which functions a running program spends its time.||
 faster|benchmark|Vergleichsmessung|A measurement that is repeated under the same conditions to compare the speed of programs or versions.||
 faster|CPU cache|Prozessorcache|A small, fast memory in the processor that keeps copies of what was used last and of its neighbors.||
@@ -216,3 +205,14 @@ operating-system|shell|Shell|The program that reads the commands you type and st
 operating-system|pipe|Pipe|A connection that passes the output of one running program to the next one as its input.||en
 operating-system|service|Dienst|A program that runs in the background without a terminal and is started and watched by the system.||both
 operating-system|least privilege|Minimale Rechte|The rule that every person and every program gets only the rights that the task needs.||
+understanding-ai|machine learning|Maschinelles Lernen|Setting the numbers in a program with the help of many examples, instead of writing the rules by hand.||
+understanding-ai|language model|Sprachmodell|A program that calculates, for a given text, how probable each possible next piece is.||
+understanding-ai|tokenizer|Tokenizer|The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number.||
+understanding-ai|weight|Gewicht|One of the many numbers inside a model that are set during training and decide what it calculates.||both
+understanding-ai|training|Training|Changing the weights of a model step by step until its predictions fit the examples better.||both
+understanding-ai|attention|Attention|The part of a language model that works out, for each token, how much each earlier token matters to it.||en
+understanding-ai|inference|Inferenz|Using a finished model to calculate an answer, without changing its weights.||
+understanding-ai|temperature|Temperatur|A setting that decides how often a language model takes a less probable token instead of the most probable one.||both
+understanding-ai|fine-tuning|Nachtrainieren|Training a finished model a little further with examples for one purpose.||
+understanding-ai|context window|Kontextfenster|The largest number of tokens that a language model can take into account at once, including its own answer.||
+understanding-ai|bias|Verzerrung|A lean to one side in the results of a model, usually taken over from its training texts.||
