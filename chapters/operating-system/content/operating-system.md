@@ -487,7 +487,7 @@ The price is work. You have to find out what the program needs, and each new fea
 
 The same rule helps with a program that an AI has written for you. `sudo -u aimee python3 - < program.py` runs it with the rights of a user who owns nothing. (Your own shell opens the file here, because `aimee` cannot look into your home folder.) It can still use the network and read whatever is open to everybody, so it is a fence and no wall.
 
-How to reduce the points of attack of a whole computer is shown in the chapter ["Hardening servers"](https://github.com/rbe/security-book/blob/main/chapters/hardening-servers/content/hardening-servers.md) of the Security Book. The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) does with a web server what you now do with Aimee. Their English edition is still being written, so for now you will find the German text there.
+How to reduce the points of attack of a whole computer is shown in the chapter ["Hardening servers"](https://github.com/rbe/security-book/blob/main/chapters/hardening-servers/content/hardening-servers.md) of the Security Book. The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) does with a web server what you now do with Aimee.
 
 ## Exercise: take away what the service does not need
 

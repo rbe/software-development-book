@@ -45,7 +45,7 @@ $ go build .
 
 It has never run, because nobody ran it. Having a program written by another program is called **code generation**. That is much older than AI: a compiler generates machine code, by fixed rules, and with the same input it always does the same. A language model generates what usually stands in such a place. The result can be right, and it looks the same when it is wrong.
 
-A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. If you work alone, this is how you get done what would otherwise need a second person. If you let an AI write, the check is the part of the work that is left for you, and this chapter is about doing it well.
+A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. To somebody who works alone, an AI is a second person who writes. The checking stays with you, and this chapter is about doing it well.
 
 By the end, Aimee imports three kinds of files: Markdown with a head of data, tables in CSV, and calendars.
 
@@ -307,7 +307,7 @@ The last number is the dangerous one. If a model keeps recommending the same inv
 
 > **Careful:** Before you install a package that an AI names, look it up yourself: does it exist, who maintains it, since when, and who else uses it? "It could be installed" is no answer to any of this.
 
-And ask first whether you need it. Our three importers get along with what Go brings with it. The chapter ["Scripts of your own that give nothing away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book shows how to pin a foreign package to one checked version. Its English edition is still being written, so for now you will find the German text there.
+And ask first whether you need it. Our three importers get along with what Go brings with it. The chapter ["Scripts of your own that give nothing away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book shows how to pin a foreign package to one checked version.
 
 ## What the compiler already rejects
 

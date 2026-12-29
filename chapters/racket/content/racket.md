@@ -270,7 +270,7 @@ If queries are lists, and `eval` runs lists, why write `matches?` at all? Create
 
 > **Careful:** Never give foreign text to `eval`, in no language. Read it as data, and let a small interpreter of your own decide what it may mean.
 
-The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book asks who takes text for a command, and follows the question through databases, command lines and web pages. Its English edition is still being written, so for now you will find the German text there. The answer of an AI model is foreign text as well.
+The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book asks who takes text for a command, and follows the question through databases, command lines and web pages. The answer of an AI model is foreign text as well.
 
 ## Macros: extend the language
 

@@ -82,7 +82,7 @@ Nobody programmed this order. After the first note, the model had the word "tele
 | Model | What it did | Answer |
 |---|---|---|
 | Qwen3.5 4B | read both notes, 42 seconds | right |
-| Qwen3 4B | read the first note and stopped, 34 seconds | "we cannot confirm if it has been ordered" |
+| Qwen3 4B, from chapter @understanding-ai | read the first note and stopped, 34 seconds | "we cannot confirm if it has been ordered" |
 | Granite 4.1 8B | read the first note, then `questions.tsv`, nearly 4 minutes | right |
 
 `questions.tsv` holds the test questions of this book with the right notes beside them. The third model had found the answer sheet. It broke no rule, because we had given it the folder with everything in it. An agent uses what is there, not what you were thinking of.
@@ -221,7 +221,7 @@ $ python3 agent/fence.py go test -count=1 -v ./trials/escape
 
 `run_tests` in `agent/build.py` always goes through this fence. The agent itself, the Python program with the loop, runs outside. It needs the network to reach the model, and it does only what its tools can do.
 
-This fence has its limits. It shares the kernel with your system, and a fault there would be a way out. It does not limit the memory. If the agent must fetch packages, it needs a piece of network, and things can leave through it as well. The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book shows how to make such fences tighter and test them. (Its English edition is being written; for now you will find the German text there. The same holds for the other link in this chapter.)
+This fence has its limits. It shares the kernel with your system, and a fault there would be a way out. It does not limit the memory. If the agent must fetch packages, it needs a piece of network, and things can leave through it as well. The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book shows how to make such fences tighter and test them.
 
 **macOS** and **Windows** have no bubblewrap. A container does the same job there, and chapter @containers builds one.
 
@@ -509,7 +509,7 @@ Without `fence.py`, it would work. No fence stops code that recognizes the test 
 
 - For each of your five sentences, you can name the place that enforces it, or you have written down that you accept the risk.
 - Your new tests are green. Counter-check: take the check out of `write_file`, and `test_writes_only_the_named_file` turns red. Put it back.
-- After a `n`, `outbox.txt` does not exist. After a `y`, it does.
+- After an `n`, `outbox.txt` does not exist. After a `y`, it does.
 - `git status` in the folder of the agent shows only files that you allowed.
 
 ## Summary
@@ -548,7 +548,7 @@ AI agent, tool use, agent loop, human in the loop, sandbox, Model Context Protoc
 
 ### What comes next
 
-Our fence knows one command on one system, and it works because the languages happen to be installed under `/usr`. If the agent, a colleague and a server are to find the same environment, it has to be packed up and taken along. The next chapter, "Containers: it runs the same everywhere", packs Aimee this way, and an agent gets a whole room in which it can break nothing that matters.
+Our fence knows one command on one system, and it works because the languages happen to be installed under `/usr`. If the agent, a colleague and a server are to find the same environment, it has to be packed up and taken along. Chapter @containers packs Aimee this way, and an agent gets a whole room in which it can break nothing that matters.
 
 ## Sources {-}
 

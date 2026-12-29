@@ -24,11 +24,11 @@ Everything on the left can be shown to somebody else. Everything on the right so
 
 What Imke sees is only the end of a chain. Somewhere in the source code stands a mistake. When the program reaches it, some value becomes wrong. The wrong value travels on, perhaps for hours, until somebody notices. Andreas Zeller, who has written a free book about this, calls the visible end a *failure* and the mistake in the code a *defect* [1]. The **root cause** is the beginning of the chain: the place that you have to change so that the failure can never come from there again. The restart changed the other end.
 
-If you work alone, there is no colleague to whom you can pass this on. If you work with an AI, it will name a cause within seconds, and later in this chapter you will see what such a cause is worth. Either way, you need a plan that does not depend on having the right idea.
+Perhaps you have no colleague to whom you can pass this on. An AI will name a cause within seconds, and later in this chapter you will see what such a cause is worth. You need a plan that does not depend on having the right idea.
 
 ## Make it happen again
 
-Copy the folder `debugging` from the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee` and name it `practice`. It holds the search of Aimee, cut down to two packages, `query` and `index`. It also holds two faults that were put in for this chapter, so nothing in it goes back into your own Aimee, with one exception that we will come to.
+Copy the folder `debugging` from the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee` and name it `practice`. (If a folder `practice` from part I is still there, rename that one first.) It holds the search as Aimee had it before the database, with the index in memory, cut down to two packages, `query` and `index`. It also holds two faults that were put in for this chapter, so nothing in it goes back into your own Aimee, with one exception that we will come to.
 
 A fault that comes and goes cannot be examined. The first aim is a command that shows it every time. Imke's service keeps a record of what it did, `service.log`. This is how it ends:
 
@@ -104,7 +104,7 @@ In chapter @algorithms you found an entry in a sorted list by looking in the mid
 
 A note takes this way: log, `Put`, the lists of the index, the search for each word, the joining of both results, the answer. The middle is the lists. Each word alone finds the note, so its name stands in both lists. The first half *seems* to be in order, and the note gets lost after it. Remember the word "seems".
 
-The same method finds a fault between two computers. There, the stations are cable, firewall and server, and you measure at each of them whether the message still arrives. The Security Book shows it in the chapters ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) and ["Analyzing network traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md), with the advice to note time, place and result at every step. For now you will find the German text there.
+The same method finds a fault between two computers. There, the stations are cable, firewall and server, and you measure at each of them whether the message still arrives. The Security Book shows it in the chapters ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) and ["Analyzing network traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md), with the advice to note time, place and result at every step.
 
 ### The input
 

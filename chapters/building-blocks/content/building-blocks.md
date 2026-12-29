@@ -568,7 +568,7 @@ This is not nice, but it is honest. The program stops before it calculates with 
 
 The person at the keyboard means no harm, but types "35 euros", or nothing, or -5. You have now met all three. Once a program is used by strangers, some of them will try out on purpose what it does not expect. The habit is the same in both cases: at the place where something comes in, decide what you accept, and refuse the rest *before* you use it.
 
-Aimee still has a hole of this kind. Between quotes, the command line of Linux also accepts a line break. One note then becomes two lines in the file and is counted twice. Checking input continues in the next chapter. What strangers can do with an unchecked input is the subject of the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
+Aimee still has a hole of this kind. Between quotes, the command line of Linux also accepts a line break. One note then becomes two lines in the file and is counted twice. Checking input continues in the next chapter. What strangers can do with an unchecked input is the subject of the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
 > **Remember:** Every input is text at first, and it can be any text. Convert it, check it, and only then use it.
 

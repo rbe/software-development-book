@@ -28,7 +28,7 @@ A program is never alone. `aimeed` calls the C library of the system, and it was
 
 Ilka could install all of this in the theater, if nothing goes wrong. Next month somebody updates that computer, and it starts again.
 
-The way out is to deliver the environment together with the program. If you work alone, it is then written down in a file, and you do not have to remember what you installed two years ago. If you work with an AI, you gain a room for it: whatever it installs, deletes or breaks in there, your computer stays as it was.
+The way out is to deliver the environment together with the program. It is then written down in a file, and you do not have to remember what you installed two years ago. An AI agent gets a room of its own in the same way: whatever it installs, deletes or breaks in there, your computer stays as it was.
 
 ### Install Podman
 
@@ -83,7 +83,7 @@ The Linux kernel had these means for years before many people used them. That ch
 
 One thing often frightens people: `podman run --rm docker.io/library/ubuntu:22.04 id -un` answers `root`. With Podman as a normal user, this root is you, seen from outside, and has no more rights than you have. With Docker, whose service runs as root unless you set it up differently [6], it is a real root behind a thin wall. We will give our programs a user without any rights in both cases.
 
-The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book measures what a container may do by default and closes one door after another. Its English edition is still being written, so for now you will find the German text there; the same holds for the other link in this chapter.
+The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book measures what a container may do by default and closes one door after another.
 
 ## Write the Containerfile
 
@@ -598,7 +598,7 @@ container, container image, image layer, volume, registry, orchestration. Short 
 
 ### What comes next
 
-Aimee now fits into a package that runs behind a stage as well as on a laptop. Nothing says that the computer has to be yours. In the next chapter, "Understanding the cloud", the same images go to a rented one, with the invented collection, so that Aimee can be reached on the road. Then new questions arise: who may open the door, and what does the month cost?
+Aimee now fits into a package that runs behind a stage as well as on a laptop. Nothing says that the computer has to be yours. In chapter @cloud, the image of `aimeed` goes to a rented one, with the invented collection, so that Aimee can be reached on the road. Then new questions arise: who may open the door, and what does the month cost?
 
 ## Sources {-}
 

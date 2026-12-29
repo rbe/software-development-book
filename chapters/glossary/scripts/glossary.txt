@@ -411,3 +411,11 @@ delivery|pipeline|Pipeline|The way of a change from the commit to the user, stat
 delivery|infrastructure as code|Infrastruktur als Code|Describing servers, networks and settings in files under version control, from which a tool sets them up.||
 delivery|rollback|Rücknahme|Putting the version from before back in place after a bad delivery.||de
 delivery|feature flag|Funktionsschalter|A switch that decides while a program runs whether a new part is visible, and for whom.||
+operations|observability|Beobachtbarkeit|The property of a system that you can find out from outside what happens inside it, also for questions that nobody had planned.||
+operations|metric|Messwert|A number that a program keeps counting while it runs, such as answered requests or used tokens.||
+operations|trace|Trace|The way of one request through all programs involved, put together from log lines with the same random number.||en
+operations|alert|Alarm|A message to a human that a program sends because a rule has been broken.||both
+operations|availability|Verfügbarkeit|The share of the time in which a service does its job.||both
+operations|recovery|Wiederherstellung|The way from a loss back to a service that works, with a tried copy as its material.||both
+operations|postmortem|Nachbetrachtung|A written review after an outage: what happened, what made it possible, and who changes what by when.||
+operations|deletion policy|Löschkonzept|A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it.||

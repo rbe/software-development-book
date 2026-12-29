@@ -27,7 +27,7 @@ What does the network change? In the 1990s, engineers at Sun Microsystems collec
 | Transport costs nothing. | Abroad, the phone company sees that differently. |
 | The network is the same everywhere. | Two laptops, two systems, two ideas of a file name. |
 
-If you work alone, two devices of your own are enough for all this, and nobody but you clears up the conflicts. If you work with an AI, ask about the first line of the table in particular: code from an AI often calls another computer as if it were a function next door.
+Two devices of your own are enough for all this, and then nobody but you clears up the conflicts. Keep the first line of the table at hand when you read code from an AI: it often calls another computer as if it were a function next door.
 
 ### Two devices on one computer
 
@@ -197,7 +197,7 @@ Our first version passed with 300 runs. With more of them, it failed after over 
 
 ### A sync is no backup
 
-Deletions are changes, too. A deleted note stays in the journal of `aimee-sync` as an entry without text, because otherwise a device that was away for a month would bring it back as news. The consequence: delete all notes on the train by mistake, and at the next exchange they are gone in the workshop. The chapter ["The day the photos are gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book tells the same story with pictures and shows what a real backup needs. (Its English edition is being written; for now you will find the German text.)
+Deletions are changes, too. A deleted note stays in the journal of `aimee-sync` as an entry without text, because otherwise a device that was away for a month would bring it back as news. The consequence: delete all notes on the train by mistake, and at the next exchange they are gone in the workshop. The chapter ["The day the photos are gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book tells the same story with pictures and shows what a real backup needs.
 
 ## The CAP theorem, and what it does not say
 

@@ -608,7 +608,7 @@ People read the sentence. Programs that start other programs read the number. An
 
 ### When in doubt, no
 
-Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [13]. The rule against it is short: if you cannot check, refuse. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten. Its English edition is still being written, so for now you will find the German text there.
+Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [13]. The rule against it is short: if you cannot check, refuse. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten.
 
 ## Replace a file safely
 

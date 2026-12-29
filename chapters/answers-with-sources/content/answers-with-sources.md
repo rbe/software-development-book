@@ -18,7 +18,7 @@ The answer is real. Our finished Aimee wrote it from a note in the collection. I
 
 A language model writes the probable next word. Whether the sentence is true shows neither in its tone nor in its grammar. So the question to ask of every answer is the one that children ask: who says so? A source turns a claim into something that you can check in five seconds.
 
-If you work alone, you get a tool that knows your documents and keeps them at home. If you work with an AI, you see from the inside what a source under an answer is worth.
+This chapter builds a tool that knows your documents and keeps them at home. On the way, you see from the inside what a source under an answer is worth, also under the answers of other people's AI.
 
 Chapter @scoping wrote down what this step must deliver: a right note named first for 15 of the 20 questions, "I don't know" for all five questions that the notes cannot answer, at most five notes to the model, and the answer within 15 seconds.
 
@@ -138,7 +138,7 @@ What happens to your notes there?
 - **Time:** Questions and answers are kept for 30 days, to find abuse. Organizations can apply for less [8].
 - **Training:** Unless you object, Mistral may train with them. That is the switch in step 3. For previews it does not count: whoever uses one agrees to training [9]. So keep your notes away from Nano for now.
 
-The chapter ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book lists what you had better not tell such a machine. Its English edition is still being written, so for now you will find the German text there; the same holds for the other link in this chapter.
+The chapter ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book lists what you had better not tell such a machine.
 
 ### And with another service?
 
@@ -202,7 +202,7 @@ Now the model has rules, and still no idea where your valve is. In chapter @unde
 
 You built the search in the last chapter. `give` in `core/ask.go` takes the first five hits of `both`, words and meaning together. For the twenty questions, all the right notes were among them.
 
-Why five, if thousands of tokens would fit? The prototype in chapter @scoping needed 54 seconds to read all forty notes. And every note about something else is a chance to answer from the wrong one. A long note is cut to 2,000 characters around the place that the search has found, so that five of them fit into the context.
+Why five, if thousands of tokens would fit? The prototype in chapter @scoping needed 49 seconds to read all forty notes. And every note about something else is a chance to answer from the wrong one. A long note is cut to 2,000 characters around the place that the search has found, so that five of them fit into the context.
 
 > **Remember:** What the search does not find, the model cannot say. If an answer is bad, look first at the notes it got.
 
@@ -276,7 +276,7 @@ Then comes the decision:
 
 In all other cases, the answer stays what it was from the start: "I don't know". An answer without a source that holds is thrown away, even if it sounds good.
 
-Why do we make this so easy? A model is never lost for a next word. If the only way out is an answer, it takes that way. So give it another one, in the rules and in the code. Try both cases. Predict what comes back, with the cookie from chapter @semantic-search:
+Why do we make this so easy? A model is never lost for a next word. If the only way out is an answer, it takes that way. So give it another one, in the rules and in the code. Try both cases. Predict what comes back, with `$A` and the cookie from chapter @semantic-search:
 
 ```console {os="Linux, macOS"}
 $ curl -s -b marit.cookies -H 'Content-Type: application/json' -d '{"question":"Where is the main water valve?"}' $A/ask
@@ -446,7 +446,7 @@ This sounds like nothing, until a program with a fault asks the same question al
 		ON CONFLICT (day) DO UPDATE SET asked = asked + 1 WHERE asked < ?`, day, limit, limit)
 ```
 
-Looking and counting are one statement. If they were two, twenty questions at the same moment could all see that there is room for one more. If nothing was changed, the limit is reached, and Aimee answers with status 429 and the notes. `AIMEE_ASK_LIMIT` sets it, by default 200 for one day. The limit at the provider is the second one, and you need it, because the first one lives in the program that may have the fault.
+Looking and counting are one statement. If they were two, twenty questions at the same moment could all see that there is room for one more. If nothing was changed, the limit is reached, and Aimee answers with status 429 and the notes. `AIMEE_ASK_LIMIT` sets it, by default 200 for one day. Aimee does not keep answers for reuse, as the proxy in chapter @design-patterns did, because a kept answer is wrong as soon as its note changes. The limit at the provider is the second one, and you need it, because the first one lives in the program that may have the fault.
 
 The table has no column for the question and none for the name. Chapter @scoping decided so: you want to know whether Aimee is used, and not what keeps somebody awake at night.
 
@@ -501,7 +501,7 @@ Write ten questions with answers for the collection, or for notes of your own th
 - Count search, source, content and honesty separately, and read a sample yourself.
 - Plan what remains without the model, and set a limit before the first bill does.
 
-Henrike did follow the link, by the way, because the quote says where the photos are and nothing about safe. The disk is still in the drawer. Beside it lies a second one now, and the friend got a USB stick.
+Henrike did follow the link, because the quote says where the photos are and nothing about safe. The disk is still in the drawer. Beside it lies a second one now, and the friend got a USB stick.
 
 ### Review questions
 

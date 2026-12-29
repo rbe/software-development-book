@@ -17,7 +17,7 @@ Not imported: minutes.pdf: no importer for ".pdf"
 
 Writing one looks like an evening's work. It is not, as we will see. Somebody has surely done this already, and one command would fetch the result. A search finds `tabula`, a library for Go. It costs nothing, it is one line in `go.mod`, and it is 45,352 lines long.
 
-If you work alone, each library is a promise that *you* now have to keep: nobody else will notice when it breaks, or has a hole. If you work with an AI, it proposes a library in seconds, and does not mention what comes along. So this chapter is about judging what you cannot read completely.
+Each library is a promise that *you* now have to keep. In a project of one, nobody else will notice when it breaks, or has a hole. An AI proposes a library in seconds, and does not mention what comes along. So this chapter is about judging what you cannot read completely.
 
 ### First try it, then ask
 
@@ -122,7 +122,7 @@ These are the questions, with the answers for three Go libraries, each tried wit
 | Is it alive? Last version | June 2026 | November 2026 | December 2026 |
 | License | MIT | AGPL 3 | MIT, the engine Apache 2.0 |
 | What does the work | Go | MuPDF, in C | PDFium, in C++, from Chrome |
-| A fault in it can | stop Aimee | overwrite Aimee's memory | break its own sandbox |
+| A fault in it can | stop Aimee | overwrite Aimee's memory | damage only its own memory |
 | Costs | known holes, see below | a C compiler | a start of four seconds |
 
 The first row counts most, and only your own files can answer it. Stars on GitHub answer another question. The fifth row needs a word. PDF files come from strangers, and code in C and C++ makes the mistakes of chapter @memory. go-pdfium brings its C++ translated to WebAssembly, a machine code for an invented processor that a Go library called wazero carries out. What runs there sees only the memory it is given.
@@ -262,7 +262,7 @@ The number had announced it. But people assign the numbers, and what counts as "
 
 ### Holes in other people's code
 
-A known hole gets a name such as `CVE-2026-56852`, so that everybody talks about the same one. Often it also gets a severity from 0 to 10, the CVSS score. The score rates the hole for the worst sensible case. It knows nothing about your program, so ask first: do I have this version, do I use this part, and can a stranger reach it? The chapter ["Vulnerabilities and warnings"](https://github.com/rbe/security-book/blob/main/chapters/vulnerabilities/content/vulnerabilities.md) of the Security Book turns this into a decision of five minutes. Its English edition is still being written, so for now you will find the German text there.
+A known hole gets a name such as `CVE-2026-56852`, so that everybody talks about the same one. Often it also gets a severity from 0 to 10, the CVSS score. The score rates the hole for the worst sensible case. It knows nothing about your program, so ask first: do I have this version, do I use this part, and can a stranger reach it? The chapter ["Vulnerabilities and warnings"](https://github.com/rbe/security-book/blob/main/chapters/vulnerabilities/content/vulnerabilities.md) of the Security Book turns this into a decision of five minutes.
 
 For Go, `govulncheck` answers the first two questions. In `choice/tabula`:
 

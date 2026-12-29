@@ -14,7 +14,7 @@ By Christmas, the app has a login with three kinds of roles. In January it draws
 
 Nothing in this story is badly programmed. Selma built the parts in the order in which they were interesting. Nobody could use any of it before all of it was there, so nobody could say that the map was not needed.
 
-The cure is an hour with a sheet of paper before you build. If you work alone, your own evenings are the scarcest thing you have, and nobody else will stop you from spending them on a wave. If you work with an AI, a map and a login may take an afternoon instead of a month. So more useless things get built, and each of them still has to be checked, repaired and explained.
+The cure is an hour with a sheet of paper before you build. Selma worked alone, so nobody asked what the wave was for, and it cost evenings that were scarce. An AI would have built the map and the login in an afternoon instead of a month. That makes it worse: more useless things get built, and each of them still has to be checked, repaired and explained.
 
 Aimee stands at such a point. It has a database, a login and a search page, and now it is to answer questions. This chapter cuts that idea to size, and you do the same with one of your own.
 
@@ -136,11 +136,11 @@ An **iteration** is one round of building, trying out and deciding what comes ne
 
 The prototype has told us the order. Without a search that understands whole questions, there is nothing to hand to the model:
 
-| Iteration | Afterwards you can | Built in the chapter |
+| Iteration | Afterwards you can | Chapter |
 |---|---|---|
-| 1. Find | type a whole question and get the right note | "Semantic search: searching by meaning" |
-| 2. Answer | get one or two sentences with their sources, or "I don't know" | "Retrieval (RAG): answers with sources" |
-| 3. Pass on | let other assistants search in your notes, read-only | "AI agents that work on their own" |
+| 1. Find | type a whole question and get the right note | @semantic-search |
+| 2. Answer | get one or two sentences with their sources, or "I don't know" | @answers-with-sources |
+| 3. Pass on | let other assistants search in your notes, read-only | @ai-agents |
 
 The first two together are our first version. If you ran out of evenings after the first one, you would still have a better Aimee than today. Check that with every plan: after each line of the table, somebody must have something in their hands.
 
@@ -186,7 +186,7 @@ For data about people, leaving out can also be a duty. The data protection law o
 | the question, and who asked it | only until it is answered | not stored |
 | how many questions got an answer | no, but for judging the first version | a number, without name and text |
 
-What you do not have, nobody can steal, and you never have to delete it. The Security Book goes through all seven principles for an office in the chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md). Its English edition is still being written, so for now you will find the German text there.
+What you do not have, nobody can steal, and you never have to delete it. The Security Book goes through all seven principles for an office in the chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md).
 
 ## Build or take
 
@@ -369,7 +369,7 @@ Success: for four weeks, nobody asks "Who drives?" in the chat.
 - An AI defends and attacks the same plan with equal confidence. Ask it for objections, and check each one.
 - Choose the success metric before you build, with today's value and a counter-number.
 
-The swimming season starts again in October, by the way. Selma has sent around a link to a table with eight rows. The logo with the wave stands above it. That much had to be allowed.
+The swimming season starts again in October. Selma has sent around a link to a table with eight rows. The logo with the wave stands above it. That much had to be allowed.
 
 ### Review questions
 

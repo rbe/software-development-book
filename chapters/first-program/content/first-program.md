@@ -99,7 +99,7 @@ You rarely have to do this by hand. Ubuntu's package manager checks a signature 
 
 Rust's instructions for macOS use a shortcut that you will meet often: one line that downloads a program and runs it at once. That is convenient, and it takes away the moment in which you could have looked. At the least, make sure that you copied the line from rust-lang.org itself and not from a forum or an AI's answer.
 
-How such a check works with real keys, and how you find out whether the key itself is genuine, is shown in the chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book. Its English edition is still being written, so for now you will find the German text there.
+How such a check works with real keys, and how you find out whether the key itself is genuine, is shown in the chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book. The English edition of that book is still being written, so for now this link, like all others to it in this book, leads to the German text.
 
 Close the terminal, open a new one, go back into the folder with `cd aimee`, and ask each language for its version. If you install Go and Rust later, ask only Python for now:
 

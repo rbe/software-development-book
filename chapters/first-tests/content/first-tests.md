@@ -114,7 +114,7 @@ A test like this one, which checks a single small piece by itself, is a **unit t
 
 Where does the expected value come from? If it comes from the program, you have built the second test of Ines's AI. It has to come from somewhere else: from the rule, from a calculation on paper, from a collection of known answers. The easiest way to be sure is to write it down before you see any output.
 
-You know this habit. *Predict, then run* is the same thing, and a test is a prediction that is kept. The people who test the security of networks begin in the same way: with one sentence that can turn out false, and with the expected result noted before the test. The chapter ["Simulating attacks in the lab"](https://github.com/rbe/security-book/blob/main/chapters/simulating-attacks/content/simulating-attacks.md) of the Security Book shows this with a firewall. Its English edition is still being written, so for now you will find the German text there.
+You know this habit. *Predict, then run* is the same thing, and a test is a prediction that is kept. The people who test the security of networks begin in the same way: with one sentence that can turn out false, and with the expected result noted before the test. The chapter ["Simulating attacks in the lab"](https://github.com/rbe/security-book/blob/main/chapters/simulating-attacks/content/simulating-attacks.md) of the Security Book shows this with a firewall.
 
 "The fee should be right" cannot be false. "After 14 days, the fee is 0" can. So go through the rule of the toy library with a pencil:
 

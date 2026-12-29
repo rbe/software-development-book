@@ -14,7 +14,7 @@ The price is in the settings. It is also in the web form, in the receipt, in the
 
 On the third evening it rains. The show is called off, everybody gets their money back, and the program pays out 8 euros. That was the twelfth file.
 
-No line in this program was badly written. The fault lies between the files: twelve places had to know how a price is stored, and nobody had a list. **Software design** decides which part of a program knows what. If you work alone, good borders let you change one part without having the rest in your head. If you work with an AI, the same borders decide how much it has to read, and how much you have to check afterwards.
+No line in this program was badly written. The fault lies between the files: twelve places had to know how a price is stored, and nobody had a list. **Software design** decides which part of a program knows what. Good borders let you change one part without having the rest in your head, which helps most when yours is the only head. They also decide how much an AI has to read for a change, and how much you have to check afterwards.
 
 ### Count for yourself
 
@@ -315,7 +315,7 @@ A panic is harsh. In the part of `aimeed` that reads the folder, it ends the who
 
 Meyer goes further and says that a function should not test its own precondition a second time in its body, which is the opposite of "defensive programming" [12]. In Eiffel, the language can do the checking. In Go we do it once, at the one place through which every document passes.
 
-A contract has a limit: it says whether the program does what was agreed. It does not say whether the agreement was sensible. A login that asks for the place of birth can keep every contract and is still open to all school friends. The list of the most common weaknesses in web applications calls this "insecure design", and correct programming does not cure it. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book advises writing down, next to each requirement, what must *not* be possible. Its English edition is still being written, so for now you will find the German text there. Aimee's version of such a sentence is: no document that skipped a step may ever be stored.
+A contract has a limit: it says whether the program does what was agreed. It does not say whether the agreement was sensible. A login that asks for the place of birth can keep every contract and is still open to all school friends. The list of the most common weaknesses in web applications calls this "insecure design", and correct programming does not cure it. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book advises writing down, next to each requirement, what must *not* be possible. Aimee's version of such a sentence is: no document that skipped a step may ever be stored.
 
 ## State machines
 
@@ -539,7 +539,7 @@ module, abstraction, information hiding, coupling, cohesion, separation of conce
 
 ### What comes next
 
-`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Whether that is a problem, and which five questions reveal it, is the subject of chapter @solid.
+`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Chapter @solid asks whether that is a problem, with five questions that you can put to any design.
 
 ## Sources {-}
 

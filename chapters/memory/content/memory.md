@@ -470,7 +470,7 @@ The parameter `title: String` says that `show` takes the title over. After the c
 
 ### Why this is more than a crash
 
-All three mistakes make a program read or change data that it was never meant to touch. If the input comes from a stranger, the stranger has a say in what is overwritten. That is why such faults count among the serious security holes, and why updates for browsers and operating systems so often mention them. The chapter ["Understanding common attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md) of the Security Book looks at the buffer overflow from that side. Its English edition is still being written, so for now you will find the German text there.
+All three mistakes make a program read or change data that it was never meant to touch. If the input comes from a stranger, the stranger has a say in what is overwritten. That is why such faults count among the serious security holes, and why updates for browsers and operating systems so often mention them. The chapter ["Understanding common attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md) of the Security Book looks at the buffer overflow from that side.
 
 For your own programs, the rule is simple: whatever comes from outside may be longer than you think. Check the length before you copy, or use a language that does it.
 

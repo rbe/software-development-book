@@ -157,7 +157,7 @@ Look at what the lock does not do. It knows nothing about `rides`. That the pen 
 
 A lock around each access is still not enough. Suppose there is one seat left, and two parents click on "Book" at the same moment. For each of them, the program asks "is a seat free?", hears yes, and books it. Even if every question and every booking takes the lock, the seat is sold twice, because the answer was out of date before it was used. What belongs together is the question *and* the booking, so both must happen under one lock.
 
-This gap between checking and acting is also a security problem. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book puts two clicks at the same time on its list of questions under "insecure design": how would I abuse this? A voucher that can be redeemed twice needs no attacker with special tools, only two browser windows. The English edition is still being written, so for now you will find the German text there.
+This gap between checking and acting is also a security problem. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book puts two clicks at the same time on its list of questions under "insecure design": how would I abuse this? A voucher that can be redeemed twice needs no attacker with special tools, only two browser windows.
 
 > **Remember:** A data race is about single accesses to memory, and a tool can find it. A race condition is about the meaning of several steps. A program without any data race can still sell one seat twice.
 

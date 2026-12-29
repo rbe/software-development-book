@@ -42,6 +42,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Ähnlichkeitsmaß** (similarity measure). A calculation that turns two vectors into one number that says how alike they are. *Kapitel @semantic-search*
 
+**Alarm** (alert). A message to a human that a program sends because a rule has been broken. *Kapitel @operations*
+
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
 **Allgegenwärtige Sprache** (ubiquitous language). The same words for the same things in conversations about the subject and in the code. *Kapitel @architecture*
@@ -107,6 +109,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
 **Bedrohungsmodell** (threat model). An ordered answer to the question who could do harm to a program, in which way, and what stops it. *Kapitel @secure-programs*
+
+**Beobachtbarkeit** (observability). The property of a system that you can find out from outside what happens inside it, also for questions that nobody had planned. *Kapitel @operations*
 
 **Beobachter** (observer). A part that is told when something happens, without the reporting part knowing who it is. *Kapitel @design-patterns*
 
@@ -432,6 +436,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Lokalität** (locality). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Kapitel @faster*
 
+**Löschkonzept** (deletion policy). A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it. *Kapitel @operations*
+
 ### M
 
 **Makro** (macro). A rule that turns a piece of code into other code before the program runs. *Kapitel @racket*
@@ -447,6 +453,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
 **Mensch in der Schleife** (human in the loop). A person without whose decision a certain step of an automatic process does not happen. *Kapitel @ai-agents*
+
+**Messwert** (metric). A number that a program keeps counting while it runs, such as answered requests or used tokens. *Kapitel @operations*
 
 **Microservice** (microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Kapitel @architecture*
 
@@ -473,6 +481,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### N
 
 **Nachbedingung** (postcondition). What a function promises to be true after it has ended. *Kapitel @design*
+
+**Nachbetrachtung** (postmortem). A written review after an outage: what happened, what made it possible, and who changes what by when. *Kapitel @operations*
 
 **Nachricht** (message). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Kapitel @smalltalk*
 
@@ -742,6 +752,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Tokenizer** (tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Kapitel @understanding-ai*
 
+**Trace** (trace). The way of one request through all programs involved, put together from log lines with the same random number. *Kapitel @operations*
+
 **Training** (training). Changing the weights of a model step by step until its predictions fit the examples better. *Kapitel @understanding-ai*
 
 **Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
@@ -802,6 +814,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Vererbung** (inheritance). Building a class from another one: it takes over all its methods and may replace some of them. *Kapitel @styles*
 
+**Verfügbarkeit** (availability). The share of the time in which a service does its job. *Kapitel @operations*
+
 **Vergleichsmessung** (benchmark). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Kapitel @faster*
 
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
@@ -843,6 +857,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
 
 **Wettlauf** (race condition). A fault in which the result depends on which of several activities is faster. *Kapitel @concurrency*
+
+**Wiederherstellung** (recovery). The way from a loss back to a service that works, with a tried copy as its material. *Kapitel @operations*
 
 ### Y
 

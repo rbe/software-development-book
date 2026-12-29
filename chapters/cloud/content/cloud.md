@@ -14,7 +14,7 @@ The program works. It is only in the wrong place. It needs a computer that never
 
 You can rent such a computer. That is the core of the **cloud**: somebody else's computers, rented through a web page or a program, in minutes and by the hour. The US standards institute NIST wrote down in 2011 what makes the difference to ordinary renting [1]. You help yourself, without a phone call. The service is reached over the network. Many customers share the machines. You can get more or less of it quickly. And what you use is measured, which is a polite way of saying: billed.
 
-If you work alone, you rent the night shift of a whole team along with it, and you get the bill too. If you work with an AI, there is one more danger. An assistant writes a complete setup in a minute, and it looks finished. That a database in it is open to the world, or costs many times what you need, is not an error message anywhere. You notice it on the bill, or in the newspaper.
+Along with the computer, somebody who works alone rents the night shift of a whole team, and gets the bill too. An AI adds a danger: it writes a complete setup in a minute, and it looks finished. That a database in it is open to the world, or costs many times what you need, is not an error message anywhere. You notice it on the bill, or in the newspaper.
 
 Many companies rent out such computers. This book names no favorite, and the steps work with any of them. The names differ, though, so here is a small dictionary. The words on the right are what you look for in your provider's web interface, the *console*:
 
@@ -37,7 +37,7 @@ You can rent at different heights. The higher you go, the more work the provider
 ![A table with four columns and five layers. On your own computer, you look after everything. On a rented server, the provider has the machine, power and building, and everything from the operating system up is yours. With a managed service, only accounts and data are left to you. With a function, your program and your data are yours, and the rest belongs to the provider. The last line says what you pay for.](../images/who-does-what.svg)
 *Figure: The upper line is blue everywhere. No provider takes your accounts and your data off your hands.*
 
-**Infrastructure as a service** is the second column: you rent servers, disks and networks and look after the rest yourself, from the operating system up. A **managed service** is a finished program that the provider runs for you: a database, a mail server, a registry for images. The provider installs the updates and replaces broken disks. What you store in it, and who gets in, stays your affair. The chapter ["The office in the cloud"](https://github.com/rbe/security-book/blob/main/chapters/office-cloud/content/office-cloud.md) of the Security Book shows with a forgotten link what happens when nobody feels responsible for that part. (Its English edition is still being written, so for now you will find the German text there. The same holds for the other two links in this chapter.)
+**Infrastructure as a service** is the second column: you rent servers, disks and networks and look after the rest yourself, from the operating system up. A **managed service** is a finished program that the provider runs for you: a database, a mail server, a registry for images. The provider installs the updates and replaces broken disks. What you store in it, and who gets in, stays your affair. The chapter ["The office in the cloud"](https://github.com/rbe/security-book/blob/main/chapters/office-cloud/content/office-cloud.md) of the Security Book shows with a forgotten link what happens when nobody feels responsible for that part.
 
 **Serverless** is the last column. There are servers, of course. You just never see one. You hand over a function or an image, and the provider starts it when a request arrives, starts more of them when many arrive, and charges for the time in which they run [2]. If nobody comes, nothing runs, and often nothing is charged.
 
@@ -226,7 +226,7 @@ $ podman run --rm --network rehearsal_internet docker.io/library/postgres:18 psq
 
 It works, and that is the trouble. `f` stands for false: this connection is not encrypted, and nobody said so. By default, the library behind `psql` tries TLS first and goes on without it if that fails [7]. Add `sslmode=verify-full` to the text in quotation marks, and you get `server does not support SSL, but SSL was required`. With this setting, the program also checks the certificate and the name. It belongs into every line that leads to a rented database. End the trial with `podman rm -f -v database`.
 
-Does Aimee need one? Not now. One program writes to it, the file is small, and a daily copy is enough, which we set up in the chapter "Operations: running and watching". You rent a database when several servers must write to the same data, or when an hour without it costs more than a year of rent. Decision record 9 in `docs/decisions/` says so, with its reasons.
+Does Aimee need one? Not now. One program writes to it, the file is small, and a daily copy is enough, which we set up in chapter @operations. You rent a database when several servers must write to the same data, or when an hour without it costs more than a year of rent. Decision record 9 in `docs/decisions/` says so, with its reasons.
 
 ## Accounts and permissions: who may do what
 

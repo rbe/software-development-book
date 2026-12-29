@@ -34,6 +34,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
 
+**alert** (Alarm). A message to a human that a program sends because a rule has been broken. *Chapter @operations*
+
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
 **Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
@@ -69,6 +71,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **authentication** (Authentifizierung). Checking who somebody is, for example with a password. *Chapter @web-application*
 
 **authorization** (Autorisierung). Deciding what somebody is allowed to do. *Chapter @web-application*
+
+**availability** (Verfügbarkeit). The share of the time in which a service does its job. *Chapter @operations*
 
 ### B
 
@@ -217,6 +221,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
 **decorator** (Dekorierer). A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own. *Chapter @design-patterns*
+
+**deletion policy** (Löschkonzept). A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it. *Chapter @operations*
 
 **delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
 
@@ -492,6 +498,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **message queue** (Nachrichtenwarteschlange). A store between two programs in which one leaves messages or jobs and the other takes them out when it has time. *Chapter @distributed-systems*
 
+**metric** (Messwert). A number that a program keeps counting while it runs, such as answered requests or used tokens. *Chapter @operations*
+
 **microservice** (Microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Chapter @architecture*
 
 **migration** (Migration). A step that brings the schema of a database with all its data from one version to the next. *Chapter @databases*
@@ -527,6 +535,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **object** (Objekt). Data together with the functions that work on it, made from a class in most languages. *Chapter @styles*
 
 **object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
+
+**observability** (Beobachtbarkeit). The property of a system that you can find out from outside what happens inside it, also for questions that nobody had planned. *Chapter @operations*
 
 **observer** (Beobachter). A part that is told when something happens, without the reporting part knowing who it is. *Chapter @design-patterns*
 
@@ -577,6 +587,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
 
 **postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
+
+**postmortem** (Nachbetrachtung). A written review after an outage: what happened, what made it possible, and who changes what by when. *Chapter @operations*
 
 **precision** (Genauigkeit). The share of right results among all results that a search returns. *Chapter @semantic-search*
 
@@ -633,6 +645,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **recall** (Trefferquote). The share of all right results that a search finds. *Chapter @semantic-search*
 
 **record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
+
+**recovery** (Wiederherstellung). The way from a loss back to a service that works, with a tried copy as its material. *Chapter @operations*
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
 
@@ -815,6 +829,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **tokenizer** (Tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Chapter @understanding-ai*
 
 **tool use** (Werkzeugaufruf). A language model writes a request for a function, such as reading a file, and the program around it carries it out. *Chapter @ai-agents*
+
+**trace** (Trace). The way of one request through all programs involved, put together from log lines with the same random number. *Chapter @operations*
 
 **training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
 

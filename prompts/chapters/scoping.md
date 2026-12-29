@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapter @design, and your folder `aimee` with the folder `collection`. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
 - **Why it matters:** Alone: your own time is the scarcest thing you have. With AI: building is fast now, so it matters all the more what you build.
 - **Languages:** none. Choosing the language is part of "Build or take". No `code/`.
-- **Aimee:** its code stays the same. The step from searching to answering is planned on one sheet: five evenings, three iterations (find, answer, pass on), which are the chapters "Semantic search: searching by meaning", "Retrieval (RAG): answers with sources" and "AI agents that work on their own".
+- **Aimee:** its code stays the same. The step from searching to answering is planned on one sheet: five evenings, three iterations (find, answer, pass on), which are the chapters @semantic-search, @answers-with-sources and @ai-agents.
 - **Security Book:** `data-protection`: seven principles, collect only what the purpose needs, in "What you leave out on purpose".
 - **Box "Tested with":** the searches on Ubuntu 26.04 LTS, Python 3.14.4, Go 1.26.8, state of @coding-with-ai; Qwen3 4B Instruct 2507 with llama.cpp 8681. Not tried: rented AI, macOS, Windows, AnythingLLM.
 

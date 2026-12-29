@@ -82,7 +82,7 @@ curl: (7) Failed to connect to 127.0.0.1 port 8099 after 0 ms: Could not connect
 
 `-S` prints errors in spite of `-s`. In the first case, nobody knows the name. In the second, the computer is there and refuses at once, because no program waits at this port.
 
-How you check all open doors of your computer is a subject of the chapter ["Network and command line"](https://github.com/rbe/security-book/blob/main/chapters/network-and-command-line/content/network-and-command-line.md) of the Security Book. The English edition is still being written, so for now you will find the German text there.
+How you check all open doors of your computer is a subject of the chapter ["Network and command line"](https://github.com/rbe/security-book/blob/main/chapters/network-and-command-line/content/network-and-command-line.md) of the Security Book.
 
 ## TCP in brief
 

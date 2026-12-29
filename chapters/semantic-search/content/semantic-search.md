@@ -14,7 +14,7 @@ The note exists. It says: "Beer garden by the river. Sat outside under the chest
 
 Up to now, Aimee compares letters. In chapter @scoping, we typed the twenty questions of the collection as whole sentences, and it found 0 of 20. The goal for this step was 15. This chapter gets there with a model that turns texts into numbers.
 
-If you work alone, such a search for your own notes fits on your own computer, and the notes stay there. If you work with an AI, the search decides what the AI gets to see. An assistant cannot use a note that nobody handed to it.
+Such a search fits on your own computer, and the notes stay there. An AI assistant depends on it as much as Marit does, because it cannot use a note that nobody handed to it.
 
 ## Embeddings: text as a row of numbers
 
@@ -135,7 +135,7 @@ Cut too large, and the subjects blur. Cut too small, and "Closed on Wednesdays" 
 
 `ends` holds the places where a sentence ends. The loop collects sentences until the next one would no longer fit. Neighbors share one sentence, so that a thought that crosses the border is whole in at least one piece. And `service.py` puts the title in front of every piece before it asks the model, because the title often names the thing that the piece only calls "it".
 
-The 400 is a choice, and so is the sentence. All notes of our collection fit into one piece, so the collection cannot tell us whether 400 is good. For long documents, measure it with questions about long documents.
+The 400 is a choice, and so is the shared sentence. All notes of our collection fit into one piece, so the collection cannot tell us whether 400 is good. For long documents, measure it with questions about long documents.
 
 ### Where the vectors live
 
@@ -320,7 +320,7 @@ Before you read on: which way would you give to Marit?
 
 The meaning wins clearly over the words, 19 to 11, and the goal of 15 is reached. The mixture puts a right note first *less* often than the meaning alone. Common words of the question pull in notes such as the "Plan for the garden". The praise that hybrid search gets everywhere is not true for our forty notes, at least not in this column.
 
-In the next column, it is ahead: it is the only one that finds all 22. The missing note is the one about the telescope for Emil. It says neither "Emil" nor "birthday", and the meaning puts it in place 12. The words found it because it shares one word with the question: "for". That is luck, and the table counts it like a success. So look at the hits themselves, and not only at the sum. `--misses` prints them for each question whose first hit was wrong.
+In the next column, it is ahead: it is the only one that finds all 22, also for the three questions that chapter @first-tests marked as expected failures. (In `test_questions.py` they stay marked, because that file tests the word search in Python, which has not changed.) The missing note is the one about the telescope for Emil. It says neither "Emil" nor "birthday", and the meaning puts it in place 12. The words found it because it shares one word with the question: "for". That is luck, and the table counts it like a success. So look at the hits themselves, and not only at the sum. `--misses` prints them for each question whose first hit was wrong.
 
 The precision is poor everywhere. It has to be: with five hits and mostly one right note, more than 22 of 100 is impossible. A number needs its ceiling beside it.
 
@@ -383,7 +383,7 @@ The foreign key would stop a vector without a note. It would not stop a vector o
 
 ### The file remembers
 
-The fourth line surprises most people. With the Aimee of the last chapter, we added the note, deleted it and searched for "confidence": no hits. Then we stopped `aimeed` and looked for the word in the raw bytes of the file:
+The fourth line surprises most people. With Aimee as it was in chapter @secure-programs, we added the note, deleted it and searched for "confidence": no hits. Then we stopped `aimeed` and looked for the word in the raw bytes of the file:
 
 ```console {os=all}
 $ python3 parts/traces.py confidence aimee.db
@@ -422,7 +422,7 @@ What was deleted *before* this change is still in your file. Stop `aimeed` and l
 
 > **Careful:** "Deleted" is a statement about all copies. A backup from yesterday still has the note, and whoever restores it brings the note back.
 
-What to do about that is a question of how long you keep backups, and the chapter "Operations" takes it up. For your own plan, a table like the one above is a good start: every place, and when the note leaves it. The disk below keeps secrets of its own; there, only encryption helps. The chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows such a plan for a company, with deadlines. Its English edition is still being written, so for now you will find the German text there.
+What to do about that is a question of how long you keep backups, and chapter @operations takes it up. For your own plan, a table like the one above is a good start: every place, and when the note leaves it. The disk below keeps secrets of its own; there, only encryption helps. The chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows such a plan for a company, with deadlines.
 
 ## Exercise: twenty questions, and one note that has to go
 
@@ -473,7 +473,7 @@ Somebody proposes: "Let us store each question with its vector, so that repeated
 - Measure recall and precision with questions that were written before. In our case, the meaning alone was better at the top of a small collection, and the mixture found more of the right notes.
 - A vector is as private as its note. Deleting means every place: rows, words, vectors, the bytes in the file, undo, other devices, copies.
 
-At the tram stop, by the way, they arrived at half past eight. The beer garden takes cash only. That was in the note too, and Marit had read only the title.
+The six from the tram stop arrived at half past eight. The beer garden takes cash only. That was in the note too, and Marit had read only the title.
 
 ### Review questions
 

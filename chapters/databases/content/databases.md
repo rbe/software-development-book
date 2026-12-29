@@ -381,7 +381,7 @@ $ cargo run -q --manifest-path trials/Cargo.toml -- aimee.db terrace
 
 The program in Rust prints the same three lines. With `"x' OR '1'='1"` as the word, both print nothing, because no note has such a word.
 
-A placeholder stands for a value and never for the name of a table or a column. If a user may choose the column to sort by, compare the choice with a list of allowed names. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book follows the same fault through command lines and web pages. The English edition of that book is still being written, so for now you will find the German text there.
+A placeholder stands for a value and never for the name of a table or a column. If a user may choose the column to sort by, compare the choice with a list of allowed names. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book follows the same fault through command lines and web pages.
 
 > **Remember:** If you see SQL joined with `+` or a format string, ask where each piece comes from. This is the first thing to look for in a generated program.
 

@@ -46,7 +46,7 @@ Marit at the tram stop looks for the place with the terrace by the water. The no
 - `counted` was chosen after seeing the twenty questions. The ten new ones in `parts/fresh.tsv` were written afterwards.
 - Until the line "Learned: 40 notes" appears, the search by meaning knows only some notes.
 - Similar is not the same as right.
-- Backups belong to the chapter "Operations".
+- Backups belong to chapter @operations.
 
 ## New terms
 embedding (Embedding), vector (Vektor), similarity measure (Ähnlichkeitsmaß), vector index (Vektorindex), hybrid search (Hybride Suche), precision (Genauigkeit), recall (Trefferquote), personal data (Personenbezogene Daten)

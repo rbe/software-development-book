@@ -14,7 +14,7 @@ On Saturday morning, a pump makes a noise like a coffee machine. The volunteer o
 
 No single step was difficult. There were a dozen of them, she left out the tests because it was only one word, and nobody could say afterwards what exactly was running on the server.
 
-If you work alone, nobody asks you whether you have run the tests. A machine that delivers does ask, even at midnight, and it never thinks that it is only one word. If you work with an AI, changes come faster than anybody can type a dozen commands, and they all look convincing. So they all go through the same gate, whoever wrote them.
+Nobody asked Signe about the tests, because nobody else was there. A machine that delivers does ask, even at midnight, and it never thinks that it is only one word. An AI makes such a gate more urgent: its changes come faster than anybody can type a dozen commands, and they all look convincing. So all changes go through the same gate, whoever wrote them.
 
 This chapter builds that gate. It consists of small scripts, which you can start by hand, and of a service that starts them for you. We use Gitea, a Git server that runs on your own computer. The last part of the section on the pipeline says what changes with another service.
 
@@ -145,7 +145,7 @@ The first line printed only stars. The second one printed the key in another spe
 
 > **Remember:** A secret in the pipeline is known to everybody who may push. What protects you is a key that can do little, and a short list of people.
 
-What could a thief still do with ours? Deliver an image of their own, which then reads the notes. We cannot take that away from a key whose job is delivering. So write down which keys exist. The chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book keeps such a register, with names and places and never the keys themselves. (Its English edition is still being written, so for now you will find the German text there. The same holds for the other link in this chapter.)
+What could a thief still do with ours? Deliver an image of their own, which then reads the notes. We cannot take that away from a key whose job is delivering. So write down which keys exist. The chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book keeps such a register, with names and places and never the keys themselves.
 
 | Key | Where it is | What it opens | If it is lost |
 |---|---|---|---|
@@ -202,7 +202,7 @@ After that, it compares the version in the answer with its own. Commit something
 
 ### Another service, the same steps
 
-We could change the service in ten minutes, because the YAML file only calls commands. When your Git service is down, the commands still work from your own computer. This is what differs elsewhere:
+Changing the service is little work, because the YAML file only calls commands. When your Git service is down, the commands still work from your own computer. This is what differs elsewhere:
 
 | | Gitea on your computer | Forgejo | GitHub Actions |
 |---|---|---|---|
@@ -443,7 +443,7 @@ At the end, `podman compose -f pipeline/compose.yaml down -v` deletes the Git se
 - A feature flag separates delivering from switching on, and it is the fastest way back.
 - Go back first, then repair `main`, then write the test. Change the database alone and before the program that needs it.
 
-Signe still corrects words on Fridays at five. She types `git push`, and a minute later the word is right or she has a red mark. The half-finished login lies on a branch, where it bothers nobody. The pump has been repaired, by the way. It was the second valve.
+Signe still corrects words on Fridays at five. She types `git push`, and a minute later the word is right or she has a red mark. The half-finished login lies on a branch, where it bothers nobody. The pump has been repaired. It was the second valve.
 
 ### Review questions
 
@@ -472,7 +472,7 @@ continuous integration, continuous delivery, pipeline, infrastructure as code, r
 
 ### What comes next
 
-The pipeline looks at Aimee for a few seconds after each delivery, and then it turns away. What happens at three in the morning, when the disk is full, or in a week, when the answers slowly get worse? Somebody has to keep looking, and has to know whom to wake. The chapter "Operations: running and watching" is about that, and about copies that you have really tried out.
+The pipeline looks at Aimee for a few seconds after each delivery, and then it turns away. What happens at three in the morning, when the disk is full, or in a week, when the answers slowly get worse? Somebody has to keep looking, and has to know whom to wake. Chapter @operations is about that, and about copies that you have really tried out.
 
 ## Sources {-}
 

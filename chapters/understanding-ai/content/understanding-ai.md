@@ -29,7 +29,7 @@ This is all that such a model does, and it is enough to write letters, programs 
 ![The text "The main water valve is behind the" goes into the model. It gives each token a probability, kitchen 9.3 percent, washing 0.4 percent. One is drawn by lot, added to the text, and the circle starts again.](../images/next-token.svg)
 *Figure: One round for one piece of text. Many oddities of AI answers follow from this circle.*
 
-If you work alone, this picture saves you from asking around: you can judge for yourself whether a model fits a task. If you work with an AI, it tells you which part of an answer to check first.
+With this picture, you can judge for yourself whether a model fits a task, without asking around. It also tells you which part of an AI's answer to check first.
 
 ## Machine learning in brief
 
@@ -402,7 +402,7 @@ What does your own computer need? Mainly memory, because all weights are used fo
 
 A downloadable model is often called "open". Look closely at what is open. You get the weights, and a license says what you may do with them; for this model, it is Apache 2.0. The texts it was trained on usually do not come along, and from the weights you cannot see them.
 
-For your notes, the second row of the table decides a lot. Before you send something to a provider, find out whether it is stored, for how long, and whether it is used for training. For documents from work there is another question: does your employer have a contract with this provider at all? The chapters ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) and ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book go into this. Their English edition is still being written, so for now you will find the German text there.
+For your notes, the second row of the table decides a lot. Before you send something to a provider, find out whether it is stored, for how long, and whether it is used for training. For documents from work there is another question: does your employer have a contract with this provider at all? The chapters ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) and ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book go into this.
 
 Aimee will get one narrow interface to a model, and behind it either kind can stand.
 
@@ -531,7 +531,7 @@ machine learning, language model, tokenizer, weight, training, attention, infere
 
 ### What comes next
 
-The right five notes in the context are worth more than a larger model. But which five? Aimee's search finds "terrace river" nowhere, because the note about the beer garden says neither terrace nor anything like it. The model, on the other hand, saw at once that chestnut trees and a river go together. The next chapter, "Semantic search: searching by meaning", borrows this ability from it, without letting it write a single word.
+The right five notes in the context are worth more than a larger model. But which five? Aimee's search finds "terrace river" nowhere, because the note about the beer garden says neither terrace nor anything like it. The model, on the other hand, saw at once that chestnut trees and a river go together. Chapter @semantic-search borrows this ability from it, without letting it write a single word.
 
 ## Sources {-}
 
