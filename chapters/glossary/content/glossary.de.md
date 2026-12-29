@@ -148,6 +148,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Commit** (commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Kapitel @versions*
 
+**Container** (container). A process, or a few of them, to which the kernel shows a world of its own with its own files, network and users. *Kapitel @containers*
+
+**Container-Image** (container image). A packed folder tree with a program, everything that it needs and a note on how to start it, from which any number of containers can be started. *Kapitel @containers*
+
 **Cookie** (cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Kapitel @web-application*
 
 **Copyleft** (copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Kapitel @other-peoples-code*
@@ -320,6 +324,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Idempotenz** (idempotence). The property of an operation that doing it several times has the same effect as doing it once. *Kapitel @distributed-systems*
 
+**Image-Schicht** (image layer). The files that one step in building a container image has added, changed or deleted; an image is a stack of such layers. *Kapitel @containers*
+
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
 **Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
@@ -488,6 +494,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
+**Orchestrierung** (orchestration). A program runs many containers on several computers and keeps them in the state that somebody has described. *Kapitel @containers*
+
 ### P
 
 **Paketverwaltung** (package manager). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Kapitel @other-peoples-code*
@@ -561,6 +569,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
 
 **Register** (register). A place inside the processor that holds one value for the calculation going on at the moment. *Kapitel @source-to-machine*
+
+**Registry** (registry). A server that keeps container images and hands them out by name. *Kapitel @containers*
 
 **Regression** (regression). A fault in which something that used to work stops working after a change. *Kapitel @first-tests*
 
@@ -787,6 +797,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Verzerrung** (bias). A lean to one side in the results of a model, usually taken over from its training texts. *Kapitel @understanding-ai*
 
 **Virtuelle Maschine** (virtual machine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Kapitel @smalltalk*
+
+**Volume** (volume). A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted. *Kapitel @containers*
 
 **Vorbedingung** (precondition). What must be true before a function is called; the caller is responsible for it. *Kapitel @design*
 

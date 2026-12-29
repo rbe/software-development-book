@@ -166,6 +166,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **conflict** (Konflikt). A place that both sides of a merge have changed in different ways, so that a person must decide. *Chapter @versions*
 
+**container** (Container). A process, or a few of them, to which the kernel shows a world of its own with its own files, network and users. *Chapter @containers*
+
+**container image** (Container-Image). A packed folder tree with a program, everything that it needs and a note on how to start it, from which any number of containers can be started. *Chapter @containers*
+
 **context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
 
 **context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
@@ -348,6 +352,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **idempotence** (Idempotenz). The property of an operation that doing it several times has the same effect as doing it once. *Chapter @distributed-systems*
 
+**image layer** (Image-Schicht). The files that one step in building a container image has added, changed or deleted; an image is a stack of such layers. *Chapter @containers*
+
 **immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
 
 **imperative programming** (Imperative Programmierung). A style in which a program is a series of steps that change variables. *Chapter @styles*
@@ -518,6 +524,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
+**orchestration** (Orchestrierung). A program runs many containers on several computers and keeps them in the state that somebody has described. *Chapter @containers*
+
 **overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
 
 **ownership** (Besitz). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Chapter @memory*
@@ -621,6 +629,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
 
 **register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
+
+**registry** (Registry). A server that keeps container images and hands them out by name. *Chapter @containers*
 
 **regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
 
@@ -833,6 +843,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
 
 **visitor** (Besucher). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Chapter @design-patterns*
+
+**volume** (Volume). A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted. *Chapter @containers*
 
 ### W
 

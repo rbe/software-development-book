@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The layers of two images</title>
+<desc id="d">On the left the build stage, from bottom to top: Debian with Go, 902 MB; go.mod and go.sum; the downloaded packages; the source code; the finished program. If a line of the source changes, the lower three layers come from the cache, and the source and everything above it are made again. On the right the delivered image: a small base of 3.4 MB and aimeed with 23.6 MB, copied from the build stage. On top of it lies the layer of a container, which is deleted with it.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="440" fill="#ffffff"/>
+<text x="200" y="26" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Build stage: 1.6 GB, stays at home</text>
+<rect x="94" y="44" width="240" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="214" y="69.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Program aimeed</text>
+<text x="214" y="90.75" font-size="15" text-anchor="middle" fill="#0f172a">RUN go build ...</text>
+<rect x="94" y="114" width="240" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="214" y="139.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Source code</text>
+<text x="214" y="160.75" font-size="15" text-anchor="middle" fill="#0f172a">COPY . .</text>
+<rect x="94" y="184" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="214" y="209.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Packages, 460 MB</text>
+<text x="214" y="230.75" font-size="15" text-anchor="middle" fill="#0f172a">RUN go mod download</text>
+<rect x="94" y="254" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="214" y="279.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">go.mod, go.sum</text>
+<text x="214" y="300.75" font-size="15" text-anchor="middle" fill="#0f172a">COPY go.mod go.sum ./</text>
+<rect x="94" y="324" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="214" y="349.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Debian and Go, 902 MB</text>
+<text x="214" y="370.75" font-size="15" text-anchor="middle" fill="#0f172a">FROM ...golang:1.26.12-trixie</text>
+<text x="44" y="106" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">new after</text>
+<text x="44" y="124" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">a change</text>
+<text x="44" y="290" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">from the</text>
+<text x="44" y="308" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">cache</text>
+<polyline points="12,180 346,180" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="586" y="26" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Image aimee: 27 MB, is delivered</text>
+<rect x="466" y="184" width="240" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="586" y="209.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Layer of the container</text>
+<text x="586" y="230.75" font-size="15" text-anchor="middle" fill="#0f172a">deleted with it</text>
+<rect x="466" y="254" width="240" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="586" y="279.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Program aimeed, 23.6 MB</text>
+<text x="586" y="300.75" font-size="15" text-anchor="middle" fill="#0f172a">COPY --from=build</text>
+<rect x="466" y="324" width="240" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="586" y="349.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Base, 3.4 MB</text>
+<text x="586" y="370.75" font-size="15" text-anchor="middle" fill="#0f172a">FROM ...static-debian13</text>
+<polyline points="334,75 400,75 400,285 464,285" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="420" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">Each step makes a layer on top of the one before.</text>
+</svg>
