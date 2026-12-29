@@ -909,22 +909,23 @@ Decided by Ralf:
     - "let it crash" in Elixir (@concurrency)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
+27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 
 Proposals, easy to change:
 
-27. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-28. **One leading language per chapter.** The others join where the comparison teaches something.
-29. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-30. **The example grows** from a script to a service on the network, then to the cloud and AI.
-31. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
-32. **Title:** "Art of Coding", after the name of the project, in both editions.
-33. **Readers:** part I starts without previous knowledge. The parts build on each other.
-34. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
-35. **Length:** no page limit.
-36. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-37. **Further people** besides the four that Ralf named, see the overview above.
-38. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-39. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
+28. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+29. **One leading language per chapter.** The others join where the comparison teaches something.
+30. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+31. **The example grows** from a script to a service on the network, then to the cloud and AI.
+32. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
+33. **Title:** "Art of Coding", after the name of the project, in both editions.
+34. **Readers:** part I starts without previous knowledge. The parts build on each other.
+35. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
+36. **Length:** no page limit.
+37. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+38. **Further people** besides the four that Ralf named, see the overview above.
+39. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+40. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
 
 ## 4. Tools
 
