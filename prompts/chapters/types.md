@@ -60,8 +60,8 @@ type (Typ), type system (Typsystem), static typing (Statische Typisierung), dyna
 - Glenn G. Chappell: "A Primer on Type Systems", University of Alaska Fairbanks, 2026, <https://www.cs.uaf.edu/~chappell/class/2026_spr/cs331/read/types_primer.html>
 - Robin Milner: "A Theory of Type Polymorphism in Programming", Journal of Computer and System Sciences 17, 1978, <https://prl.khoury.northeastern.edu/img/m-jcss-1978.pdf>
 - Go documentation, "Frequently Asked Questions", "Why does Go not have variant types?", <https://go.dev/doc/faq#variant_types>
-- Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
+- Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, announcement <https://qconlondon.com/london-2009/qconlondon.com/london-2009/presentation/Null%2BReferences_%2BThe%2BBillion%2BDollar%2BMistake.html>, recording <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Defining an Enum", which quotes Hoare's talk, <https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html>
 - Google Cloud: incident report on the outage of 12 June 2025, <https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW>
-- SEI CERT Oracle Coding Standard for Java, rule MET55-J, <https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/methods-met/met55-j>
+- SEI CERT Oracle Coding Standard for Java, recommendation MET55-J, <https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/methods-met/met55-j>
 - Kotlin documentation, "Null safety", <https://kotlinlang.org/docs/null-safety.html>, read in the source text at <https://github.com/JetBrains/kotlin-web-site>

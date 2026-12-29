@@ -357,7 +357,7 @@ The checks can be got around: `unwrap()` in Rust, `!!` in Kotlin, `cast` in Pyth
 
 An optional type makes the caller think about the missing value. If every function returns one, the caller thinks of nothing else, and soon writes `!!` everywhere. So the better question comes earlier: does it have to be possible at all? Whoever offers a function to others, an *API* in the language of the trade (more on it in chapter @networking), decides that for all its callers. Five rules help:
 
-1. **Return an empty list, not null.** "No hits" is a list with nothing in it, and a loop over it simply runs zero times. The rules for safe Java from Carnegie Mellon University demand this, because callers forget the check [9].
+1. **Return an empty list, not null.** "No hits" is a list with nothing in it, and a loop over it simply runs zero times. The coding standard for safe Java from Carnegie Mellon University recommends this too, because callers forget the check [9].
 2. **Say "perhaps" only where nothing is normal.** An empty folder has no latest note, and that is no fault. A file that cannot be read *is* one, so return an error that says why, as in chapter @files-and-errors.
 3. **Do not accept null.** A function that needs a date asks for a date. Then the check stands once, where the value comes in, and not in every function below.
 4. **Give "nothing" one meaning.** If `None` can mean "not found", "not loaded yet" and "no permission", the caller has to guess. Three reasons are three cases of a sum type.
@@ -784,10 +784,10 @@ Every `Hit` carries a score, and Aimee ignores it: the hits still come in the or
 3. Glenn G. Chappell: "A Primer on Type Systems", University of Alaska Fairbanks, 2026, <https://www.cs.uaf.edu/~chappell/class/2026_spr/cs331/read/types_primer.html>
 4. Robin Milner: "A Theory of Type Polymorphism in Programming", Journal of Computer and System Sciences 17, 1978, <https://prl.khoury.northeastern.edu/img/m-jcss-1978.pdf>
 5. Go documentation, "Frequently Asked Questions", "Why does Go not have variant types?", <https://go.dev/doc/faq#variant_types>
-6. Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
+6. Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, announcement <https://qconlondon.com/london-2009/qconlondon.com/london-2009/presentation/Null%2BReferences_%2BThe%2BBillion%2BDollar%2BMistake.html>, recording <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
 7. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Defining an Enum", which quotes Hoare's talk, <https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html>
 8. Google Cloud: incident report on the outage of 12 June 2025, <https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW>
-9. SEI CERT Oracle Coding Standard for Java, rule MET55-J, <https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/methods-met/met55-j>
+9. SEI CERT Oracle Coding Standard for Java, recommendation MET55-J, <https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/methods-met/met55-j>
 10. Kotlin documentation, "Null safety", <https://kotlinlang.org/docs/null-safety.html>, read in the source text at <https://github.com/JetBrains/kotlin-web-site>
 
 The summer party, its posters and all notes are invented.
