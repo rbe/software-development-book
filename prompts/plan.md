@@ -72,31 +72,31 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
 | Edsger Dijkstra | Tests show the presence of faults, never their absence | The Humble Programmer, 1972 | @first-tests |
-| Alan Turing | Limits of the computable | On Computable Numbers, 1936 [CHECK] | @query-language |
+| Alan Turing | Limits of the computable | On Computable Numbers, 1936 | @query-language |
 | John McCarthy | Lisp: programs as data | Recursive Functions of Symbolic Expressions, 1960 | @racket |
-| Guy L. Steele and Gerald Jay Sussman | Scheme: a small core from which everything else can be built | Scheme, 1975 [CHECK: first publication] | @racket |
+| Guy L. Steele and Gerald Jay Sussman | Scheme: a small core from which everything else can be built | SCHEME: An Interpreter for Extended Lambda Calculus, AI Memo 349, December 1975 | @racket |
 | Grace Hopper | The machine writes the machine code itself | A-0, 1951 to 1952; whether it was the first compiler is disputed | @source-to-machine |
 | Alan Kay | Objects that know each other only through messages | The Early History of Smalltalk, 1993; Kay names Dan Ingalls and Adele Goldberg there as those who made it work | @smalltalk |
 | Kent Beck | Test-driven development, which Beck rediscovered and made known | Test-Driven Development by Example, 2002; Simple Smalltalk Testing: With Patterns [CHECK: year] | @smalltalk |
 | Tony Hoare | Activities that work together through messages | Communicating Sequential Processes, 1978 | @concurrency |
 | John Hughes | Why pure functions and lazy evaluation divide programs better | Why Functional Programming Matters, 1989 | @haskell |
-| Koen Claessen and John Hughes | Property-based tests | QuickCheck, 2000 [CHECK] | @haskell |
-| Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, 1970 [CHECK] | @databases |
-| Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008 [CHECK: year, newer edition] | @clean-code |
+| Koen Claessen and John Hughes | Property-based tests | QuickCheck, ICFP 2000 | @haskell |
+| Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, June 1970 | @databases |
+| Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design [CHECK: year]; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Martin Fowler | Refactoring in small steps | Refactoring, 1999 | @clean-code |
 | David Parnas | Information hiding | On the Criteria To Be Used in Decomposing Systems into Modules, 1972 | @design |
 | Edsger Dijkstra | Separation of concerns | On the role of scientific thought (EWD447), 1974 | @design |
 | Bertrand Meyer | Design by contract, command-query separation | Object-Oriented Software Construction, 1988 [CHECK: both there] | @design |
-| Robert C. Martin ("Uncle Bob") | The SOLID principles | Design Principles and Design Patterns, 2000; Michael Feathers coined the word SOLID | @solid |
-| Bertrand Meyer | Open-closed principle | Object-Oriented Software Construction, 1988 [CHECK: there] | @solid |
-| Barbara Liskov | Substitution principle | Data Abstraction and Hierarchy, 1988 | @solid |
+| Robert C. Martin ("Uncle Bob") | The SOLID principles | Design Principles and Design Patterns, 2000, for all but single responsibility; Michael Feathers coined the word SOLID | @solid |
+| Bertrand Meyer | Open-closed principle | Object-Oriented Software Construction, 1988, page 23, as Martin cites it | @solid |
+| Barbara Liskov | Substitution principle | Data Abstraction and Hierarchy, talk at OOPSLA, October 1987 | @solid |
 | Kent Beck and Ward Cunningham | Patterns come to software | Using Pattern Languages for Object-Oriented Programs, 1987 | @design-patterns |
-| Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides | The best-known catalog of patterns | Design Patterns, 1994 [CHECK] | @design-patterns |
+| Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides | The best-known catalog of patterns | Design Patterns, October 1994 | @design-patterns |
 | Robert C. Martin ("Uncle Bob") | Dependency inversion on a large scale | Clean Architecture, 2017 | @architecture |
-| Eric Evans | Domain-driven design | Domain-Driven Design, 2003 [CHECK] | @architecture |
-| Leslie Lamport | Order without a common clock | Time, Clocks, and the Ordering of Events in a Distributed System, 1978 [CHECK] | @distributed-systems |
-| Eric Brewer | The CAP theorem | Talk, 2000 [CHECK: title; proof by Gilbert and Lynch] | @distributed-systems |
+| Eric Evans | Domain-driven design | Domain-Driven Design, 2004 by Evans's own count; it was on sale in 2003 [CHECK] | @architecture |
+| Leslie Lamport | Order without a common clock | Time, Clocks, and the Ordering of Events in a Distributed System, July 1978 | @distributed-systems |
+| Eric Brewer | The CAP theorem | Talk, 2000 [CHECK: title]; proof by Seth Gilbert and Nancy Lynch, 2002 | @distributed-systems |
 
 ## 1. Chapters
 
