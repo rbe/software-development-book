@@ -83,7 +83,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Koen Claessen and John Hughes | Property-based tests | QuickCheck, ICFP 2000 | @haskell |
 | Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, June 1970 | @databases |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
-| John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design [CHECK: year]; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
+| John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Martin Fowler | Refactoring in small steps | Refactoring, 1999 | @clean-code |
 | David Parnas | Information hiding | On the Criteria To Be Used in Decomposing Systems into Modules, 1972 | @design |
 | Edsger Dijkstra | Separation of concerns | On the role of scientific thought (EWD447), 1974 | @design |
