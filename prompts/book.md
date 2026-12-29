@@ -393,7 +393,7 @@ are relative to the chapter file.
   formats. For LibreOffice, `tools/odt.py` adds it afterwards.
 - Marks for language, file and operating system stand at the side, see the house style in step 3.
 - For PDF, LaTeX numbers the headings itself, with the counters set by the filter. Headings with
-  `{-}` stay unnumbered.
+  `{-}` stay unnumbered. A long path in a sentence may break after a slash.
 
 ## tools/pdf.tex
 Long command lines wrap, figures stay where they are in the text, captions are small,
@@ -420,9 +420,10 @@ dark `#334155` (default for lines), and red and green like the box strokes.
 Stops with a list of everything that is out of order:
 - a folder or a chapter prompt that is missing in `order.txt`, or the other way round
 - in `plan.md`, a label that does not exist, a prerequisite that comes later, or a concept explained twice
+- a chapter that is missing in the table of required items in `plan.md`, or under "Topics" in `README.md`
 - parts, chapters, titles or an order in `CONTENTS.md` that differ from `plan.md` or `order.txt`, and
   sections that differ from the written chapter
-- a chapter that does not start or end as the house style says
+- a chapter that does not start or end as the house style says, or a German section without its English label
 - a source that no text cites, a citation without a source, a gap in the numbers
 - an image that is missing, or that no text shows
 - an outline in `prompts/chapters/LABEL.md` that names other sections than the chapter, or in another order

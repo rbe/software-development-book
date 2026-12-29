@@ -1,8 +1,64 @@
 # Art of Coding
 
-A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. One chapter teaches how to read the syntax of any language, and one how teams write programs that stay stable and maintainable. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
+A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
 
 The book is written in English and then translated into German. Both editions come from this repository.
+
+## Topics
+
+The [table of contents](CONTENTS.md) lists every section. The names in the last column are the folders in `chapters/`.
+
+| Part | Topic | Chapter |
+|---|---|---|
+| I | What a program is, reading errors, a new language every year | `first-program` |
+| I | Variables, types, conditions, loops, input and output | `building-blocks` |
+| I | Functions, scope, recursion, lists and maps | `functions-and-lists` |
+| I | Reading the syntax of any language | `reading-code` |
+| I | AI as a tutor, and how to check it | `ai-as-tutor` |
+| I | Bits, overflow, floating point, Unicode, date and time | `numbers-and-text` |
+| I | Files, exceptions, error values, names that warn of errors, safe replacing | `files-and-errors` |
+| I | Stack and heap, memory errors in C, ownership in Rust, garbage collection | `memory` |
+| I | Arrays, linked lists, stacks, queues, hash tables, sets, trees, graphs | `data-structures` |
+| I | Type systems, type inference, generics, null and the "billion dollar mistake", `maybe` | `types` |
+| I | Running time, searching and sorting, dynamic programming, ranking | `algorithms` |
+| I | Imperative, procedural, object-oriented and functional style | `styles` |
+| I | SQL and Prolog: declarative and logic programming | `declarative` |
+| I | Unit and integration tests, test doubles, counter-checks | `first-tests` |
+| I | Git: commits, branches, conflicts, `bisect`, pull requests | `versions` |
+| II | Parser, syntax tree, interpreter, Turing completeness | `query-language` |
+| II | Lisp, Scheme and Racket: code as data, macros | `racket` |
+| II | Compiler, bytecode, JIT, linker, build tools | `source-to-machine` |
+| II | Profiler, caches, one language calling another | `faster` |
+| II | Smalltalk: messages, virtual machine, image, test-driven development | `smalltalk` |
+| II | Processes, system calls, signals, file permissions | `operating-system` |
+| II | Threads, races, locks, channels, async, "let it crash" in Elixir | `concurrency` |
+| II | Haskell: pure functions, lazy evaluation, property-based tests | `haskell` |
+| II | TCP, HTTP, TLS, JSON, design of interfaces | `networking` |
+| II | Relational databases, transactions, indexes, NoSQL | `databases` |
+| II | Web pages, forms, sessions, login, attacks on web applications | `web-application` |
+| II | Clean Code and its critics, human readable code, naming, refactoring | `clean-code` |
+| II | Coding with an AI, invented packages, the move of Bun to Rust | `coding-with-ai` |
+| II | Coupling and cohesion, contracts, state machines | `design` |
+| II | SRP, OCP, LSP, ISP and DIP, one by one | `solid` |
+| II | Twelve design patterns | `design-patterns` |
+| II | Layers, hexagons, events, domain-driven design, decision records, answers instead of data | `architecture` |
+| II | CAP, eventual consistency, idempotence, queues, cache invalidation | `distributed-systems` |
+| II | Debugger, logs, fuzzing, regression tests | `debugging` |
+| II | Choosing libraries, licenses, supply chain, legacy code, open source | `other-peoples-code` |
+| II | Threat model, access control, passwords, encryption, signatures | `secure-programs` |
+| II | Working in teams, stable and maintainable programs | `teams` |
+| III | From an idea to a small first version | `scoping` |
+| III | Tokens, training, context, probability, limits and bias of a language model | `understanding-ai` |
+| III | Embeddings, vector search, deleting for real | `semantic-search` |
+| III | Answers with sources (RAG), local and rented models | `answers-with-sources` |
+| III | Agents, tools, permissions, sandbox, MCP | `ai-agents` |
+| III | Images and containers | `containers` |
+| III | Rented computers and services, cost, choice of provider | `cloud` |
+| III | Continuous delivery, infrastructure as code, feature flags, rollback | `delivery` |
+| III | Logs, metrics, alarms, backups, postmortems, famous failures | `operations` |
+| III | A project of your own from idea to users | `one-weekend` |
+
+Terms from all chapters, in English and German, are in `glossary`.
 
 ## State
 
@@ -75,7 +131,7 @@ chapters/memory/
 2. Write the text in `chapters/LABEL/content/LABEL.md`, with `scripts/diagrams.py` and the folder `images/` where needed.
 3. Add `LABEL` to `chapters/order.txt` under its part.
 4. Add new terms to `chapters/glossary/scripts/glossary.txt`, with their German names.
-5. If the sections differ from `CONTENTS.md`, change it there.
+5. If the sections differ from `CONTENTS.md`, change it there. Add the chapter to `prompts/plan.md`, there also to the table of required items, and to the table of topics above.
 6. Run `make diagrams glossary check`, then `make`.
 
 ### The German edition

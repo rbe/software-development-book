@@ -69,6 +69,9 @@ def check_shape(name, text, language):
     ending = [start for heading in headings(text) for start in wanted if heading.startswith(start)]
     if ending not in (wanted, wanted[:OPTIONAL] + wanted[OPTIONAL + 1:]):
         problems.append(f"{name}: the ending must be {', '.join(wanted)}")
+    for section in sections(text, language) if language == "de" else []:
+        if not re.search(r" \{#[a-z][a-z0-9-]*\}$", section):
+            problems.append(f"{name}: a section needs its English label, ## Titel {{#english-label}}: {section}")
 
 
 def check_sources(name, text, language):
@@ -173,11 +176,21 @@ def check_plan(plan):
             explained[concept] = label
 
 
+def check_topics(plan, names):
+    """Every chapter stands in the plan's table of required items and under "Topics" in the README."""
+    items = plan.partition("\n## 2. ")[2].partition("\n## 3. ")[0]
+    topics = read(ROOT / "README.md").partition("\n## Topics\n")[2].partition("\n## ")[0]
+    chapters = re.findall(r"^\|.*\| (.+) \|$|^Terms .*(`glossary`)", topics, re.M)
+    compare("plan.md, required items", set(names), set(re.findall(r"@([a-z][a-z0-9-]*)", items)))
+    compare("README.md, topics", set(names), set(re.findall(r"`([a-z][a-z0-9-]*)`", str(chapters))))
+
+
 def check_contents(order_parts, written):
     """CONTENTS.md, the plan and order.txt agree, and so do the titles and sections of the written chapters."""
     parts, chapters = read_contents()
     plan = read(ROOT / "prompts" / "plan.md")
     check_plan(plan)
+    check_topics(plan, written)
     if parts != order_parts:
         problems.append("CONTENTS.md: the parts differ from chapters/order.txt")
     planned = re.findall(r"^### (.+)\n- File: chapters/([a-z0-9-]+)/", plan, re.M)
