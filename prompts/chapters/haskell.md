@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can read a short Haskell program and explain what is gained when functions have no side effects.
-- **Prerequisites:** chapters @types, @styles, @first-tests and @query-language, chapter @concurrency, and the folder `aimee` with the folder `collection` in it. You install Haskell at the start. Part D of the exercise needs Python and Aimee's `ranking.py`.
+- **Prerequisites:** chapters @types, @styles, @first-tests, @query-language and @concurrency, and the folder `aimee` with the folder `collection` in it. You install Haskell at the start. Part D of the exercise needs Python and Aimee's `ranking.py`.
 - **Why it matters:** Alone: a pure function can be understood, tested and reused by itself. With AI: what has no side effects can only be wrong, and one line of property checks it, whoever wrote it.
 - **Languages:** Haskell leads. Rust, Python and Go appear in words and in a table: what they took over, and what can be used there.
 - **Aimee:** unchanged. The query tree and a small ranking in Haskell, in a folder of its own beside `aimee`. The rule taken home: `not since:D` is not `before:D`, because a note may have no date.
@@ -11,7 +11,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. macOS and Windows were not tried out.
 
 ## Opening scene
-An AI suggests that `not since:2026-06` is the same as `before:2026-06`. Five tests are green. Marit asks: the same for which notes? The section on property-based tests answers it.
+An AI suggests that `not since:2026-06` is the same as `before:2026-06`. Five tests are green. Solveig asks: the same for which notes? The section on property-based tests answers it.
 
 ## Outline and content
 - Nothing ever changes: programming without assignment

@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can read a short Haskell program and explain what is gained when functions have no side effects.
 
-**Prerequisites:** chapters @types, @styles, @first-tests and @query-language, chapter @concurrency, and the folder `aimee` with the folder `collection` in it. You install Haskell at the start. Part D of the exercise needs Python and Aimee's `ranking.py`.
+**Prerequisites:** chapters @types, @styles, @first-tests, @query-language and @concurrency, and the folder `aimee` with the folder `collection` in it. You install Haskell at the start. Part D of the exercise needs Python and Aimee's `ranking.py`.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. The times and the memory were measured on a virtual machine with an Intel Xeon at 2.1 GHz. The hints for macOS and Windows come from the manual of GHCup and were not tried out. State: December 2026.
 
@@ -12,7 +12,7 @@ Ruben has asked an AI to tidy up the queries that Aimee receives. `not not terra
 
 It sounds right. Whatever is not from June or later must be from before June. Ruben's finger is above the Enter key.
 
-"The same for which notes?" asks Marit from the other desk.
+"The same for which notes?" asks Solveig from the other desk.
 
 "For all."
 
@@ -62,7 +62,7 @@ ghci> total [30, 12, 8]
 
 Two equations: the total of an empty list is 0, and the total of a list that begins with `x` is `x` plus the total of the rest. Functions are called without parentheses, so `total rest` is Python's `total(rest)`. Parentheses only group.
 
-In the chapter before this one, activities got in each other's way because they changed the same value. Where nothing changes, calculations can run in any order, or at the same time.
+In chapter @concurrency, activities got in each other's way because they changed the same value. Where nothing changes, calculations can run in any order, or at the same time.
 
 ## Pure functions as the rule
 
@@ -327,7 +327,7 @@ ghci> search (simplify query) notes == search query notes
 True
 ```
 
-Forty notes, the same hits. But Marit's question was about *all* notes. A **property-based test** states what must hold for every input, and lets the machine look for an input that breaks it. The property is an ordinary function with a yes or no. It is in the file `Check.hs`:
+Forty notes, the same hits. But Solveig's question was about *all* notes. A **property-based test** states what must hold for every input, and lets the machine look for an input that breaks it. The property is an ordinary function with a yes or no. It is in the file `Check.hs`:
 
 ```haskell {file=Check.hs}
 sameAnswer :: Query -> Note -> Bool
@@ -362,7 +362,7 @@ Not (Before "2026-06-11")
 Note {date = Nothing, wordsOf = []}
 ```
 
-Your numbers and dates will differ, and it may show `Since` in place of `Before`. What remains is a note **without a date**. For it, `before:2026-06-11` is false, so `not before:2026-06-11` is true, and `since:2026-06-11` is false again. The query and its "simplification" disagree. All forty notes of the collection have a date, and so had the five in the green tests. Ruben's own lease and recipes do not. They would have vanished from the search without a message.
+Your numbers and dates will differ, and it may show `Since` in place of `Before`. What remains is a note **without a date**. For it, `before:2026-06-11` is false, so `not before:2026-06-11` is true, and `since:2026-06-11` is false again. The query and its "simplification" disagree. All forty notes of the collection have a date, and so had the five in the green tests. Ruben's own recipes and rental contract do not. They would have vanished from the search without a message.
 
 QuickCheck had first found a larger example and then made it smaller, step by step, as long as it still failed. This is called *shrinking*.
 
@@ -557,4 +557,4 @@ A pure function answers the same question in the same way, at any time. A comput
 10. quickcheck for Rust, README, <https://github.com/BurntSushi/quickcheck>
 11. Go documentation, "Go Fuzzing", <https://go.dev/doc/security/fuzz/>
 
-Ruben, Marit, the AI's suggestion, the tram stop and all notes are invented.
+Ruben, Solveig, the AI's suggestion, the tram stop and all notes are invented.

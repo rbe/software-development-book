@@ -45,4 +45,5 @@ answers-with-sources
 ai-agents
 containers
 cloud
+delivery
 glossary

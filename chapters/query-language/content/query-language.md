@@ -33,7 +33,7 @@ A language with one narrow purpose is called a **domain-specific language**, DSL
 terrace and not winter since:2026-05
 ```
 
-Three programs stand between this line and the answer. The first cuts it into pieces, the second finds out what belongs together, the third works out the result. Python and Go start in the same way. If you work alone, this takes away the fear of strange file formats, since you will be able to take them apart. If you work with an AI, a small language is a fence: a model that may only send such queries can ask for notes and do nothing else.
+Three programs stand between this line and the answer. The first cuts it into pieces, the second finds out what belongs together, the third works out the result. The tools that run your Python and Go programs begin with the same first two steps. Once you have built them yourself, a strange file format is something you can take apart, without waiting for somebody who knows it. And for an AI, a small language is a fence: a model that may only send such queries can ask for notes and do nothing else.
 
 ## Regular expressions and their limits
 
@@ -759,7 +759,7 @@ Parentheses around the input do not help, because a visitor can type those too: 
 	node := And{Not{Word{"bank"}}, input}
 ```
 
-Now the result is `((not bank) and (terrace or bank))`, whatever was typed. The visitor's tree sits below the `and` and cannot climb out. In later chapters, Aimee uses this to show each person only their own notes.
+Now the result is `((not bank) and (terrace or bank))`, whatever was typed. The visitor's tree sits below the `and` and cannot climb out. When chapter @secure-programs limits each person to their own notes, it also parses the query by itself first.
 
 ## Exercise: teach your language "or"
 

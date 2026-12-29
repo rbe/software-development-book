@@ -254,7 +254,7 @@ def title(path):
         return ""
 ```
 
-It says `readlin`, not `readline`. Without the `try`, the first start would tell you so. With it, the function returns an empty title for every file, for ever, and you search for the reason in your files. The net was made for missing files and caught your own typing error.
+It says `readlin`, not `readline`. Without the `try`, the first start would tell you so. With it, the function returns an empty title for every file, forever, and you search for the reason in your files. The net was made for missing files and caught your own typing error.
 
 The repaired version names what can really happen to a file. This is `title.py`, which prints the first line of every file that you name. It needs `import sys` at the top:
 
@@ -655,7 +655,7 @@ If the disk is full, `write` or `flush` fails, the half-written file is deleted,
 - It needs room for both versions, and `fsync` waits for the disk. For a note, you will not notice. For a million small files, you would.
 - The new file is a new file. Special permissions of the old one are lost, and if the name was only a link to another file, the link is replaced and not the file behind it.
 - On Windows, the promise is weaker. Python's manual calls the replacement atomic and names the standard for Unix systems as the reason [17], and Go's manual says outright that renaming is not atomic outside of Unix [18]. The order is still right there: the new text is complete before the old one goes.
-- On macOS, `fsync` hands the data to the disk, but the disk may keep them in a buffer of its own for a while [19]. Databases use a stricter command there.
+- On macOS, `fsync` hands the data to the disk, but the disk may keep it in a buffer of its own for a while [19]. Databases use a stricter command there.
 - It protects against half a file. It does not protect you from a complete file with the wrong content.
 
 The last point is often confused with safety in general. If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably. If the folder is synchronized with other devices, they all have it a moment later, and a deleted note is deleted everywhere. A synchronized folder is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The day the photos are gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.

@@ -405,3 +405,9 @@ cloud|serverless|Serverless|A way of running code in which the provider starts i
 cloud|scaling|Skalierung|Fitting the power of a service to the demand, with a bigger server or with more of them.||
 cloud|region|Region|An area in which a provider has data centers, chosen when you order.||both
 cloud|vendor lock-in|Anbieterbindung|The state in which leaving a provider has become so expensive that you stay.||
+delivery|continuous integration|Kontinuierliche Integration|Bringing everybody's work together in small pieces at least once a day, with a machine that builds and tests each piece.||
+delivery|continuous delivery|Kontinuierliche Auslieferung|Keeping software in a state in which it can be delivered at any time, in one step.||
+delivery|pipeline|Pipeline|The way of a change from the commit to the user, station by station, each of which can stop it.||both
+delivery|infrastructure as code|Infrastruktur als Code|Describing servers, networks and settings in files under version control, from which a tool sets them up.||
+delivery|rollback|Rücknahme|Putting the version from before back in place after a bad delivery.||de
+delivery|feature flag|Funktionsschalter|A switch that decides while a program runs whether a new part is visible, and for whom.||

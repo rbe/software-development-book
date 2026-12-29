@@ -17,7 +17,7 @@ A web application is two programs that look like one. The **frontend** runs in t
 ![On the left the browser with page, look, search.js and cookie. On the right the server with guard, login, pages and database. HTML, CSS and JavaScript travel to the browser as text. Addresses, forms and cookies come back as claims.](../images/browser-and-server.svg)
 *Figure: All files lie on the server. What matters is where they run. Everything on the red arrow is only a claim.*
 
-If you work alone, you can build both halves yourself today, and the figure is what keeps them apart in your head. If an AI builds them, you get a handsome page in a minute, and the page looks the same whether the server checks anything or not.
+One person can build both halves today, and the figure is what keeps them apart in your head. An AI delivers a handsome page in a minute, and the page looks the same whether the server checks anything or not.
 
 ### Aimee gets a face
 
@@ -132,7 +132,7 @@ Now switch JavaScript off in the settings of your browser and search again. It s
 	mux.Handle("POST /new", s.members(s.add, toLogin))
 ```
 
-`{$}` means the address `/` and nothing longer. `members` lets only users in who are logged in and sends the others to `toLogin`. The routes `/search` and `/notes` of the JSON interface have the same guard in front, with an error instead of a page. If you forget them, the page asks for a password, and `curl` gets everything without one.
+`{$}` means the address `/` and nothing longer. `members` lets only users in who are logged in and sends the others to `toLogin`. The routes `/search` and `/notes` of the JSON interface have the same guard in front, with an error instead of a page. If you forget the guard there, the page asks for a password, and `curl` gets everything without one.
 
 `search` in `web/pages.go` asks parser and database as before. In the end, `show` fills a *template*, a page with gaps:
 

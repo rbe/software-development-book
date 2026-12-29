@@ -8,7 +8,7 @@
 
 ## Not how, but what: the declarative style
 
-Tilda runs a small workshop and sends two helpers to the hardware store. The first one gets directions: third aisle, left side, second shelf from the bottom, the blue box. The second one gets a slip of paper: "wood screws, 4 by 40 millimeters, stainless, 200 of them".
+Hedda has a small workshop and sends two helpers to the hardware store. The first one gets directions: third aisle, left side, second shelf from the bottom, the blue box. The second one gets a slip of paper: "wood screws, 4 by 40 millimeters, stainless, 200 of them".
 
 The store rearranged its shelves last week. The first helper follows every step correctly and brings back 200 curtain hooks. The second one brings the screws, but only after an hour, by way of three counters and the other branch. Nothing on the slip said that it was urgent.
 
@@ -321,7 +321,7 @@ In your Python program, the two are mixed in every line. In SQL and Prolog, you 
 
 ## What you give up
 
-The second helper needed an hour. If you leave the way to somebody else, you give up several things, and it is good to know them before the evening on which you miss them.
+The second helper needed an hour. If you leave the way to somebody else, you give up several things, and it is good to know them before you miss them.
 
 ### You no longer see what it costs
 
@@ -430,7 +430,7 @@ false.
 
 Prolog's `false` means "I cannot prove it from what I have". This can be because it is not so, because a fact is missing, or because you misspelled a word. The three look the same. In SQL, `WHERE topic = 'terace'` finds nothing in the same quiet way. Only a wrong *name* is reported, `topc` as a missing column and `relatd` as an unknown rule.
 
-That is why you begin with a question whose answer you know, even here. A description can be wrong too, and it fails politely.
+That is why you begin with a question whose answer you know, even here. A description can be wrong too, and then no message tells you.
 
 ### When to prescribe the way after all
 
@@ -572,7 +572,7 @@ You need the table `kind_of` with two rows and the two new rows in `mentions`. T
 - The query planner chooses the way in SQL. Prolog has a fixed search. With an index or a `table`, you can change the way and keep the description.
 - You give up the view of the cost, sometimes the certainty that it ends, and a clear difference between "no" and "not known".
 
-Tilda still sends out slips of paper. They now have one more line at the bottom: "back by eleven". It says nothing about the shelves.
+Hedda still sends out slips of paper. They now have one more line at the bottom: "back by eleven". It says nothing about the shelves.
 
 ### Review questions
 
@@ -601,7 +601,7 @@ declarative programming, query, logic programming, fact, rule, unification, quer
 
 ### What comes next
 
-Three languages gave the same seven pairs, and you compared them by eye. At seven, that works. But `moved.pl` looked reasonable and answered `false`, and you noticed only because you knew what should have come. Chapter @first-tests writes such knowledge down, so that a program compares it every time and does not get tired.
+Three languages gave the same seven pairs, and you compared them by eye. At seven, that works. But `moved.pl` looked reasonable and answered `false`, and you noticed only because you knew what should have come. Chapter @first-tests writes such knowledge down, so that a program makes the comparison after every change.
 
 ## Sources {-}
 
@@ -616,4 +616,4 @@ Three languages gave the same seven pairs, and you compared them by eye. At seve
 9. Robert Kowalski: "Algorithm = Logic + Control", Communications of the ACM 22(7), 1979, pages 424 to 436, <https://www.doc.ic.ac.uk/~rak/papers/algorithm%20=%20logic%20+%20control.pdf>
 10. SWI-Prolog manual, section 7, "Tabled execution (SLG resolution)", <https://www.swi-prolog.org/pldoc/man?section=tabling>
 
-Tilda, the helpers, the hardware store and all notes are invented.
+Hedda, the helpers, the hardware store and all notes are invented.

@@ -8,7 +8,7 @@
 
 ## Works on my machine: what a build does
 
-Thea runs the repair café in the community center. Forty people have written down how they brought a toaster back to life, and nobody finds anything. You offer Aimee. Thea clones your repository, as chapter @versions shows, and asks it for the ladder:
+Thea runs the repair café in the parish hall. Forty people have written down how they brought a toaster back to life, and nobody finds anything. You offer Aimee. Thea clones your repository, as chapter @versions shows, and asks it for the ladder:
 
 ```console {os=all}
 $ python3 aimee.py --notes collection search ladder
@@ -21,7 +21,7 @@ go: command not found
 
 A *build* is everything that happens between the source code and the program you can start: translating, joining the pieces, putting the result in its place. Yours lives in your memory and in the history of your command line. By the end of this chapter it is in a file, and one command does it, for Thea or for you on the next computer.
 
-If you work alone, you are the only person who could tell somebody how your program is built, and you will have forgotten. If you work with an AI, it will start builds all day, and now and then get stuck on a message from a compiler or a linker. You can only help if you know which of the many steps has failed. So we take the build apart first and put it together afterwards.
+As long as you are the only programmer, nobody else can say how your program is built, and in half a year you will have forgotten it too. An AI that works for you starts builds all day, and now and then it gets stuck on a message from a compiler or a linker. You can only help if you know which of the many steps has failed. So we take the build apart first and put it together afterwards.
 
 ## Compiler, interpreter, bytecode, JIT
 

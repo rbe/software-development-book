@@ -201,7 +201,7 @@ Now it is 70
 
 Your address will be another one, and it changes at every start. It is a number in hexadecimal, and nothing about it is mysterious. Think of the coat check in a theater. You hand in the coat and get a tag with a number. The tag is small, you can copy the number for a friend, and whoever shows it gets at the coat. But the tag is not the coat, and it does not know whether the coat is still there. Remember that last part.
 
-Now you can also read `word[16]` as C reads it: take the address where `word` begins, go sixteen places further, and use what is there. The length of the array does not occur in this calculation.
+Now you can also read `word[16]` as C reads it: take the address where `word` begins, go sixteen places further, and use what is there. How many places were reserved plays no part in this calculation.
 
 Pointers are not a specialty of C. Every language needs them inside, because copying a long list for each function call would be slow. The languages differ in what they let you do with them. In C you may calculate with addresses, keep them as long as you like, and turn any number into one.
 
@@ -328,7 +328,7 @@ No tool sees everything. We tried both on the programs of this chapter:
 | `late.c`, below | wrong text | found | not found | found |
 | `twice.c`, below | crash | found | not found | found |
 
-Valgrind's authors say themselves that it does not check the bounds of arrays on the stack [3]. AddressSanitizer guards the space around a variable, and the overflow in `neighbor.c` never leaves the struct. So use `address,undefined` together. And all of these tools only see what happens during the run: with a note of short words, they stay silent. The program is not proven correct by that. The test data must contain the long word.
+Valgrind's authors say themselves that it does not check the bounds of arrays, rows of fixed length such as `word`, on the stack [3]. AddressSanitizer guards the space around a variable, and the overflow in `neighbor.c` never leaves the struct. So use `address,undefined` together. And all of these tools only see what happens during the run: with a note of short words, they stay silent. The program is not proven correct by that. The test data must contain the long word.
 
 **macOS:** The options are the same. The reports look a little different, and valgrind supports only older versions there, up to macOS 13 on computers with Intel processors [4].
 

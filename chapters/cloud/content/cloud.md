@@ -490,7 +490,7 @@ cloud, infrastructure as a service, managed service, serverless, scaling, region
 
 ### What comes next
 
-You have now delivered Aimee by hand, with a dozen commands in the right order. That works once, on a quiet Saturday. The chapter "Continuous delivery: from commit to user" hands the dozen commands to a machine that tests every change first, and that also knows the way back.
+You have now delivered Aimee by hand, with a dozen commands in the right order. That works once, on a quiet Saturday. Chapter @delivery hands the dozen commands to a machine that tests every change first, and that also knows the way back.
 
 ## Sources {-}
 

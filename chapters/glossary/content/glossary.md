@@ -176,6 +176,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
 
+**continuous delivery** (Kontinuierliche Auslieferung). Keeping software in a state in which it can be delivered at any time, in one step. *Chapter @delivery*
+
+**continuous integration** (Kontinuierliche Integration). Bringing everybody's work together in small pieces at least once a day, with a machine that builds and tests each piece. *Chapter @delivery*
+
 **cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
 
 **coordinated disclosure** (Koordinierte Offenlegung). An agreement to report a hole in private first and to publish the details once the repair is out. *Chapter @secure-programs*
@@ -288,6 +292,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **factory** (Fabrik). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Chapter @design-patterns*
 
+**feature flag** (Funktionsschalter). A switch that decides while a program runs whether a new part is visible, and for whom. *Chapter @delivery*
+
 **file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
 
 **fine-tuning** (Nachtrainieren). Training a finished model a little further with examples for one purpose. *Chapter @understanding-ai*
@@ -367,6 +373,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
 
 **infrastructure as a service** (Infrastruktur als Dienst). Renting servers, disks and networks, while you look after everything from the operating system up yourself. *Chapter @cloud*
+
+**infrastructure as code** (Infrastruktur als Code). Describing servers, networks and settings in files under version control, from which a tool sets them up. *Chapter @delivery*
 
 **inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
@@ -560,6 +568,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
 
+**pipeline** (Pipeline). The way of a change from the commit to the user, station by station, each of which can stop it. *Chapter @delivery*
+
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
 
 **polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
@@ -663,6 +673,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **retrieval-augmented generation** (Abrufgestützte Erzeugung). A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short. *Chapter @answers-with-sources*
 
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
+
+**rollback** (Rücknahme). Putting the version from before back in place after a bad delivery. *Chapter @delivery*
 
 **root cause** (Fehlerursache). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Chapter @debugging*
 

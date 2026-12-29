@@ -8,7 +8,7 @@
 
 ## final_v3_really_final: why you need versions
 
-Oskar runs the raffle at the summer festival. The program that draws the winning tickets is his own, and he has improved it every year. Ten minutes before the draw, he opens the folder:
+Oskar is in charge of the raffle at the summer festival. The program that draws the winning tickets is his own, and he has improved it every year. Ten minutes before the draw, he opens the folder:
 
 ```console {os=all}
 $ ls
@@ -81,7 +81,7 @@ __pycache__/
 /splitter/split-*
 ```
 
-A slash in front means "only here, beside this file", and a slash at the end means "a folder" [3]. The star stands for any characters. If you built other programs in chapter @memory, add their names.
+A slash in front means "only here, beside this file", and a slash at the end means "a folder" [3]. The star stands for any characters. If you built other programs in chapter @memory, add their names. Add `old-notes.txt` too if you still have it from chapter @files-and-errors, because it holds your private notes.
 
 Run `git status --short` again. `notes`, `practice` and `__pycache__` must be gone, and `.gitignore` itself appears. Only then go on:
 

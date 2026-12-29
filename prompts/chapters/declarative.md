@@ -11,7 +11,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4. macOS and Windows were not tried.
 
 ## Opening scene
-Tilda sends two helpers to the hardware store: one with directions, one with a slip of paper that describes the screws. The shelves were rearranged. The second helper finds the screws, an hour later. The section on the price and the summary return to it.
+Hedda sends two helpers to the hardware store: one with directions, one with a slip of paper that describes the screws. The shelves were rearranged. The second helper finds the screws, an hour later. The section on the price and the summary return to it.
 
 ## Outline and content
 - Not how, but what: the declarative style

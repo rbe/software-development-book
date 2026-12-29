@@ -266,6 +266,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Funktionale Programmierung** (functional programming). A style in which a program consists of functions that calculate new values and change nothing. *Kapitel @styles*
 
+**Funktionsschalter** (feature flag). A switch that decides while a program runs whether a new part is visible, and for whom. *Kapitel @delivery*
+
 ### G
 
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
@@ -334,6 +336,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
 
+**Infrastruktur als Code** (infrastructure as code). Describing servers, networks and settings in files under version control, from which a tool sets them up. *Kapitel @delivery*
+
 **Infrastruktur als Dienst** (infrastructure as a service). Renting servers, disks and networks, while you look after everything from the operating system up yourself. *Kapitel @cloud*
 
 **Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
@@ -387,6 +391,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
 **Kontextfenster** (context window). The largest number of tokens that a language model can take into account at once, including its own answer. *Kapitel @understanding-ai*
+
+**Kontinuierliche Auslieferung** (continuous delivery). Keeping software in a state in which it can be delivered at any time, in one step. *Kapitel @delivery*
+
+**Kontinuierliche Integration** (continuous integration). Bringing everybody's work together in small pieces at least once a day, with a machine that builds and tests each piece. *Kapitel @delivery*
 
 **Koordinierte Offenlegung** (coordinated disclosure). An agreement to report a hole in private first and to publish the details once the repair is out. *Kapitel @secure-programs*
 
@@ -522,6 +530,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Pipe** (pipe). A connection that passes the output of one running program to the next one as its input. *Kapitel @operating-system*
 
+**Pipeline** (pipeline). The way of a change from the commit to the user, station by station, each of which can stop it. *Kapitel @delivery*
+
 **Polymorphie** (polymorphism). The same call works with different kinds of objects, and each one answers in its own way. *Kapitel @styles*
 
 **Port** (port). A number that says for which program on a computer the data is meant. *Kapitel @networking*
@@ -601,6 +611,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **REST**. A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them. *Kapitel @networking*
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
+
+**Rücknahme** (rollback). Putting the version from before back in place after a bad delivery. *Kapitel @delivery*
 
 **Rücksetzverfahren** (backtracking). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Kapitel @declarative*
 

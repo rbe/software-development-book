@@ -23,7 +23,7 @@ Nobody was careless here. The sheet asked for the same fact three times and had 
 
 A **relational database** takes over these jobs. It keeps data in tables, and other programs change and query them through one language, SQL. The idea comes from Edgar F. Codd of IBM. In 1970 he wrote that users must be "protected from having to know how the data is organized in the machine" [1]. Until then, a program followed the paths on which its data was stored, and broke when somebody rearranged them. Codd proposed to describe data only by its *relations*, which are tables without an order of the rows, and to leave the ways to the system.
 
-If you work alone, your data will outlive every program you write for it, and a bad model lives just as long. If an AI writes the program, it also proposes the tables, and it has never met your data. You have to judge them before they are full.
+Your data will outlive every program you write for it. A bad model lives just as long, and if you work alone, you are the one who lives with it. An AI that writes the program also proposes the tables, and it has never met your data. You have to judge them before they are full.
 
 We use SQLite. It is a library that keeps a whole database in one file. Its makers say that it competes with `fopen`, the function that opens a file in C, and not with database servers [2]. A server such as PostgreSQL is the better choice if many programs on several computers write at the same time. The SQL in this chapter works there with small changes.
 
@@ -114,7 +114,7 @@ SELECT id FROM loans WHERE returned = NULL;
 SELECT id FROM loans WHERE returned IS NULL;
 ```
 
-The first one finds nothing, the second one finds loans 2 and 3. `NULL` means "unknown". Is an unknown date equal to an unknown date? Unknown. So a comparison with `NULL` is neither true nor false but `NULL` again, and `WHERE` keeps only rows for which the condition is true. Remember this, because Aimee will fall over it.
+The first one finds nothing, the second one finds loans 2 and 3. `NULL` means "unknown". Is an unknown date equal to an unknown date? Unknown. So a comparison with `NULL` is neither true nor false but `NULL` again, and `WHERE` keeps only rows for which the condition is true. Remember this, because Aimee will stumble over it.
 
 ## Joins: put tables together
 
@@ -345,7 +345,7 @@ $ sqlite3 copy.db "SELECT count(*) FROM documents WHERE text = ''"
 
 The program only wanted to search, and all forty texts are gone. This is **SQL injection**: input that was meant as a value is read as a part of the command.
 
-Do not try to filter apostrophes. Jana needs hers. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [7]:
+Do not try to filter apostrophes. Jana's birthday needs one. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [7]:
 
 ```go {file=store/store.go}
 	_, err := s.db.Exec("DELETE FROM documents WHERE name = ?", name)
@@ -590,7 +590,7 @@ relational database, primary key, foreign key, schema, join, normalization, data
 
 ### What comes next
 
-Aimee now has a memory that survives a restart, and a door that speaks JSON. What it lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In chapter @web-application, Aimee gets a page with a search field, and with it the first users who are not you. Then it has to ask who is there.
+The notes now survive a restart, and other programs can ask for them in JSON. What Aimee lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In chapter @web-application, Aimee gets a page with a search field, and with it the first users who are not you. Then it has to ask who is there.
 
 ## Sources {-}
 

@@ -126,7 +126,7 @@ For this experiment you need a new language. **C** is older than the other three
 
 **macOS:** It came with Apple's developer tools, which you installed for Rust with `xcode-select --install`.
 
-**Windows:** Visual Studio has one called `cl`. Open the "Developer Command Prompt" from the Start menu, go to your folder and compile with `cl days.c` [1]. The options of `cc` in this section do not work there. You can also just read along, because no later section builds on it.
+**Windows:** Visual Studio has one called `cl`. Open the "Developer Command Prompt" from the Start menu, go to your folder and compile with `cl days.c` [1]. The options of `cc` in this section do not work there. You can also just read along, because no later section of this chapter builds on it.
 
 On Linux and macOS the compiler answers to the name `cc`, for *C compiler*:
 
@@ -521,7 +521,7 @@ True
 
 ### The module text.py
 
-Aimee gets a file of its own for this. Whoever compares words will use it, today `find` and `words`, later the whole search. Save it as `text.py`:
+Aimee gets a file of its own for this, a *module*, as Python calls a file whose functions others can import. Whoever compares words will use it, today `find` and `words`, later the whole search. Save it as `text.py`:
 
 ```python {file=text.py}
 # Words from texts, so that the same word is always stored the same way.
@@ -644,7 +644,7 @@ What you need is the suspicion. When two texts look equal and the computer insis
 
 ## Dates and time zones
 
-Two of the notes about the stove begin with a date, and so do most of the others. It would be good to see them in the order of time. Predict what sorting does with dates as they are written in Germany, day first:
+The two notes about the stove begin with a date, and so do most of the others. It would be good to see them in the order of time. Predict what sorting does with dates as they are written in Germany, day first:
 
 ```python
 >>> sorted(["14.5.2026", "2.6.2026", "1.12.2025"])
@@ -742,7 +742,7 @@ Python moved the hands of the clock by 24 hours, and only 23 hours had passed, b
 | an appointment in the future | the local time and the name of the zone, such as `Europe/Berlin`, because the rules may change until then |
 | a birthday, a day in a diary | the date alone, without a time |
 
-Inside, computers often keep a moment as a single number, the seconds since the beginning of 1970 in UTC. And here the chapter comes full circle. Older systems store it in a signed integer of 4 bytes, whose largest value you know:
+Inside, computers often keep a moment as a single number, the seconds since the beginning of 1970 in UTC. Here the overflow returns. Older systems store it in a signed integer of 4 bytes, whose largest value you know:
 
 ```python
 >>> print(datetime.fromtimestamp(2147483647, UTC))

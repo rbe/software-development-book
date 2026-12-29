@@ -10,7 +10,7 @@
 
 Saturday, five minutes to one. The library closes at one, and the librarian would like to see your library card. You have no idea where it is, but you know that you told Aimee. You even remember the answer on the screen: `Noted:`. You call home and have somebody read `notes.txt` to you: a note about a bike lock, then a long silence, because five lines are empty, then three more notes. No library card.
 
-That evening, the doorbell had rung. You pressed Enter, went to the door, came back and saw the confirmation. It was correct, too. Aimee had noted exactly what it was given, which was nothing.
+On the evening when you wanted to note it, the doorbell had rung. You pressed Enter, went to the door, came back and saw the confirmation. It was correct, too. Aimee had noted exactly what it was given, which was nothing.
 
 So Aimee needs some judgment. This is what it shall do by the end of the chapter:
 

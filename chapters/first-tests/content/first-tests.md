@@ -174,7 +174,7 @@ Keep the test. When something that used to work stops working after a change, th
 
 From this follows a simple rule for every fault you find: first write a test that shows it, then repair it. Then you know that you have found the fault and not its neighbor, and that it cannot return unnoticed.
 
-Some people go further and write *every* piece of code this way: one small test that is red, just enough code to make it green, then tidy up. Kent Beck, who showed it to a colleague in 1995 and later wrote down its steps, calls it *test-driven development* [4]. It gets a stage of its own in part II, in chapter @smalltalk.
+Some people go further and write *every* piece of code this way: one small test that is red, just enough code to make it green, then tidy up. Kent Beck, who made it known and wrote down its steps, calls it *test-driven development* [4]. It gets a stage of its own in part II, in chapter @smalltalk.
 
 With an AI, the order helps in a very practical way. Write the table yourself, hand it over as a test, and let the AI write the function. Say that it must not change the tests, and check afterwards that it did not. A red test can be made green in two ways, and one of them is an eraser.
 
@@ -311,7 +311,7 @@ These tests look like work and prove little:
 
 ## Unit tests and integration tests
 
-`split` is a gift for a tester. Text goes in, a list comes out, and nothing else happens. That is what the chapter on programming styles called a pure function. Compare it with `add_note` in `aimee.py`:
+`split` is a gift for a tester. Text goes in, a list comes out, and nothing else happens. That is a pure function, as you know from chapter @styles. Compare it with `add_note` in `aimee.py`:
 
 | | `split(text)` | `add_note(folder, text)` |
 |---|---|---|

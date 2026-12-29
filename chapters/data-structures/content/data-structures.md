@@ -282,7 +282,7 @@ Traceback (most recent call last):
 TypeError: cannot use 'list' as a dict key (unhashable type: 'list')
 ```
 
-A tuple, `("beans", "peas")`, is allowed, because it cannot be changed. Go does not accept a slice as a key either. In Rust, the map owns its keys, so nobody else can change them.
+A *tuple*, a row of values in round brackets such as `("beans", "peas")`, is allowed, because it cannot be changed. Go does not accept a slice as a key either. In Rust, the map owns its keys, so nobody else can change them.
 
 ### No fingerprint
 
@@ -508,7 +508,7 @@ The first answer is the one `find` gave, and that is the proof you need after su
 
 ### What the index costs
 
-Now the honest part. Aimee builds the index at every start, and for that it has to read and split every note, exactly as `find` did. For a single search, you have gained nothing. In the exercise you will see that it even takes a little longer.
+Aimee builds the index at every start, and for that it has to read and split every note, exactly as `find` did. For a single search, you have gained nothing. In the exercise you will see that it even takes a little longer.
 
 An index pays off when it is built once and asked often. A program that stays running can do that, and in part II Aimee becomes one. Until then, you have gained the search for several words and a part that will not need changing.
 

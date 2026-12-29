@@ -11,7 +11,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. macOS and Windows were not tried.
 
 ## Opening scene
-Henrike looks for sheet music that a choir has bought twice. The program is quick with 1,000 titles and stands still with the 40,000 of the city library. The summary returns to it: the library had bought three titles twice on purpose.
+Gesine looks for sheet music that a choir has bought twice. The program is quick with 1,000 titles and stands still with the 40,000 of the city library. The summary returns to it: the library had bought three titles twice on purpose.
 
 ## Outline and content
 - It was fast yesterday: what an algorithm is
