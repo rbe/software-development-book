@@ -1,0 +1,15 @@
+# Rules for work in this repository
+
+For everybody who changes the book, people and AI alike. The full rules are in [`prompts/book.md`](prompts/book.md), Part A.
+
+- **Always update docs and prompts after implementing a new idea or a change** (rule by Ralf, 29 December 2026). It belongs to the same pull request. Go through this list:
+  - `CONTENTS.md`: titles, sections, order
+  - `prompts/plan.md`: the entry of the chapter, people, required items, and in section 3 the decisions and later additions
+  - `prompts/chapters/LABEL.md`: outline, figures, exercise, terms, sources
+  - `prompts/aimee.md`: what the chapter does with the code of Aimee
+  - `prompts/book.md`: rules that hold for every chapter
+  - `README.md`: number of chapters, state, structure
+  - `ROADMAP.md`: remove an idea that is now in the book
+- Compare with the chapter itself, not with memory. Then run `make diagrams glossary check`. The check finds differences in titles, sections, goals, terms and sources, but not a topic that is missing in the plan.
+- Change programs only here, in `chapters/LABEL/code/`. The repository `software-development-examples` is generated with `make code`.
+- Figures and the glossary are generated too. Change their sources.

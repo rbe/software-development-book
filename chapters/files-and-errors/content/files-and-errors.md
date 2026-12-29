@@ -477,7 +477,7 @@ Price: 0
 Not a price: 35 euros
 ```
 
-What would change if the check were `if not price`? The free ticket would be refused, because `0` counts as "no" too. Ask for `None` by name.
+What would change if the check were `if not price`? The price 0 would be refused, because `0` counts as "no" too. Ask for `None` by name.
 
 Other languages have made such names a habit of the whole community:
 

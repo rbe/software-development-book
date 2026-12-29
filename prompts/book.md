@@ -185,6 +185,8 @@ The files in `prompts/`, the plan included, use the same labels.
 - American spelling: color, behavior, license.
 
 **Files**
+- After every new idea or change, update the docs and prompts in the same pull request (rule by Ralf).
+  `CLAUDE.md` in the root lists the files to go through.
 - Everything of a chapter (content, images, scripts) lies in its folder.
 - Everything in the repository is in English, except the German edition: files with `.de.` in their
   name, German titles and terms, and titles of Security Book chapters.
