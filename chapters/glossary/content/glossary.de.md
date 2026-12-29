@@ -518,6 +518,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
+**Optionaler Typ** (optional type). A type that says openly that a value may be missing, so that the case cannot be forgotten. *Kapitel @types*
+
 **Orchestrierung** (orchestration). The work of a program that runs many containers on several computers and keeps them in the state that somebody has described. *Kapitel @containers*
 
 ### P

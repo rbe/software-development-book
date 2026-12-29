@@ -548,6 +548,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
+**optional type** (Optionaler Typ). A type that says openly that a value may be missing, so that the case cannot be forgotten. *Chapter @types*
+
 **orchestration** (Orchestrierung). The work of a program that runs many containers on several computers and keeps them in the state that somebody has described. *Chapter @containers*
 
 **overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*

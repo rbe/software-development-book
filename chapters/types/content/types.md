@@ -2,9 +2,9 @@
 
 **Learning goal:** After this chapter you can place the type system of a language and choose types so that wrong states cannot arise.
 
-**Prerequisites:** chapters @memory and @data-structures. You need your folder `aimee` with the state of chapter @data-structures, the folder `collection` in it, and Go, Rust and a C compiler.
+**Prerequisites:** chapters @memory and @data-structures. You need your folder `aimee` with the state of chapter @data-structures, the folder `collection` in it, and Go, Rust and a C compiler. Two small programs are in Kotlin, and reading them is enough.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, gcc 15.2.0 (called `cc` there), clang 21.1.8 and Node.js for the one line of JavaScript. The steps for macOS and Windows are taken from the manuals and were not tried out, and neither was what an editor shows while you type. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, Kotlin 2.5.0, gcc 15.2.0 (called `cc` there), clang 21.1.8 and Node.js for the one line of JavaScript. The steps for macOS and Windows are taken from the manuals and were not tried out, and neither was what an editor shows while you type. State: December 2026.
 
 ## A date where a title should be: what a type is
 
@@ -274,7 +274,17 @@ panic: runtime error: invalid memory address or nil pointer dereference
 ...
 ```
 
-A type system that promises "here is a note" and lets nothing through has a hole. The man who made the hole said so himself. Tony Hoare, who also invented the sorting method Quicksort, designed the references of the language ALGOL W in 1965. The compiler was supposed to guarantee that every use of them was safe. In a talk in 2009 he called the null reference his "billion-dollar mistake", and gave the reason why he had put it in: "simply because it was so easy to implement" [6][7].
+A type system that promises "here is a note" and lets nothing through has a hole.
+
+### The billion-dollar mistake
+
+The man who made the hole said so himself. In 1965, Tony Hoare, who also invented the sorting method Quicksort, designed the references of the language ALGOL W. The compiler was supposed to guarantee that every use of them was safe. Then Hoare put in the null reference, "simply because it was so easy to implement". In a talk in 2009 he called it "my billion-dollar mistake": it had led to "innumerable errors, vulnerabilities, and system crashes" and had probably caused a billion dollars of damage in forty years [6][7]. The sum is an estimate, and nobody has measured it.
+
+What exactly is the mistake? Programs do need a way to say "nothing". But with null, "nothing" belongs to *every* reference type, and the type does not show it. `*Note` may mean "always a note" or "perhaps a note". So you have to check at each use, or know that you need not, and the compiler reminds you of neither.
+
+One missing check can be expensive. On 12 June 2025, many services of Google's cloud failed for hours. A new piece of code in the program that checks every request had met a rule with blank fields. It followed a null pointer and crashed, was started again, read the same rule and crashed again, all over the world. Google's report names what was missing: the code had no proper handling of errors, and no switch to turn it on step by step [8].
+
+### Put the missing value into the type
 
 The need for "nothing" remains. The repair is to put it into the type. In Rust, `Option<&Note>` is a sum type with the cases `Some` and `None`, and it is another type than `&Note`:
 
@@ -289,7 +299,24 @@ fn main() {
 }
 ```
 
-This list is not even empty. The compiler refuses all the same: ``no field `title` on type `Option<&Note>` ``. An `Option` has no title. Whoever wants one has to open the package with `match` and say what happens if it is empty.
+This list is not even empty. The compiler refuses all the same: ``no field `title` on type `Option<&Note>` ``. An `Option` has no title. Whoever wants one has to open the package with `match` and say what happens if it is empty. A type that says openly that the value may be missing is called an **optional type**.
+
+Kotlin, a language that works together with Java, kept null and closed the hole all the same. There, `Note` is always a note, and only `Note?` may be null [10]:
+
+```kotlin {file=null.kt}
+fun latest(notes: List<Note>): Note? = notes.lastOrNull()
+
+fun main() {
+    val notes = listOf(Note("Bins"))
+    println(latest(notes).title)
+}
+```
+
+The answer of the compiler is the one from Rust in other words: `unsafe call on receiver of nullable type 'Note?'`. Two short signs say what should happen instead. `?.` goes on only if there is a note, and `?:` gives a value for the other case:
+
+```kotlin {file=latest.kt}
+    println(latest(notes)?.title ?: "no note yet")
+```
 
 With hints, Python can do this too. In `notes.py`, `date_of` returned the date as a string, or `""` if there was none. Now it returns a real date or `None`, and the first line says so:
 
@@ -314,6 +341,60 @@ error: Item "None" of "date | None" has no attribute "year"  [union-attr]
 After `if day is None: return ...`, mypy knows that `day` is a date in the rest of the function, and accepts it.
 
 > **Careful:** `add_note` in `aimee.py` asked `date_of(note) == ""`. This comparison is now always false, and our mypy does *not* report it, not even with `--strict`. When you change what a function returns for "nothing", search for all its callers yourself. The right question is now `date_of(note) is None`.
+
+Here are the four side by side:
+
+| | "Always a note" | "Perhaps a note" | If you forget the case |
+|---|---|---|---|
+| Go | `Note` | `*Note`, or `(Note, bool)` | with the pointer, a panic while running |
+| Python | `Note` | `Note` or `None` | mypy reports it, Python itself only while running |
+| Rust | `&Note` | `Option<&Note>` | does not compile |
+| Kotlin | `Note` | `Note?` | does not compile |
+
+The checks can be got around: `unwrap()` in Rust, `!!` in Kotlin, `cast` in Python. Each says "I know better", and if you are wrong, the old crash is back. When an AI repairs a type error, look for exactly these.
+
+## Designing functions: where may a value be missing?
+
+An optional type makes the caller think about the missing value. If every function returns one, the caller thinks of nothing else, and soon writes `!!` everywhere. So the better question comes earlier: does it have to be possible at all? Whoever offers a function to others, an *API* in the language of the trade (more on it in chapter @networking), decides that for all its callers. Five rules help:
+
+1. **Return an empty list, not null.** "No hits" is a list with nothing in it, and a loop over it simply runs zero times. The coding standard for safe Java from Carnegie Mellon University recommends this too, because callers forget the check [9].
+2. **Say "perhaps" only where nothing is normal.** An empty folder has no latest note, and that is no fault. A file that cannot be read *is* one, so return an error that says why, as in chapter @files-and-errors.
+3. **Do not accept null.** A function that needs a date asks for a date. Then the check stands once, where the value comes in, and not in every function below.
+4. **Give "nothing" one meaning.** If `None` can mean "not found", "not loaded yet" and "no permission", the caller has to guess. Three reasons are three cases of a sum type.
+5. **Make the case hard to overlook.** An optional type does that, and in Go a second result.
+
+Rules 1 and 3 together look like this. `days_left` insists on a `date`, and the only check is in the function that reads the notes:
+
+```python {file=upcoming.py}
+def days_left(day: date, today: date) -> int:
+    return (day - today).days
+
+
+def upcoming(notes: list[str], today: date) -> list[str]:
+    lines = []
+    for note in notes:
+        day = date_of(note)
+        if day is not None and day >= today:
+            lines.append(f"in {days_left(day, today)} days: {note[11:]}")
+    return lines
+```
+
+Take the check out, and mypy refuses to hand the `date | None` on to `days_left`. With no notes at all, `upcoming` returns `[]`, and whoever prints the lines needs no special case.
+
+Here is rule 5 in Go, which has no optional type. The function returns the note and says beside it whether there is one:
+
+```go {file=latest.go}
+func latest(notes []Note) (Note, bool) {
+	if len(notes) == 0 {
+		return Note{}, false
+	}
+	return notes[len(notes)-1], true
+}
+```
+
+Whoever writes `note := latest(notes)` learns from the compiler that two values come back. The second one can still be thrown away with `_`, but that has to be written down, where a reviewer sees it.
+
+Does this make programs more stable? It removes one kind of crash, or moves it to a place where you see it before the start. It does not decide *what* should happen when something is missing. That was the other half of the trouble at Google: when a check itself fails, should the service refuse everything, or let requests pass? Google chose the second for the future [8]. For a login, it would be the wrong answer. No compiler knows that.
 
 ## Generics: one function for many types
 
@@ -661,6 +742,7 @@ fn message(parcel: &Parcel) -> String {
 - Static or dynamic says when types are checked. Strong or weak says what happens if they do not fit.
 - With type inference, the compiler works out what you leave out. The types are there all the same.
 - A sum type is one of several cases, and `match` makes sure that you answer for all of them. `Option` is one of them and replaces null.
+- Null belongs to every reference type and shows in none. An optional type says where a value may be missing. Good functions need it rarely: they return empty lists, ask for what they need, and check once, at the border.
 - A generic type has a gap for another type. An interface or trait says what a type must be able to do.
 - Turn loose text into fitting types at the border, and choose the types so that nonsense cannot be written.
 
@@ -689,7 +771,7 @@ Of the forty posters, thirty-nine were thrown away. One is still hanging, by pop
 
 ### New terms
 
-type, type system, static typing, dynamic typing, strong typing, weak typing, type inference, enumeration, sum type, null, generic type, interface, structural typing, trait. Short explanations are in the glossary (chapter @glossary).
+type, type system, static typing, dynamic typing, strong typing, weak typing, type inference, enumeration, sum type, null, optional type, generic type, interface, structural typing, trait. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -702,7 +784,10 @@ Every `Hit` carries a score, and Aimee ignores it: the hits still come in the or
 3. Glenn G. Chappell: "A Primer on Type Systems", University of Alaska Fairbanks, 2026, <https://www.cs.uaf.edu/~chappell/class/2026_spr/cs331/read/types_primer.html>
 4. Robin Milner: "A Theory of Type Polymorphism in Programming", Journal of Computer and System Sciences 17, 1978, <https://prl.khoury.northeastern.edu/img/m-jcss-1978.pdf>
 5. Go documentation, "Frequently Asked Questions", "Why does Go not have variant types?", <https://go.dev/doc/faq#variant_types>
-6. Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
+6. Tony Hoare: "Null References: The Billion Dollar Mistake", talk at QCon London, 2009, announcement <https://qconlondon.com/london-2009/qconlondon.com/london-2009/presentation/Null%2BReferences_%2BThe%2BBillion%2BDollar%2BMistake.html>, recording <https://www.infoq.com/presentations/Null-References-The-Billion-Dollar-Mistake-Tony-Hoare/>
 7. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Defining an Enum", which quotes Hoare's talk, <https://doc.rust-lang.org/book/ch06-01-defining-an-enum.html>
+8. Google Cloud: incident report on the outage of 12 June 2025, <https://status.cloud.google.com/incidents/ow5i3PPK96RduMcb1SsW>
+9. SEI CERT Oracle Coding Standard for Java, recommendation MET55-J, <https://cmu-sei.github.io/secure-coding-standards/sei-cert-oracle-coding-standard-for-java/recommendations/methods-met/met55-j>
+10. Kotlin documentation, "Null safety", <https://kotlinlang.org/docs/null-safety.html>, read in the source text at <https://github.com/JetBrains/kotlin-web-site>
 
 The summer party, its posters and all notes are invented.

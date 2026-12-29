@@ -128,6 +128,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Type inference: the compiler works it out
 - Enumerations and sum types: one of several
 - Null and optional values: when a value is missing
+- Designing functions: where may a value be missing?
 - Generics: one function for many types
 - Interfaces and traits: shared behavior
 - Make wrong states impossible
