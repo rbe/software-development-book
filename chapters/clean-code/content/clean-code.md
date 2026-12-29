@@ -86,6 +86,18 @@ A few questions help to find a name:
 
 When is a short name right? When its life is short. In `row[j]`, the `j` lives for two lines, and everybody knows it from mathematics. As a rule of thumb, the further away a name is used, the more it has to say by itself.
 
+### One of the two hard things
+
+> "There are only two hard things in Computer Science: cache invalidation and naming things."
+
+This is a saying of Phil Karlton, who worked at Netscape, the maker of one of the first popular browsers. Nobody knows exactly when it was first said. Martin Fowler has collected its versions. The oldest one that anybody found on the internet is from 2005, in the blog of Tim Bray, who had heard it around 1996 [3]. Somebody else remembers it from about 1970 [4].
+
+Why should naming be hard? Typing `count` is easy. But you can only name what you have understood, and a good name also says where the thing ends. If you find none for a function, it often has no single task. Then the search for a name has found a fault in the design, and you should change the function and not look for a cleverer word.
+
+And a name gets old. It was right on the day when you chose it, then the function learned something new, and nobody touched the name. Like a comment, it is a copy of what you knew then. With that, we are close to the other hard thing: a *cache* also keeps copies, and somebody has to notice when they are no longer true. Chapter @distributed-systems shows it, and there the two hard things meet.
+
+The saying has a well-known extension by Leon Bambrick: "There are 2 hard problems in computer science: cache invalidation, naming things, and off-by-1 errors" [3]. Count them. You know the third one from chapter @building-blocks.
+
 ## Functions with one task
 
 Now look at `correct`, which repairs a misspelled word of the search. This piece lies in the middle of it:
@@ -179,7 +191,7 @@ Behind each of these three abbreviations is a useful idea that is easy to misuse
 
 The mess fetches the title of a note with `n[x].strip().split("\n")[0]`. In `notes.py`, the function `title_of` does the same. If titles ever change, somebody has to change two places, and will know of one.
 
-The **DRY principle** comes from Dave Thomas and Andy Hunt, whose advice about a new language every year you know from chapter @first-program. It says that every piece of knowledge has one place in the system that decides it. Thomas complained later that most people take it to mean that you should not duplicate code: "That's not its intention" [3]. The difference matters:
+The **DRY principle** comes from Dave Thomas and Andy Hunt, whose advice about a new language every year you know from chapter @first-program. It says that every piece of knowledge has one place in the system that decides it. Thomas complained later that most people take it to mean that you should not duplicate code: "That's not its intention" [5]. The difference matters:
 
 ```python
 file_name = title[:60]
@@ -192,7 +204,7 @@ So ask: *if one of them changes, must the other change too?* If yes, join them. 
 
 ### KISS: keep it simple, stupid
 
-The **KISS principle** comes from engineering, not from programming. Kelly Johnson designed aircraft at Lockheed, and his successor Ben Rich reports "Keep it simple, stupid" as the constant reminder of their department [4]. Of two solutions that do the job, take the one with fewer things to understand.
+The **KISS principle** comes from engineering, not from programming. Kelly Johnson designed aircraft at Lockheed, and his successor Ben Rich reports "Keep it simple, stupid" as the constant reminder of their department [6]. Of two solutions that do the job, take the one with fewer things to understand.
 
 In the mess, a loop with a counter finds out how often a word occurs. Python has `found.count(word)`. But simple does not mean short. You could squeeze `similar` and `distance` into one long line, and nobody would thank you. Simple is what the next reader understands without a pencil.
 
@@ -200,15 +212,15 @@ In the mess, a loop with a counter finds out how often a word occurs. Python has
 
 Who calls `rank` with `flag=False`? You can search the whole folder: nobody. Somebody thought that it might be needed one day, and since then everyone who reads the function reads that case as well.
 
-The **YAGNI principle** says: do not build something now because you presume that you will need it later. The phrase goes back to Kent Beck, who gave this answer to a colleague's list of future features, one after the other [5]. An AI is generous with such extras. Each parameter and each setting that nobody asked for has to be read, tested and kept alive.
+The **YAGNI principle** says: do not build something now because you presume that you will need it later. The phrase goes back to Kent Beck, who gave this answer to a colleague's list of future features, one after the other [7]. An AI is generous with such extras. Each parameter and each setting that nobody asked for has to be read, tested and kept alive.
 
-Martin Fowler, who tells the story, adds the limit: YAGNI does not apply to work that makes the software easier to change [5]. Tests and good names are not presumed features.
+Martin Fowler, who tells the story, adds the limit: YAGNI does not apply to work that makes the software easier to change [7]. Tests and good names are not presumed features.
 
 And the line that is switched off "because we may need it again"? Delete it. Git has it. People who run firewalls have to be more careful. The chapter ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) of the Security Book gives tidying up a date twice a year, and an unused rule is first switched off with a `#` and the date, and deleted after four quiet weeks. A firewall rule can be needed by somebody you do not know. In your own program, the tests answer at once.
 
 ## Code smells and technical debt
 
-You have now seen several places where something seems off. Kent Beck found the word for them, when he helped Fowler with a book: a **code smell** is something on the surface that usually points to a deeper problem [6]. Usually, not always. If the kitchen smells, you go and look, and sometimes it is just the cheese.
+You have now seen several places where something seems off. Kent Beck found the word for them, when he helped Fowler with a book: a **code smell** is something on the surface that usually points to a deeper problem [8]. Usually, not always. If the kitchen smells, you go and look, and sometimes it is just the cheese.
 
 | Smell | In the mess | What often helps |
 |---|---|---|
@@ -219,17 +231,17 @@ You have now seen several places where something seems off. Kent Beck found the 
 | dead code | the old version | delete it |
 | a comment that contradicts the code | `# newest first` | correct or delete it |
 
-Why is that a problem, if everything works? Because the next change takes longer. Ward Cunningham, who was building a program for managing investments, found a comparison for it in 1992: "Shipping first time code is like going into debt" [7]. A little debt speeds things up, as long as you pay it back soon. If you do not, every change costs interest.
+Why is that a problem, if everything works? Because the next change takes longer. Ward Cunningham, who was building a program for managing investments, found a comparison for it in 1992: "Shipping first time code is like going into debt" [9]. A little debt speeds things up, as long as you pay it back soon. If you do not, every change costs interest.
 
-**Technical debt** is this gap between the code as it is and the code as it should be for easy changes. The interest is the extra time you need because of it. Fowler draws a useful conclusion from the picture: you pay interest only where you work [8]. An ugly function that is correct and that nobody has touched for three years costs nothing. Leave it in peace. The ugly function you open every week is the expensive one.
+**Technical debt** is this gap between the code as it is and the code as it should be for easy changes. The interest is the extra time you need because of it. Fowler draws a useful conclusion from the picture: you pay interest only where you work [10]. An ugly function that is correct and that nobody has touched for three years costs nothing. Leave it in peace. The ugly function you open every week is the expensive one.
 
-When do you pay back? Hardly ever in a big cleaning week, because that week never comes. Martin recommends the **boy scout rule**, after the scouts who leave a campground cleaner than they found it: with every change, make one small thing better [9]. One name, one dead line.
+When do you pay back? Hardly ever in a big cleaning week, because that week never comes. Martin recommends the **boy scout rule**, after the scouts who leave a campground cleaner than they found it: with every change, make one small thing better [11]. One name, one dead line.
 
 > **Careful:** Clean up and change the behavior in separate steps, and commit them separately. In a mixed change, nobody can see which of forty lines was meant to alter something.
 
 ## Refactoring in small steps
 
-**Refactoring** means changing the inner structure of a program so that it is easier to understand and to change, without changing what it does as seen from outside. Martin Fowler wrote the book of the same name in the late 1990s [10]. If the behavior changes, it may be a good idea, but it is no refactoring.
+**Refactoring** means changing the inner structure of a program so that it is easier to understand and to change, without changing what it does as seen from outside. Martin Fowler wrote the book of the same name in the late 1990s [12]. If the behavior changes, it may be a good idea, but it is no refactoring.
 
 ### A stronger check
 
@@ -392,7 +404,7 @@ For Aimee, we stop in the middle: `distance`, `similar` and `score` stand alone,
 
 ## Formatters and linters
 
-Where do the spaces go, single quotes or double ones, how long may a line be? Let a program decide. A **formatter** rewrites the layout of source code according to fixed rules and leaves its meaning alone. The Go manual says why that is worth having: people can get used to any style, "but it's better if they don't have to" [11].
+Where do the spaces go, single quotes or double ones, how long may a line be? Let a program decide. A **formatter** rewrites the layout of source code according to fixed rules and leaves its meaning alone. The Go manual says why that is worth having: people can get used to any style, "but it's better if they don't have to" [13].
 
 A **linter** reads code and reports suspicious places: a variable that is never used, a comparison that is always true. It does not run the program.
 
@@ -514,7 +526,7 @@ And the `README.md`? It is the first file that a stranger opens, and in half a y
 
 An AI reads your code before it changes it. Does it care about good names?
 
-There is an experiment on this from May 2026, by two people from a company that sells tools for code quality [12]. They built pairs of programs that behave the same, one tidy, one messy, and let the same AI do the same 33 tasks in both, 660 runs in all. It succeeded equally often: 91.3 percent with the tidy code, 92.1 with the messy one. But with the tidy code, it needed 7 to 8 percent fewer *tokens*, the pieces of text by which such work is measured and paid, and went back to files it had already read a third less often. That is one model, and the authors chose the tasks themselves, so do not carry the numbers too far.
+There is an experiment on this from May 2026, by two people from a company that sells tools for code quality [14]. They built pairs of programs that behave the same, one tidy, one messy, and let the same AI do the same 33 tasks in both, 660 runs in all. It succeeded equally often: 91.3 percent with the tidy code, 92.1 with the messy one. But with the tidy code, it needed 7 to 8 percent fewer *tokens*, the pieces of text by which such work is measured and paid, and went back to files it had already read a third less often. That is one model, and the authors chose the tasks themselves, so do not carry the numbers too far.
 
 So the mess cost this AI what it costs you, namely reading things twice, but tidy code did not make it right more often. The check stays with you, and for that you must be able to read the code. Ask for a refactoring as precisely as you would do it yourself:
 
@@ -589,7 +601,7 @@ Both versions are complete in the repository.
 ## Summary
 
 - Readable code lets a person who does not know it find out quickly and correctly what it does. That person is usually you, later.
-- Names say what something is. Functions take a task off the reader. Comments hold the reasons that neither of them can.
+- Names say what something is, and they get old like comments. Whoever finds no name for a function should look at the function. Functions take a task off the reader. Comments hold the reasons that neither of them can.
 - DRY is about knowledge and not about similar lines. KISS and YAGNI keep things out that somebody would have to understand.
 - A smell is a reason to look. Technical debt costs interest where you work, so tidy up there.
 - Refactoring never changes behavior. Tests, a comparison with the old version and small commits prove it.
@@ -631,16 +643,18 @@ So far, you wrote the code or cleaned up what was there. In chapter @coding-with
 
 1. John Ousterhout, Robert C. Martin: "A Philosophy of Software Design vs Clean Code", discussion from September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code>
 2. Pearson: "Clean Code: A Handbook of Agile Software Craftsmanship, 2nd Edition" by Robert C. Martin, description and table of contents, <https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239/9780135398548>
-3. Bill Venners: "Orthogonality and the DRY Principle", a conversation with Andy Hunt and Dave Thomas, 10 March 2003, <https://www.artima.com/intv/dry.html>
-4. Ben R. Rich: "Clarence Leonard (Kelly) Johnson", in: Biographical Memoirs, volume 67, National Academy of Sciences, 1995, <https://www.nap.edu/read/4894/chapter/12>
-5. Martin Fowler: "Yagni", 26 May 2015, <https://www.martinfowler.com/bliki/Yagni.html>
-6. Martin Fowler: "Code Smell", 9 February 2006, <https://www.martinfowler.com/bliki/CodeSmell.html>
-7. Ward Cunningham: "The WyCash Portfolio Management System", OOPSLA '92, 26 March 1992, <https://c2.com/doc/oopsla92.html>
-8. Martin Fowler: "Technical Debt", 21 May 2019, <https://martinfowler.com/bliki/TechnicalDebt.html>
-9. Robert C. Martin: "The Boy Scout Rule", in: 97 Things Every Programmer Should Know, <https://97-things-every-x-should-know.gitbook.io/97-things-every-programmer-should-know/en/thing_08>
-10. Martin Fowler: "Refactoring", home page of the book, <https://refactoring.com/>
-11. Go documentation, "Effective Go", section "Formatting", <https://go.dev/doc/effective_go#formatting>
-12. Priyansh Trivedi, Olivier Schmitt: "Does Code Cleanliness Affect Coding Agents? A Controlled Minimal-Pair Study", 19 May 2026, <https://arxiv.org/abs/2605.20049>
+3. Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
+4. dkarlton, a child of Phil Karlton: "Naming things is hard", karlton.org, with the comments below it, stored copy, <https://gwern.net/doc/www/www.karlton.org/f920c9742ba6f8f497115b2b2932ac719f5c49f4.html>
+5. Bill Venners: "Orthogonality and the DRY Principle", a conversation with Andy Hunt and Dave Thomas, 10 March 2003, <https://www.artima.com/intv/dry.html>
+6. Ben R. Rich: "Clarence Leonard (Kelly) Johnson", in: Biographical Memoirs, volume 67, National Academy of Sciences, 1995, <https://www.nap.edu/read/4894/chapter/12>
+7. Martin Fowler: "Yagni", 26 May 2015, <https://www.martinfowler.com/bliki/Yagni.html>
+8. Martin Fowler: "Code Smell", 9 February 2006, <https://www.martinfowler.com/bliki/CodeSmell.html>
+9. Ward Cunningham: "The WyCash Portfolio Management System", OOPSLA '92, 26 March 1992, <https://c2.com/doc/oopsla92.html>
+10. Martin Fowler: "Technical Debt", 21 May 2019, <https://martinfowler.com/bliki/TechnicalDebt.html>
+11. Robert C. Martin: "The Boy Scout Rule", in: 97 Things Every Programmer Should Know, <https://97-things-every-x-should-know.gitbook.io/97-things-every-programmer-should-know/en/thing_08>
+12. Martin Fowler: "Refactoring", home page of the book, <https://refactoring.com/>
+13. Go documentation, "Effective Go", section "Formatting", <https://go.dev/doc/effective_go#formatting>
+14. Priyansh Trivedi, Olivier Schmitt: "Does Code Cleanliness Affect Coding Agents? A Controlled Minimal-Pair Study", 19 May 2026, <https://arxiv.org/abs/2605.20049>
 
 Further reading: John Ousterhout, "A Philosophy of Software Design", second edition, July 2021, <https://web.stanford.edu/~ouster/cgi-bin/aposd.php>
 

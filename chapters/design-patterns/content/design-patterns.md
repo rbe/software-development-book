@@ -232,7 +232,7 @@ The ladder is in the shed.
 paid for: 1
 ```
 
-The third answer is wrong, delivered at once and free of charge. This is the price of every cache: somebody has to decide when an answer is too old. In Aimee, the answers would have to go whenever a note changes.
+The third answer is wrong, delivered at once and free of charge. This is the price of every cache: somebody has to decide when an answer is too old. In Aimee, the answers would have to go whenever a note changes. Why this is harder than it sounds is shown in chapter @distributed-systems.
 
 ### Composite: a whole made of the same parts
 

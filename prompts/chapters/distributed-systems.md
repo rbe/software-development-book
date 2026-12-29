@@ -33,6 +33,8 @@ Kaja and Ulf look after organs and change the same note, one in a train without 
   - Wait longer each time
 - Caches and stale data
   `peek.py`: fresh, a copy that is out of date, a copy because nobody answers.
+  - Cache invalidation: the other hard thing
+    `kept.py`: an answer that was empty and stays wrong after a new note. A name made from the content instead, as in Git, and its price.
 - Message queues
   A worker dies before it reports "done". At least once, at most once.
 - Logical clocks: no common time
@@ -51,6 +53,7 @@ Kaja and Ulf look after organs and change the same note, one in a train without 
 - Part D: ask about the outage (15 minutes)
 
 ## Take care
+- Karlton's saying stands in full in @clean-code and here. Its origin is told only there.
 - Two states with equal versions can have different texts (three devices, a deletion). So a state is the version and the ID. Without this, `TestABadLine` fails at seed 1582 of the first version.
 - Write the note first and the journal second. The other way round, an old text looks like a new change after a crash.
 - The numbers in the output (`train 4`) follow from the order of the commands. Replay all after a change.
@@ -59,7 +62,7 @@ Kaja and Ulf look after organs and change the same note, one in a train without 
 - Under the strict model of Gilbert and Lynch, nobody can tell a lost message from a slow one. So the text says "as long as messages arrive in time".
 
 ## New terms
-distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), exponential backoff (Wartezeit mit Zuwachs), cache (Zwischenspeicher), message queue (Nachrichtenwarteschlange), logical clock (Logische Uhr)
+distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), exponential backoff (Wartezeit mit Zuwachs), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), logical clock (Logische Uhr)
 
 ## Sources
 - George Michaelson, APNIC blog: "21 years and counting of 'eight fallacies of distributed computing'", 8 December 2025, <https://blog.apnic.net/2025/12/08/21-years-and-counting-of-eight-fallacies-of-distributed-computing>; for the years, Wikipedia, "Fallacies of distributed computing", <https://en.wikipedia.org/wiki/Fallacies_of_distributed_computing>
@@ -74,6 +77,7 @@ distributed system (Verteiltes System), partial failure (Teilausfall), replicati
 - Marc Brooker: "Exponential Backoff And Jitter", AWS Architecture Blog, 4 March 2015, <https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/>
 - Amazon Builders' Library: "Timeouts, retries, and backoff with jitter", <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter>
 - RabbitMQ, "Reliability Guide", <https://www.rabbitmq.com/docs/4.3/reliability>
+- Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
 - Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
 - Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
 - Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>

@@ -84,6 +84,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, June 1970 | @databases |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
+| Phil Karlton | "There are only two hard things in Computer Science: cache invalidation and naming things" | A saying, no text by Karlton known; collected by Martin Fowler: Two Hard Things, 14 July 2009, <https://martinfowler.com/bliki/TwoHardThings.html> | @clean-code, @distributed-systems |
 | Martin Fowler | Refactoring in small steps | Refactoring, 1999 | @clean-code |
 | David Parnas | Information hiding | On the Criteria To Be Used in Decomposing Systems into Modules, 1972 | @design |
 | Edsger Dijkstra | Separation of concerns | On the role of scientific thought (EWD447), 1974 | @design |
@@ -471,7 +472,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: In half a year you are the stranger who reads the code. With AI: you are the only human who judges generated code, and the AI works better with clear code too.
 - Must cover: the book and its core ideas; the objection that too many small functions make it harder and that comments say what code cannot
 - Concepts: Clean Code, meaningful name (Sprechender Name), code smell (Codegeruch), DRY principle (DRY-Prinzip), KISS principle (KISS-Prinzip), YAGNI principle (YAGNI-Prinzip), documentation (Dokumentation), boy scout rule (Pfadfinderregel), refactoring, technical debt (Technische Schuld), formatter (Formatierer), linter
-- People: Robert C. Martin ("Uncle Bob") (Rules for readable code); John Ousterhout (The objection: a few deep functions instead of many small ones, and more comments); Martin Fowler (Refactoring in small steps)
+- People: Robert C. Martin ("Uncle Bob") (Rules for readable code); John Ousterhout (The objection: a few deep functions instead of many small ones, and more comments); Phil Karlton (the two hard things, naming); Martin Fowler (Refactoring in small steps)
 - Prerequisites: chapters @styles, @first-tests, @versions
 - Languages: Python leads; the same rework in Go and Rust, where formatter and linter take over part of the rules
 - Aimee: The search that has grown is reworked, and the tests stay green after every step
@@ -559,8 +560,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can predict what a distributed system does during an outage, and build it so that a repetition does no harm.
 - Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
 - Must cover: what the CAP theorem does not say
-- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
-- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem)
+- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
+- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation)
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
 - Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
 - Aimee: Two devices sync their notes, even if one was without a network for a while

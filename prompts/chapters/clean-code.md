@@ -18,6 +18,8 @@ The reader curses the author of `ranking.py`, asks Git, and finds their own name
   A messy ranking.py, green tests, the author is the reader. What readable means. The book and Martin in a few sentences.
 - Names that say it
   A table of names from the mess, the same lines with good names, questions that help, when a short name is right.
+  - One of the two hard things
+    Karlton's saying, what is known of its origin, why naming is hard, a name as a copy that gets old, Bambrick's extension.
 - Functions with one task
   correct with the edit distance inside, then with similar and distance taken out. One thing, guard.
 - Comments that say why
@@ -60,6 +62,8 @@ Clean Code, meaningful name (Sprechender Name), code smell (Codegeruch), DRY pri
 ## Sources
 - John Ousterhout, Robert C. Martin: "A Philosophy of Software Design vs Clean Code", discussion from September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code>
 - Pearson: "Clean Code: A Handbook of Agile Software Craftsmanship, 2nd Edition" by Robert C. Martin, description and table of contents, <https://www.pearson.com/en-us/subject-catalog/p/clean-code-a-handbook-of-agile-software-craftsmanship-2nd-edition/P200000013239/9780135398548>
+- Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
+- dkarlton, a child of Phil Karlton: "Naming things is hard", karlton.org, with the comments below it, stored copy, <https://gwern.net/doc/www/www.karlton.org/f920c9742ba6f8f497115b2b2932ac719f5c49f4.html>
 - Bill Venners: "Orthogonality and the DRY Principle", a conversation with Andy Hunt and Dave Thomas, 10 March 2003, <https://www.artima.com/intv/dry.html>
 - Ben R. Rich: "Clarence Leonard (Kelly) Johnson", in: Biographical Memoirs, volume 67, National Academy of Sciences, 1995, <https://www.nap.edu/read/4894/chapter/12>
 - Martin Fowler: "Yagni", 26 May 2015, <https://www.martinfowler.com/bliki/Yagni.html>

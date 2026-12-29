@@ -116,6 +116,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **cache** (Zwischenspeicher). A copy kept nearby so that the slow way to the original is needed less often; it may be out of date. *Chapter @distributed-systems*
 
+**cache invalidation** (Cache-Invalidierung). Throwing away a kept copy, or marking it as wrong, when the original has changed. *Chapter @distributed-systems*
+
 **call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
 
 **CAP theorem** (CAP-Theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Chapter @distributed-systems*
