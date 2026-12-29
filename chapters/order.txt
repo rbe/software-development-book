@@ -31,6 +31,8 @@ coding-with-ai
 design
 solid
 design-patterns
+architecture
+distributed-systems
 debugging
 other-peoples-code
 

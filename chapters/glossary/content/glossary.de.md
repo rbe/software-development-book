@@ -14,6 +14,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abfrageplaner** (query planner). The part of a database that chooses the steps with which a query is answered. *Kapitel @declarative*
 
+**Abgegrenzter Kontext** (bounded context). The area in which a word of the subject has exactly one meaning. *Kapitel @architecture*
+
 **Abhängigkeit** (dependency). Something that a program cannot be built or run without, often a library from other people. *Kapitel @source-to-machine*
 
 **Abhängigkeitsinjektion** (dependency injection). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Kapitel @design-patterns*
@@ -34,6 +36,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
+**Allgegenwärtige Sprache** (ubiquitous language). The same words for the same things in conversations about the subject and in the code. *Kapitel @architecture*
+
 **Altsystem** (legacy system). Software that somebody depends on and that nobody dares to change any more, often because it has no tests. *Kapitel @other-peoples-code*
 
 **Amdahlsches Gesetz** (Amdahl's law). The rule that the part of a program that stays slow limits how much faster the whole can become. *Kapitel @faster*
@@ -44,9 +48,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Antimuster** (anti-pattern). A solution that looks good at first, is chosen again and again, and does more harm than good. *Kapitel @design-patterns*
 
+**Antworten statt Daten** (answers instead of data). A part of a system answers a question, such as yes or no, and does not hand over the data behind it. *Kapitel @architecture*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **API-Versionierung** (API versioning). Offering the old and the new form of an interface side by side for a while. *Kapitel @networking*
+
+**Architekturentscheidung** (architecture decision record). A short text beside the code that records a decision with its reasons and its drawbacks. *Kapitel @architecture*
+
+**Architekturmuster** (architectural pattern). A proven arrangement for a whole system, such as layers or services. *Kapitel @architecture*
 
 **Assembler** (assembly language). A way to write machine instructions with short names instead of numbers. *Kapitel @source-to-machine*
 
@@ -106,11 +116,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### C
 
+**CAP-Theorem** (CAP theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Kapitel @distributed-systems*
+
 **Charakterisierungstest** (characterization test). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Kapitel @other-peoples-code*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Kapitel @clean-code*
 
 **Client** (client). A program that asks another program for something, usually over a network. *Kapitel @networking*
+
+**Client-Server-Modell** (client-server model). An arrangement in which one side has the data and the rules, and any number of others ask it. *Kapitel @architecture*
 
 **Closure** (closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Kapitel @racket*
 
@@ -144,6 +158,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Datensatz** (record). A value made of a fixed number of named fields that belong together. *Kapitel @data-structures*
 
+**Datenschutz durch Technikgestaltung** (privacy by design). Protecting personal data through the way a system is arranged, from the first drawing on. *Kapitel @architecture*
+
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
 
 **Datenwettlauf** (data race). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Kapitel @concurrency*
@@ -163,6 +179,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
 
 **DOM**. The Document Object Model, the tree of objects into which a browser turns a page and which programs can change. *Kapitel @web-application*
+
+**Domänengetriebener Entwurf** (domain-driven design). Building the code around a model of the subject, together with people who know the subject. *Kapitel @architecture*
 
 **Domänenspezifische Sprache** (domain-specific language). A small language made for one single task, such as asking for notes. *Kapitel @query-language*
 
@@ -185,6 +203,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
 
 **Entwurfsmuster** (design pattern). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Kapitel @design-patterns*
+
+**Ereignisgesteuerte Architektur** (event-driven architecture). An arrangement in which parts announce what has happened and do not know who reacts to it. *Kapitel @architecture*
 
 **Erfolgsmaß** (success metric). A number that is chosen before building, together with the value from which on the result counts as a success. *Kapitel @scoping*
 
@@ -266,6 +286,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Heuristik** (heuristic). A rule that usually gives a good result quickly and does not promise the best one. *Kapitel @algorithms*
 
+**Hexagonale Architektur** (hexagonal architecture). An arrangement with the rules in the middle and everything technical, such as web and database, connected from outside; also called ports and adapters. *Kapitel @architecture*
+
 **Homoikonizität** (homoiconicity). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Kapitel @racket*
 
 **HTML**. The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms. *Kapitel @web-application*
@@ -273,6 +295,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Kapitel @networking*
 
 ### I
+
+**Idempotenz** (idempotence). The property of an operation that doing it several times has the same effect as doing it once. *Kapitel @distributed-systems*
 
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
@@ -340,6 +364,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
 
+**Letztendliche Konsistenz** (eventual consistency). The promise that all copies become the same in the end, once nobody changes anything and messages get through again. *Kapitel @distributed-systems*
+
 **Lexer** (lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Kapitel @query-language*
 
 **Lieferkette** (supply chain). Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools. *Kapitel @other-peoples-code*
@@ -355,6 +381,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Lizenz** (license). The text in which authors allow others to use their work, and under which conditions. *Kapitel @other-peoples-code*
 
 **Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
+
+**Logische Uhr** (logical clock). A counter that orders events by who could have known of what, without asking the time of day. *Kapitel @distributed-systems*
 
 **Lokalität** (locality). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Kapitel @faster*
 
@@ -372,6 +400,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
+**Microservice** (microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Kapitel @architecture*
+
 **Migration** (migration). A step that brings the schema of a database with all its data from one version to the next. *Kapitel @databases*
 
 **Minimalbeispiel** (minimal example). A case that shows a fault and from which nothing more can be taken away without losing it. *Kapitel @debugging*
@@ -384,6 +414,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Monade** (monad). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Kapitel @haskell*
 
+**Monolith** (monolith). A program that is built, started and updated as a whole. *Kapitel @architecture*
+
 **Musterabgleich** (pattern matching). Choosing a case by the shape of a value and giving names to its parts in the same step. *Kapitel @haskell*
 
 **Mutationstest** (mutation testing). A way to judge tests: change the program in one small place and see whether the tests notice. *Kapitel @first-tests*
@@ -395,6 +427,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Nachricht** (message). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Kapitel @smalltalk*
 
 **Nachrichtenaustausch** (message passing). A way of working together in which activities share no data and send each other messages. *Kapitel @concurrency*
+
+**Nachrichtenwarteschlange** (message queue). A store between two programs in which one leaves messages or jobs and the other takes them out when it has time. *Kapitel @distributed-systems*
 
 **Nachtrainieren** (fine-tuning). Training a finished model a little further with examples for one purpose. *Kapitel @understanding-ai*
 
@@ -470,6 +504,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Prozessorcache** (CPU cache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Kapitel @faster*
 
+**Pseudonym** (pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Kapitel @architecture*
+
 **Pufferüberlauf** (buffer overflow). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Kapitel @memory*
 
 **Pull Request** (pull request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Kapitel @versions*
@@ -502,6 +538,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Kapitel @racket*
 
+**Replikation** (replication). Keeping the same data in several places, so that it is near and survives the loss of one place. *Kapitel @distributed-systems*
+
 **Repository** (repository). A folder whose history is kept by Git, together with that history. *Kapitel @versions*
 
 **Reproduzierbarer Bau** (reproducible build). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Kapitel @source-to-machine*
@@ -517,6 +555,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **S-Ausdruck** (S-expression). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Kapitel @racket*
 
 **Schema** (schema). The description of a database: its tables and columns, and the rules that the data must follow. *Kapitel @databases*
+
+**Schichtenarchitektur** (layered architecture). An arrangement in which the parts lie on top of each other and each uses only what lies below. *Kapitel @architecture*
 
 **Schleife** (loop). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Kapitel @building-blocks*
 
@@ -545,6 +585,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
 
 **Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
+
+**Softwarearchitektur** (software architecture). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Kapitel @architecture*
 
 **SOLID-Prinzipien** (SOLID principles). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Kapitel @solid*
 
@@ -603,6 +645,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **TCP**. The Transmission Control Protocol, which makes a reliable connection out of unreliable packets. *Kapitel @networking*
 
 **Technische Schuld** (technical debt). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Kapitel @clean-code*
+
+**Teilausfall** (partial failure). One part of a distributed system fails while the others go on, and they cannot see which part it was. *Kapitel @distributed-systems*
 
 **Teile und herrsche** (divide and conquer). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Kapitel @algorithms*
 
@@ -684,6 +728,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
 
+**Verteiltes System** (distributed system). Several computers that work on something together and can talk only by sending messages. *Kapitel @distributed-systems*
+
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
 **Verzerrung** (bias). A lean to one side in the results of a model, usually taken over from its training texts. *Kapitel @understanding-ai*
@@ -699,6 +745,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Wahrheitswert** (Boolean value). A value that is either true or false, for example the answer to a comparison. *Kapitel @building-blocks*
 
 **Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
+
+**Wartezeit mit Zuwachs** (exponential backoff). Waiting longer after every failed attempt, usually twice as long, up to a limit. *Kapitel @distributed-systems*
 
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
 
@@ -737,6 +785,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zweig** (branch). A line of work of its own in a repository, in fact a name that points to its latest commit. *Kapitel @versions*
 
 **Zwischencode** (bytecode). A compact list of small steps into which source code is translated and which a virtual machine carries out. *Kapitel @source-to-machine*
+
+**Zwischenspeicher** (cache). A copy kept nearby so that the slow way to the original is needed less often; it may be out of date. *Kapitel @distributed-systems*
 
 ## Selbsttest: Paare zum Verwechseln {#self-test-pairs-that-are-easy-to-confuse}
 

@@ -32,11 +32,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
 
+**answers instead of data** (Antworten statt Daten). A part of a system answers a question, such as yes or no, and does not hand over the data behind it. *Chapter @architecture*
+
 **anti-pattern** (Antimuster). A solution that looks good at first, is chosen again and again, and does more harm than good. *Chapter @design-patterns*
 
 **API** (Programmierschnittstelle). The agreed way in which one program uses another; short for application programming interface. *Chapter @networking*
 
 **API versioning** (API-Versionierung). Offering the old and the new form of an interface side by side for a while. *Chapter @networking*
+
+**architectural pattern** (Architekturmuster). A proven arrangement for a whole system, such as layers or services. *Chapter @architecture*
+
+**architecture decision record** (Architekturentscheidung). A short text beside the code that records a decision with its reasons and its drawbacks. *Chapter @architecture*
 
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
@@ -78,6 +84,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **borrowing** (Ausleihe). Handing over a reference to a value in Rust while its owner stays the owner. *Chapter @memory*
 
+**bounded context** (Abgegrenzter Kontext). The area in which a word of the subject has exactly one meaning. *Chapter @architecture*
+
 **boy scout rule** (Pfadfinderregel). The habit of leaving the code a little cleaner with every change than you found it. *Chapter @clean-code*
 
 **branch** (Zweig). A line of work of its own in a repository, in fact a name that points to its latest commit. *Chapter @versions*
@@ -94,7 +102,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### C
 
+**cache** (Zwischenspeicher). A copy kept nearby so that the slow way to the original is needed less often; it may be out of date. *Chapter @distributed-systems*
+
 **call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
+
+**CAP theorem** (CAP-Theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Chapter @distributed-systems*
 
 **channel** (Kanal). A connection through which one activity hands values to another, one after the other. *Chapter @concurrency*
 
@@ -107,6 +119,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
 
 **client** (Client). A program that asks another program for something, usually over a network. *Chapter @networking*
+
+**client-server model** (Client-Server-Modell). An arrangement in which one side has the data and the rules, and any number of others ask it. *Chapter @architecture*
 
 **closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
 
@@ -194,6 +208,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **design pattern** (Entwurfsmuster). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Chapter @design-patterns*
 
+**distributed system** (Verteiltes System). Several computers that work on something together and can talk only by sending messages. *Chapter @distributed-systems*
+
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
 
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Chapter @networking*
@@ -201,6 +217,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **documentation** (Dokumentation). Texts that explain a program to the people who use, call or change it. *Chapter @clean-code*
 
 **DOM**. The Document Object Model, the tree of objects into which a browser turns a page and which programs can change. *Chapter @web-application*
+
+**domain-driven design** (Domänengetriebener Entwurf). Building the code around a model of the subject, together with people who know the subject. *Chapter @architecture*
 
 **domain-specific language** (Domänenspezifische Sprache). A small language made for one single task, such as asking for notes. *Chapter @query-language*
 
@@ -228,7 +246,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **evaluation** (Auswertung). Working out the result of an expression or a tree, usually from the bottom to the top. *Chapter @query-language*
 
+**event-driven architecture** (Ereignisgesteuerte Architektur). An arrangement in which parts announce what has happened and do not know who reacts to it. *Chapter @architecture*
+
+**eventual consistency** (Letztendliche Konsistenz). The promise that all copies become the same in the end, once nobody changes anything and messages get through again. *Chapter @distributed-systems*
+
 **exception** (Ausnahme). A report that a step could not be done, which interrupts the program until some place catches it. *Chapter @files-and-errors*
+
+**exponential backoff** (Wartezeit mit Zuwachs). Waiting longer after every failed attempt, usually twice as long, up to a limit. *Chapter @distributed-systems*
 
 **expression** (Ausdruck). A piece of code that is worked out to one value, such as a sum or a comparison. *Chapter @building-blocks*
 
@@ -288,6 +312,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **heuristic** (Heuristik). A rule that usually gives a good result quickly and does not promise the best one. *Chapter @algorithms*
 
+**hexagonal architecture** (Hexagonale Architektur). An arrangement with the rules in the middle and everything technical, such as web and database, connected from outside; also called ports and adapters. *Chapter @architecture*
+
 **higher-order function** (Funktion höherer Ordnung). A function that takes another function as an input or returns one. *Chapter @styles*
 
 **homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
@@ -297,6 +323,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
 
 ### I
+
+**idempotence** (Idempotenz). The property of an operation that doing it several times has the same effect as doing it once. *Chapter @distributed-systems*
 
 **immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
 
@@ -358,6 +386,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **law of Demeter** (Gesetz von Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Chapter @design*
 
+**layered architecture** (Schichtenarchitektur). An arrangement in which the parts lie on top of each other and each uses only what lies below. *Chapter @architecture*
+
 **lazy evaluation** (Bedarfsauswertung). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Chapter @haskell*
 
 **least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
@@ -392,6 +422,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
 
+**logical clock** (Logische Uhr). A counter that orders events by who could have known of what, without asking the time of day. *Chapter @distributed-systems*
+
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
 ### M
@@ -416,6 +448,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **message passing** (Nachrichtenaustausch). A way of working together in which activities share no data and send each other messages. *Chapter @concurrency*
 
+**message queue** (Nachrichtenwarteschlange). A store between two programs in which one leaves messages or jobs and the other takes them out when it has time. *Chapter @distributed-systems*
+
+**microservice** (Microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Chapter @architecture*
+
 **migration** (Migration). A step that brings the schema of a database with all its data from one version to the next. *Chapter @databases*
 
 **minimal example** (Minimalbeispiel). A case that shows a fault and from which nothing more can be taken away without losing it. *Chapter @debugging*
@@ -427,6 +463,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **module** (Modul). A part of a program with a border: outside, what others may use, and inside, the rest. *Chapter @design*
 
 **monad** (Monade). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Chapter @haskell*
+
+**monolith** (Monolith). A program that is built, started and updated as a whole. *Chapter @architecture*
 
 **mutation testing** (Mutationstest). A way to judge tests: change the program in one small place and see whether the tests notice. *Chapter @first-tests*
 
@@ -472,6 +510,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
 
+**partial failure** (Teilausfall). One part of a distributed system fails while the others go on, and they cannot see which part it was. *Chapter @distributed-systems*
+
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
 
 **pattern matching** (Musterabgleich). Choosing a case by the shape of a value and giving names to its parts in the same step. *Chapter @haskell*
@@ -492,6 +532,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **primary key** (Primärschlüssel). The column, or the columns together, whose value identifies one row of a table. *Chapter @databases*
 
+**privacy by design** (Datenschutz durch Technikgestaltung). Protecting personal data through the way a system is arranged, from the first drawing on. *Chapter @architecture*
+
 **procedural programming** (Prozedurale Programmierung). An imperative style that divides the steps into functions with names, which call each other. *Chapter @styles*
 
 **process** (Prozess). A program that is running, with its own memory, its open files and a user in whose name it works. *Chapter @operating-system*
@@ -511,6 +553,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **prototype** (Prototyp). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Chapter @scoping*
 
 **proxy** (Stellvertreter). A stand-in that looks like the real thing and decides whether, when and how a call reaches it. *Chapter @design-patterns*
+
+**pseudonym** (Pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Chapter @architecture*
 
 **pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
 
@@ -551,6 +595,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **relational database** (Relationale Datenbank). A program or library that keeps data in tables and answers questions to them in the language SQL. *Chapter @databases*
 
 **REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Chapter @racket*
+
+**replication** (Replikation). Keeping the same data in several places, so that it is near and survives the loss of one place. *Chapter @distributed-systems*
 
 **repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
 
@@ -605,6 +651,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
 
 **Smalltalk image** (Smalltalk-Image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Chapter @smalltalk*
+
+**software architecture** (Softwarearchitektur). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Chapter @architecture*
 
 **SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
 
@@ -703,6 +751,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **type system** (Typsystem). The rules by which a language gives every value or expression a type and refuses what does not fit. *Chapter @types*
 
 ### U
+
+**ubiquitous language** (Allgegenwärtige Sprache). The same words for the same things in conversations about the subject and in the code. *Chapter @architecture*
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
 

@@ -632,7 +632,7 @@ design pattern, factory, adapter, facade, decorator, proxy, composite, strategy,
 
 ### What comes next
 
-All twelve patterns answered questions of one size: a few functions, a border between two packages. Nobody has asked yet why Aimee is one program and not three, why its notes lie in SQLite, or who will still know the reasons in two years. Such decisions are made early and are expensive to take back, and there is no undo button for them. They are the subject of the chapter "Software architecture: arranging the whole".
+All twelve patterns answered questions of one size: a few functions, a border between two packages. Nobody has asked yet why Aimee is one program and not three, why its notes lie in SQLite, or who will still know the reasons in two years. Such decisions are made early and are expensive to take back, and there is no undo button for them. They are the subject of chapter @architecture.
 
 ## Sources {-}
 
