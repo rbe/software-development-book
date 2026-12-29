@@ -573,7 +573,7 @@ specification, acceptance criterion, code generation. Short explanations are in 
 
 ### What comes next
 
-The type `Note` was the one thing in this chapter that no model was asked about. It has three fields, and all importers, the file name and the command depend on it. Add a fourth, such as the time of day, and count the files you have to open. Why this number is small in some programs and frightening in others is the subject of the chapter "Software design: modules, coupling, contracts".
+The type `Note` was the one thing in this chapter that no model was asked about. It has three fields, and all importers, the file name and the command depend on it. Add a fourth, such as the time of day, and count the files you have to open. Why this number is small in some programs and frightening in others is the subject of chapter @design.
 
 ## Sources {-}
 

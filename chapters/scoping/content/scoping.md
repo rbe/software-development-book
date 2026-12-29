@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can cut an idea down to a first version that is finished in days and answers a question.
 
-**Prerequisites:** the chapter "Software design: modules, coupling, contracts", and your folder `aimee` with the folder `collection`. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
+**Prerequisites:** chapter @design, and your folder `aimee` with the folder `collection`. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
 
 > **Tested with:** The searches were run on Ubuntu 26.04 LTS with Python 3.14.4 and Go 1.26.8, with Aimee's command line in its state from chapter @coding-with-ai. The answers of the AI are real. They come from Qwen3 4B Instruct 2507, a small model that ran on the test machine with llama.cpp 8681 on 29 December 2026, on four processor cores without a graphics card, at the setting that varies least (temperature 0). Each request was sent once. No rented AI service was tried out, and neither were macOS, Windows and the finished program named under "Build or take".
 
@@ -205,7 +205,7 @@ Then go through the parts:
 | a special database for them | leave out | the one we have can store them, and at first there are few |
 | choosing the notes, checking the sources, who may see what | build, in Go | these are our own rules, in the service that already has the login |
 
-In short: take what is the same for everybody, and build what makes your program yours. Each part that you take brings its own faults, updates and conditions, so keep it behind a narrow interface, as in the chapter "Software design: modules, coupling, contracts". Then a rented model can later replace the local one, and only one module notices.
+In short: take what is the same for everybody, and build what makes your program yours. Each part that you take brings its own faults, updates and conditions, so keep it behind a narrow interface, as in chapter @design. Then a rented model can later replace the local one, and only one module notices.
 
 The language is part of the decision. Here each one stands where its tools or its strengths save evenings. If in doubt, take the one that you know well: a new language and a new idea at the same time are two projects.
 

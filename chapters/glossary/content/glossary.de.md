@@ -20,6 +20,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
 
+**Abstraktion** (abstraction). A description that keeps what matters to the user of a thing and leaves out how it works inside. *Kapitel @design*
+
 **Abwärtskompatibilität** (backward compatibility). A new version still works with everything that was made for the old one. *Kapitel @networking*
 
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Kapitel @databases*
@@ -130,7 +132,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Datenwettlauf** (data race). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Kapitel @concurrency*
 
+**Debugger** (debugger). A tool that carries out another program step by step, stops it and shows its variables. *Kapitel @debugging*
+
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
+
+**Delta-Debugging** (delta debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Kapitel @debugging*
 
 **Dienst** (service). A program that runs in the background without a terminal and is started and watched by the system. *Kapitel @operating-system*
 
@@ -156,6 +162,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Eingabe und Ausgabe** (input and output). Everything that comes into a program from outside, and everything that it gives away. *Kapitel @building-blocks*
 
+**Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
+
 **Erfolgsmaß** (success metric). A number that is chosen before building, together with the value from which on the result counts as a success. *Kapitel @scoping*
 
 **Ergebnistyp** (result type). A type whose value is either a result or an error, such as Result in Rust. *Kapitel @files-and-errors*
@@ -163,6 +171,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### F
 
 **Fakt** (fact). In logic programming, a statement that is taken as true without conditions. *Kapitel @declarative*
+
+**Fehlerursache** (root cause). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Kapitel @debugging*
 
 **Fehlerweitergabe** (error propagation). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Kapitel @files-and-errors*
 
@@ -190,9 +200,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
+**Geheimnisprinzip** (information hiding). Giving each decision that may change to one module, so that no other part of the program relies on it. *Kapitel @design*
+
 **Gemeinsamer Speicher** (shared memory). Memory that several activities read and change. *Kapitel @concurrency*
 
 **Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
+
+**Gesetz von Demeter** (law of Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Kapitel @design*
 
 **Gewicht** (weight). One of the many numbers inside a model that are set during training and decide what it calculates. *Kapitel @understanding-ai*
 
@@ -218,6 +232,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Halteproblem** (halting problem). The question whether a given program will ever stop, which no program can answer for all programs. *Kapitel @query-language*
 
+**Haltepunkt** (breakpoint). A mark at a line of a program at which the debugger stops before the line is carried out. *Kapitel @debugging*
+
 **Hashtabelle** (hash table). An array of places in which a number calculated from the key says where a value is stored. *Kapitel @data-structures*
 
 **Heuristik** (heuristic). A rule that usually gives a good result quickly and does not promise the best one. *Kapitel @algorithms*
@@ -237,6 +253,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
 
 **Interpreter** (interpreter). A program that reads source code and carries it out right away, at every start. *Kapitel @first-program*
+
+**Invariante** (invariant). A statement about an object that is true whenever somebody looks at it from outside. *Kapitel @design*
 
 **Iteration** (iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Kapitel @scoping*
 
@@ -262,6 +280,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kleinstes nützliches Produkt** (minimum viable product). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Kapitel @scoping*
 
+**Kohäsion** (cohesion). How closely the things inside one part of a program belong together. *Kapitel @design*
+
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
 **Kommentar** (comment). A line in a program that is there for people and that the computer skips. *Kapitel @first-program*
@@ -271,6 +291,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
 **Kontextfenster** (context window). The largest number of tokens that a language model can take into account at once, including its own answer. *Kapitel @understanding-ai*
+
+**Kopplung** (coupling). How much one part of a program has to know about another, and so how easily a change in one breaks the other. *Kapitel @design*
 
 **Kryptografische Hashfunktion** (cryptographic hash function). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Kapitel @data-structures*
 
@@ -310,9 +332,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Migration** (migration). A step that brings the schema of a database with all its data from one version to the next. *Kapitel @databases*
 
+**Minimalbeispiel** (minimal example). A case that shows a fault and from which nothing more can be taken away without losing it. *Kapitel @debugging*
+
 **Minimale Rechte** (least privilege). The rule that every person and every program gets only the rights that the task needs. *Kapitel @operating-system*
 
 **Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
+
+**Modul** (module). A part of a program with a border: outside, what others may use, and inside, the rest. *Kapitel @design*
 
 **Monade** (monad). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Kapitel @haskell*
 
@@ -321,6 +347,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Mutationstest** (mutation testing). A way to judge tests: change the program in one small place and see whether the tests notice. *Kapitel @first-tests*
 
 ### N
+
+**Nachbedingung** (postcondition). What a function promises to be true after it has ended. *Kapitel @design*
 
 **Nachricht** (message). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Kapitel @smalltalk*
 
@@ -381,6 +409,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
 
 **Protokoll** (protocol). An agreement about who sends what, when and in which form. *Kapitel @networking*
+
+**Protokollierung** (logging). Writing down, while a program runs, what it does and what happens to it. *Kapitel @debugging*
 
 **Prototyp** (prototype). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Kapitel @scoping*
 
@@ -486,6 +516,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **SQL-Injection** (SQL injection). Input that was meant as a value is carried out by the database as a part of the command. *Kapitel @databases*
 
+**Stacktrace** (stack trace). A list of the function calls that are under way at one moment, with file and line, often printed when a program crashes. *Kapitel @debugging*
+
 **Standardbibliothek** (standard library). The collection of ready-made functions and tools that comes with a programming language. *Kapitel @functions-and-lists*
 
 **Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
@@ -535,6 +567,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
 
 **Transaktion** (transaction). A group of changes that takes effect as a whole or not at all. *Kapitel @databases*
+
+**Trennung der Belange** (separation of concerns). Dividing a program so that each part deals with one question and leaves the others aside. *Kapitel @design*
+
+**Trennung von Frage und Befehl** (command-query separation). The rule that a function either answers a question or changes something, but does not do both. *Kapitel @design*
 
 **Turing-Vollständigkeit** (Turing completeness). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Kapitel @query-language*
 
@@ -590,6 +626,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Virtuelle Maschine** (virtual machine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Kapitel @smalltalk*
 
+**Vorbedingung** (precondition). What must be true before a function is called; the caller is responsible for it. *Kapitel @design*
+
 **Vorbereitete Anweisung** (prepared statement). A command that the database reads first, with placeholders whose values arrive separately. *Kapitel @databases*
 
 ### W
@@ -616,6 +654,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Zeitgrenze** (timeout). The longest time that a program waits for something before it gives up. *Kapitel @networking*
 
+**Zufallstest** (fuzzing). Running a program with masses of generated input until something breaks. *Kapitel @debugging*
+
 **Zugriff nach Freigabe** (use after free). A program uses memory that it has already given back, where other data may lie by now. *Kapitel @memory*
 
 **Zusammenführung** (merge). Bringing two lines of work in a repository together again. *Kapitel @versions*
@@ -623,6 +663,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zusicherung** (assertion). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Kapitel @first-tests*
 
 **Zustand** (state). Everything a program remembers at one moment and that can change later. *Kapitel @styles*
+
+**Zustandsautomat** (state machine). A fixed number of states and a list of the steps that are allowed between them. *Kapitel @design*
 
 **Zustandslosigkeit** (statelessness). The server keeps nothing about earlier requests, so each request carries everything needed to understand it. *Kapitel @networking*
 

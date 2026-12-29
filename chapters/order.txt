@@ -28,6 +28,8 @@ databases
 web-application
 clean-code
 coding-with-ai
+design
+debugging
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping

@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can cut an idea down to a first version that is finished in days and answers a question.
-- **Prerequisites:** the chapter "Software design: modules, coupling, contracts", and your folder `aimee` with the folder `collection`. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
+- **Prerequisites:** chapter @design, and your folder `aimee` with the folder `collection`. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
 - **Why it matters:** Alone: your own time is the scarcest thing you have. With AI: building is fast now, so it matters all the more what you build.
 - **Languages:** none. Choosing the language is part of "Build or take". No `code/`.
 - **Aimee:** its code stays the same. The step from searching to answering is planned on one sheet: five evenings, three iterations (find, answer, pass on), which are the chapters "Semantic search: searching by meaning", "Retrieval (RAG): answers with sources" and "AI agents that work on their own".

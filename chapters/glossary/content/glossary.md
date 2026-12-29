@@ -14,6 +14,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **abstract syntax tree** (Syntaxbaum). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Chapter @query-language*
 
+**abstraction** (Abstraktion). A description that keeps what matters to the user of a thing and leaves out how it works inside. *Chapter @design*
+
 **acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
 
 **accessibility** (Barrierefreiheit). People can use a program whatever they see, hear or type with. *Chapter @web-application*
@@ -76,6 +78,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **branch** (Zweig). A line of work of its own in a repository, in fact a name that points to its latest commit. *Chapter @versions*
 
+**breakpoint** (Haltepunkt). A mark at a line of a program at which the debugger stops before the line is carried out. *Chapter @debugging*
+
 **buffer overflow** (Pufferüberlauf). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Chapter @memory*
 
 **build system** (Bauwerkzeug). A tool that knows what each part of a program is made from and builds only what is necessary. *Chapter @source-to-machine*
@@ -106,7 +110,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **code smell** (Codegeruch). Something on the surface of a program that often, but not always, points to a deeper problem. *Chapter @clean-code*
 
+**cohesion** (Kohäsion). How closely the things inside one part of a program belong together. *Chapter @design*
+
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
+
+**command-query separation** (Trennung von Frage und Befehl). The rule that a function either answers a question or changes something, but does not do both. *Chapter @design*
 
 **comment** (Kommentar). A line in a program that is there for people and that the computer skips. *Chapter @first-program*
 
@@ -130,6 +138,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
 
+**coupling** (Kopplung). How much one part of a program has to know about another, and so how easily a change in one breaks the other. *Chapter @design*
+
 **CPU cache** (Prozessorcache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Chapter @faster*
 
 **cross-site request forgery** (Cross-Site-Request-Forgery). An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request. *Chapter @web-application*
@@ -152,9 +162,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **deadlock** (Verklemmung). Several activities wait for each other, so that none of them ever continues. *Chapter @concurrency*
 
+**debugger** (Debugger). A tool that carries out another program step by step, stops it and shows its variables. *Chapter @debugging*
+
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
+**delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
+
 **dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
+
+**design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
 
@@ -216,6 +232,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **functional programming** (Funktionale Programmierung). A style in which a program consists of functions that calculate new values and change nothing. *Chapter @styles*
 
+**fuzzing** (Zufallstest). Running a program with masses of generated input until something breaks. *Chapter @debugging*
+
 ### G
 
 **garbage collection** (Speicherbereinigung). A part of the running program finds values that can no longer be reached and gives their memory back. *Chapter @memory*
@@ -260,6 +278,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **inference** (Inferenz). Using a finished model to calculate an answer, without changing its weights. *Chapter @understanding-ai*
 
+**information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
+
 **inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
@@ -271,6 +291,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **interface** (Schnittstelle). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Chapter @types*
 
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
+
+**invariant** (Invariante). A statement about an object that is true whenever somebody looks at it from outside. *Chapter @design*
 
 **inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
 
@@ -302,6 +324,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **late binding** (Späte Bindung). Which code a call leads to is decided only at the moment of the call, while the program runs. *Chapter @smalltalk*
 
+**law of Demeter** (Gesetz von Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Chapter @design*
+
 **lazy evaluation** (Bedarfsauswertung). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Chapter @haskell*
 
 **least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
@@ -325,6 +349,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **locality** (Lokalität). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Chapter @faster*
 
 **lock** (Sperre). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Chapter @concurrency*
+
+**logging** (Protokollierung). Writing down, while a program runs, what it does and what happens to it. *Chapter @debugging*
 
 **logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
 
@@ -354,9 +380,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **migration** (Migration). A step that brings the schema of a database with all its data from one version to the next. *Chapter @databases*
 
+**minimal example** (Minimalbeispiel). A case that shows a fault and from which nothing more can be taken away without losing it. *Chapter @debugging*
+
 **minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**module** (Modul). A part of a program with a border: outside, what others may use, and inside, the rest. *Chapter @design*
 
 **monad** (Monade). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Chapter @haskell*
 
@@ -405,6 +435,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
 
 **port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
+
+**postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
+
+**precondition** (Vorbedingung). What must be true before a function is called; the caller is responsible for it. *Chapter @design*
 
 **prepared statement** (Vorbereitete Anweisung). A command that the database reads first, with placeholders whose values arrive separately. *Chapter @databases*
 
@@ -480,6 +514,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
 
+**root cause** (Fehlerursache). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Chapter @debugging*
+
 **rule** (Regel). In logic programming, a statement that is true if its conditions are true. *Chapter @declarative*
 
 **runtime** (Laufzeitumgebung). The code that a language needs to be present whenever one of its programs runs, for example to clear up memory. *Chapter @source-to-machine*
@@ -493,6 +529,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
+
+**separation of concerns** (Trennung der Belange). Dividing a program so that each part deals with one question and leaves the others aside. *Chapter @design*
 
 **serialization** (Serialisierung). Turning data from memory into a sequence of bytes that can be sent or stored. *Chapter @networking*
 
@@ -524,9 +562,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 
+**stack trace** (Stacktrace). A list of the function calls that are under way at one moment, with file and line, often printed when a program crashes. *Chapter @debugging*
+
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
 
 **state** (Zustand). Everything a program remembers at one moment and that can change later. *Chapter @styles*
+
+**state machine** (Zustandsautomat). A fixed number of states and a list of the steps that are allowed between them. *Chapter @design*
 
 **statelessness** (Zustandslosigkeit). The server keeps nothing about earlier requests, so each request carries everything needed to understand it. *Chapter @networking*
 
