@@ -78,6 +78,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **backend** (Backend). The part of a web application that runs on the server, out of reach of the visitor, who can change everything in the browser. *Chapter @web-application*
 
+**backpropagation** (Fehlerrückführung). A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it. *Chapter @understanding-ai*
+
 **backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
 
 **backward compatibility** (Abwärtskompatibilität). A new version still works with everything that was made for the old one. *Chapter @networking*
@@ -803,6 +805,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 **statement** (Anweisung). One step in a program that tells the computer to do something. *Chapter @first-program*
 
 **static typing** (Statische Typisierung). The types are checked in the source code, before the program runs. *Chapter @types*
+
+**stepwise refinement** (Schrittweise Verfeinerung). To replace each instruction of a rough plan by more detailed ones, until everything can be said in a programming language. *Chapter @building-blocks*
+
+**stored program** (Speicherprogrammierung). A program that lies in memory as numbers, like its data, so that another program can write or load it. *Chapter @source-to-machine*
 
 **strategy** (Strategie). One of several interchangeable ways to do the same job, chosen from outside. *Chapter @design-patterns*
 

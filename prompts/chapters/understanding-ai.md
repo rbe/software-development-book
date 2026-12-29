@@ -28,7 +28,7 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
   - Probability
   - Temperature
 - Training and fine-tuning
-  Weights, training in four steps, attention in words, inference. From continuing to answering. When fine-tuning pays.
+  Weights, training in four steps, backpropagation (Hinton and others, who did not invent it), attention in words, inference. From continuing to answering. When fine-tuning pays.
   - From continuing to answering
 - The context window
   The note in the context changes 0.4 to 91.5 percent. The limit, and no learning from a conversation.
@@ -63,11 +63,13 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
 - Look up prices and the state of the appeal in GEMA against OpenAI again before every release.
 
 ## New terms
-machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer (Tokenizer), weight (Gewicht), training (Training), attention (Attention), inference (Inferenz), temperature (Temperatur), fine-tuning (Nachtrainieren), context window (Kontextfenster), bias (Verzerrung)
+machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer (Tokenizer), weight (Gewicht), training (Training), backpropagation (Fehlerrückführung), attention (Attention), inference (Inferenz), temperature (Temperatur), fine-tuning (Nachtrainieren), context window (Kontextfenster), bias (Verzerrung)
 
 ## Sources
 - Claude E. Shannon: "A Mathematical Theory of Communication", Bell System Technical Journal 27, 1948, section 3, reprint, <https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf>
 - llama.cpp, "Quick start", <https://github.com/ggml-org/llama.cpp>
+- David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams: "Learning representations by back-propagating errors", Nature 323, 1986, <https://www.doi.org/10.1038/323533A0>
+- Jürgen Schmidhuber: "Deep Learning in Neural Networks: An Overview", 2014, section 5.5, <https://arxiv.org/pdf/1404.7828>
 - Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
 - Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
 - Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>

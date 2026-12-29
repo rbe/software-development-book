@@ -532,9 +532,17 @@ Three more cases show other ways of losing money.
 - **Known for decades.** Programs that stored years with two digits would have taken 2000 for 1900. The repair before the turn of the year cost about 100 billion dollars in the United States alone, by an estimate of their government from 1999 [18]. Little happened that night. How much of that was thanks to the work, nobody can measure: prevention that succeeds is invisible. The next date is in chapter @numbers-and-text, in 2038.
 - **Too large.** From 2002, the English health service wanted one electronic record for every patient, in a program of 11.4 billion pounds. In 2011, the auditors found that this aim would not be reached, and that the 2.7 billion spent on these records until then were not worth the money [19]. No line of code was to blame. Chapter @scoping is about cutting such a wish into pieces that prove themselves one at a time.
 
+### Apollo 11: the computer that let go of the right things
+
+One case went the other way. On 20 July 1969, minutes before the first landing on the Moon, the computer of the lunar module reported an alarm several times: too much to do. A radar that the landing itself did not need was taking about 13 percent of its time [20].
+
+The program was prepared for having too much work. Every job had a priority, a design by Hal Laning. On an alarm, the software restarted itself, dropped what was less important, and went on with the steering from the last saved point [20]. Margaret Hamilton led the group at MIT that wrote the software for the flights. In a letter of 1971, Hamilton doubted that the landing would have succeeded without this recovery [21].
+
+The priorities had not been made for this radar. They worked because somebody had asked beforehand what may be left undone when not everything can be done. **Ask: if my program has too much to do, what does it drop first, and did I choose that?** For Aimee, answering a search matters more than building a new index.
+
 ### The same causes, again and again
 
-None of the six programs was attacked. Nobody did anything strange either. Lay the reports side by side, and the same causes return:
+None of the six programs that failed was attacked. Nobody did anything strange either. Lay the reports side by side, and the same causes return:
 
 | Cause | Where | What helps | Chapter |
 |---|---|---|---|
@@ -669,5 +677,7 @@ Aimee is complete: it finds, it answers, it runs on a server, and it calls you w
 17. Intel, annual report for 1994, <https://www.intel.com/content/www/us/en/history/history-1994-annual-report.html>; for the cause, Ken Shirriff: "Intel's $475 million error: the silicon behind the Pentium division bug", December 2024, <https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html>
 18. United States Department of Commerce: "The Economics of Y2K and the Impact on the United States", 17 November 1999, <https://2017-2021.commerce.gov/sites/default/files/migrated/reports/y2k_1.pdf>
 19. National Audit Office: "The National Programme for IT in the NHS: an update on the delivery of detailed care records systems", 18 May 2011, <https://www.nao.org.uk/wp-content/uploads/2011/05/1012888.pdf>
+20. Don Eyles: "Tales from the Lunar Module Guidance Computer", 2004, <https://klabs.org/history/apollo_11_alarms/eyles_2004/eyles_2004_z.htm>
+21. Computer History Museum: "2017 CHM Fellow Margaret Hamilton", <https://computerhistory.org/blog/2017-chm-fellow-margaret-hamilton/>; the letter is "Computer Got Loaded", Datamation, 1 March 1971, quoted in Wikipedia, "Margaret Hamilton (software engineer)", <https://en.wikipedia.org/wiki/Margaret_Hamilton_(software_engineer)>
 
 Wiebke, the shelter, its donkey, Bramble's note and the assistant's change are invented, and so are the four weeks of questions. The logs, times and messages are real, from our practice server.

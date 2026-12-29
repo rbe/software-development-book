@@ -44,7 +44,7 @@ Water runs across the bathroom floor, and the note that says where the main valv
   - When the meaning is wrong
   - Ask an AI about the message
 - What Python, Go and Rust are good at
-  What each was built for, with sources, and what you pay with, marked as an opinion.
+  What each was built for and who created it, with sources, and what you pay with, marked as an opinion.
 - A new language every year
   Dave Thomas and Andy Hunt, LOTY, a story from Ralf, the three guests.
 - Exercise: say nothing and see what happens
@@ -81,5 +81,7 @@ program (Programm), editor (Editor), command line (Kommandozeile), source code (
 - Python tutorial, "Whetting Your Appetite", <https://docs.python.org/3/tutorial/appetite.html>
 - Go documentation, "Frequently Asked Questions", <https://go.dev/doc/faq>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Introduction", <https://doc.rust-lang.org/book/ch00-00-introduction.html>
+- Guido van Rossum: foreword to "Programming Python", first edition, 1996, <https://python.org/doc/essays/foreword/>
+- Graydon Hoare: "rust-prehistory", the early history of Rust, published in 2016, <https://github.com/graydon/rust-prehistory>; for Hoare's work at Mozilla, Clive Thompson: "How Rust went from a side project to the world's most-loved programming language", MIT Technology Review, 14 February 2023, <https://www.technologyreview.com/2023/02/14/1067869/rust-worlds-fastest-growing-programming-language/>
 - Andrew Hunt, David Thomas: The Pragmatic Programmer, Addison-Wesley, 1999, second edition 2019, topic "Your Knowledge Portfolio"
 - Pat Eyler: "New Year, New Language", Linux Journal, 2 January 2003, <https://www.linuxjournal.com/node/6536>

@@ -25,7 +25,7 @@ The stove is cold, Müller came on another day than expected, and the search sho
   - In Rust: it depends on how you build it
   - In Python: no limit, for a price
 - Floating-point numbers: why 0.1 + 0.2 is not 0.3
-  One third in decimal, one tenth in binary. The stored values with 20 digits. The loop that misses 1.0. `int(19.99 * 100)`. Cents, `Decimal`, tolerance.
+  Konrad Zuse's Z3 of 1941. One third in decimal, one tenth in binary. The stored values with 20 digits. The loop that misses 1.0. `int(19.99 * 100)`. Cents, `Decimal`, tolerance.
   - Where it hurts
 - Character encoding: Unicode and UTF-8
   ASCII, one-byte encodings, code points, UTF-8 and its origin. Garbage and `UnicodeDecodeError`. Three rules. `look.py` finds the separate dots.
@@ -72,6 +72,7 @@ bit (Bit), byte (Byte), integer (Ganzzahl), overflow (Überlauf), floating-point
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Data Types", <https://doc.rust-lang.org/book/ch03-02-data-types.html>
 - Python documentation, "Built-in Types", section "Numeric Types", <https://docs.python.org/3/library/stdtypes.html>
 - Python tutorial, "Floating-Point Arithmetic: Issues and Limitations", <https://docs.python.org/3/tutorial/floatingpoint.html>
+- IEEE Computer Society, Computer Pioneers, "Konrad Zuse", <https://history.computer.org/pioneers/zuse.html>
 - Python documentation, "decimal: Decimal fixed-point and floating-point arithmetic", <https://docs.python.org/3/library/decimal.html>
 - The Unicode Consortium, "Unicode 18.0.0", 16 September 2026, <https://www.unicode.org/versions/Unicode18.0.0/>
 - Rob Pike: "UTF-8 history", e-mail of 30 April 2003, <https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt>

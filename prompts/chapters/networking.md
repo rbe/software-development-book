@@ -25,7 +25,7 @@ The heating app says "Something went wrong", because the certificate of the manu
   - The status says whose turn it is
   - The server side
   - The server forgets you
-  A request with `printf` and `nc`, every line explained. Status by first digit. The server in Go, the interface `Notes`. Statelessness.
+  Tim Berners-Lee and the one-line HTTP of 1991. A request with `printf` and `nc`, every line explained. Status by first digit. The server in Go, the interface `Notes`. Statelessness.
 - TLS: who is listening?
   - Encryption: one key for both, and how to agree on it
   - Signature and certificate: the right one at the other end
@@ -67,6 +67,8 @@ client, server, protocol (Protokoll), port, DNS, TCP, HTTP, statelessness (Zusta
 ## Sources
 - Paul Mockapetris: RFC 1034, "Domain names - concepts and facilities", 1987, <https://www.rfc-editor.org/rfc/rfc1034>
 - RFC 9293, "Transmission Control Protocol (TCP)", 2022, <https://www.rfc-editor.org/rfc/rfc9293>
+- CERN, "A short history of the Web", <https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>
+- Tim Berners-Lee: "The Original HTTP as defined in 1991", <https://www.w3.org/hypertext/WWW/Protocols/HTTP/AsImplemented.html>
 - RFC 9110, "HTTP Semantics", 2022, section 3.3, <https://www.rfc-editor.org/rfc/rfc9110.html>
 - Eric Rescorla: RFC 9846, "The Transport Layer Security (TLS) Protocol Version 1.3", July 2026, <https://www.rfc-editor.org/rfc/rfc9846.html>
 - Whitfield Diffie, Martin E. Hellman: "New Directions in Cryptography", IEEE Transactions on Information Theory, volume 22, number 6, November 1976, <https://ee.stanford.edu/~hellman/publications/24.pdf>

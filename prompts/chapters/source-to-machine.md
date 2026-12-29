@@ -21,7 +21,7 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
   - Bytecode, and a machine made of software
   - JIT: translate what is worth it
 - Machine instructions and registers
-  Assembly language of the same function on x86-64 and ARM. The agreement about registers. Cross compilation with Go.
+  John von Neumann and the stored program, with the share of Eckert and Mauchly. Assembly language of the same function on x86-64 and ARM. The agreement about registers. Cross compilation with Go.
   - Another processor, another language
 - Linking: many files, one program
   Object files, `nm`, the linker. Grace Hopper. A wrong announcement that nobody notices. Protections against the buffer overflow and their limits.
@@ -59,12 +59,13 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
 - "Virtual machine" is explained here in passing. The chapter on Smalltalk has the term in its list.
 
 ## New terms
-machine instruction (Maschinenbefehl), assembly language (Assembler), register (Register), bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
+machine instruction (Maschinenbefehl), assembly language (Assembler), stored program (Speicherprogrammierung), register (Register), bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
 
 ## Sources
 - Python documentation, "Glossary", entries "bytecode" and "virtual machine", <https://docs.python.org/3/glossary.html>
 - Ross McIlroy: "Firing up the Ignition interpreter", V8, 23 August 2016, <https://v8.dev/blog/ignition-interpreter>
 - Python documentation, "What's new in Python 3.14", section "Binary releases for the experimental just-in-time compiler", <https://docs.python.org/3/whatsnew/3.14.html>
+- IEEE Computer Society, Computer Pioneers, "John Louis von Neumann", <https://history.computer.org/pioneers/von-neumann.html>; on the report and the dispute, Wikipedia, "First Draft of a Report on the EDVAC", <https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC>
 - Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
 - GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
 - Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>

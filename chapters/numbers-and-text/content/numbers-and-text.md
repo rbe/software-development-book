@@ -303,6 +303,8 @@ The computer has the same trouble with other numbers. It has only 0 and 1, so th
 
 At some point the space is used up. The usual **floating-point number** has 8 bytes, that is 64 bits, and it keeps the first 53 binary digits of the number, together with the place of the point [7]. The point can move, and hence the name: the same 8 bytes can hold the width of a hair in meters or the distance to a star, each with about 16 decimal digits and no more. Python's `float`, Go's `float64` and Rust's `f64` all work this way.
 
+Numbers of this kind are not new. The engineer Konrad Zuse completed the Z3 in Berlin in 1941, a machine of about 2,400 relays that was controlled by a program. It calculated in binary and with floating-point numbers of 22 bits each [8].
+
 So `0.1` in your program is a number very close to a tenth. Python shows a short form of it, unless you ask for 20 digits after the point:
 
 ```python
@@ -362,7 +364,7 @@ The second place is where digits are cut off or added up in large amounts, and t
 
 `int` cuts off everything after the point. One cent is gone, and only for some prices: with 20.50 everything is fine. An AI that is asked for "price in cents" likes to write exactly this line. Test it with 19.99.
 
-`round` helps here, but the clean way is not to let the error in at all. Keep money as an integer in cents. Or take decimal numbers, which Python's standard library has ready. They calculate as you do on paper, and they are slower [8]:
+`round` helps here, but the clean way is not to let the error in at all. Keep money as an integer in cents. Or take decimal numbers, which Python's standard library has ready. They calculate as you do on paper, and they are slower [9]:
 
 ```python
 >>> from decimal import Decimal
@@ -388,9 +390,9 @@ A character is stored as a number, but as which one? An early American standard 
 
 There is no `ü` in it, and no `é` and no `ł`. A byte has room for 256 numbers, however, so everybody used the upper half for the characters they needed. A Western European computer took 252 for `ü`. A Greek or Russian one put its own letters in the same places. Such an agreement about which bytes stand for which characters is a **character encoding**. There were dozens, and a file does not say which one it was written in.
 
-**Unicode** ended this by giving a number of its own to every character of every script, once for the whole world. Version 18 of September 2026 has 172,808 of them [9]. Such a number is a *code point*, written in hexadecimal with `U+` in front: `M` is U+004D, `ü` is U+00FC.
+**Unicode** ended this by giving a number of its own to every character of every script, once for the whole world. Version 18 of September 2026 has 172,808 of them [10]. Such a number is a *code point*, written in hexadecimal with `U+` in front: `M` is U+004D, `ü` is U+00FC.
 
-The numbers go far beyond 255, so one byte is no longer enough. Four bytes for each character would do, but then an English text would be four times as long and full of zeros. In September 1992, Ken Thompson and Rob Pike found a better way. They worked it out over dinner, on a placemat in a diner in New Jersey. Two days later, their whole operating system, Plan 9, was running with it [10]. It is called **UTF-8**, and it takes one to four bytes for each character [11]:
+The numbers go far beyond 255, so one byte is no longer enough. Four bytes for each character would do, but then an English text would be four times as long and full of zeros. In September 1992, Ken Thompson and Rob Pike found a better way. They worked it out over dinner, on a placemat in a diner in New Jersey. Two days later, their whole operating system, Plan 9, was running with it [11]. It is called **UTF-8**, and it takes one to four bytes for each character [12]:
 
 | Characters | Bytes in UTF-8 | Example |
 |---|---|---|
@@ -437,7 +439,7 @@ An error, and that is the better case. In UTF-8 not every row of bytes makes sen
 
 That leads to three rules:
 
-1. Name the encoding wherever text enters or leaves your program. This is why `encoding="utf-8"` has been in Aimee since the first day. Without it, Python 3.14 takes whatever the computer is set to, which on Windows is often not UTF-8. From Python 3.15 on, UTF-8 is the default [12]. Your program may still meet an older Python.
+1. Name the encoding wherever text enters or leaves your program. This is why `encoding="utf-8"` has been in Aimee since the first day. Without it, Python 3.14 takes whatever the computer is set to, which on Windows is often not UTF-8. From Python 3.15 on, UTF-8 is the default [13]. Your program may still meet an older Python.
 2. Write UTF-8, always. For reading, find out what you have been given.
 3. Do not repair the garbage by replacing `Ã¼` with `ü`. Look for the place where the wrong encoding was named, and correct it there.
 
@@ -477,7 +479,7 @@ U+0308  cc 88  COMBINING DIAERESIS
 U+006C  6c  LATIN SMALL LETTER L
 ```
 
-There is the seventh character. The name on the invoice has a plain `u`, followed by two dots that are a character of their own and are drawn on top of the letter before them. Unicode allows both ways and declares them to be the same [13]. Which of the two you get depends on the program that wrote the text.
+There is the seventh character. The name on the invoice has a plain `u`, followed by two dots that are a character of their own and are drawn on top of the letter before them. Unicode allows both ways and declares them to be the same [14]. Which of the two you get depends on the program that wrote the text.
 
 ## Working with strings: cut, join, compare, format
 
@@ -499,7 +501,7 @@ All of them leave the old string alone and give you a new one. Whoever cuts shou
 
 Two texts that mean the same can differ in three ways: in the characters for an accent, in capital letters, and in what sticks to the word. Each has its own remedy.
 
-To *normalize* a text means to choose one of several equal forms and to turn all others into it. For accents, Unicode defines two such forms. *NFC* puts letters and accents together wherever there is a character for that, and *NFD* takes them apart [13]. It does not matter much which one you choose, as long as both sides of the comparison get the same:
+To *normalize* a text means to choose one of several equal forms and to turn all others into it. For accents, Unicode defines two such forms. *NFC* puts letters and accents together wherever there is a character for that, and *NFD* takes them apart [14]. It does not matter much which one you choose, as long as both sides of the comparison get the same:
 
 ```python
 >>> import unicodedata
@@ -521,7 +523,7 @@ False
 True
 ```
 
-`casefold` turns `ß` into `ss`, which `lower` leaves alone because `ß` is a small letter already. Its result is meant for comparing [14]. Do not show it to people or store it instead of the text, because nobody can turn `strasse` back into the word that was written. It has a price as well: "Maße" (measures) and "Masse" (mass) become the same word. For a search, one hit too many is better than one too few.
+`casefold` turns `ß` into `ss`, which `lower` leaves alone because `ß` is a small letter already. Its result is meant for comparing [15]. Do not show it to people or store it instead of the text, because nobody can turn `strasse` back into the word that was written. It has a price as well: "Maße" (measures) and "Masse" (mass) become the same word. For a search, one hit too many is better than one too few.
 
 ### The module text.py
 
@@ -630,7 +632,7 @@ U+0070  70  LATIN SMALL LETTER P
 U+0430  d0 b0  CYRILLIC SMALL LETTER A
 ```
 
-The Latin `a` and the Cyrillic `а` come from different scripts and are different letters that happen to look the same in most fonts. Unicode calls such characters *confusable* and uses this very word as an example [15]. No normalization makes them equal, and that is right: in a Russian text, replacing them would be damage.
+The Latin `a` and the Cyrillic `а` come from different scripts and are different letters that happen to look the same in most fonts. Unicode calls such characters *confusable* and uses this very word as an example [16]. No normalization makes them equal, and that is right: in a Russian text, replacing them would be damage.
 
 For your notes this is rarely more than a nuisance. In an address it can be a trap, because somebody can register a name that looks like your bank's and belongs to somebody else. Browsers and registries have rules against it, but you should not count on your eyes. The chapter ["The Mail That Is in a Hurry"](https://github.com/rbe/security-book/blob/main/chapters/urgent-mail/content/urgent-mail.md) of the Security Book draws the practical conclusion: do not judge the address in a message at all. Go to the site on your own way, through your bookmark or the app.
 
@@ -657,7 +659,7 @@ The two notes about the stove begin with a date, and so do most of the others. I
 
 `sorted` gives you a new list in order. The result looks right only as long as you do not know that December 2025 is there by luck. Take `"31.12.2024"`, and it ends up last. Strings are compared from the left, and the day is the least important part. Besides, `03/04/2026` is the third of April in London and the fourth of March in New York.
 
-There is a notation without these troubles: year, month, day, each with leading zeros, as in `2026-05-14`. It is in the international standard ISO 8601, and the rules for dates on the Internet build on it [16]. The most important part stands first, so sorting it as a string sorts it by time. Whenever you write a date for a program, in a file or in the name of a file, write it like this.
+There is a notation without these troubles: year, month, day, each with leading zeros, as in `2026-05-14`. It is in the international standard ISO 8601, and the rules for dates on the Internet build on it [17]. The most important part stands first, so sorting it as a string sorts it by time. Whenever you write a date for a program, in a file or in the name of a file, write it like this.
 
 ### Aimee sorts by date
 
@@ -723,9 +725,9 @@ A birthday is a day, and that is all. An appointment is a moment, and to find a 
 2026-07-20 16:30:00+00:00
 ```
 
-**Windows:** The system has no list of time zones that Python can use. Install the package `tzdata` first, with `python3 -m pip install tzdata` [17].
+**Windows:** The system has no list of time zones that Python can use. Install the package `tzdata` first, with `python3 -m pip install tzdata` [18].
 
-*UTC* is the time that all time zones refer to. It has no summer time. `+02:00` or `-04:00` behind a time is the distance from it, and with this distance a time is a definite moment. A `datetime` without a time zone is called *naive* [18]. It says "18:30" and leaves open where, and Python lets you calculate with it all the same.
+*UTC* is the time that all time zones refer to. It has no summer time. `+02:00` or `-04:00` behind a time is the distance from it, and with this distance a time is a definite moment. A `datetime` without a time zone is called *naive* [19]. It says "18:30" and leaves open where, and Python lets you calculate with it all the same.
 
 A time zone is more than a distance, because the distance changes. In Germany it was one hour until the night of 29 March 2026, and two hours after it. Predict the last line: the oven timer was set for 24 hours at eight in the evening on 28 March.
 
@@ -753,7 +755,7 @@ Inside, computers often keep a moment as a single number, the seconds since the 
 2038-01-19 03:14:07+00:00
 ```
 
-One second later it overflows [19]. Today's usual systems take 8 bytes, but devices live long, and somewhere there is a heating controller that will believe on that Tuesday that it is 1901.
+One second later it overflows [20]. Today's usual systems take 8 bytes, but devices live long, and somewhere there is a heating controller that will believe on that Tuesday that it is 1901.
 
 ## Exercise: the guest list from the old computer
 
@@ -895,17 +897,18 @@ Every program in this chapter has trusted that the file is there, that it can be
 5. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Data Types", <https://doc.rust-lang.org/book/ch03-02-data-types.html>
 6. Python documentation, "Built-in Types", section "Numeric Types", <https://docs.python.org/3/library/stdtypes.html>
 7. Python tutorial, "Floating-Point Arithmetic: Issues and Limitations", <https://docs.python.org/3/tutorial/floatingpoint.html>
-8. Python documentation, "decimal: Decimal fixed-point and floating-point arithmetic", <https://docs.python.org/3/library/decimal.html>
-9. The Unicode Consortium, "Unicode 18.0.0", 16 September 2026, <https://www.unicode.org/versions/Unicode18.0.0/>
-10. Rob Pike: "UTF-8 history", e-mail of 30 April 2003, <https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt>
-11. F. Yergeau: RFC 3629, "UTF-8, a transformation format of ISO 10646", 2003, <https://www.rfc-editor.org/rfc/rfc3629.html>
-12. Inada Naoki: PEP 686, "Make UTF-8 mode default", <https://peps.python.org/pep-0686/>
-13. Unicode Standard Annex #15, "Unicode Normalization Forms", <https://www.unicode.org/reports/tr15/>
-14. Python documentation, "Unicode HOWTO", section "Comparing Strings", <https://docs.python.org/3/howto/unicode.html>
-15. Unicode Technical Standard #39, "Unicode Security Mechanisms", <https://www.unicode.org/reports/tr39/>
-16. G. Klyne, C. Newman: RFC 3339, "Date and Time on the Internet: Timestamps", 2002, <https://www.rfc-editor.org/rfc/rfc3339.html>
-17. Python documentation, "zoneinfo: IANA time zone support", <https://docs.python.org/3/library/zoneinfo.html>
-18. Python documentation, "datetime: Basic date and time types", <https://docs.python.org/3/library/datetime.html>
-19. GNU Gnulib manual, "Avoiding the year 2038 problem", <https://www.gnu.org/software/gnulib/manual/html_node/Avoiding-the-year-2038-problem.html>
+8. IEEE Computer Society, Computer Pioneers, "Konrad Zuse", <https://history.computer.org/pioneers/zuse.html>
+9. Python documentation, "decimal: Decimal fixed-point and floating-point arithmetic", <https://docs.python.org/3/library/decimal.html>
+10. The Unicode Consortium, "Unicode 18.0.0", 16 September 2026, <https://www.unicode.org/versions/Unicode18.0.0/>
+11. Rob Pike: "UTF-8 history", e-mail of 30 April 2003, <https://www.cl.cam.ac.uk/~mgk25/ucs/utf-8-history.txt>
+12. F. Yergeau: RFC 3629, "UTF-8, a transformation format of ISO 10646", 2003, <https://www.rfc-editor.org/rfc/rfc3629.html>
+13. Inada Naoki: PEP 686, "Make UTF-8 mode default", <https://peps.python.org/pep-0686/>
+14. Unicode Standard Annex #15, "Unicode Normalization Forms", <https://www.unicode.org/reports/tr15/>
+15. Python documentation, "Unicode HOWTO", section "Comparing Strings", <https://docs.python.org/3/howto/unicode.html>
+16. Unicode Technical Standard #39, "Unicode Security Mechanisms", <https://www.unicode.org/reports/tr39/>
+17. G. Klyne, C. Newman: RFC 3339, "Date and Time on the Internet: Timestamps", 2002, <https://www.rfc-editor.org/rfc/rfc3339.html>
+18. Python documentation, "zoneinfo: IANA time zone support", <https://docs.python.org/3/library/zoneinfo.html>
+19. Python documentation, "datetime: Basic date and time types", <https://docs.python.org/3/library/datetime.html>
+20. GNU Gnulib manual, "Avoiding the year 2038 problem", <https://www.gnu.org/software/gnulib/manual/html_node/Avoiding-the-year-2038-problem.html>
 
 The stove, the guests and all notes are invented.
