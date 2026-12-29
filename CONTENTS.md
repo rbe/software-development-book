@@ -50,6 +50,21 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Checking input before you use it
 - Functions, lists and maps in Go and Rust
 
+### Reading any language: the rules behind the signs
+
+`reading-code`, German: Jede Sprache lesen: die Regeln hinter den Zeichen
+
+- A language you never learned: read it anyway
+- The pieces of a program: names, keywords, literals, signs
+- What belongs together: brackets, indentation, parentheses
+- Who goes first: precedence and parentheses
+- Calls and declarations: the same content in another order
+- False friends: the same sign, another meaning
+- Little syntax, much syntax: what each one costs
+- Read the rules themselves: a grammar
+- How to read a program you have never seen
+- Write it as its people do
+
 ### AI as your tutor
 
 `ai-as-tutor`, German: Die KI als Lernhilfe

@@ -2,6 +2,7 @@
 first-program
 building-blocks
 functions-and-lists
+reading-code
 ai-as-tutor
 numbers-and-text
 files-and-errors
