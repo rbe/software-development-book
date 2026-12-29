@@ -240,3 +240,32 @@ scoping|minimum viable product|Kleinstes nützliches Produkt|The smallest versio
 scoping|prototype|Prototyp|Something quickly put together that answers one question about an idea and is thrown away afterwards.||
 scoping|iteration|Iteration|One round of building, trying out and deciding what comes next, with something usable at its end.||
 scoping|success metric|Erfolgsmaß|A number that is chosen before building, together with the value from which on the result counts as a success.||
+databases|relational database|Relationale Datenbank|A program or library that keeps data in tables and answers questions to them in the language SQL.||
+databases|schema|Schema|The description of a database: its tables and columns, and the rules that the data must follow.||both
+databases|primary key|Primärschlüssel|The column, or the columns together, whose value identifies one row of a table.||
+databases|foreign key|Fremdschlüssel|A column whose value is the primary key of a row in another table.||
+databases|join|Verbund|A query that puts together rows of two tables that belong together.||both
+databases|normalization|Normalisierung|Splitting tables until each fact is stored in one place only.||
+databases|database index|Datenbankindex|An extra, sorted structure that leads quickly from a value to the rows that contain it.||
+databases|transaction|Transaktion|A group of changes that takes effect as a whole or not at all.||both
+databases|ACID|ACID|Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting.||
+databases|SQL injection|SQL-Injection|Input that was meant as a value is carried out by the database as a part of the command.||
+databases|prepared statement|Vorbereitete Anweisung|A command that the database reads first, with placeholders whose values arrive separately.||
+databases|migration|Migration|A step that brings the schema of a database with all its data from one version to the next.||both
+databases|NoSQL database|Nichtrelationale Datenbank|A database that does not arrange its data in tables with fixed columns, for example by key or as whole documents.||
+networking|client|Client|A program that asks another program for something, usually over a network.||
+networking|server|Server|A program that waits for requests and answers them; the word is also used for the computer it runs on.||
+networking|protocol|Protokoll|An agreement about who sends what, when and in which form.||both
+networking|port|Port|A number that says for which program on a computer the data is meant.||en
+networking|DNS|DNS|The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses.||
+networking|TCP|TCP|The Transmission Control Protocol, which makes a reliable connection out of unreliable packets.||
+networking|HTTP|HTTP|The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked.||
+networking|statelessness|Zustandslosigkeit|The server keeps nothing about earlier requests, so each request carries everything needed to understand it.||
+networking|TLS|TLS|Transport Layer Security, which protects a connection against reading and changing and proves who is at the other end.||
+networking|serialization|Serialisierung|Turning data from memory into a sequence of bytes that can be sent or stored.||
+networking|JSON|JSON|A text format for data with named fields and lists, which nearly every language can read.||
+networking|API|Programmierschnittstelle|The agreed way in which one program uses another; short for application programming interface.||
+networking|REST|REST|A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them.||
+networking|backward compatibility|Abwärtskompatibilität|A new version still works with everything that was made for the old one.||
+networking|API versioning|API-Versionierung|Offering the old and the new form of an interface side by side for a while.||
+networking|timeout|Zeitgrenze|The longest time that a program waits for something before it gives up.||

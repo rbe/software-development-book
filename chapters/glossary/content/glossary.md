@@ -16,6 +16,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
 
+**ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
+
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
@@ -23,6 +25,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
 **Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
+
+**API** (Programmierschnittstelle). The agreed way in which one program uses another; short for application programming interface. *Chapter @networking*
+
+**API versioning** (API-Versionierung). Offering the old and the new form of an interface side by side for a while. *Chapter @networking*
 
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
@@ -41,6 +47,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### B
 
 **backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
+
+**backward compatibility** (Abwärtskompatibilität). A new version still works with everything that was made for the old one. *Chapter @networking*
 
 **benchmark** (Vergleichsmessung). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Chapter @faster*
 
@@ -79,6 +87,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
+
+**client** (Client). A program that asks another program for something, usually over a network. *Chapter @networking*
 
 **closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
 
@@ -122,6 +132,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
 
+**database index** (Datenbankindex). An extra, sorted structure that leads quickly from a value to the rows that contain it. *Chapter @databases*
+
 **deadlock** (Verklemmung). Several activities wait for each other, so that none of them ever continues. *Chapter @concurrency*
 
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
@@ -129,6 +141,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
+
+**DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Chapter @networking*
 
 **documentation** (Dokumentation). Texts that explain a program to the people who use, call or change it. *Chapter @clean-code*
 
@@ -174,6 +188,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **foreign function interface** (Fremdschnittstelle). The way in which a program calls functions that were written in another language. *Chapter @faster*
 
+**foreign key** (Fremdschlüssel). A column whose value is the primary key of a row in another table. *Chapter @databases*
+
 **formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
 
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
@@ -210,6 +226,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
 
+**HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
+
 ### I
 
 **immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
@@ -237,6 +255,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **iteration** (Iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Chapter @scoping*
 
 ### J
+
+**join** (Verbund). A query that puts together rows of two tables that belong together. *Chapter @databases*
+
+**JSON**. A text format for data with named fields and lists, which nearly every language can read. *Chapter @networking*
 
 **just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine code while the program is running. *Chapter @source-to-machine*
 
@@ -306,6 +328,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **message passing** (Nachrichtenaustausch). A way of working together in which activities share no data and send each other messages. *Chapter @concurrency*
 
+**migration** (Migration). A step that brings the schema of a database with all its data from one version to the next. *Chapter @databases*
+
 **minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
@@ -315,6 +339,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **mutation testing** (Mutationstest). A way to judge tests: change the program in one small place and see whether the tests notice. *Chapter @first-tests*
 
 ### N
+
+**normalization** (Normalisierung). Splitting tables until each fact is stored in one place only. *Chapter @databases*
+
+**NoSQL database** (Nichtrelationale Datenbank). A database that does not arrange its data in tables with fixed columns, for example by key or as whole documents. *Chapter @databases*
 
 **null** (Nullwert). A special value that stands for a missing one and that many languages accept in place of any reference. *Chapter @types*
 
@@ -348,6 +376,12 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
 
+**port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
+
+**prepared statement** (Vorbereitete Anweisung). A command that the database reads first, with placeholders whose values arrive separately. *Chapter @databases*
+
+**primary key** (Primärschlüssel). The column, or the columns together, whose value identifies one row of a table. *Chapter @databases*
+
 **procedural programming** (Prozedurale Programmierung). An imperative style that divides the steps into functions with names, which call each other. *Chapter @styles*
 
 **process** (Prozess). A program that is running, with its own memory, its open files and a user in whose name it works. *Chapter @operating-system*
@@ -361,6 +395,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
 **property-based testing** (Eigenschaftsbasierter Test). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Chapter @haskell*
+
+**protocol** (Protokoll). An agreement about who sends what, when and in which form. *Chapter @networking*
 
 **prototype** (Prototyp). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Chapter @scoping*
 
@@ -398,6 +434,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **regular expression** (Regulärer Ausdruck). A pattern that describes texts, such as four digits, a hyphen and two digits. *Chapter @query-language*
 
+**relational database** (Relationale Datenbank). A program or library that keeps data in tables and answers questions to them in the language SQL. *Chapter @databases*
+
 **REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Chapter @racket*
 
 **repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
@@ -405,6 +443,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **reproducible build** (Reproduzierbarer Bau). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Chapter @source-to-machine*
 
 **requirement** (Anforderung). A statement about what a program must do or be, written so that somebody can check whether it holds. *Chapter @scoping*
+
+**REST**. A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them. *Chapter @networking*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
@@ -418,9 +458,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **S-expression** (S-Ausdruck). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
 
+**schema** (Schema). The description of a database: its tables and columns, and the rules that the data must follow. *Chapter @databases*
+
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
+
+**serialization** (Serialisierung). Turning data from memory into a sequence of bytes that can be sent or stored. *Chapter @networking*
+
+**server** (Server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Chapter @networking*
 
 **service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
 
@@ -442,11 +488,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
 
+**SQL injection** (SQL-Injection). Input that was meant as a value is carried out by the database as a part of the command. *Chapter @databases*
+
 **stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
 
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
 
 **state** (Zustand). Everything a program remembers at one moment and that can change later. *Chapter @styles*
+
+**statelessness** (Zustandslosigkeit). The server keeps nothing about earlier requests, so each request carries everything needed to understand it. *Chapter @networking*
 
 **statement** (Anweisung). One step in a program that tells the computer to do something. *Chapter @first-program*
 
@@ -472,6 +522,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### T
 
+**TCP**. The Transmission Control Protocol, which makes a reliable connection out of unreliable packets. *Chapter @networking*
+
 **technical debt** (Technische Schuld). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Chapter @clean-code*
 
 **temperature** (Temperatur). A setting that decides how often a language model takes a less probable token instead of the most probable one. *Chapter @understanding-ai*
@@ -486,6 +538,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
+**timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
+
+**TLS**. Transport Layer Security, which protects a connection against reading and changing and proves who is at the other end. *Chapter @networking*
+
 **token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
 
 **tokenizer** (Tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Chapter @understanding-ai*
@@ -493,6 +549,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
 
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
+
+**transaction** (Transaktion). A group of changes that takes effect as a whole or not at all. *Chapter @databases*
 
 **tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
 

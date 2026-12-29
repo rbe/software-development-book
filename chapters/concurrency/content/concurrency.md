@@ -448,7 +448,7 @@ This is the inside of `handOut`. A name is handed over only when a worker is fre
 	})
 ```
 
-`answer` runs in a goroutine of its own. It reads queries from the keyboard, one per line, while the loop in `watch` keeps the index up to date. Two activities, one index: this is why it has a lock. A real door for other programs comes with the chapter "Networking: programs talk to each other". Build and ask:
+`answer` runs in a goroutine of its own. It reads queries from the keyboard, one per line, while the loop in `watch` keeps the index up to date. Two activities, one index: this is why it has a lock. A real door for other programs comes with chapter @networking. Build and ask:
 
 ```console {os="Linux, macOS"}
 $ make

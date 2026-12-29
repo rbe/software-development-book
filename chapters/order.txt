@@ -23,6 +23,8 @@ smalltalk
 operating-system
 concurrency
 haskell
+networking
+databases
 clean-code
 coding-with-ai
 

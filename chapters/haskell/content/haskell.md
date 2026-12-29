@@ -541,7 +541,7 @@ referential transparency, lazy evaluation, pattern matching, currying, type clas
 
 ### What comes next
 
-A pure function answers the same question in the same way, at any time. A computer at the other end of a cable promises nothing of the kind: it may answer late, differently or never. In the chapter "Networking: programs talk to each other", Aimee opens a door to such a world, and most of the work is in the `IO`.
+A pure function answers the same question in the same way, at any time. A computer at the other end of a cable promises nothing of the kind: it may answer late, differently or never. In chapter @networking, Aimee opens a door to such a world, and most of the work is in the `IO`.
 
 ## Sources {-}
 

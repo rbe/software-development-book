@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The beginning of a TLS connection</title>
+<desc id="d">The client sends its half of a key exchange and the name it wants. The server sends its half, and from then on everything is encrypted: the certificate, a signature over the conversation so far, then the request and the answer. Before the request, the client checks the certificate and the signature.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<rect x="20" y="14" width="190" height="46" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="115" y="42.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Client</text>
+<rect x="550" y="14" width="190" height="46" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="645" y="42.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Server</text>
+<polyline points="115,60 115,416" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polyline points="645,60 645,416" fill="none" stroke="#334155" stroke-width="2.5" stroke-dasharray="8 6"/>
+<polyline points="115,100 643,100" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="91" font-size="14" text-anchor="middle" fill="#0f172a">a new half of a key, and the name: localhost</text>
+<polyline points="645,142 117,142" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="133" font-size="14" text-anchor="middle" fill="#0f172a">the other half of the key</text>
+<rect x="125" y="160" width="510" height="256" rx="7" fill="#e3f1e5"/>
+<text x="380" y="182" font-size="14" text-anchor="middle" fill="#2f6b3a" font-style="italic">from here on, everything is encrypted</text>
+<polyline points="645,218 117,218" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="209" font-size="14" text-anchor="middle" fill="#0f172a">certificate: this public key belongs to localhost</text>
+<polyline points="645,256 117,256" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="247" font-size="14" text-anchor="middle" fill="#0f172a">signature with the private key over all of the above</text>
+<rect x="150" y="272" width="330" height="42" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="315" y="297.9" font-size="14" text-anchor="middle" fill="#0f172a">Client checks both, or ends the connection</text>
+<polyline points="115,352 643,352" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="343" font-size="14" text-anchor="middle" fill="#0f172a">GET /search?q=beer</text>
+<polyline points="645,394 117,394" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="385" font-size="14" text-anchor="middle" fill="#0f172a">200 OK, and the hits</text>
+</svg>

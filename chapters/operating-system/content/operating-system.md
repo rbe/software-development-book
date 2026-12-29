@@ -546,7 +546,7 @@ SystemCallArchitectures=native
 
 ### Part D: on your own (15 minutes)
 
-`systemd-analyze` lists what is still open. Take away three more things, *one at a time*, and check after each one that a new note is still noticed. One right that the fence takes away must come back in the chapter "Networking: programs talk to each other". Which one? There is no solution for this part.
+`systemd-analyze` lists what is still open. Take away three more things, *one at a time*, and check after each one that a new note is still noticed. One right that the fence takes away must come back in chapter @networking. Which one? There is no solution for this part.
 
 <details>
 <summary>Hints for the solution</summary>

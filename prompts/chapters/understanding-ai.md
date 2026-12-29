@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can explain how a language model produces text, and predict where it goes wrong.
-- **Prerequisites:** chapter @algorithms and the chapter "Networking: programs talk to each other". You need your folder `aimee` with `notes.py`, `model.py`, `text.py` and the folder `collection`. For the parts with a real model, you need about 7 GB of free memory and 2.5 GB of space on the disk. Without them, you can read the outputs here and do the exercise with any assistant.
+- **Prerequisites:** chapter @algorithms and chapter @networking. You need your folder `aimee` with `notes.py`, `model.py`, `text.py` and the folder `collection`. For the parts with a real model, you need about 7 GB of free memory and 2.5 GB of space on the disk. Without them, you can read the outputs here and do the exercise with any assistant.
 - **Why it matters:** Alone: you can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
 - **Languages:** Python leads. Go and Rust have no part here, because the idea lies in the counting and not in the language.
 - **Aimee:** its own code stays the same. A side experiment beside it: `wordmodel.py` learns from the collection or from the reader's notes and invents new ones. `next_token.py` and `ask.py` look into a local model.

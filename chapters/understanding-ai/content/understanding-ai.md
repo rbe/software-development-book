@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can explain how a language model produces text, and predict where it goes wrong.
 
-**Prerequisites:** chapter @algorithms and the chapter "Networking: programs talk to each other". You need your folder `aimee` with `notes.py`, `model.py`, `text.py` and the folder `collection`. For the parts with a real model, you need about 7 GB of free memory and 2.5 GB of space on the disk. Without them, you can read the outputs here and do the exercise with any assistant.
+**Prerequisites:** chapter @algorithms and chapter @networking. You need your folder `aimee` with `notes.py`, `model.py`, `text.py` and the folder `collection`. For the parts with a real model, you need about 7 GB of free memory and 2.5 GB of space on the disk. Without them, you can read the outputs here and do the exercise with any assistant.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, except the download with `-dr` and everything about macOS and Windows. The model is Qwen3 4B Instruct 2507 (file type Q4_K_M) from the registry Docker Hub, run on 29 December 2026 with llama.cpp 8681 on four processor cores without a graphics card. Our network refused the download by llama.cpp itself, so we fetched the same file from the same registry in another way and started it with `-m FILE`. No rented AI service was tried out.
 
@@ -152,7 +152,7 @@ Counting ends here. A longer look back needs more text than there is, because mo
 
 ### Set up a model of your own
 
-For a look inside, run a small model on your own computer. The program for it is llama.cpp. After the start, it answers over HTTP, as you know it from the chapter "Networking: programs talk to each other":
+For a look inside, run a small model on your own computer. The program for it is llama.cpp. After the start, it answers over HTTP, as you know it from chapter @networking:
 
 ```console {os=Linux}
 $ sudo apt install llama.cpp
