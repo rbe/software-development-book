@@ -388,3 +388,7 @@ ai-agents|human in the loop|Mensch in der Schleife|A person without whose decisi
 ai-agents|sandbox|Abgeschottete Umgebung|An environment in which a program finds only what was put there, so that it can do no harm outside.||both
 ai-agents|Model Context Protocol|Model Context Protocol|An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs.||
 ai-agents|prompt injection|Prompt-Injection|An attack in which text that was meant as data is followed by a language model as an instruction.||
+answers-with-sources|retrieval-augmented generation|Abrufgestützte Erzeugung|A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short.||
+answers-with-sources|system prompt|Systemprompt|The part of a request to a language model in which the program, and not its user, sets the rules for the answer.||
+answers-with-sources|structured output|Strukturierte Ausgabe|An answer of a language model in a fixed form with named fields, so that a program can read it.||
+answers-with-sources|answer evaluation|Bewertung|Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right.||

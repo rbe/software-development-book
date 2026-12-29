@@ -855,7 +855,7 @@ Decided by Ralf:
 21. **Marks at the side:** every program shows its language and file, every command its operating system.
 22. **Tables** have a border around every cell.
 23. **Code in pieces:** no page full of code. Two languages are separated by explanations.
-24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`.
+24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`. It has the MIT license (decided by Ralf on 29 December 2026).
 
 Proposals, easy to change:
 

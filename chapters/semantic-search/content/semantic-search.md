@@ -502,7 +502,7 @@ embedding, vector, similarity measure, vector index, hybrid search, precision, r
 
 ### What comes next
 
-Aimee now finds five notes for a whole sentence, and Marit still has to read them. A language model could do that and answer in one sentence: cash only. It could also invent the opening hours. In the chapter "Retrieval (RAG): answers with sources", the model gets the five notes, and ordinary code checks whether it kept to them.
+Aimee now finds five notes for a whole sentence, and Marit still has to read them. A language model could do that and answer in one sentence: cash only. It could also invent the opening hours. In chapter @answers-with-sources, the model gets the five notes, and ordinary code checks whether it kept to them.
 
 ## Sources {-}
 

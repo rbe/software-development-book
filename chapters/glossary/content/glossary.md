@@ -38,6 +38,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
 
+**answer evaluation** (Bewertung). Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right. *Chapter @answers-with-sources*
+
 **answers instead of data** (Antworten statt Daten). A part of a system answers a question, such as yes or no, and does not hand over the data behind it. *Chapter @architecture*
 
 **anti-pattern** (Antimuster). A solution that looks good at first, is chosen again and again, and does more harm than good. *Chapter @design-patterns*
@@ -640,6 +642,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
+**retrieval-augmented generation** (Abrufgestützte Erzeugung). A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short. *Chapter @answers-with-sources*
+
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
 
 **root cause** (Fehlerursache). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Chapter @debugging*
@@ -730,6 +734,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
 
+**structured output** (Strukturierte Ausgabe). An answer of a language model in a fixed form with named fields, so that a program can read it. *Chapter @answers-with-sources*
+
 **subtype polymorphism** (Subtyp-Polymorphie). Values of several types can stand where one common type is expected, and each brings its own behavior. *Chapter @solid*
 
 **success metric** (Erfolgsmaß). A number that is chosen before building, together with the value from which on the result counts as a success. *Chapter @scoping*
@@ -743,6 +749,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
 
 **system call** (Systemaufruf). The way in which a program asks the operating system to do something, such as opening a file. *Chapter @operating-system*
+
+**system prompt** (Systemprompt). The part of a request to a language model in which the program, and not its user, sets the rules for the answer. *Chapter @answers-with-sources*
 
 ### T
 

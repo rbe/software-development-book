@@ -11,3 +11,7 @@ Most programs belong to Aimee, the memory for your notes that grows through the 
 `python3 test.py` runs the programs of all chapters and compares the results with the book. `python3 test.py first-program` tests one chapter. A chapter is skipped if you do not have its language yet. GitHub runs the tests on Linux, macOS and Windows after every change.
 
 The programs come from the repository of the book. To change one, change it there.
+
+## License
+
+The programs are under the [MIT license](LICENSE): use them, change them, and keep the notice. The text of the book is not part of it.
