@@ -590,7 +590,7 @@ relational database, primary key, foreign key, schema, join, normalization, data
 
 ### What comes next
 
-Aimee now has a memory that survives a restart, and a door that speaks JSON. What it lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In the chapter "A web application from front to back", Aimee gets a page with a search field, and with it the first users who are not you. Then it has to ask who is there.
+Aimee now has a memory that survives a restart, and a door that speaks JSON. What it lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In chapter @web-application, Aimee gets a page with a search field, and with it the first users who are not you. Then it has to ask who is there.
 
 ## Sources {-}
 

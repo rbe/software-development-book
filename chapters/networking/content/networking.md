@@ -215,7 +215,7 @@ The package `api` knows HTTP and nothing about files. The package `folder` knows
 
 Ask twice, and the server does not know that it was you both times. Every request carries all that is needed to understand it. This is **statelessness**, and HTTP is defined that way [3]. Restart `aimeed` between two requests, and no client notices. Ten copies of it could share the work.
 
-The price is that whoever wants to be recognized must say in every request who they are. How a login works in spite of this is a topic of the chapter "A web application from front to back".
+The price is that whoever wants to be recognized must say in every request who they are. How a login works in spite of this is a topic of chapter @web-application.
 
 ## TLS: who is listening?
 

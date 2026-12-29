@@ -32,6 +32,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Anforderung** (requirement). A statement about what a program must do or be, written so that somebody can check whether it holds. *Kapitel @scoping*
 
+**Anfragebegrenzung** (rate limiting). Accepting only a certain number of requests in a certain time. *Kapitel @web-application*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **API-Versionierung** (API versioning). Offering the old and the new form of an interface side by side for a while. *Kapitel @networking*
@@ -56,7 +58,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Auswertung** (evaluation). Working out the result of an expression or a tree, usually from the bottom to the top. *Kapitel @query-language*
 
+**Authentifizierung** (authentication). Checking who somebody is, for example with a password. *Kapitel @web-application*
+
+**Autorisierung** (authorization). Deciding what somebody is allowed to do. *Kapitel @web-application*
+
 ### B
+
+**Backend** (backend). The part of a web application that runs on the server and has the last word on every rule. *Kapitel @web-application*
+
+**Barrierefreiheit** (accessibility). People can use a program whatever they see, hear or type with. *Kapitel @web-application*
 
 **Baum** (tree). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Kapitel @data-structures*
 
@@ -96,6 +106,14 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Commit** (commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Kapitel @versions*
 
+**Cookie** (cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Kapitel @web-application*
+
+**Cross-Site-Request-Forgery** (cross-site request forgery). An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request. *Kapitel @web-application*
+
+**Cross-Site-Scripting** (cross-site scripting). An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page. *Kapitel @web-application*
+
+**CSS**. Cascading Style Sheets, the rules that say how the parts of a web page look. *Kapitel @web-application*
+
 **Currying** (currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Kapitel @haskell*
 
 ### D
@@ -119,6 +137,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Kapitel @networking*
 
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
+
+**DOM**. The Document Object Model, the tree of objects into which a browser turns a page and which programs can change. *Kapitel @web-application*
 
 **Domänenspezifische Sprache** (domain-specific language). A small language made for one single task, such as asking for notes. *Kapitel @query-language*
 
@@ -155,6 +175,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Fremdschlüssel** (foreign key). A column whose value is the primary key of a row in another table. *Kapitel @databases*
 
 **Fremdschnittstelle** (foreign function interface). The way in which a program calls functions that were written in another language. *Kapitel @faster*
+
+**Frontend** (frontend). The part of a web application that runs in the browser of the visitor. *Kapitel @web-application*
 
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
@@ -202,6 +224,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Homoikonizität** (homoiconicity). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Kapitel @racket*
 
+**HTML**. The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms. *Kapitel @web-application*
+
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Kapitel @networking*
 
 ### I
@@ -217,6 +241,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Iteration** (iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Kapitel @scoping*
 
 ### J
+
+**JavaScript**. The programming language that every web browser runs. *Kapitel @web-application*
 
 **JIT-Übersetzung** (just-in-time compilation). Translating the parts of a program that are used often into machine code while the program is running. *Kapitel @source-to-machine*
 
@@ -314,9 +340,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **O-Notation** (big O notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Kapitel @algorithms*
 
+**OAuth 2.0**. A standard with which an application gets limited access to another service without knowing the password. *Kapitel @web-application*
+
 **Objekt** (object). Data together with the functions that work on it, made from a class in most languages. *Kapitel @styles*
 
 **Objektorientierte Programmierung** (object-oriented programming). A style in which a program consists of objects that keep their own data and are asked to do things. *Kapitel @styles*
+
+**OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Kapitel @web-application*
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
@@ -429,6 +459,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Shell** (shell). The program that reads the commands you type and starts other programs for them. *Kapitel @operating-system*
 
 **Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
+
+**Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
 
 **Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
 

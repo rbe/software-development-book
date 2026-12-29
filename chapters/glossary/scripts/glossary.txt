@@ -269,3 +269,19 @@ databases|SQL injection|SQL-Injection|Input that was meant as a value is carried
 databases|prepared statement|Vorbereitete Anweisung|A command that the database reads first, with placeholders whose values arrive separately.||
 databases|migration|Migration|A step that brings the schema of a database with all its data from one version to the next.||both
 databases|NoSQL database|Nichtrelationale Datenbank|A database that does not arrange its data in tables with fixed columns, for example by key or as whole documents.||
+web-application|frontend|Frontend|The part of a web application that runs in the browser of the visitor.||
+web-application|backend|Backend|The part of a web application that runs on the server and has the last word on every rule.||
+web-application|HTML|HTML|The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms.||
+web-application|CSS|CSS|Cascading Style Sheets, the rules that say how the parts of a web page look.||
+web-application|JavaScript|JavaScript|The programming language that every web browser runs.||
+web-application|DOM|DOM|The Document Object Model, the tree of objects into which a browser turns a page and which programs can change.||
+web-application|session|Sitzung|The time between login and logout, during which a server recognizes the same visitor.||both
+web-application|cookie|Cookie|A small value that a server gives to a browser and that the browser sends back with every request.||
+web-application|authentication|Authentifizierung|Checking who somebody is, for example with a password.||
+web-application|authorization|Autorisierung|Deciding what somebody is allowed to do.||
+web-application|OAuth 2.0|OAuth 2.0|A standard with which an application gets limited access to another service without knowing the password.||
+web-application|OpenID Connect|OpenID Connect|A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in.||
+web-application|rate limiting|Anfragebegrenzung|Accepting only a certain number of requests in a certain time.||
+web-application|cross-site scripting|Cross-Site-Scripting|An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page.||
+web-application|cross-site request forgery|Cross-Site-Request-Forgery|An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request.||
+web-application|accessibility|Barrierefreiheit|People can use a program whatever they see, hear or type with.||en

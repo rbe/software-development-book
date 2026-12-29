@@ -16,6 +16,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
 
+**accessibility** (Barrierefreiheit). People can use a program whatever they see, hear or type with. *Chapter @web-application*
+
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
 
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
@@ -44,7 +46,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **attention** (Attention). The part of a language model that works out, for each token, how much each earlier token matters to it. *Chapter @understanding-ai*
 
+**authentication** (Authentifizierung). Checking who somebody is, for example with a password. *Chapter @web-application*
+
+**authorization** (Autorisierung). Deciding what somebody is allowed to do. *Chapter @web-application*
+
 ### B
+
+**backend** (Backend). The part of a web application that runs on the server and has the last word on every rule. *Chapter @web-application*
 
 **backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
 
@@ -118,11 +126,19 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
 
+**cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
+
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
 
 **CPU cache** (Prozessorcache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Chapter @faster*
 
+**cross-site request forgery** (Cross-Site-Request-Forgery). An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request. *Chapter @web-application*
+
+**cross-site scripting** (Cross-Site-Scripting). An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page. *Chapter @web-application*
+
 **cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
+
+**CSS**. Cascading Style Sheets, the rules that say how the parts of a web page look. *Chapter @web-application*
 
 **currying** (Currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Chapter @haskell*
 
@@ -145,6 +161,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Chapter @networking*
 
 **documentation** (Dokumentation). Texts that explain a program to the people who use, call or change it. *Chapter @clean-code*
+
+**DOM**. The Document Object Model, the tree of objects into which a browser turns a page and which programs can change. *Chapter @web-application*
 
 **domain-specific language** (Domänenspezifische Sprache). A small language made for one single task, such as asking for notes. *Chapter @query-language*
 
@@ -192,6 +210,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
 
+**frontend** (Frontend). The part of a web application that runs in the browser of the visitor. *Chapter @web-application*
+
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
 
 **functional programming** (Funktionale Programmierung). A style in which a program consists of functions that calculate new values and change nothing. *Chapter @styles*
@@ -226,6 +246,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
 
+**HTML**. The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms. *Chapter @web-application*
+
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
 
 ### I
@@ -255,6 +277,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **iteration** (Iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Chapter @scoping*
 
 ### J
+
+**JavaScript**. The programming language that every web browser runs. *Chapter @web-application*
 
 **join** (Verbund). A query that puts together rows of two tables that belong together. *Chapter @databases*
 
@@ -348,9 +372,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### O
 
+**OAuth 2.0**. A standard with which an application gets limited access to another service without knowing the password. *Chapter @web-application*
+
 **object** (Objekt). Data together with the functions that work on it, made from a class in most languages. *Chapter @styles*
 
 **object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
+
+**OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Chapter @web-application*
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
@@ -416,6 +444,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **race condition** (Wettlauf). A fault in which the result depends on which of several activities is faster. *Chapter @concurrency*
 
+**rate limiting** (Anfragebegrenzung). Accepting only a certain number of requests in a certain time. *Chapter @web-application*
+
 **record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
@@ -469,6 +499,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **server** (Server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Chapter @networking*
 
 **service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
+
+**session** (Sitzung). The time between login and logout, during which a server recognizes the same visitor. *Chapter @web-application*
 
 **set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
 
