@@ -28,6 +28,8 @@ The book club has moved into a calendar app. One vague sentence brings 134 lines
   The same task in three languages. `20260514-05-14` compiles in Rust. A message silenced with `rune()`.
 - When you write it yourself
   The answer that argues with itself. `unfold` in three lines. What to give away. Two studies on time. The alarm that the specification forgot. `Import`.
+  - A million lines at once: the case of Bun
+  Rules, a trial, and tests that existed before. 19 faults with all tests green, `debug_assert!`. Kelley's objection. Say who has an interest: Anthropic owns Bun and makes the model, Kelley makes Zig (Ralf, 29 December 2026).
 - Exercise: the same function twice
 
 ## Figures
@@ -56,3 +58,5 @@ specification (Spezifikation), acceptance criterion (Abnahmekriterium), code gen
 - Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
 - METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>
 - METR: "We are Changing our Developer Productivity Experiment Design", 24 February 2026, <https://metr.org/blog/2026-02-24-uplift-update/>
+- Jarred Sumner: "Rewriting Bun in Rust", Bun Blog, 8 July 2026, <https://bun.com/blog/bun-in-rust>. The date of version 1.4.0 is from <https://registry.npmjs.org/bun>
+- Andrew Kelley: "My Thoughts on the Bun Rust Rewrite", 9 July 2026, <https://andrewkelley.me/post/my-thoughts-bun-rust-rewrite.html>
