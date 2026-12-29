@@ -74,3 +74,4 @@ machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer
 - Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>
 - European Audiovisual Observatory, IRIS Merlin: "Munich Regional Court upholds GEMA's claim", on the judgment of 11 November 2025, 42 O 14139/24, <https://merlin.obs.coe.int/download/10428/pdf>; on the appeal: <https://ailawsuittracker.com/cases/gema-v-openai/>
 - United States Copyright Office: NewsNet 1060, on "Copyright and Artificial Intelligence, Part 2: Copyrightability", 29 January 2025, <https://www.copyright.gov/newsnet/2025/1060.html>
+- Alibaba Cloud, Qwen documentation, "Key Concepts", section "Tokens & Tokenization", <https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/concepts.md>

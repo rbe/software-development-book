@@ -19,7 +19,7 @@ for i, (word, percent) in enumerate(rows):
     color = ("#e3f1e5", "#2f6b3a") if i == 0 else ("#e0ecf8", "#1d4e89")
     pic.raw(f'<rect x="360" y="{y - 14}" width="{percent * 11:.0f}" height="18" fill="{color[0]}" stroke="{color[1]}" stroke-width="1.5"/>')
     pic.text(370 + percent * 11, y, f"{percent} %", anchor="start")
-pic.text(405, 272, "all 151,931 others: 79.9 %", italic=True)
+pic.text(405, 272, "all others: 79.9 %", italic=True)
 pic.line((230, 252), (268, 252))
 
 pic.box(580, 206, 160, 92, ["Draw by lot", "temperature 0:", "take the first"], "yellow")
