@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 470" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">What one library brings along</title>
+<desc id="d">The program aimee-import uses the package pdf, and pdf uses go-pdfium. go-pdfium brings four modules, and one of them, wazero, brings a fifth. These six are listed by go version -m. Below a dashed line stands what no list of Go shows: the file pdfium.wasm with 6 megabytes of translated C++, and in it FreeType, OpenJPEG, libjpeg-turbo, ICU and Abseil.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="470" fill="#ffffff"/>
+<rect x="20" y="16" width="170" height="56" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="105" y="38.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">aimee-import</text>
+<text x="105" y="59.75" font-size="15" text-anchor="middle" fill="#0f172a">ours</text>
+<rect x="294" y="16" width="172" height="56" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="38.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">pdf/pdf.go</text>
+<text x="380" y="59.75" font-size="15" text-anchor="middle" fill="#0f172a">ours, the adapter</text>
+<rect x="556" y="16" width="184" height="56" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="648" y="38.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">go-pdfium</text>
+<text x="648" y="59.75" font-size="15" text-anchor="middle" fill="#0f172a">MIT, 39,000 lines</text>
+<polyline points="190,44 292,44" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="466,44 554,44" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="20" y="130" width="170" height="60" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="105" y="154.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">wazero</text>
+<text x="105" y="174.9" font-size="14" text-anchor="middle" fill="#0f172a">Apache 2.0, 67,000</text>
+<rect x="206" y="130" width="170" height="60" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="291" y="154.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">go-commons-pool</text>
+<text x="291" y="174.9" font-size="14" text-anchor="middle" fill="#0f172a">Apache 2.0, 2,000</text>
+<rect x="392" y="130" width="150" height="60" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="467" y="154.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">uuid</text>
+<text x="467" y="174.9" font-size="14" text-anchor="middle" fill="#0f172a">BSD, 1,300</text>
+<rect x="556" y="130" width="150" height="60" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="631" y="154.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">golang.org/x/text</text>
+<text x="631" y="174.9" font-size="14" text-anchor="middle" fill="#0f172a">BSD, 4,000</text>
+<rect x="20" y="232" width="170" height="56" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="105" y="254.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">golang.org/x/sys</text>
+<text x="105" y="274.9" font-size="14" text-anchor="middle" fill="#0f172a">BSD, 22,000</text>
+<polyline points="576,72 105,128" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="590,72 291,128" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="604,72 467,128" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="631,72 631,128" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="105,190 105,230" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="10,318 750,318" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<text x="206" y="264" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">Up to here, go version -m lists everything.</text>
+<text x="20" y="342" font-size="14" text-anchor="start" fill="#9b2c1f" font-style="italic">Below this line, no list of Go says anything.</text>
+<polyline points="724,72 724,358" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="556" y="360" width="184" height="88" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="648" y="388.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">pdfium.wasm</text>
+<text x="648" y="409.25" font-size="15" text-anchor="middle" fill="#0f172a">6 MB, translated</text>
+<text x="648" y="430.25" font-size="15" text-anchor="middle" fill="#0f172a">from C++</text>
+<rect x="20" y="360" width="96" height="56" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="68" y="392.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">FreeType</text>
+<rect x="126" y="360" width="96" height="56" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="174" y="392.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">OpenJPEG</text>
+<rect x="232" y="360" width="122" height="56" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="293" y="392.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">libjpeg-turbo</text>
+<rect x="364" y="360" width="64" height="56" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="396" y="392.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">ICU</text>
+<rect x="438" y="360" width="84" height="56" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="480" y="392.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Abseil</text>
+<text x="271" y="440" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">found by searching the file for their names</text>
+<polyline points="556,388 524,388" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+</svg>

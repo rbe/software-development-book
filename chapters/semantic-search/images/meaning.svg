@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Notes as points on a plane</title>
+<desc id="d">Eighteen notes as points. The two recipes lie together at the top. Beer garden, wine bar and the cafés lie together at the bottom right. Dentist, router, knee, bicycle and car lie on the left. The question about the place with the terrace by the water lies in the middle, on the side of the cafés and the terraces.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="440" fill="#ffffff"/>
+<circle cx="614" cy="229" r="6" fill="#2f6b3a"/>
+<text x="626" y="234.3" font-size="14" text-anchor="start" fill="#0f172a">Beer garden</text>
+<circle cx="520" cy="401" r="6" fill="#2f6b3a"/>
+<text x="532.4" y="406.3" font-size="14" text-anchor="start" fill="#0f172a">Café on the roof</text>
+<circle cx="349" cy="341" r="6" fill="#2f6b3a"/>
+<text x="360.8" y="346.1" font-size="14" text-anchor="start" fill="#0f172a">Terrace in winter</text>
+<circle cx="536" cy="354" r="6" fill="#2f6b3a"/>
+<text x="548" y="359" font-size="14" text-anchor="start" fill="#0f172a">Café à Lyon</text>
+<circle cx="591" cy="315" r="6" fill="#2f6b3a"/>
+<text x="602.6" y="320.3" font-size="14" text-anchor="start" fill="#0f172a">Wine bar</text>
+<circle cx="154" cy="259" r="6" fill="#64748b"/>
+<text x="165.8" y="264.4" font-size="14" text-anchor="start" fill="#0f172a">Dentist</text>
+<circle cx="76" cy="186" r="6" fill="#64748b"/>
+<text x="87.8" y="191.3" font-size="14" text-anchor="start" fill="#0f172a">Knee</text>
+<circle cx="224" cy="199" r="6" fill="#64748b"/>
+<text x="236" y="204.2" font-size="14" text-anchor="start" fill="#0f172a">Main water valve</text>
+<circle cx="310" cy="246" r="6" fill="#64748b"/>
+<text x="321.8" y="251.5" font-size="14" text-anchor="start" fill="#0f172a">Heating</text>
+<circle cx="162" cy="229" r="6" fill="#64748b"/>
+<text x="173.6" y="234.3" font-size="14" text-anchor="start" fill="#0f172a">Router</text>
+<circle cx="349" cy="165" r="6" fill="#64748b"/>
+<text x="360.8" y="169.8" font-size="14" text-anchor="start" fill="#0f172a">Power cut</text>
+<circle cx="598" cy="191" r="6" fill="#64748b"/>
+<text x="610.4" y="195.6" font-size="14" text-anchor="start" fill="#0f172a">Garden plan</text>
+<circle cx="481" cy="165" r="6" fill="#64748b"/>
+<text x="493.4" y="169.8" font-size="14" text-anchor="start" fill="#0f172a">Tomatoes</text>
+<circle cx="552" cy="57" r="6" fill="#8a5a00"/>
+<text x="563.6" y="62.3" font-size="14" text-anchor="start" fill="#0f172a">Pumpkin soup</text>
+<circle cx="544" cy="62" r="6" fill="#8a5a00"/>
+<text x="531.8" y="66.6" font-size="14" text-anchor="end" fill="#0f172a">Grüne Soße</text>
+<circle cx="419" cy="191" r="6" fill="#64748b"/>
+<text x="431" y="195.6" font-size="14" text-anchor="start" fill="#0f172a">Terrace boards</text>
+<circle cx="154" cy="160" r="6" fill="#64748b"/>
+<text x="165.8" y="165.5" font-size="14" text-anchor="start" fill="#0f172a">Bicycle</text>
+<circle cx="216" cy="298" r="6" fill="#64748b"/>
+<text x="228.2" y="303.1" font-size="14" text-anchor="start" fill="#0f172a">Car</text>
+<rect x="396" y="265" width="14" height="14" fill="#9b2c1f"/>
+<text x="417.4" y="277.3" font-size="14" text-anchor="start" fill="#9b2c1f" font-weight="bold">"the place with the terrace by the water?"</text>
+</svg>

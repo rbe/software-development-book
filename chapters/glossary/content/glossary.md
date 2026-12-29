@@ -10,93 +10,831 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### A
 
+**abstract data type** (Abstrakter Datentyp). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Chapter @data-structures*
+
+**abstract syntax tree** (Syntaxbaum). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Chapter @query-language*
+
+**abstraction** (Abstraktion). A description that keeps what matters to the user of a thing and leaves out how it works inside. *Chapter @design*
+
+**acceptance criterion** (Abnahmekriterium). A condition with a clear yes or no that a result must meet before it is accepted. *Chapter @coding-with-ai*
+
+**access control** (Zugriffskontrolle). Deciding for every request who may do what with which thing. *Chapter @secure-programs*
+
+**accessibility** (Barrierefreiheit). People can use a program whatever they see, hear or type with. *Chapter @web-application*
+
+**ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
+
+**adapter** (Adapter). A thin part between two others that do not fit together; it translates the calls of one into the form of the other. *Chapter @design-patterns*
+
+**address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
+
+**agent loop** (Agentenschleife). The repeated sequence in which a model is asked, its request is carried out and the result goes back to it. *Chapter @ai-agents*
+
+**AI agent** (KI-Agent). A program that lets a language model decide on the next step, carries it out and shows the model the result, until a goal is reached. *Chapter @ai-agents*
+
+**AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
+
+**algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
+
+**Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
+
+**answers instead of data** (Antworten statt Daten). A part of a system answers a question, such as yes or no, and does not hand over the data behind it. *Chapter @architecture*
+
+**anti-pattern** (Antimuster). A solution that looks good at first, is chosen again and again, and does more harm than good. *Chapter @design-patterns*
+
+**API** (Programmierschnittstelle). The agreed way in which one program uses another; short for application programming interface. *Chapter @networking*
+
+**API versioning** (API-Versionierung). Offering the old and the new form of an interface side by side for a while. *Chapter @networking*
+
+**architectural pattern** (Architekturmuster). A proven arrangement for a whole system, such as layers or services. *Chapter @architecture*
+
+**architecture decision record** (Architekturentscheidung). A short text beside the code that records a decision with its reasons and its drawbacks. *Chapter @architecture*
+
+**array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
+
+**assembly language** (Assembler). A way to write machine instructions with short names instead of numbers. *Chapter @source-to-machine*
+
+**assertion** (Zusicherung). A statement in a program or test about what must be true at this point, and if it is not, the program or test stops with an error. *Chapter @first-tests*
+
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
+
+**asynchronous programming** (Asynchrone Programmierung). A style in which a function gives up its turn while it waits, so that others can continue. *Chapter @concurrency*
+
+**atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
+
+**attention** (Attention). The part of a language model that works out, for each token, how much each earlier token matters to it. *Chapter @understanding-ai*
+
+**authentication** (Authentifizierung). Checking who somebody is, for example with a password. *Chapter @web-application*
+
+**authorization** (Autorisierung). Deciding what somebody is allowed to do. *Chapter @web-application*
 
 ### B
 
+**backend** (Backend). The part of a web application that runs on the server and has the last word on every rule. *Chapter @web-application*
+
+**backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
+
+**backward compatibility** (Abwärtskompatibilität). A new version still works with everything that was made for the old one. *Chapter @networking*
+
+**benchmark** (Vergleichsmessung). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Chapter @faster*
+
+**bias** (Verzerrung). A lean to one side in the results of a model, usually taken over from its training texts. *Chapter @understanding-ai*
+
+**big O notation** (O-Notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Chapter @algorithms*
+
+**binary search** (Binäre Suche). A search in sorted data that looks into the middle and rules out half of the rest with each step. *Chapter @algorithms*
+
+**bit** (Bit). The smallest piece of information in a computer, either 0 or 1. *Chapter @numbers-and-text*
+
 **Boolean value** (Wahrheitswert). A value that is either true or false, for example the answer to a comparison. *Chapter @building-blocks*
+
+**borrowing** (Ausleihe). Handing over a reference to a value in Rust while its owner stays the owner. *Chapter @memory*
+
+**bounded context** (Abgegrenzter Kontext). The area in which a word of the subject has exactly one meaning. *Chapter @architecture*
+
+**boy scout rule** (Pfadfinderregel). The habit of leaving the code a little cleaner with every change than you found it. *Chapter @clean-code*
+
+**branch** (Zweig). A line of work of its own in a repository, in fact a name that points to its latest commit. *Chapter @versions*
+
+**breakpoint** (Haltepunkt). A mark at a line of a program at which the debugger stops before the line is carried out. *Chapter @debugging*
+
+**buffer overflow** (Pufferüberlauf). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Chapter @memory*
+
+**build system** (Bauwerkzeug). A tool that knows what each part of a program is made from and builds only what is necessary. *Chapter @source-to-machine*
+
+**byte** (Byte). A group of eight bits, which can hold 256 different patterns. *Chapter @numbers-and-text*
+
+**bytecode** (Zwischencode). A compact list of small steps into which source code is translated and which a virtual machine carries out. *Chapter @source-to-machine*
 
 ### C
 
+**cache** (Zwischenspeicher). A copy kept nearby so that the slow way to the original is needed less often; it may be out of date. *Chapter @distributed-systems*
+
+**call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
+
+**CAP theorem** (CAP-Theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Chapter @distributed-systems*
+
+**certificate** (Zertifikat). A statement, signed by an authority, that a public key belongs to a certain name for a certain time. *Chapter @secure-programs*
+
+**channel** (Kanal). A connection through which one activity hands values to another, one after the other. *Chapter @concurrency*
+
+**character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
+
+**characterization test** (Charakterisierungstest). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Chapter @other-peoples-code*
+
+**class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
+
+**Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
+
+**client** (Client). A program that asks another program for something, usually over a network. *Chapter @networking*
+
+**client-server model** (Client-Server-Modell). An arrangement in which one side has the data and the rules, and any number of others ask it. *Chapter @architecture*
+
+**closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
+
+**code generation** (Codeerzeugung). Having source code or machine code written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
+
+**code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
+
+**code smell** (Codegeruch). Something on the surface of a program that often, but not always, points to a deeper problem. *Chapter @clean-code*
+
+**cohesion** (Kohäsion). How closely the things inside one part of a program belong together. *Chapter @design*
+
+**command** (Kommando). An action kept as a value, so that it can be stored, carried out later or taken back. *Chapter @design-patterns*
+
 **command line** (Kommandozeile). The place where you start programs by typing their names, one line at a time. *Chapter @first-program*
+
+**command-query separation** (Trennung von Frage und Befehl). The rule that a function either answers a question or changes something, but does not do both. *Chapter @design*
 
 **comment** (Kommentar). A line in a program that is there for people and that the computer skips. *Chapter @first-program*
 
+**commit** (Commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Chapter @versions*
+
 **compiler** (Übersetzer). A program that translates source code completely, before the program runs for the first time. *Chapter @first-program*
+
+**composite** (Kompositum). A structure in which a whole is made of parts of the same kind, so that both are treated alike. *Chapter @design-patterns*
+
+**composition** (Komposition). Building an object by giving it other objects as parts, in place of inheriting from them. *Chapter @solid*
+
+**computer memory** (Speicher). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Chapter @memory*
+
+**concurrency** (Nebenläufigkeit). Several activities are under way in the same period of time and may take turns. *Chapter @concurrency*
 
 **condition** (Bedingung). An expression that is true or false and decides whether a part of the program runs. *Chapter @building-blocks*
 
+**conflict** (Konflikt). A place that both sides of a merge have changed in different ways, so that a person must decide. *Chapter @versions*
+
+**context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
+
+**context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
+
+**cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
+
+**coordinated disclosure** (Koordinierte Offenlegung). An agreement to report a hole in private first and to publish the details once the repair is out. *Chapter @secure-programs*
+
+**copyleft** (Copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Chapter @other-peoples-code*
+
+**counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
+
+**coupling** (Kopplung). How much one part of a program has to know about another, and so how easily a change in one breaks the other. *Chapter @design*
+
+**CPU cache** (Prozessorcache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Chapter @faster*
+
+**cross-site request forgery** (Cross-Site-Request-Forgery). An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request. *Chapter @web-application*
+
+**cross-site scripting** (Cross-Site-Scripting). An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page. *Chapter @web-application*
+
+**cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
+
+**CSS**. Cascading Style Sheets, the rules that say how the parts of a web page look. *Chapter @web-application*
+
+**currying** (Currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Chapter @haskell*
+
+### D
+
+**data race** (Datenwettlauf). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Chapter @concurrency*
+
+**data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
+
+**database index** (Datenbankindex). An extra, sorted structure that leads quickly from a value to the rows that contain it. *Chapter @databases*
+
+**deadlock** (Verklemmung). Several activities wait for each other, so that none of them ever continues. *Chapter @concurrency*
+
+**debugger** (Debugger). A tool that carries out another program step by step, stops it and shows its variables. *Chapter @debugging*
+
+**declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
+
+**decorator** (Dekorierer). A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own. *Chapter @design-patterns*
+
+**delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
+
+**dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
+
+**dependency injection** (Abhängigkeitsinjektion). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Chapter @design-patterns*
+
+**dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that the technology follows this interface. *Chapter @solid*
+
+**design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
+
+**design pattern** (Entwurfsmuster). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Chapter @design-patterns*
+
+**digital signature** (Digitale Signatur). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Chapter @secure-programs*
+
+**distributed system** (Verteiltes System). Several computers that work on something together and can talk only by sending messages. *Chapter @distributed-systems*
+
+**divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
+
+**DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Chapter @networking*
+
+**documentation** (Dokumentation). Texts that explain a program to the people who use, call or change it. *Chapter @clean-code*
+
+**DOM**. The Document Object Model, the tree of objects into which a browser turns a page and which programs can change. *Chapter @web-application*
+
+**domain-driven design** (Domänengetriebener Entwurf). Building the code around a model of the subject, together with people who know the subject. *Chapter @architecture*
+
+**domain-specific language** (Domänenspezifische Sprache). A small language made for one single task, such as asking for notes. *Chapter @query-language*
+
+**DRY principle** (DRY-Prinzip). The advice "don't repeat yourself": every piece of knowledge has one place in the program that decides it. *Chapter @clean-code*
+
+**dynamic programming** (Dynamische Programmierung). A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice. *Chapter @algorithms*
+
+**dynamic typing** (Dynamische Typisierung). The types belong to the values and are checked while the program runs, at the moment of each operation. *Chapter @types*
+
 ### E
 
+**edge case** (Grenzfall). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Chapter @first-tests*
+
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
+
+**embedding** (Embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Chapter @semantic-search*
+
+**encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its methods and the inside can change. *Chapter @styles*
+
+**encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
+
+**enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
+
+**environment variable** (Umgebungsvariable). A name with a text that a program receives from outside when it starts, often used for settings. *Chapter @operating-system*
+
+**error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
+
+**error value** (Fehlerwert). An ordinary value that a function returns to say what went wrong, as usual in Go. *Chapter @files-and-errors*
+
+**evaluation** (Auswertung). Working out the result of an expression or a tree, usually from the bottom to the top. *Chapter @query-language*
+
+**event-driven architecture** (Ereignisgesteuerte Architektur). An arrangement in which parts announce what has happened and do not know who reacts to it. *Chapter @architecture*
+
+**eventual consistency** (Letztendliche Konsistenz). The promise that all copies become the same in the end, once nobody changes anything and messages get through again. *Chapter @distributed-systems*
+
+**exception** (Ausnahme). A report that a step could not be done, which interrupts the program until some place catches it. *Chapter @files-and-errors*
+
+**exponential backoff** (Wartezeit mit Zuwachs). Waiting longer after every failed attempt, usually twice as long, up to a limit. *Chapter @distributed-systems*
 
 **expression** (Ausdruck). A piece of code that is worked out to one value, such as a sum or a comparison. *Chapter @building-blocks*
 
 ### F
 
+**facade** (Fassade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Chapter @design-patterns*
+
+**fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
+
+**factory** (Fabrik). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Chapter @design-patterns*
+
+**file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
+
+**fine-tuning** (Nachtrainieren). Training a finished model a little further with examples for one purpose. *Chapter @understanding-ai*
+
+**floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
+
+**foreign function interface** (Fremdschnittstelle). The way in which a program calls functions that were written in another language. *Chapter @faster*
+
+**foreign key** (Fremdschlüssel). A column whose value is the primary key of a row in another table. *Chapter @databases*
+
+**formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
+
+**framework** (Framework). A foundation of ready-made code that has the main program and calls the parts that you fill in, where a library waits to be called. *Chapter @other-peoples-code*
+
+**frontend** (Frontend). The part of a web application that runs in the browser of the visitor. *Chapter @web-application*
+
 **function** (Funktion). A named part of a program that does one task and can be called from many places. *Chapter @functions-and-lists*
+
+**functional programming** (Funktionale Programmierung). A style in which a program consists of functions that calculate new values and change nothing. *Chapter @styles*
+
+**fuzzing** (Zufallstest). Running a program with masses of generated input until something breaks. *Chapter @debugging*
+
+### G
+
+**garbage collection** (Speicherbereinigung). A part of the running program finds values that can no longer be reached and gives their memory back. *Chapter @memory*
+
+**generic type** (Generischer Typ). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Chapter @types*
+
+**goroutine** (Goroutine). A function in the language Go that runs at the same time as others and costs very little. *Chapter @concurrency*
+
+**grammar** (Grammatik). The rules that say which sentences belong to a language and how they are built. *Chapter @query-language*
+
+**graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
+
+**greedy algorithm** (Gieriges Verfahren). An algorithm that takes what looks best at each step and never takes a decision back. *Chapter @algorithms*
+
+### H
+
+**hallucination** (Halluzination). A statement by an AI that sounds plausible and is false. *Chapter @ai-as-tutor*
+
+**halting problem** (Halteproblem). The question whether a given program will ever stop, which no program can answer for all programs. *Chapter @query-language*
+
+**hash table** (Hashtabelle). An array of places in which a number calculated from the key says where a value is stored. *Chapter @data-structures*
+
+**heap** (Halde). The area of memory for data that outlives a function call or whose size is not known in advance. *Chapter @memory*
+
+**heuristic** (Heuristik). A rule that usually gives a good result quickly and does not promise the best one. *Chapter @algorithms*
+
+**hexagonal architecture** (Hexagonale Architektur). An arrangement with the rules in the middle and everything technical, such as web and database, connected from outside; also called ports and adapters. *Chapter @architecture*
+
+**higher-order function** (Funktion höherer Ordnung). A function that takes another function as an input or returns one. *Chapter @styles*
+
+**homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
+
+**HTML**. The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms. *Chapter @web-application*
+
+**HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
+
+**human in the loop** (Mensch in der Schleife). A person without whose decision a certain step of an automatic process does not happen. *Chapter @ai-agents*
+
+**hybrid search** (Hybride Suche). A search that joins the hits for the words of a question with the hits for its meaning. *Chapter @semantic-search*
 
 ### I
 
+**idempotence** (Idempotenz). The property of an operation that doing it several times has the same effect as doing it once. *Chapter @distributed-systems*
+
+**immutability** (Unveränderlichkeit). The property of a value that nobody can change after it was made. *Chapter @styles*
+
+**imperative programming** (Imperative Programmierung). A style in which a program is a series of steps that change variables. *Chapter @styles*
+
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
+
+**inference** (Inferenz). Using a finished model to calculate an answer, without changing its weights. *Chapter @understanding-ai*
+
+**information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
+
+**inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
 
+**integer** (Ganzzahl). A whole number, positive, negative or zero. *Chapter @numbers-and-text*
+
+**integration test** (Integrationstest). A test that checks whether several parts of a program work together. *Chapter @first-tests*
+
+**interface** (Schnittstelle). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Chapter @types*
+
+**interface segregation principle** (Trennung der Schnittstellen). The rule that no part of a program should depend on functions it does not use. *Chapter @solid*
+
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
+
+**invariant** (Invariante). A statement about an object that is true whenever somebody looks at it from outside. *Chapter @design*
+
+**inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
+
+**iteration** (Iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Chapter @scoping*
+
+**iterator** (Iterator). Something that hands out the elements of a collection one after the other, without showing how they are kept. *Chapter @design-patterns*
+
+### J
+
+**JavaScript**. The programming language that every web browser runs. *Chapter @web-application*
+
+**join** (Verbund). A query that puts together rows of two tables that belong together. *Chapter @databases*
+
+**JSON**. A text format for data with named fields and lists, which nearly every language can read. *Chapter @networking*
+
+**just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine code while the program is running. *Chapter @source-to-machine*
 
 ### K
 
+**kernel** (Betriebssystemkern). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Chapter @operating-system*
+
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
+
+**KISS principle** (KISS-Prinzip). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Chapter @clean-code*
 
 ### L
 
+**language model** (Sprachmodell). A program that calculates, for a given text, how probable each possible next piece is. *Chapter @understanding-ai*
+
 **language of the year** (Sprache des Jahres). The habit of learning one new programming language every year to get to know other ways of thinking. *Chapter @first-program*
 
+**late binding** (Späte Bindung). Which code a call leads to is decided only at the moment of the call, while the program runs. *Chapter @smalltalk*
+
+**law of Demeter** (Gesetz von Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Chapter @design*
+
+**layered architecture** (Schichtenarchitektur). An arrangement in which the parts lie on top of each other and each uses only what lies below. *Chapter @architecture*
+
+**lazy evaluation** (Bedarfsauswertung). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Chapter @haskell*
+
+**least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
+
+**legacy system** (Altsystem). Software that somebody depends on and that nobody dares to change any more, often because it has no tests. *Chapter @other-peoples-code*
+
+**lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
+
+**library** (Bibliothek). A collection of finished code that other programs use. *Chapter @source-to-machine*
+
+**license** (Lizenz). The text in which authors allow others to use their work, and under which conditions. *Chapter @other-peoples-code*
+
+**lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
+
+**linked list** (Verkettete Liste). A list in which every value is stored together with a reference to the next one. *Chapter @data-structures*
+
+**linker** (Binder). The tool that joins the translated pieces of a program into one file and fills in the addresses. *Chapter @source-to-machine*
+
+**linter** (Linter). A program that reads source code and reports suspicious places without running it. *Chapter @clean-code*
+
+**Liskov substitution principle** (Liskovsches Substitutionsprinzip). The rule that every implementation keeps what its interface promises, so that one can take the place of another. *Chapter @solid*
+
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
+
+**live programming** (Live-Programmierung). Changing a program while it runs and seeing the effect at once, without a restart. *Chapter @smalltalk*
+
+**locality** (Lokalität). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Chapter @faster*
+
+**lock** (Sperre). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Chapter @concurrency*
+
+**logging** (Protokollierung). Writing down, while a program runs, what it does and what happens to it. *Chapter @debugging*
+
+**logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
+
+**logical clock** (Logische Uhr). A counter that orders events by who could have known of what, without asking the time of day. *Chapter @distributed-systems*
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
 ### M
 
+**machine instruction** (Maschinenbefehl). A single step that a processor can carry out itself, stored as a number of a few bytes. *Chapter @source-to-machine*
+
+**machine learning** (Maschinelles Lernen). Setting the numbers in a program with the help of many examples, instead of writing the rules by hand. *Chapter @understanding-ai*
+
+**macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
+
+**manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
+
 **map** (Map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Chapter @functions-and-lists*
+
+**meaningful name** (Sprechender Name). A name in a program that tells the reader what is behind it without having to look. *Chapter @clean-code*
+
+**memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
+
+**merge** (Zusammenführung). Bringing two lines of work in a repository together again. *Chapter @versions*
+
+**message** (Nachricht). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Chapter @smalltalk*
+
+**message passing** (Nachrichtenaustausch). A way of working together in which activities share no data and send each other messages. *Chapter @concurrency*
+
+**message queue** (Nachrichtenwarteschlange). A store between two programs in which one leaves messages or jobs and the other takes them out when it has time. *Chapter @distributed-systems*
+
+**microservice** (Microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Chapter @architecture*
+
+**migration** (Migration). A step that brings the schema of a database with all its data from one version to the next. *Chapter @databases*
+
+**minimal example** (Minimalbeispiel). A case that shows a fault and from which nothing more can be taken away without losing it. *Chapter @debugging*
+
+**minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
+
+**mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Chapter @ai-agents*
+
+**module** (Modul). A part of a program with a border: outside, what others may use, and inside, the rest. *Chapter @design*
+
+**monad** (Monade). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Chapter @haskell*
+
+**monolith** (Monolith). A program that is built, started and updated as a whole. *Chapter @architecture*
+
+**mutation testing** (Mutationstest). A way to judge tests: change the program in one small place and see whether the tests notice. *Chapter @first-tests*
+
+### N
+
+**normalization** (Normalisierung). Splitting tables until each fact is stored in one place only. *Chapter @databases*
+
+**NoSQL database** (Nichtrelationale Datenbank). A database that does not arrange its data in tables with fixed columns, for example by key or as whole documents. *Chapter @databases*
+
+**null** (Nullwert). A special value that stands for a missing one and that many languages accept in place of any reference. *Chapter @types*
 
 ### O
 
+**OAuth 2.0**. A standard with which an application gets limited access to another service without knowing the password. *Chapter @web-application*
+
+**object** (Objekt). Data together with the functions that work on it, made from a class in most languages. *Chapter @styles*
+
+**object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
+
+**observer** (Beobachter). A part that is told when something happens, without the reporting part knowing who it is. *Chapter @design-patterns*
+
+**open source** (Open Source). Software under a license that lets everybody get the source, change it and pass it on, for any purpose. *Chapter @other-peoples-code*
+
+**open-closed principle** (Offen-geschlossen-Prinzip). The rule that a part of a program should be built so that it can be extended without changing what exists. *Chapter @solid*
+
+**OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Chapter @web-application*
+
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
+
+**overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
+
+**ownership** (Besitz). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Chapter @memory*
 
 ### P
 
+**package manager** (Paketverwaltung). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Chapter @other-peoples-code*
+
+**parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several processor cores. *Chapter @concurrency*
+
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
+
+**parametric polymorphism** (Parametrische Polymorphie). The same code works for many types because the type is a gap that is filled in when it is used. *Chapter @solid*
+
+**parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
+
+**partial failure** (Teilausfall). One part of a distributed system fails while the others go on, and they cannot see which part it was. *Chapter @distributed-systems*
+
+**password hash** (Passwort-Hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Chapter @secure-programs*
+
+**path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
+
+**pattern matching** (Musterabgleich). Choosing a case by the shape of a value and giving names to its parts in the same step. *Chapter @haskell*
+
+**personal data** (Personenbezogene Daten). All information about a person who is known or could be found out, even if no name is given. *Chapter @semantic-search*
+
+**pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
+
+**pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
+
+**polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
+
+**port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
+
+**postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
+
+**precision** (Genauigkeit). The share of right results among all results that a search returns. *Chapter @semantic-search*
+
+**precondition** (Vorbedingung). What must be true before a function is called; the caller is responsible for it. *Chapter @design*
+
+**prepared statement** (Vorbereitete Anweisung). A command that the database reads first, with placeholders whose values arrive separately. *Chapter @databases*
+
+**primary key** (Primärschlüssel). The column, or the columns together, whose value identifies one row of a table. *Chapter @databases*
+
+**privacy by design** (Datenschutz durch Technikgestaltung). Protecting personal data through the way a system is arranged, from the first drawing on. *Chapter @architecture*
+
+**procedural programming** (Prozedurale Programmierung). An imperative style that divides the steps into functions with names, which call each other. *Chapter @styles*
+
+**process** (Prozess). A program that is running, with its own memory, its open files and a user in whose name it works. *Chapter @operating-system*
+
+**profiler** (Profiler). A tool that shows in which functions a running program spends its time. *Chapter @faster*
 
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
 
+**programming paradigm** (Programmierparadigma). A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style. *Chapter @styles*
+
+**prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
+
+**prompt injection** (Prompt-Injection). An attack in which text that was meant as data is followed by a language model as an instruction. *Chapter @ai-agents*
+
+**property-based testing** (Eigenschaftsbasierter Test). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Chapter @haskell*
+
+**protocol** (Protokoll). An agreement about who sends what, when and in which form. *Chapter @networking*
+
+**prototype** (Prototyp). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Chapter @scoping*
+
+**proxy** (Stellvertreter). A stand-in that looks like the real thing and decides whether, when and how a call reaches it. *Chapter @design-patterns*
+
+**pseudonym** (Pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Chapter @architecture*
+
+**pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
+
+**pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
+
+### Q
+
+**query** (Abfrage). A question to a collection of data that describes the wanted answer. *Chapter @declarative*
+
+**query planner** (Abfrageplaner). The part of a database that chooses the steps with which a query is answered. *Chapter @declarative*
+
+**queue** (Warteschlange). A collection that hands out the value that has been waiting longest. *Chapter @data-structures*
+
 ### R
+
+**race condition** (Wettlauf). A fault in which the result depends on which of several activities is faster. *Chapter @concurrency*
+
+**rate limiting** (Anfragebegrenzung). Accepting only a certain number of requests in a certain time. *Chapter @web-application*
+
+**recall** (Trefferquote). The share of all right results that a search finds. *Chapter @semantic-search*
+
+**record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
 
+**refactoring** (Refactoring). Changing the inner structure of a program without changing what it does. *Chapter @clean-code*
+
+**reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
+
+**referential transparency** (Referenzielle Transparenz). The property of an expression that it can be replaced by its value without changing what the program does. *Chapter @haskell*
+
+**reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
+
+**register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
+
+**regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
+
+**regular expression** (Regulärer Ausdruck). A pattern that describes texts, such as four digits, a hyphen and two digits. *Chapter @query-language*
+
+**relational database** (Relationale Datenbank). A program or library that keeps data in tables and answers questions to them in the language SQL. *Chapter @databases*
+
+**REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Chapter @racket*
+
+**replication** (Replikation). Keeping the same data in several places, so that it is near and survives the loss of one place. *Chapter @distributed-systems*
+
+**repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
+
+**reproducible build** (Reproduzierbarer Bau). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Chapter @source-to-machine*
+
+**requirement** (Anforderung). A statement about what a program must do or be, written so that somebody can check whether it holds. *Chapter @scoping*
+
+**REST**. A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them. *Chapter @networking*
+
+**result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
+
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
+
+**root cause** (Fehlerursache). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Chapter @debugging*
+
+**rule** (Regel). In logic programming, a statement that is true if its conditions are true. *Chapter @declarative*
+
+**runtime** (Laufzeitumgebung). The code that a language needs to be present whenever one of its programs runs, for example to clear up memory. *Chapter @source-to-machine*
 
 ### S
 
+**S-expression** (S-Ausdruck). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
+
+**sandbox** (Abgeschottete Umgebung). An environment in which a program finds only what was put there, so that it can do no harm outside. *Chapter @ai-agents*
+
+**schema** (Schema). The description of a database: its tables and columns, and the rules that the data must follow. *Chapter @databases*
+
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
+
+**secret** (Geheimnis). A short text such as a password or key that gives power to whoever has it. *Chapter @secure-programs*
+
+**semantic versioning** (Semantische Versionierung). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Chapter @other-peoples-code*
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
 
+**separation of concerns** (Trennung der Belange). Dividing a program so that each part deals with one question and leaves the others aside. *Chapter @design*
+
+**serialization** (Serialisierung). Turning data from memory into a sequence of bytes that can be sent or stored. *Chapter @networking*
+
+**server** (Server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Chapter @networking*
+
+**service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
+
+**session** (Sitzung). The time between login and logout, during which a server recognizes the same visitor. *Chapter @web-application*
+
+**set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
+
+**shared memory** (Gemeinsamer Speicher). Memory that several activities read and change. *Chapter @concurrency*
+
+**shell** (Shell). The program that reads the commands you type and starts other programs for them. *Chapter @operating-system*
+
+**side channel** (Seitenkanal). A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes. *Chapter @secure-programs*
+
+**side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
+
+**signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
+
+**similarity measure** (Ähnlichkeitsmaß). A calculation that turns two vectors into one number that says how alike they are. *Chapter @semantic-search*
+
+**single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
+
+**Smalltalk image** (Smalltalk-Image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Chapter @smalltalk*
+
+**software architecture** (Softwarearchitektur). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Chapter @architecture*
+
+**SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
+
+**sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
+
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
+
+**specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
+
+**SQL injection** (SQL-Injection). Input that was meant as a value is carried out by the database as a part of the command. *Chapter @databases*
+
+**stack** (Stapel). A collection that hands out the value that was put in last. *Chapter @data-structures*
+
+**stack trace** (Stacktrace). A list of the function calls that are under way at one moment, with file and line, often printed when a program crashes. *Chapter @debugging*
 
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
 
+**state** (Zustand). Everything a program remembers at one moment and that can change later. *Chapter @styles*
+
+**state machine** (Zustandsautomat). A fixed number of states and a list of the steps that are allowed between them. *Chapter @design*
+
+**statelessness** (Zustandslosigkeit). The server keeps nothing about earlier requests, so each request carries everything needed to understand it. *Chapter @networking*
+
 **statement** (Anweisung). One step in a program that tells the computer to do something. *Chapter @first-program*
+
+**static typing** (Statische Typisierung). The types are checked in the source code, before the program runs. *Chapter @types*
+
+**strategy** (Strategie). One of several interchangeable ways to do the same job, chosen from outside. *Chapter @design-patterns*
 
 **string** (Zeichenkette). A text in a program, that is, characters in a row. *Chapter @building-blocks*
 
+**strong typing** (Starke Typisierung). A language refuses an operation whose types do not fit together and does not convert silently. *Chapter @types*
+
+**struct** (Struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Chapter @data-structures*
+
+**structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
+
+**subtype polymorphism** (Subtyp-Polymorphie). Values of several types can stand where one common type is expected, and each brings its own behavior. *Chapter @solid*
+
+**success metric** (Erfolgsmaß). A number that is chosen before building, together with the value from which on the result counts as a success. *Chapter @scoping*
+
+**sum type** (Summentyp). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Chapter @types*
+
+**supply chain** (Lieferkette). Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools. *Chapter @other-peoples-code*
+
+**sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
+
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
+
+**system call** (Systemaufruf). The way in which a program asks the operating system to do something, such as opening a file. *Chapter @operating-system*
+
+### T
+
+**TCP**. The Transmission Control Protocol, which makes a reliable connection out of unreliable packets. *Chapter @networking*
+
+**technical debt** (Technische Schuld). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Chapter @clean-code*
+
+**temperature** (Temperatur). A setting that decides how often a language model takes a less probable token instead of the most probable one. *Chapter @understanding-ai*
+
+**test** (Test). A small program that runs a piece of another program and compares the result with an expected one. *Chapter @first-tests*
+
+**test double** (Testdoppel). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Chapter @first-tests*
+
+**test-driven development** (Testgetriebene Entwicklung). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Chapter @smalltalk*
+
+**thread** (Thread). One of several activities inside a running program, which all use the same variables. *Chapter @concurrency*
+
+**threat model** (Bedrohungsmodell). An ordered answer to the question who could do harm to a program, in which way, and what stops it. *Chapter @secure-programs*
+
+**time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
+
+**timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
+
+**TLS**. Transport Layer Security, which protects a connection against reading and changing and proves who is at the other end. *Chapter @networking*
+
+**token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
+
+**tokenizer** (Tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Chapter @understanding-ai*
+
+**tool use** (Werkzeugaufruf). A language model writes a request for a function, such as reading a file, and the program around it carries it out. *Chapter @ai-agents*
+
+**training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
+
+**trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
+
+**transaction** (Transaktion). A group of changes that takes effect as a whole or not at all. *Chapter @databases*
+
+**tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
+
+**trust boundary** (Vertrauensgrenze). The line around everything you control yourself; whatever crosses it from outside has to be checked. *Chapter @secure-programs*
+
+**Turing completeness** (Turing-Vollständigkeit). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Chapter @query-language*
+
+**Turing machine** (Turingmaschine). An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated. *Chapter @query-language*
+
+**type** (Typ). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Chapter @types*
+
+**type class** (Typklasse). A set of operations that a type can promise to have, so that one function works for all types with that promise; the model for Rust's traits. *Chapter @haskell*
+
+**type inference** (Typinferenz). The compiler works out the types that nobody wrote down from the way in which the values are used. *Chapter @types*
+
+**type system** (Typsystem). The rules by which a language gives every value or expression a type and refuses what does not fit. *Chapter @types*
+
+### U
+
+**ubiquitous language** (Allgegenwärtige Sprache). The same words for the same things in conversations about the subject and in the code. *Chapter @architecture*
+
+**Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
+
+**unification** (Unifikation). Finding values for variables so that two sides become the same. *Chapter @declarative*
+
+**unit test** (Unittest). A test that checks one small piece of a program by itself, usually a single function. *Chapter @first-tests*
+
+**use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back, where other data may lie by now. *Chapter @memory*
+
+**UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Chapter @numbers-and-text*
 
 ### V
 
 **value** (Wert). A piece of data that a program works with, such as a number or a text. *Chapter @building-blocks*
 
 **variable** (Variable). A name under which a program stores a value and finds it again. *Chapter @building-blocks*
+
+**vector** (Vektor). A row of numbers that can be read as a point or a direction in space. *Chapter @semantic-search*
+
+**vector index** (Vektorindex). A data structure that finds the nearest vectors without comparing all of them, and may miss some. *Chapter @semantic-search*
+
+**version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
+
+**virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
+
+**visitor** (Besucher). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Chapter @design-patterns*
+
+### W
+
+**weak typing** (Schwache Typisierung). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Chapter @types*
+
+**weight** (Gewicht). One of the many numbers inside a model that are set during training and decide what it calculates. *Chapter @understanding-ai*
+
+### Y
+
+**YAGNI principle** (YAGNI-Prinzip). The advice "you aren't gonna need it": do not build something now only because it might be needed later. *Chapter @clean-code*
 
 ## Self-test: pairs that are easy to confuse
 

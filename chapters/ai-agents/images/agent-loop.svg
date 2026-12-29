@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The agent loop</title>
+<desc id="d">Task and rules go to the model. The model asks for a tool by a piece of text. The program checks the request: is there such a tool, is the path allowed, are steps left, does a person agree? Only then the tool runs: read a file, write one named file, or run the tests inside a fence. The result goes back to the model as text. The loop ends with an answer or when no steps are left, and a person accepts or refuses the work.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="14" y="30" width="142" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="85" y="62.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Task, rules</text>
+<text x="85" y="83.75" font-size="15" text-anchor="middle" fill="#0f172a">written by you</text>
+<rect x="214" y="30" width="150" height="76" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="289" y="52.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Model</text>
+<text x="289" y="73.25" font-size="15" text-anchor="middle" fill="#0f172a">writes text,</text>
+<text x="289" y="94.25" font-size="15" text-anchor="middle" fill="#0f172a">nothing else</text>
+<rect x="596" y="30" width="150" height="76" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="671" y="52.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Answer</text>
+<text x="671" y="73.25" font-size="15" text-anchor="middle" fill="#0f172a">you accept</text>
+<text x="671" y="94.25" font-size="15" text-anchor="middle" fill="#0f172a">or refuse it</text>
+<polyline points="156,68 212,68" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="364,56 594,56" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="479" y="46" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">no more requests</text>
+<rect x="214" y="172" width="236" height="122" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="332" y="196.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Program</text>
+<text x="332" y="217.25" font-size="15" text-anchor="middle" fill="#0f172a">Does this tool exist?</text>
+<text x="332" y="238.25" font-size="15" text-anchor="middle" fill="#0f172a">Is the path allowed?</text>
+<text x="332" y="259.25" font-size="15" text-anchor="middle" fill="#0f172a">Are steps left?</text>
+<text x="332" y="280.25" font-size="15" text-anchor="middle" fill="#0f172a">Does a person agree?</text>
+<polyline points="262,106 262,170" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="254" y="144" font-size="14" text-anchor="end" fill="#0f172a" font-style="italic">request, in JSON</text>
+<polyline points="412,172 412,92 366,92" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="424" y="144" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">result, or the reason for a no</text>
+<rect x="520" y="172" width="226" height="40" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="633" y="197.25" font-size="15" text-anchor="middle" fill="#0f172a">read files of one folder</text>
+<rect x="520" y="222" width="226" height="40" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="633" y="247.25" font-size="15" text-anchor="middle" fill="#0f172a">write one named file</text>
+<rect x="508" y="276" width="244" height="86" rx="7" fill="none" stroke="#2f6b3a" stroke-width="2.5" stroke-dasharray="7 5"/>
+<rect x="520" y="288" width="226" height="40" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="633" y="313.25" font-size="15" text-anchor="middle" fill="#0f172a">run the tests</text>
+<text x="630" y="350" font-size="13" text-anchor="middle" fill="#0f172a" font-style="italic">fence: no home folder, no network</text>
+<polyline points="450,192 518,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="450,242 518,242" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<polyline points="450,280 478,280 478,308 518,308" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<rect x="14" y="322" width="236" height="60" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="132" y="346.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Everything else</text>
+<text x="132" y="367.75" font-size="15" text-anchor="middle" fill="#0f172a">there is no tool for it</text>
+<polyline points="262,294 262,352 252,352" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+</svg>

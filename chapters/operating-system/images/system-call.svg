@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">A system call crosses the border</title>
+<desc id="d">Above the dashed border, three programs, title.py, title-go and title-rs, each a process with the rights of the user you. All three send the same system call openat across the border. Below it, the kernel compares the user of the process with the rights of the file. It answers with a number for the open file or with the error EACCES. Only the kernel reaches the disk.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="10" y="10" width="740" height="150" rx="7" fill="#f1f5f9"/>
+<text x="24" y="34" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Programs</text>
+<rect x="40" y="50" width="180" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="130" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title.py</text>
+<text x="130" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">process of you</text>
+<rect x="290" y="50" width="180" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title-go</text>
+<text x="380" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">process of you</text>
+<rect x="540" y="50" width="180" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="630" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">title-rs</text>
+<text x="630" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">process of you</text>
+<polyline points="10,172 750,172" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6"/>
+<rect x="10" y="184" width="740" height="206" rx="7" fill="#f1f5f9"/>
+<text x="24" y="208" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Kernel</text>
+<rect x="200" y="226" width="360" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="380" y="251.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Check</text>
+<text x="380" y="272.75" font-size="15" text-anchor="middle" fill="#0f172a">Who is asking? What may this user do here?</text>
+<rect x="290" y="336" width="180" height="44" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="380" y="363.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Disk</text>
+<polyline points="130,112 250,224" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="360,112 360,224" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="630,112 510,224" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="410,224 410,114" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="380,288 380,334" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="24" y="142" font-size="14" text-anchor="start" fill="#0f172a">openat(file)</text>
+<text x="420" y="142" font-size="14" text-anchor="start" fill="#2f6b3a">3, or EACCES</text>
+</svg>

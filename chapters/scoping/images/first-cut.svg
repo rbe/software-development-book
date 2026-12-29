@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">One finished layer, or a thin slice through all layers</title>
+<desc id="d">Two pictures of the same five layers: page, service, search, model, notes. On the left, only the layer search is finished, from edge to edge, and no question gets an answer. On the right, a thin slice goes through all five layers, and one kind of question gets an answer. Two dashed slices beside it come later.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="225" y="34" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">One layer at a time</text>
+<text x="585" y="34" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">A thin slice first</text>
+<text x="82" y="98" font-size="15" text-anchor="end" fill="#0f172a">Page</text>
+<rect x="95" y="74" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="225" y="98.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="455" y="74" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="585" y="98.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="82" y="146" font-size="15" text-anchor="end" fill="#0f172a">Service</text>
+<rect x="95" y="122" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="225" y="146.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="455" y="122" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="585" y="146.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="82" y="194" font-size="15" text-anchor="end" fill="#0f172a">Search</text>
+<rect x="95" y="170" width="260" height="38" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="225" y="194.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">finished, with everything</text>
+<rect x="455" y="170" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="585" y="194.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="82" y="242" font-size="15" text-anchor="end" fill="#0f172a">Model</text>
+<rect x="95" y="218" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="225" y="242.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="455" y="218" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="585" y="242.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<text x="82" y="290" font-size="15" text-anchor="end" fill="#0f172a">Notes</text>
+<rect x="95" y="266" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="225" y="290.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="455" y="266" width="260" height="38" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="585" y="290.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold"></text>
+<rect x="467" y="66" width="60" height="246" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<rect x="551" y="66" width="60" height="246" rx="7" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5"/>
+<rect x="635" y="66" width="60" height="246" rx="7" fill="none" stroke="#334155" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="497" y="188" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">first</text>
+<text x="581" y="188" font-size="15" text-anchor="middle" fill="#0f172a">later</text>
+<text x="665" y="188" font-size="15" text-anchor="middle" fill="#0f172a">later</text>
+<text x="225" y="344" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">After five evenings:</text>
+<text x="225" y="368" font-size="15" text-anchor="middle" fill="#0f172a">a very good search, and no answer</text>
+<text x="585" y="344" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">After five evenings:</text>
+<text x="585" y="368" font-size="15" text-anchor="middle" fill="#0f172a">one kind of question gets an answer</text>
+</svg>

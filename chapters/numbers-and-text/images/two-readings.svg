@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The same bytes, read in two ways</title>
+<desc id="d">The word Müller has six characters. In UTF-8 they become seven bytes: 4d, c3 bc for the ü, 6c, 6c, 65, 72. Read as UTF-8, they are Müller again. Read as Windows-1252, every byte becomes one character: MÃ¼ller.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="100" y="63" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">written as UTF-8</text>
+<text x="100" y="170" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">in the file</text>
+<text x="100" y="278" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">read as</text>
+<text x="100" y="298" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Windows-1252</text>
+<rect x="214" y="32" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="247" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">M</text>
+<polyline points="247,84 247,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="288" y="32" width="140" height="52" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="358" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">ü</text>
+<polyline points="321,84 321,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="395,84 395,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="436" y="32" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="469" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">l</text>
+<polyline points="469,84 469,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="510" y="32" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="543" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">l</text>
+<polyline points="543,84 543,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="584" y="32" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="617" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">e</text>
+<polyline points="617,84 617,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="658" y="32" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="691" y="65" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">r</text>
+<polyline points="691,84 691,138" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="214" y="140" width="66" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="247" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">4d</text>
+<polyline points="247,192 247,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="214" y="248" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="247" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">M</text>
+<rect x="288" y="140" width="66" height="52" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="321" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">c3</text>
+<polyline points="321,192 321,246" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="288" y="248" width="66" height="52" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="321" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">Ã</text>
+<rect x="362" y="140" width="66" height="52" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="395" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">bc</text>
+<polyline points="395,192 395,246" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<rect x="362" y="248" width="66" height="52" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="395" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">¼</text>
+<rect x="436" y="140" width="66" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="469" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6c</text>
+<polyline points="469,192 469,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="436" y="248" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="469" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">l</text>
+<rect x="510" y="140" width="66" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="543" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">6c</text>
+<polyline points="543,192 543,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="510" y="248" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="543" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">l</text>
+<rect x="584" y="140" width="66" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="617" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">65</text>
+<polyline points="617,192 617,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="584" y="248" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="617" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">e</text>
+<rect x="658" y="140" width="66" height="52" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="691" y="171.95" font-size="18" text-anchor="middle" fill="#0f172a" font-weight="bold">72</text>
+<polyline points="691,192 691,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="658" y="248" width="66" height="52" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="691" y="281" font-size="21" text-anchor="middle" fill="#0f172a" font-weight="bold">r</text>
+</svg>

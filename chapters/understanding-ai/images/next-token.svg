@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The choice of the next token</title>
+<desc id="d">The text 'The main water valve is behind the' goes into the model. The model gives every token of its list a probability: kitchen 9.3 percent, main 4.6, front 3.4, left 2.4, washing 0.4, and all others together 79.9. One token is drawn by lot, here kitchen. It is added to the text, and everything starts again with the longer text.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="20" y="40" width="210" height="92" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="125" y="70.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The text so far</text>
+<text x="125" y="91.25" font-size="15" text-anchor="middle" fill="#0f172a">The main water valve</text>
+<text x="125" y="112.25" font-size="15" text-anchor="middle" fill="#0f172a">is behind the</text>
+<rect x="20" y="206" width="210" height="92" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="125" y="236.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Model</text>
+<text x="125" y="257.25" font-size="15" text-anchor="middle" fill="#0f172a">reads all tokens,</text>
+<text x="125" y="278.25" font-size="15" text-anchor="middle" fill="#0f172a">calculates once</text>
+<polyline points="125,132 125,204" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="270" y="40" width="270" height="258" rx="7" fill="#f1f5f9"/>
+<text x="405" y="66" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Probability of each token</text>
+<text x="350" y="100" font-size="15" text-anchor="end" fill="#0f172a">kitchen</text>
+<rect x="360" y="86" width="102" height="18" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="1.5"/>
+<text x="472.3" y="100" font-size="15" text-anchor="start" fill="#0f172a">9.3 %</text>
+<text x="350" y="132" font-size="15" text-anchor="end" fill="#0f172a">main</text>
+<rect x="360" y="118" width="51" height="18" fill="#e0ecf8" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="420.6" y="132" font-size="15" text-anchor="start" fill="#0f172a">4.6 %</text>
+<text x="350" y="164" font-size="15" text-anchor="end" fill="#0f172a">front</text>
+<rect x="360" y="150" width="37" height="18" fill="#e0ecf8" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="407.4" y="164" font-size="15" text-anchor="start" fill="#0f172a">3.4 %</text>
+<text x="350" y="196" font-size="15" text-anchor="end" fill="#0f172a">left</text>
+<rect x="360" y="182" width="26" height="18" fill="#e0ecf8" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="396.4" y="196" font-size="15" text-anchor="start" fill="#0f172a">2.4 %</text>
+<text x="350" y="228" font-size="15" text-anchor="end" fill="#0f172a">washing</text>
+<rect x="360" y="214" width="4" height="18" fill="#e0ecf8" stroke="#1d4e89" stroke-width="1.5"/>
+<text x="374.4" y="228" font-size="15" text-anchor="start" fill="#0f172a">0.4 %</text>
+<text x="405" y="272" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">all 151,931 others: 79.9 %</text>
+<polyline points="230,252 268,252" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="580" y="206" width="160" height="92" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="660" y="236.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Draw by lot</text>
+<text x="660" y="257.25" font-size="15" text-anchor="middle" fill="#0f172a">temperature 0:</text>
+<text x="660" y="278.25" font-size="15" text-anchor="middle" fill="#0f172a">take the first</text>
+<polyline points="540,252 578,252" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="580" y="40" width="160" height="92" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="660" y="80.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">kitchen</text>
+<text x="660" y="101.75" font-size="15" text-anchor="middle" fill="#0f172a">one token more</text>
+<polyline points="660,206 660,134" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="660,40 660,18 125,18 125,38" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="336" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Nowhere in this circle does anybody ask whether the sentence is true.</text>
+<text x="380" y="364" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">It ends when the token for "end" is drawn, or at a limit.</text>
+</svg>

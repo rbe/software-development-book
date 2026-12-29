@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The states of a document</title>
+<desc id="d">new leads to read by the step Read, read to indexed by Index, indexed to searchable by Stored. From new, read and indexed, the step Fail leads to failed. No arrow leaves searchable or failed.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="250" fill="#ffffff"/>
+<rect x="16" y="44" width="140" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="86" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">new</text>
+<text x="86" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">only a name</text>
+<rect x="212" y="44" width="140" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="282" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">read</text>
+<text x="282" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">title and text</text>
+<rect x="408" y="44" width="140" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="478" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">indexed</text>
+<text x="478" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">words counted</text>
+<rect x="604" y="44" width="140" height="66" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="674" y="71.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">searchable</text>
+<text x="674" y="92.75" font-size="15" text-anchor="middle" fill="#0f172a">in the database</text>
+<polyline points="156,77 210,77" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="183" y="66" font-size="13" text-anchor="middle" fill="#0f172a" font-style="italic">Read</text>
+<polyline points="352,77 406,77" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="379" y="66" font-size="13" text-anchor="middle" fill="#0f172a" font-style="italic">Index</text>
+<polyline points="548,77 602,77" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="575" y="66" font-size="13" text-anchor="middle" fill="#0f172a" font-style="italic">Stored</text>
+<rect x="212" y="176" width="140" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="282" y="201.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">failed</text>
+<text x="282" y="222.75" font-size="15" text-anchor="middle" fill="#0f172a">with a reason</text>
+<polyline points="86,110 86,200 210,200" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="282,110 282,174" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="478,110 478,200 354,200" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="300" y="148" font-size="13" text-anchor="start" fill="#9b2c1f" font-style="italic">Fail</text>
+<text x="604" y="140" font-size="13" text-anchor="start" fill="#0f172a" font-style="italic">a changed file begins</text>
+<text x="604" y="158" font-size="13" text-anchor="start" fill="#0f172a" font-style="italic">again as a new document</text>
+</svg>

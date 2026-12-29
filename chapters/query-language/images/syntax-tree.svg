@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 500" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">A query as text, as tokens and as a tree</title>
+<desc id="d">Top: the text terrace and not winter since:2026-05. The lexer turns it into six tokens: word terrace, and, not, word winter, since 2026-05, end. The parser turns them into a tree. Its top is an and. The left child is another and, with terrace on the left and not on the right, and winter below the not. The right child of the top is since:2026-05.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="500" fill="#ffffff"/>
+<text x="20" y="40" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Text</text>
+<rect x="130" y="14" width="600" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="430" y="40.6" font-size="16" text-anchor="middle" fill="#0f172a">terrace and not winter since:2026-05</text>
+<polyline points="430,58 430,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="445" y="84" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">lexer</text>
+<text x="20" y="130" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Tokens</text>
+<rect x="130" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="177.5" y="119.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">word</text>
+<text x="177.5" y="139.9" font-size="14" text-anchor="middle" fill="#0f172a">terrace</text>
+<text x="177" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 1</text>
+<rect x="231" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="278.5" y="119.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">and</text>
+<text x="278.5" y="139.9" font-size="14" text-anchor="middle" fill="#0f172a">and</text>
+<text x="278" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 9</text>
+<rect x="332" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="379.5" y="119.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">not</text>
+<text x="379.5" y="139.9" font-size="14" text-anchor="middle" fill="#0f172a">not</text>
+<text x="379" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 13</text>
+<rect x="433" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="480.5" y="119.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">word</text>
+<text x="480.5" y="139.9" font-size="14" text-anchor="middle" fill="#0f172a">winter</text>
+<text x="480" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 17</text>
+<rect x="534" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="581.5" y="119.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">since</text>
+<text x="581.5" y="139.9" font-size="14" text-anchor="middle" fill="#0f172a">2026-05</text>
+<text x="581" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 24</text>
+<rect x="635" y="100" width="95" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="682.5" y="129.9" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">end</text>
+<text x="682" y="168" font-size="13" text-anchor="middle" fill="#0f172a">at 37</text>
+<polyline points="430,180 430,217" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="445" y="204" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">parser</text>
+<text x="20" y="246" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">Tree</text>
+<polyline points="430,260 290,294" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="430,260 590,294" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="290,336 190,370" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="290,336 390,370" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="390,412 390,443" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="360" y="220" width="140" height="40" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="430" y="245.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">and</text>
+<rect x="220" y="296" width="140" height="40" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="290" y="321.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">and</text>
+<rect x="520" y="296" width="140" height="40" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="590" y="321.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">since:2026-05</text>
+<rect x="120" y="372" width="140" height="40" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="190" y="397.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">terrace</text>
+<rect x="320" y="372" width="140" height="40" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="390" y="397.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">not</text>
+<rect x="320" y="446" width="140" height="40" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="390" y="471.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">winter</text>
+</svg>

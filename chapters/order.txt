@@ -2,8 +2,44 @@
 first-program
 building-blocks
 functions-and-lists
+ai-as-tutor
+numbers-and-text
+files-and-errors
+memory
+data-structures
+types
+algorithms
+styles
+declarative
+first-tests
+versions
 
 # Part II: From program to service | Teil II: Vom Programm zum Dienst
+query-language
+racket
+source-to-machine
+faster
+smalltalk
+operating-system
+concurrency
+haskell
+networking
+databases
+web-application
+clean-code
+coding-with-ai
+design
+solid
+design-patterns
+architecture
+distributed-systems
+debugging
+other-peoples-code
+secure-programs
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
+scoping
+understanding-ai
+semantic-search
+ai-agents
 glossary

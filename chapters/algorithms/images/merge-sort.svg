@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Merge sort, from single values to one list</title>
+<desc id="d">Eight single values in the top row: 7, 3, 8, 1, 6, 2, 5, 4. In the second row they are merged into four sorted pairs, in the third into two sorted lists of four, in the last into one sorted list of eight. Every row holds eight values.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="16.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="45" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">7</text>
+<rect x="86.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="115" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3</text>
+<rect x="156.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="185" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">8</text>
+<rect x="226.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="255" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1</text>
+<rect x="296.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="325" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">6</text>
+<rect x="366.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="395" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2</text>
+<rect x="436.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="465" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">5</text>
+<rect x="506.0" y="20" width="58.0" height="42" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="535" y="46.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4</text>
+<text x="585" y="46" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">single values</text>
+<rect x="16.0" y="100" width="128.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="80" y="126.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">3, 7</text>
+<polyline points="45,64 63.2,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="115,64 96.8,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="156.0" y="100" width="128.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="220" y="126.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1, 8</text>
+<polyline points="185,64 203.2,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="255,64 236.8,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="296.0" y="100" width="128.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="360" y="126.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2, 6</text>
+<polyline points="325,64 343.2,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="395,64 376.8,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="436.0" y="100" width="128.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="500" y="126.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">4, 5</text>
+<polyline points="465,64 483.2,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="535,64 516.8,97" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="585" y="126" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">8 values merged</text>
+<rect x="16.0" y="180" width="268.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="150" y="206.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1, 3, 7, 8</text>
+<polyline points="80,144 116.4,177" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="220,144 183.6,177" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="296.0" y="180" width="268.0" height="42" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="430" y="206.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2, 4, 5, 6</text>
+<polyline points="360,144 396.4,177" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="500,144 463.6,177" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="585" y="206" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">8 values merged</text>
+<rect x="16.0" y="260" width="548.0" height="42" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="290" y="286.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1, 2, 3, 4, 5, 6, 7, 8</text>
+<polyline points="150,224 222.8,257" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="430,224 357.2,257" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="585" y="286" font-size="14" text-anchor="start" fill="#0f172a" font-style="italic">8 values merged</text>
+</svg>

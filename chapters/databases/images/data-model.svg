@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The data model of Aimee</title>
+<desc id="d">Two tables. documents has the columns id, name, title, text, date and origin, and id is the primary key. words has the columns word, document_id and count, and word with document_id is the primary key. The arrow leads from document_id in words to id in documents: many words belong to one document. A note is a document with a date.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<rect x="20" y="90" width="270" height="130" rx="7" fill="#ffffff" stroke="#8a5a00" stroke-width="2"/>
+<rect x="20" y="90" width="270" height="36" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="155" y="113.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">words</text>
+<text x="34" y="150" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">word</text>
+<text x="276" y="150" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">primary key</text>
+<text x="34" y="180" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">document_id</text>
+<text x="276" y="180" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">primary and foreign key</text>
+<text x="34" y="210" font-size="15" text-anchor="start" fill="#0f172a">count</text>
+<text x="276" y="210" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">how often</text>
+<rect x="470" y="30" width="270" height="220" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<rect x="470" y="30" width="270" height="36" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="605" y="53.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">documents</text>
+<text x="484" y="90" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">id</text>
+<text x="726" y="90" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">primary key</text>
+<text x="484" y="120" font-size="15" text-anchor="start" fill="#0f172a">name</text>
+<text x="726" y="120" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">unique</text>
+<text x="484" y="150" font-size="15" text-anchor="start" fill="#0f172a">title</text>
+<text x="726" y="150" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">the first line</text>
+<text x="484" y="180" font-size="15" text-anchor="start" fill="#0f172a">text</text>
+<text x="726" y="180" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">everything below it</text>
+<text x="484" y="210" font-size="15" text-anchor="start" fill="#0f172a">date</text>
+<text x="726" y="210" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">NULL if unknown</text>
+<text x="484" y="240" font-size="15" text-anchor="start" fill="#0f172a">origin</text>
+<text x="726" y="240" font-size="13" text-anchor="end" fill="#0f172a" font-style="italic">folder or network</text>
+<polyline points="290,175 380,175 380,85 470,85" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="302" y="167" font-size="14" text-anchor="start" fill="#0f172a">many</text>
+<text x="462" y="77" font-size="14" text-anchor="end" fill="#0f172a">one</text>
+<rect x="20" y="290" width="720" height="90" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="380" y="319.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">A note is a document with a date.</text>
+<text x="380" y="340.25" font-size="15" text-anchor="middle" fill="#0f172a">Search: word → words → document_id → documents. SQLite follows the arrow.</text>
+<text x="380" y="361.25" font-size="15" text-anchor="middle" fill="#0f172a">Delete a document, and its words go too.</text>
+</svg>

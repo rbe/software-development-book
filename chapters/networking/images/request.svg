@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The way of a request and its answer</title>
+<desc id="d">The client asks DNS for the address of a name, opens a TCP connection to address and port, agrees on keys with TLS, and sends the HTTP request to the service, which asks its index and answers on the same connection. Below each station stands what you see when it fails.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<rect x="10" y="70" width="130" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="75" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Client</text>
+<text x="75" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">ask.py, curl</text>
+<rect x="160" y="70" width="130" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="225" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Name</text>
+<text x="225" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">DNS</text>
+<polyline points="140,95 158,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="160" y="220" width="130" height="66" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="225" y="247.9" font-size="14" text-anchor="middle" fill="#0f172a">Could not</text>
+<text x="225" y="267.9" font-size="14" text-anchor="middle" fill="#0f172a">resolve host</text>
+<polyline points="225,142 225,218" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<rect x="310" y="70" width="130" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="375" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Connection</text>
+<text x="375" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">TCP, port</text>
+<polyline points="290,95 308,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="310" y="220" width="130" height="66" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="375" y="247.9" font-size="14" text-anchor="middle" fill="#0f172a">No connection,</text>
+<text x="375" y="267.9" font-size="14" text-anchor="middle" fill="#0f172a">or silence</text>
+<polyline points="375,142 375,218" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<rect x="460" y="70" width="130" height="70" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="525" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Protection</text>
+<text x="525" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">TLS</text>
+<polyline points="440,95 458,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="460" y="220" width="130" height="66" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="525" y="247.9" font-size="14" text-anchor="middle" fill="#0f172a">certificate</text>
+<text x="525" y="267.9" font-size="14" text-anchor="middle" fill="#0f172a">has expired</text>
+<polyline points="525,142 525,218" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<rect x="610" y="70" width="130" height="70" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="675" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Service</text>
+<text x="675" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">HTTP</text>
+<polyline points="590,95 608,95" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="610" y="220" width="130" height="66" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="675" y="247.9" font-size="14" text-anchor="middle" fill="#0f172a">status 400, 500,</text>
+<text x="675" y="267.9" font-size="14" text-anchor="middle" fill="#0f172a">or half an answer</text>
+<polyline points="675,142 675,218" fill="none" stroke="#9b2c1f" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#r)"/>
+<text x="380" y="34" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">request: each station needs the one before it</text>
+<polyline points="675,142 675,176 75,176 75,142" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="270" y="166" width="220" height="20" fill="#ffffff"/>
+<text x="380" y="181" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">answer, on the same connection</text>
+<text x="75" y="248" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">If it fails,</text>
+<text x="75" y="268" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">you see:</text>
+</svg>

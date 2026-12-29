@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Two questions about a type system</title>
+<desc id="d">Two axes. From left to right: checked before the start, that is static, or during the run, that is dynamic. From top to bottom: strong, a wrong mixture is refused, or weak, it is converted. Go and Rust are static and strong, Python is dynamic and strong, C is static and weak, JavaScript is dynamic and weak.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<text x="270" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">static: checked before the start</text>
+<text x="590" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">dynamic: checked during the run</text>
+<text x="14" y="140" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">strong:</text>
+<text x="14" y="160" font-size="14" text-anchor="start" fill="#0f172a">refuses</text>
+<text x="14" y="320" font-size="14" text-anchor="start" fill="#0f172a" font-weight="bold">weak:</text>
+<text x="14" y="340" font-size="14" text-anchor="start" fill="#0f172a">converts</text>
+<rect x="116" y="46" width="310" height="180" rx="7" fill="#e3f1e5"/>
+<rect x="436" y="46" width="310" height="180" rx="7" fill="#e0ecf8"/>
+<rect x="116" y="236" width="310" height="180" rx="7" fill="#fdf0d5"/>
+<rect x="436" y="236" width="310" height="180" rx="7" fill="#f9e1de"/>
+<rect x="136" y="72" width="128" height="50" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="200" y="102.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rust</text>
+<rect x="280" y="72" width="128" height="50" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="344" y="102.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Go</text>
+<text x="271" y="162" font-size="14" text-anchor="middle" fill="#0f172a">"35" + 1 is not compiled</text>
+<text x="271" y="190" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">you hear of it: at your desk</text>
+<rect x="527" y="72" width="128" height="50" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="591" y="102.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Python</text>
+<text x="591" y="162" font-size="14" text-anchor="middle" fill="#0f172a">"35" + 1 stops the program</text>
+<text x="591" y="190" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">you hear of it: when the line runs</text>
+<rect x="207" y="262" width="128" height="50" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="271" y="292.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">C</text>
+<text x="271" y="352" font-size="14" text-anchor="middle" fill="#0f172a">"35" + 1 gives 5</text>
+<text x="271" y="380" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">you may never hear of it</text>
+<rect x="527" y="262" width="128" height="50" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="591" y="292.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">JavaScript</text>
+<text x="591" y="352" font-size="14" text-anchor="middle" fill="#0f172a">"35" + 1 gives 351</text>
+<text x="591" y="380" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">you may never hear of it</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Image and files</title>
+<desc id="d">Above, the way through files: a source file is translated, the program runs and ends, and everything it knew is gone. After a change, the way begins again on the left. Below, the image: classes, tools, your data and stopped programs live together on the virtual machine. Saving writes all of it into the file Pharo.image, and starting brings all of it back. Only the source code of your own package goes to Git, as text files.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<rect x="10" y="10" width="740" height="150" rx="7" fill="#f1f5f9"/>
+<text x="24" y="34" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">With files: Python, Go, Rust</text>
+<rect x="24" y="54" width="130" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="89" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Source files</text>
+<text x="89" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">text</text>
+<rect x="200" y="54" width="160" height="62" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="280" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Compiler or</text>
+<text x="280" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">interpreter</text>
+<rect x="406" y="54" width="150" height="62" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="481" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Running program</text>
+<text x="481" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">with its data</text>
+<rect x="602" y="54" width="134" height="62" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="669" y="79.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">The end</text>
+<text x="669" y="100.75" font-size="15" text-anchor="middle" fill="#0f172a">all data gone</text>
+<polyline points="154,85 198,85" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="360,85 404,85" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="556,85 600,85" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="669,116 669,140" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="669,140 89,140" fill="none" stroke="#334155" stroke-width="2.5"/>
+<polyline points="89,140 89,118" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="380" y="134" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">after every change, once more from the left</text>
+<rect x="10" y="176" width="740" height="244" rx="7" fill="#f1f5f9"/>
+<text x="24" y="200" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">With an image: Smalltalk</text>
+<rect x="24" y="214" width="440" height="190" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="1.5"/>
+<text x="244" y="236" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Objects in memory, always running</text>
+<rect x="40" y="250" width="196" height="44" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="138" y="277.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Classes and methods</text>
+<rect x="252" y="250" width="196" height="44" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="350" y="277.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Browser, debugger</text>
+<rect x="40" y="304" width="196" height="44" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="138" y="331.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Your data</text>
+<rect x="252" y="304" width="196" height="44" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
+<text x="350" y="331.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Stopped programs</text>
+<rect x="40" y="360" width="408" height="34" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="244" y="382.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Virtual machine</text>
+<rect x="592" y="214" width="144" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="664" y="243.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Pharo.image</text>
+<text x="664" y="264.75" font-size="15" text-anchor="middle" fill="#0f172a">all of it</text>
+<rect x="592" y="334" width="144" height="70" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="664" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Files in Git</text>
+<text x="664" y="384.75" font-size="15" text-anchor="middle" fill="#0f172a">your code only</text>
+<polyline points="464,236 590,236" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="528" y="229" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">save</text>
+<polyline points="590,262 466,262" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="528" y="279" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">start</text>
+<polyline points="464,369 590,369" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)" marker-start="url(#p)"/>
+<text x="528" y="361" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">commit, load</text>
+</svg>
