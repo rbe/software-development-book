@@ -362,6 +362,7 @@ distributed-systems|eventual consistency|Letztendliche Konsistenz|The promise th
 distributed-systems|idempotence|Idempotenz|The property of an operation that doing it several times has the same effect as doing it once.||
 distributed-systems|exponential backoff|Wartezeit mit Zuwachs|Waiting longer after every failed attempt, usually twice as long, up to a limit.||
 distributed-systems|cache|Zwischenspeicher|A copy kept nearby so that the slow way to the original is needed less often; it may be out of date.||
+distributed-systems|cache invalidation|Cache-Invalidierung|Throwing away a kept copy, or marking it as wrong, when the original has changed.||
 distributed-systems|message queue|Nachrichtenwarteschlange|A store between two programs in which one leaves messages or jobs and the other takes them out when it has time.||
 distributed-systems|logical clock|Logische Uhr|A counter that orders events by who could have known of what, without asking the time of day.||
 secure-programs|threat model|Bedrohungsmodell|An ordered answer to the question who could do harm to a program, in which way, and what stops it.||

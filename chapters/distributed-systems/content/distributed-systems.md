@@ -317,6 +317,46 @@ The number of seconds is a decision about how wrong an answer may be. There are 
 
 Now stop `serve` in the workshop, wait ten seconds, and peek again. The program prints the note and, below it, `[nobody answers; copy, 11 s old]`. An old copy is better than none *here*, as long as its age stands beside it. For the balance of an account, you might decide differently: that is CAP again, in twenty lines of Python.
 
+### Cache invalidation: the other hard thing
+
+"There are only two hard things in Computer Science: cache invalidation and naming things." You met Phil Karlton's saying in chapter @clean-code, with the names. **Cache invalidation** means throwing a copy away, or marking it as wrong, when the original has changed. What is hard about deleting something?
+
+Here Aimee keeps the answers to searches. With each one it remembers which notes are in it. If one of them changes, the answer goes:
+
+```python {file=trials/kept.py}
+def change(name, text):
+    notes[name] = text
+    for word, names in list(kept.items()):
+        if name in names:
+            del kept[word]
+```
+
+That looks careful. The program asks for "bellows", then changes the note about the bellows to "Repaired.", then adds a note `spring.txt` with "Order leather for the bellows." After each step it asks again. Look only at the first list in each line, and find the wrong one:
+
+```console {os=all}
+$ python3 trials/kept.py
+at first: ['bellows.txt'] ['bellows.txt'] 81eee985
+changed:  [] [] 55b49553
+new note: [] ['spring.txt'] 4fc2c85e
+kept:     1 and 3
+```
+
+After the change, the answer is right: no note contains the word any more. After the new note, it is wrong. `spring.txt` was in no answer, so no answer had to go. Deleting is easy. The hard part is to know *everything* that a change makes wrong, and here that includes an answer that was empty. No message appears either, because an old answer looks exactly like a fresh one.
+
+The second list comes from a cache that never throws anything away. It uses the other hard thing, a name:
+
+```python {file=trials/kept.py}
+def state():
+    """A name for the notes as they are now, made from their content."""
+    return sha256(json.dumps(notes, sort_keys=True).encode()).hexdigest()[:8]
+```
+
+Each answer is kept under the word *and* this name. If any note changes, the name changes, and the old answers are not wrong, only never asked for again. This has a price too. Every change makes all answers useless, the name must be calculated from all notes for each question, and the old answers take up space: three are kept where the first cache has one. But you may delete them whenever you like, and forgetting it does no harm.
+
+You know this trick from Git. The number of a commit is made from its content, so a copy under this number is always right. The name `main`, on the other hand, moves with every commit, and the `main` on your laptop may be behind. So the problem has not gone away, it has become smaller. Of a thousand copies, only one can be out of date: the note that says which name is the current one.
+
+When an AI proposes a cache, ask two questions. Which changes make an answer wrong? And which line of the code notices each of them? If the slow way is fast enough, the best cache is none.
+
 ## Message queues
 
 So far, Kaja's laptop had to reach the workshop at the moment of the exchange. A **message queue** stands between two programs: one puts in a job, the other takes it out when it has time. The sender does not wait, and the receiver may be switched off for a while. Aimee has such work ahead of it in part III: for each new note, an AI model calculates something that takes a second.
@@ -344,6 +384,8 @@ $ python3 trials/jobs.py
 
 Nothing got lost, but one job was done twice. This is called *at least once*. The opposite, *at most once*, deletes first and loses the job in a crash. "Exactly once" is what everybody wants, and no queue can deliver it alone, for the reason you saw in the trial with the lost answer. What works is *at least once* together with an idempotent receiver. The manual of RabbitMQ, a widely used queue, says so too: receivers have to be prepared for deliveries that they have seen before [12]. Storing the summary was idempotent, the paper was not.
 
+Mathias Verraes has turned Karlton's saying into a joke about queues: there are "only two hard problems in distributed systems", and they are numbered 2, 1 and 2, exactly-once delivery, the order of messages, and exactly-once delivery [13].
+
 Two questions belong to every queue. What happens when it fills faster than it empties? And what becomes of a job that kills every worker? It needs a limit on attempts and a place where a person looks at it.
 
 > **Tip:** You do not need a queue product for this. If you already have a database, a table such as `jobs` is a good start, and the job can be stored in the same transaction as the note.
@@ -364,9 +406,9 @@ Tuned to 442 Hz. Next visit: 3 March.
 Tuned to 442 Hz. Next visit: 3 March.
 ```
 
-The *second* change is gone, on both sides and without a message. The clock that is wrong wins every time, for ten minutes. Clocks in computers drift, and they get corrected, sometimes backwards. Go's manual therefore separates two clocks: one for telling the time, which may jump, and one for measuring, which may not [13]. Neither helps between two computers.
+The *second* change is gone, on both sides and without a message. The clock that is wrong wins every time, for ten minutes. Clocks in computers drift, and they get corrected, sometimes backwards. Go's manual therefore separates two clocks: one for telling the time, which may jump, and one for measuring, which may not [14]. Neither helps between two computers.
 
-Leslie Lamport asked in 1978 what "before" can mean in a distributed system at all [14]. The answer needs no clock. A change happened before another if somebody could have known of it: because both were made on the same computer in this order, or because a message brought the news, or through a chain of both. If neither could have known of the other, the two are *concurrent*, and there is no true answer to which came first. In a comment on the paper, Lamport says that the theory of relativity suggested this view [15].
+Leslie Lamport asked in 1978 what "before" can mean in a distributed system at all [15]. The answer needs no clock. A change happened before another if somebody could have known of it: because both were made on the same computer in this order, or because a message brought the news, or through a chain of both. If neither could have known of the other, the two are *concurrent*, and there is no true answer to which came first. In a comment on the paper, Lamport says that the theory of relativity suggested this view [16].
 
 A **logical clock** counts such knowledge. It has two rules, and in `sync` each is one line. For a change of your own, go one up:
 
@@ -438,7 +480,7 @@ The same questions apply to the microservices of the last chapter, and to an AI 
 - CAP: if messages get lost, a system must refuse some requests or give answers that may be out of date. Without an interruption, it need not choose.
 - Eventual consistency promises that copies become alike, without a deadline.
 - Whoever repeats needs an idempotent receiver, growing waiting times and a bit of chance. This also makes "at least once" from a queue harmless.
-- A cache is a copy that may be out of date. Say how old it is.
+- A cache is a copy that may be out of date. Say how old it is, or give it a name made from the content. The hard part of cache invalidation is to know everything that a change makes wrong.
 - Clocks of different computers put changes in the wrong order. Logical clocks count who could have known what.
 - The best distributed system is often one computer.
 
@@ -451,6 +493,7 @@ Ulf sees the second note that evening, "organ-conflict-train-4", and calls Kaja.
 3. A colleague says: "Our database chose C and A, so CAP does not concern us." What do you answer?
 4. Which of these are idempotent: delete note 12; append a line; set the title; send an e-mail?
 5. Change `train 9` and change `workshop 4` belong to the same note. Did the one from the train happen later?
+6. A cache keeps the number of notes for each month. Which changes make it wrong?
 
 <details>
 <summary>Answers</summary>
@@ -460,12 +503,13 @@ Ulf sees the second note that evening, "organ-conflict-train-4", and calls Kaja.
 3. That the network will still lose messages. The question is what the database does then: refuse or answer with something old.
 4. Deleting and setting the title. A line appended twice stands there twice, and the second e-mail has been read.
 5. That cannot be said from the numbers alone. If the version of `train 9` includes `workshop 4`, yes. Otherwise the two are concurrent.
+6. A new note, a deleted note, and a note whose date changes. The last one makes two months wrong, the old one and the new one.
 
 </details>
 
 ### New terms
 
-distributed system, partial failure, replication, CAP theorem, eventual consistency, idempotence, exponential backoff, cache, message queue, logical clock. Short explanations are in the glossary (chapter @glossary).
+distributed system, partial failure, replication, CAP theorem, eventual consistency, idempotence, exponential backoff, cache, cache invalidation, message queue, logical clock. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -485,8 +529,9 @@ The fault behind the 1,500 good runs did not find itself. We had a red test, a n
 10. Marc Brooker: "Exponential Backoff And Jitter", AWS Architecture Blog, 4 March 2015, <https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/>
 11. Amazon Builders' Library: "Timeouts, retries, and backoff with jitter", <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter>
 12. RabbitMQ, "Reliability Guide", <https://www.rabbitmq.com/docs/4.3/reliability>
-13. Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
-14. Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
-15. Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>
+13. Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
+14. Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
+15. Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
+16. Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>
 
 Kaja, Ulf and the organ of St. Anne are invented.
