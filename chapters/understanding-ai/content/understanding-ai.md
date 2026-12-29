@@ -186,7 +186,7 @@ $ python3 next_token.py "We sat outside under the chestnut trees by the"
   2.2%  old
 ```
 
-"Chestnut" was cut in two. You know tokens from chapter @query-language, where a lexer cut a query by rules that we had written. The **tokenizer** of a language model has a fixed list of pieces that were frequent in a large amount of text, 151,936 of them in this model. Each has a number, and the model sees only the numbers. Frequent words are one token, rare ones several, and the space in front belongs to the word.
+"Chestnut" was cut in two. You know tokens from chapter @query-language, where a lexer cut a query by rules that we had written. The **tokenizer** of a language model has a fixed list of pieces that were frequent in a large amount of text, 151,643 of them in this model [17]. Each has a number, and the model sees only the numbers. Frequent words are one token, rare ones several, and the space in front belongs to the word.
 
 This has consequences that look odd from outside:
 
@@ -551,5 +551,6 @@ The right five notes in the context are worth more than a larger model. But whic
 14. Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>
 15. European Audiovisual Observatory, IRIS Merlin: "Munich Regional Court upholds GEMA's claim", on the judgment of 11 November 2025, 42 O 14139/24, <https://merlin.obs.coe.int/download/10428/pdf>; on the appeal: <https://ailawsuittracker.com/cases/gema-v-openai/>
 16. United States Copyright Office: NewsNet 1060, on "Copyright and Artificial Intelligence, Part 2: Copyrightability", 29 January 2025, <https://www.copyright.gov/newsnet/2025/1060.html>
+17. Alibaba Cloud, Qwen documentation, "Key Concepts", section "Tokens & Tokenization", <https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/concepts.md>
 
 Lotte, her family and the notes are invented, and so is the book "The Practice of Quiet Code". The answers of the model are not.

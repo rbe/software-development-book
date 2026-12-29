@@ -29,7 +29,7 @@
 <text x="350" y="228" font-size="15" text-anchor="end" fill="#0f172a">washing</text>
 <rect x="360" y="214" width="4" height="18" fill="#e0ecf8" stroke="#1d4e89" stroke-width="1.5"/>
 <text x="374.4" y="228" font-size="15" text-anchor="start" fill="#0f172a">0.4 %</text>
-<text x="405" y="272" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">all 151,931 others: 79.9 %</text>
+<text x="405" y="272" font-size="15" text-anchor="middle" fill="#0f172a" font-style="italic">all others: 79.9 %</text>
 <polyline points="230,252 268,252" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="580" y="206" width="160" height="92" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
 <text x="660" y="236.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Draw by lot</text>
