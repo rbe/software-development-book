@@ -40,4 +40,6 @@ secure-programs
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping
 understanding-ai
+semantic-search
+ai-agents
 glossary

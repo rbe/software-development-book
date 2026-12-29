@@ -28,6 +28,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **address** (Adresse). The number of a place in the computer's memory. *Chapter @memory*
 
+**agent loop** (Agentenschleife). The repeated sequence in which a model is asked, its request is carried out and the result goes back to it. *Chapter @ai-agents*
+
+**AI agent** (KI-Agent). A program that lets a language model decide on the next step, carries it out and shows the model the result, until a goal is reached. *Chapter @ai-agents*
+
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
 
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
@@ -242,6 +246,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **editor** (Editor). A program for writing plain text without fonts or layout, such as source code. *Chapter @first-program*
 
+**embedding** (Embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Chapter @semantic-search*
+
 **encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its methods and the inside can change. *Chapter @styles*
 
 **encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
@@ -331,6 +337,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **HTML**. The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms. *Chapter @web-application*
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
+
+**human in the loop** (Mensch in der Schleife). A person without whose decision a certain step of an automatic process does not happen. *Chapter @ai-agents*
+
+**hybrid search** (Hybride Suche). A search that joins the hits for the words of a question with the hits for its meaning. *Chapter @semantic-search*
 
 ### I
 
@@ -470,6 +480,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
 
+**Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Chapter @ai-agents*
+
 **module** (Modul). A part of a program with a border: outside, what others may use, and inside, the rest. *Chapter @design*
 
 **monad** (Monade). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Chapter @haskell*
@@ -528,6 +540,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **pattern matching** (Musterabgleich). Choosing a case by the shape of a value and giving names to its parts in the same step. *Chapter @haskell*
 
+**personal data** (Personenbezogene Daten). All information about a person who is known or could be found out, even if no name is given. *Chapter @semantic-search*
+
 **pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
 
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
@@ -537,6 +551,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
 
 **postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
+
+**precision** (Genauigkeit). The share of right results among all results that a search returns. *Chapter @semantic-search*
 
 **precondition** (Vorbedingung). What must be true before a function is called; the caller is responsible for it. *Chapter @design*
 
@@ -557,6 +573,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **programming paradigm** (Programmierparadigma). A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style. *Chapter @styles*
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
+
+**prompt injection** (Prompt-Injection). An attack in which text that was meant as data is followed by a language model as an instruction. *Chapter @ai-agents*
 
 **property-based testing** (Eigenschaftsbasierter Test). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Chapter @haskell*
 
@@ -585,6 +603,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **race condition** (Wettlauf). A fault in which the result depends on which of several activities is faster. *Chapter @concurrency*
 
 **rate limiting** (Anfragebegrenzung). Accepting only a certain number of requests in a certain time. *Chapter @web-application*
+
+**recall** (Trefferquote). The share of all right results that a search finds. *Chapter @semantic-search*
 
 **record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
@@ -632,6 +652,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **S-expression** (S-Ausdruck). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
 
+**sandbox** (Abgeschottete Umgebung). An environment in which a program finds only what was put there, so that it can do no harm outside. *Chapter @ai-agents*
+
 **schema** (Schema). The description of a database: its tables and columns, and the rules that the data must follow. *Chapter @databases*
 
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
@@ -663,6 +685,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
 
 **signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
+
+**similarity measure** (Ähnlichkeitsmaß). A calculation that turns two vectors into one number that says how alike they are. *Chapter @semantic-search*
 
 **single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
 
@@ -748,6 +772,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **tokenizer** (Tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Chapter @understanding-ai*
 
+**tool use** (Werkzeugaufruf). A language model writes a request for a function, such as reading a file, and the program around it carries it out. *Chapter @ai-agents*
+
 **training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
 
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
@@ -789,6 +815,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 **value** (Wert). A piece of data that a program works with, such as a number or a text. *Chapter @building-blocks*
 
 **variable** (Variable). A name under which a program stores a value and finds it again. *Chapter @building-blocks*
+
+**vector** (Vektor). A row of numbers that can be read as a point or a direction in space. *Chapter @semantic-search*
+
+**vector index** (Vektorindex). A data structure that finds the nearest vectors without comparing all of them, and may miss some. *Chapter @semantic-search*
 
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 

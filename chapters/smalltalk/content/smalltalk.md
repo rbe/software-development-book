@@ -417,7 +417,7 @@ Three green dots. Ask the collection again. Of the 34, 7 notes are left, and the
 
 The note about the heating says that the valve is behind a shelf and that there is paint in the cellar. A person would have named the same two.
 
-Now the honest part. For the beer garden by the river, the first answer is the note about the passport. What they share is the word "takes": the food takes long, the passport takes six weeks. All tests are green, and the answer is nonsense. Tests hold what you thought of. Nobody had thought of this, and no rule about letters will know that a beer garden is closer to a roof café than to an office. The idea is worth keeping, and what it needs is meaning. Part III returns to it, in the chapter "Semantic search: searching by meaning".
+Now the honest part. For the beer garden by the river, the first answer is the note about the passport. What they share is the word "takes": the food takes long, the passport takes six weeks. All tests are green, and the answer is nonsense. Tests hold what you thought of. Nobody had thought of this, and no rule about letters will know that a beer garden is closer to a roof café than to an office. The idea is worth keeping, and what it needs is meaning. Part III returns to it, in chapter @semantic-search.
 
 ### What TDD costs, and where it ends
 

@@ -16,6 +16,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abgegrenzter Kontext** (bounded context). The area in which a word of the subject has exactly one meaning. *Kapitel @architecture*
 
+**Abgeschottete Umgebung** (sandbox). An environment in which a program finds only what was put there, so that it can do no harm outside. *Kapitel @ai-agents*
+
 **Abhängigkeit** (dependency). Something that a program cannot be built or run without, often a library from other people. *Kapitel @source-to-machine*
 
 **Abhängigkeitsinjektion** (dependency injection). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Kapitel @design-patterns*
@@ -33,6 +35,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Adapter** (adapter). A thin part between two others that do not fit together; it translates the calls of one into the form of the other. *Kapitel @design-patterns*
 
 **Adresse** (address). The number of a place in the computer's memory. *Kapitel @memory*
+
+**Agentenschleife** (agent loop). The repeated sequence in which a model is asked, its request is carried out and the result goes back to it. *Kapitel @ai-agents*
+
+**Ähnlichkeitsmaß** (similarity measure). A calculation that turns two vectors into one number that says how alike they are. *Kapitel @semantic-search*
 
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
@@ -204,6 +210,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Eingabe und Ausgabe** (input and output). Everything that comes into a program from outside, and everything that it gives away. *Kapitel @building-blocks*
 
+**Embedding** (embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Kapitel @semantic-search*
+
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
 
 **Entwurfsmuster** (design pattern). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Kapitel @design-patterns*
@@ -258,6 +266,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gemeinsamer Speicher** (shared memory). Memory that several activities read and change. *Kapitel @concurrency*
 
+**Genauigkeit** (precision). The share of right results among all results that a search returns. *Kapitel @semantic-search*
+
 **Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
 
 **Gesetz von Demeter** (law of Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Kapitel @design*
@@ -300,6 +310,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Kapitel @networking*
 
+**Hybride Suche** (hybrid search). A search that joins the hits for the words of a question with the hits for its meaning. *Kapitel @semantic-search*
+
 ### I
 
 **Idempotenz** (idempotence). The property of an operation that doing it several times has the same effect as doing it once. *Kapitel @distributed-systems*
@@ -331,6 +343,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Kanal** (channel). A connection through which one activity hands values to another, one after the other. *Kapitel @concurrency*
 
 **Kapselung** (encapsulation). Hiding the inside of an object, so that others use only its methods and the inside can change. *Kapitel @styles*
+
+**KI-Agent** (AI agent). A program that lets a language model decide on the next step, carries it out and shows the model the result, until a goal is reached. *Kapitel @ai-agents*
 
 **KI-Assistent** (AI assistant). A program that answers questions and requests in ordinary language by writing a text that fits them. *Kapitel @ai-as-tutor*
 
@@ -408,6 +422,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
 
+**Mensch in der Schleife** (human in the loop). A person without whose decision a certain step of an automatic process does not happen. *Kapitel @ai-agents*
+
 **Microservice** (microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Kapitel @architecture*
 
 **Migration** (migration). A step that brings the schema of a database with all its data from one version to the next. *Kapitel @databases*
@@ -417,6 +433,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Minimale Rechte** (least privilege). The rule that every person and every program gets only the rights that the task needs. *Kapitel @operating-system*
 
 **Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
+
+**Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Kapitel @ai-agents*
 
 **Modul** (module). A part of a program with a border: outside, what others may use, and inside, the rest. *Kapitel @design*
 
@@ -480,6 +498,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Passwort-Hash** (password hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Kapitel @secure-programs*
 
+**Personenbezogene Daten** (personal data). All information about a person who is known or could be found out, even if no name is given. *Kapitel @semantic-search*
+
 **Pfadfinderregel** (boy scout rule). The habit of leaving the code a little cleaner with every change than you found it. *Kapitel @clean-code*
 
 **Pipe** (pipe). A connection that passes the output of one running program to the next one as its input. *Kapitel @operating-system*
@@ -501,6 +521,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Programmierschnittstelle** (API). The agreed way in which one program uses another; short for application programming interface. *Kapitel @networking*
 
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
+
+**Prompt-Injection** (prompt injection). An attack in which text that was meant as data is followed by a language model as an instruction. *Kapitel @ai-agents*
 
 **Protokoll** (protocol). An agreement about who sends what, when and in which form. *Kapitel @networking*
 
@@ -684,6 +706,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Transaktion** (transaction). A group of changes that takes effect as a whole or not at all. *Kapitel @databases*
 
+**Trefferquote** (recall). The share of all right results that a search finds. *Kapitel @semantic-search*
+
 **Trennung der Belange** (separation of concerns). Dividing a program so that each part deals with one question and leaves the others aside. *Kapitel @design*
 
 **Trennung der Schnittstellen** (interface segregation principle). The rule that no part of a program should depend on functions it does not use. *Kapitel @solid*
@@ -728,6 +752,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Variable** (variable). A name under which a program stores a value and finds it again. *Kapitel @building-blocks*
 
+**Vektor** (vector). A row of numbers that can be read as a point or a direction in space. *Kapitel @semantic-search*
+
+**Vektorindex** (vector index). A data structure that finds the nearest vectors without comparing all of them, and may miss some. *Kapitel @semantic-search*
+
 **Verbund** (join). A query that puts together rows of two tables that belong together. *Kapitel @databases*
 
 **Vererbung** (inheritance). Building a class from another one: it takes over all its methods and may replace some of them. *Kapitel @styles*
@@ -763,6 +791,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
 
 **Wartezeit mit Zuwachs** (exponential backoff). Waiting longer after every failed attempt, usually twice as long, up to a limit. *Kapitel @distributed-systems*
+
+**Werkzeugaufruf** (tool use). A language model writes a request for a function, such as reading a file, and the program around it carries it out. *Kapitel @ai-agents*
 
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
 

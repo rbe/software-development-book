@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapters @styles, @first-tests, @versions and @source-to-machine, and the folder `collection` with the invented notes. You install Pharo at the start. Python is needed for one comparison.
 - **Why it matters:** Alone: seeing at once what a change does is the fastest feedback you can have. With AI: a test written first is the clearest request.
 - **Languages:** Smalltalk leads, in Pharo. Python, Go and Rust are the counter-image with files; Python also shows late binding and reflection.
-- **Aimee:** unchanged. A prototype in its own package shows the notes related to a note. The idea returns in the chapter "Semantic search: searching by meaning".
+- **Aimee:** unchanged. A prototype in its own package shows the notes related to a note. The idea returns in chapter @semantic-search.
 - **Security Book:** `lab`: virtual machines for whole computers, unlike the one of a language. In the section on the virtual machine.
 - **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS with Pharo 14.0 and Python 3.14.4, the windows on a virtual screen (Xvfb). macOS and Windows were not tried out.
 
