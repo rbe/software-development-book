@@ -305,7 +305,7 @@ In the third case, stopping is a result too. You have lost five evenings and kno
 
 ## Exercise: strike out until it fits a weekend
 
-Now your own idea. Keep the sheet that comes out of it: in the chapter "One idea, one weekend" at the end of the book, you build it and compare.
+Now your own idea. Keep the sheet that comes out of it: in chapter @one-weekend at the end of the book, you build it and compare.
 
 ### Part A: the sheet (20 minutes)
 

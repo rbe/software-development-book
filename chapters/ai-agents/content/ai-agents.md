@@ -58,10 +58,10 @@ This is the **agent loop**: ask, carry out, append, ask again. The number of ste
 ![Task and rules go to the model. The model sends a request in JSON to the program. The program checks whether the tool exists, the path is allowed, steps are left and a person agrees. Then it reads files, writes one named file, or runs the tests inside a fence, and returns the result to the model. There is no tool for everything else. At the end stands an answer that you accept or refuse.](../images/agent-loop.svg)
 *Figure: The model only writes. Whatever happens in the world, the green box does, so that is where the limits belong.*
 
-Try it with two harmless tools, `list_files` and `read_file`, and the invented collection. No note leaves your computer. Start the model in a second terminal as in chapter @understanding-ai, with a larger context. The one from chapter @answers-with-sources must stop first, because it uses the same port. You do not need its other servers:
+Try it with two harmless tools, `list_files` and `read_file`, and the invented collection. No note leaves your computer. Start the model in a second terminal as in chapter @understanding-ai, with a larger context. The one from chapter @answers-with-sources must stop first, because it uses the same port. You do not need its other servers. The model is a newer one, a file of 2.7 GB (we fetched it as in chapter @understanding-ai and started it with `-m FILE`):
 
 ```console {os="Linux, macOS"}
-$ llama-server -m MODEL.gguf --port 8090 -c 16384 --reasoning off
+$ llama-server -dr qwen3.5:4b-q4_K_M --port 8090 -c 16384 --reasoning off
 ```
 
 The answer to our question is spread over two notes, and no note says so. Which steps do you expect?
@@ -81,7 +81,7 @@ Nobody programmed this order. After the first note, the model had the word "tele
 
 | Model | What it did | Answer |
 |---|---|---|
-| Qwen3.5 4B | read both notes, 42 seconds | right |
+| Qwen3.5 4B, the model of this chapter | read both notes, 42 seconds | right |
 | Qwen3 4B, from chapter @understanding-ai | read the first note and stopped, 34 seconds | "we cannot confirm if it has been ordered" |
 | Granite 4.1 8B | read the first note, then `questions.tsv`, nearly 4 minutes | right |
 

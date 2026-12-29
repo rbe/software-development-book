@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. The type hints of the new module were not checked with mypy. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. mypy 1.19.1 finds nothing wrong in the type hints. macOS and Windows were not tried out. State: December 2026.
 
 ## It was fast yesterday: what an algorithm is
 

@@ -81,7 +81,7 @@ __pycache__/
 /splitter/split-*
 ```
 
-A slash in front means "only here, beside this file", and a slash at the end means "a folder" [3]. The star stands for any characters. If you built other programs in chapter @memory, add their names. Add `old-notes.txt` too if you still have it from chapter @files-and-errors, because it holds your private notes.
+A slash in front means "only here, beside this file", and a slash at the end means "a folder" [3]. The star stands for any characters. If you built other programs in chapter @memory, add their names. Add `/old-notes.txt` too if you still have it from chapter @files-and-errors, because it holds your private notes.
 
 Run `git status --short` again. `notes`, `practice` and `__pycache__` must be gone, and `.gitignore` itself appears. Only then go on:
 

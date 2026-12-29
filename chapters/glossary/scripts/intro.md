@@ -4,6 +4,6 @@
 
 **Prerequisites:** none. You can turn to this chapter at any time.
 
-Each entry gives the English term, the German one where it differs, and the chapter that explains it in full.
+Each entry gives the English term, the German one in parentheses where it differs, one sentence of explanation, and the chapter that explains it in full.
 
 ## Terms from A to Z

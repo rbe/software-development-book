@@ -423,7 +423,7 @@ $ git diff --stat
 
 Start `bin/aimeed`, search for something, add a note on the page, and restart.
 
-**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. Name at least two drawbacks of what you choose, and the condition under which you would decide again.
+**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. (The next chapter brings its own record 0004. Give yours the next free number if you keep it.) Name at least two drawbacks of what you choose, and the condition under which you would decide again.
 
 **Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from the section on hidden requirements for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them.
 

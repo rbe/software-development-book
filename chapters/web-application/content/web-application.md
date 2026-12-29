@@ -549,7 +549,7 @@ It gives a `400`. `curl -b cookies.txt -X POST http://127.0.0.1:8080/logout` del
 - Frontend is what runs in the browser, and there the visitor is in charge. HTML says what something is, CSS how it looks, JavaScript what it does.
 - The server checks every value again. A rule that exists only in the browser is a request.
 - Authentication asks who you are, authorization what you may do.
-- A session is a random ticket in a cookie. Protect it like a password, and make it end.
+- A session lasts from login to logout. A random ticket in a cookie stands for it: protect it like a password, and make it end.
 - OAuth 2.0 gives limited access without a password. OpenID Connect adds a signed statement about who has logged in. Check signature, issuer, audience, expiry and nonce, and decide yourself who may enter.
 - Slow down guessing in such a way that a stranger cannot lock out the owner.
 - Foreign text stays text, a `GET` changes nothing, and requests from other sites are refused.

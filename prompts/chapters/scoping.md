@@ -44,7 +44,7 @@ Selma's app for four families that drive to swimming practice. It gets a login, 
 - Part C: an AI as opponent (15 minutes)
 - Part D: test the riskiest assumption without programming (30 minutes)
 
-The chapter "One idea, one weekend" builds this sheet and compares.
+Chapter @one-weekend builds this sheet and compares.
 
 ## Take care
 - The numbers 17, 2 and 1, 0 of 20 and 18 of 20 hold for the collection and the model named. If the collection or `aimee.py` changes, count again.

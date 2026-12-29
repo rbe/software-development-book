@@ -47,4 +47,5 @@ containers
 cloud
 delivery
 operations
+one-weekend
 glossary

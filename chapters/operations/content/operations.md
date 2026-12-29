@@ -14,7 +14,7 @@ On the refrigerator hang eleven notes on paper. Wiebke opens Aimee on her teleph
 
 She had looked in on Sunday, and everything was fine. She had been told nothing for four days, because each volunteer assumed that somebody else had called. And there was worse to come: the nightly copies had stopped two weeks before, in a window that nobody reads.
 
-Users are bad reporters, and it is not their job. Many simply leave. If you work alone, you also sleep, travel and eat cake, so the service itself has to come to you. If an AI writes along, there is one more reason: some of its mistakes pass every test and show only after days of real use, like the one that caught Wiebke. We will meet it at the end of this chapter.
+Users are bad reporters, and it is not their job. Some simply leave. If you work alone, you also sleep, travel and eat cake, so the service itself has to come to you. If an AI writes along, there is one more reason: some of its mistakes pass every test and show only after days of real use, like the one that caught Wiebke. We will meet it at the end of this chapter.
 
 How much outage is acceptable? **Availability** is the share of the time in which a service does its job. The shares sound alike, and the hours behind them do not:
 
@@ -28,7 +28,7 @@ For an animal shelter, the first line will do. Decide it before the outage, toge
 
 ### Bring your Aimee up to date
 
-This chapter adds a watcher, copies and a plan for deleting. The leading language is Go, a little Python does the evaluation, and shell scripts connect the computers. Fetch the folder `operations` of the [examples](https://github.com/rbe/software-development-examples). It changes the database, and chapter @delivery says how such a change travels: alone, and first. So copy only `store/sqlite/schema.go` over yours, and deliver it:
+This chapter adds a watcher, copies and a plan for deleting. The leading language is Go, a little Python does the evaluation, and shell scripts connect the computers. Fetch the folder `operations` of the [examples](https://github.com/rbe/software-development-examples). It changes the database, and chapter @delivery says how such a change travels: alone, and first. (If you delivered a column of your own in its exercise, begin with a new practice server: only one step can be number 7.) So copy only `store/sqlite/schema.go` over yours, and deliver it:
 
 ```console {os="Linux, macOS"}
 $ git add store/sqlite/schema.go
@@ -36,6 +36,7 @@ $ git commit -m "Give every note a random number"
 $ sh delivery/image.sh
 $ id=$(git rev-parse --short=12 HEAD)
 $ podman save localhost/aimee:$id | ssh server sh aimee/receive.sh load
+Loaded image: localhost/aimee:4978a525e640
 $ ssh server sh aimee/receive.sh release $id
 version 4978a525e640 is well
 ```
@@ -66,6 +67,7 @@ What can the running Aimee tell you? You need three kinds of records, because th
 ```console {os="Linux, macOS"}
 $ ssh server podman logs aimee_aimee_1
 time=... level=INFO msg=request route="POST /login" status=303 ms=38 trace=6a3ae1ff
+...
 time=... level=INFO msg=request route=/search status=200 ms=0 trace=2bdf9dd9
 time=... level=INFO msg=request route=/notes status=201 ms=1 trace=c475c183
 ```
@@ -139,11 +141,11 @@ Records are no use while nobody reads them. An **alert** is a message that a pro
 ![Five stations from left to right: the fault, the look every 30 seconds, the rule, the message, the human. Below each station stands how it can fail. An arrow at the bottom leads from the look to the human: every morning, the message that the alarm works.](../images/alarm-path.svg)
 *Figure: Every station can fail, and then it is silent. So the alarm reports each morning that it works.*
 
-The first station decides about the place. A server without power cannot tell you that it has no power. So `aimee-alarm`, our watcher, runs on another computer, in another building if possible. It visits Aimee as everybody does, by name, through the certificate and Caddy, every 30 seconds. Rob Ewaschuk, who wrote the chapter on monitoring in Google's book about operations, separates two views: from outside, as a user sees it, and from inside, with the numbers that the system shows about itself [4]. We take both.
+The first station decides about the place. A server without power cannot tell you that it has no power. So `aimee-alarm`, our watcher, runs on another computer, in another building if possible. It takes over from the small function `look.py` in chapter @cloud, which could only ask whether the page was there. It visits Aimee as everybody does, by name, through the certificate and Caddy, every 30 seconds. Rob Ewaschuk, who wrote the chapter on monitoring in Google's book about operations, separates two views: from outside, as a user sees it, and from inside, with the numbers that the system shows about itself [4]. We take both.
 
 ### Eight rules
 
-What deserves a message? His demand is strict: every message that calls a human must be one on which the human can act [4]. This is the beginning of Aimee's list:
+What deserves a message? Ewaschuk's demand is strict: every message that calls a human must be one on which the human can act [4]. This is the beginning of Aimee's list:
 
 ```go {file=cmd/aimee-alarm/rules.go}
 var rules = []rule{
@@ -158,7 +160,7 @@ The other five concern what will hurt soon, and they wait for the day: no number
 
 Each rule has a paragraph in `docs/alarms.md`, written on a calm afternoon: what it means, where to look, what to do. If you cannot write the paragraph, delete the rule. The chapter ["Monitoring and detecting"](https://github.com/rbe/security-book/blob/main/chapters/monitoring/content/monitoring.md) of the Security Book adds two more tests for a rule: how often does it ring for nothing, and when did it last ring rightly, if only in a trial? (The English edition of that book is still being written. For now, the links lead to the German text.)
 
-Too many messages are as bad as none. An AI that is asked for monitoring likes to deliver thirty rules, one for each number it can find. After a week, you swipe them away unread, and among them the one that matters.
+Too many messages are as bad as none. An AI that is asked for monitoring easily delivers thirty rules, one for each number it can find. After a week, you swipe them away unread, and among them the one that matters.
 
 ### Let it ring
 
@@ -195,7 +197,7 @@ We stopped it at 12:23:59, and started it again a minute and a half later. The t
 
 Each fault is reported once, and once that it is over. If a message does not get through, the next look tries again.
 
-What if the watcher's own computer is switched off? Then nothing comes, and nothing looks exactly like "all is well". Hence the message in the morning. You will hardly read it. You will notice when it is missing.
+What if the watcher's own computer is switched off? Then nothing comes, and nothing looks exactly like "all is well". Hence the message in the morning. You will notice when it is missing.
 
 For a real telephone, you need a service that turns a request into a message. `ntfy`, for example, takes the text by `POST` and understands the headers `Title` and `Priority` that our watcher sends [5]. It is open source, and you can also run it yourself, but then on a third computer. Whoever knows the name of your topic there can read along, so choose one that nobody guesses [5]. And keep the messages free of notes and people.
 
@@ -259,9 +261,10 @@ Two numbers belong into your plan, and you should have measured both: how much m
 
 ## Personal data in backups and logs: a plan for deleting
 
-Now the copies turn against you. Somebody thinks better of it and deletes Bramble. You can use the button, or `curl` with a login as in chapter @cloud:
+Now the copies turn against you. Somebody regrets the note about Bramble and deletes it. You can use the button, or `curl` as in chapter @cloud. The restore has ended your login, so log in anew first:
 
 ```console {os="Linux, macOS"}
+$ curl -K rehearsal/visitor -c cookies.txt -d name=fenna --data-urlencode 'password=...' https://aimee.test/login
 $ curl -K rehearsal/visitor -b cookies.txt -X POST https://aimee.test/note/2026-12-29-bramble.txt/delete
 $ grep -c confidence backups/aimee-2026-12-29.db
 3
@@ -283,7 +286,7 @@ For the second rule, somebody must remember what was deleted, without rememberin
 	END;`,
 ```
 
-A *trigger* is a rule that the database itself follows whenever a table changes. We use one here, because Aimee has several ways of deleting: the button, the folder, the exchange between devices, the end of an account. The next way will be written by somebody, or by some AI, that does not know about the list. The trigger does not mind.
+A *trigger* is a rule that the database itself follows whenever a table changes. We use one here, because a note can go in several ways: by the button, from the folder, and in the exercise with its owner. The next way will be written by somebody, or by some AI, that does not know about the list. The trigger does not mind.
 
 Why not take a hash of the title, which cannot be turned back? Because it can be guessed: hash ten thousand likely titles, and compare.
 
@@ -295,7 +298,7 @@ $ cat backups/deleted
 6c143d957e0b2999644caf81bbebd95d
 ```
 
-Run the restore from above once more. Now it says `41 notes, and 1 deleted again`. Log in anew, search for "confidence", and you get no hit. `forget` did that, before the copy ever reached the server. It also ended all logins, because some of them had been logged out after the copy was made. What remains is a gap of a few minutes: a note deleted just before the server burns down comes back.
+Run the restore from above once more. Now it says `41 notes, and 1 deleted again`. Log in anew, search for "confidence", and you get no hit. `forget` did that, before the copy ever reached the server. It also ended all logins, because somebody may have logged out after the copy was made. What remains is a gap of a few minutes: a note deleted just before the server burns down comes back.
 
 This is the core of a **deletion policy**: it names, for each kind of data, how long it stays, what starts the clock, and what deletes it. The chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows one for a company, with the periods that the law demands. Aimee's stands in `docs/deleting.md`. Some of its lines:
 
@@ -311,7 +314,7 @@ This is the core of a **deletion policy**: it names, for each kind of data, how 
 
 The third column is the one that is missing in most such plans. A period on paper deletes nothing. Three of these lines had no answer when we wrote the table: `before.tar` lay on the server forever, the log had no end, and the undo kept a deleted note in memory until `aimeed` was restarted. The table found them.
 
-Once in three months, look for the oldest file, `ls -tr backups logs | head`. If it is older than allowed, the plan was a wish. The data protection authorities of the EU ask for the second half as well: in their report of 2025, they say that organizations should keep track of what they were asked to erase, and repeat it on restored systems [8]. None of this is legal advice.
+Once in three months, look at `ls backups logs`. The oldest file is at the top of each list. If one is older than allowed, the plan was a wish. The data protection authorities of the EU ask for the second half as well: in their report of 2025, they say that organizations should keep track of what they were asked to erase, and repeat it on restored systems [8]. None of this is legal advice.
 
 > **Tip:** Copies from before the random numbers know nothing of them, and `forget` cannot help there. Delete these, once the first new one has been tried out.
 
@@ -353,7 +356,7 @@ $ python3 clients/judge.py --at-least 15 evaluation/known.tsv
 
 `--at-least` is new. With it, the program ends with an error if fewer questions went well. Take a limit a little below what your model reaches today. Because the notes and the questions stay the same, only the model or your own code can have moved. And if a provider offers a model name with a version or date in it, use that one, so that a new model comes on a day that you choose.
 
-What did we not count? Who asks, and what. It would be useful for improving Aimee, and it would be a protocol of people's worries. Decide such things before the table exists. Once the data is there, somebody finds a use for it.
+What did we not count? Who asks, and what. It would help to improve Aimee, and it would be a record of people's worries. Decide such things before the table exists. Once the data is there, somebody finds a use for it.
 
 ## Postmortem: learn from an outage
 
@@ -369,7 +372,7 @@ Back to the shelter. What had happened there? On 1 November, an assistant had im
  	defer file.Close()
 ```
 
-It is easy to read past the line that is missing. The copy arrives, it is whole, all tests are green. And every night, a complete database stays behind on the server's disk. `parts/full.sh` plays the month in a few seconds, on a disk of 3 megabytes that exists only for this script. Before you start it, write down what you expect: which requests fail, and what does `/health` say?
+The line that is missing is easy to overlook. The copy arrives, it is whole, all tests are green. And every night, a complete database stays behind on the server's disk. `parts/full.sh` plays the month in a few seconds, on a disk of 3 megabytes that exists only for this script. Before you start it, write down what you expect: which requests fail, and what does `/health` say?
 
 ```console {os=Linux}
 $ git apply parts/night.patch
@@ -395,7 +398,7 @@ A **postmortem** is a written review after an outage: what happened, why it was 
 - The volunteers did not know whom to tell.
 ```
 
-Four causes, and no name among them. "The assistant forgot a line" would be true and useless, because the next one will forget another line. John Allspaw described in 2012 how they did this at the web shop Etsy: whoever was involved in an outage gives a detailed account, without fear of punishment [9]. He names the safety researcher Sidney Dekker as his source [9]. The reason is practical. The person who made the slip knows best why it looked right at that moment. If they have to be afraid, you will not hear it. The chapter ["Responding and improving"](https://github.com/rbe/security-book/blob/main/chapters/responding/content/responding.md) of the Security Book has five questions for such a review after an attack, and it looks for causes and not for culprits as well.
+Four causes, and no name among them. "The assistant forgot a line" would be true and useless, because the next one will forget another line. John Allspaw described in 2012 how they did this at the web shop Etsy: whoever was involved in an outage gives a detailed account, without fear of punishment [9]. The article refers to the safety researcher Sidney Dekker [9]. The reason is practical. The person who made the slip knows best why it looked right at that moment. If they have to be afraid, you will not hear it. The chapter ["Responding and improving"](https://github.com/rbe/security-book/blob/main/chapters/responding/content/responding.md) of the Security Book has five questions for such a review after an attack, and it too looks for causes and not for culprits.
 
 You can hold a review alone. Write it within a few days, because you will forget quickly how the thing looked before you knew the answer. An AI can sort the times from the log for you. It was not there, though, so what people thought and what they did must come from them.
 
@@ -409,7 +412,7 @@ A review ends in changes, each with a name and a date. For the shelter, these ar
 	}
 ```
 
-One proposal was turned down, and the review says why. Should `/health` try to write something, so that it notices a full disk? But chapter @delivery uses the answer to decide whether a new version stays. With a full disk, every new version would be "not well", also the one that repairs the fault, and the old one would be no better. So `/health` says whether the program works, and the rule for failed requests says whether people get what they want.
+One proposal was turned down, and the review says why. Should `/health` try to write something, so that it notices a full disk? Chapter @delivery uses the answer to decide whether a new version stays. With a full disk, every new version would be "not well", also the one that repairs the fault, and the old one would be no better. So `/health` says whether the program works, and the rule for failed requests says whether people get what they want.
 
 ## Exercise: break it, and bring it back
 
@@ -452,7 +455,7 @@ Fenna stops helping, and wants all her data deleted. Write `aimeed leave NAME`. 
 
 **Part B.** `sh operations/restore.sh` with the newest file in `backups`. Compare the lines in `.ssh/authorized_keys` with your list of keys from chapter @delivery. With us, everything took 8 seconds, because no server had to be ordered and nothing downloaded.
 
-**Part C.** `DELETE FROM users WHERE name = ?` is enough for the notes: they go with their owner, and the trigger sees each of them. The account itself has no random number, and so the copy brings it back, with the name and the hash of the password. The shortest way is a random number for each user as well, in a new step of the schema, and a trigger that uses the same list. `Forget` then has to look into both tables.
+**Part C.** `DELETE FROM users WHERE name = ?` is enough for the notes: they go with their owner, and the trigger sees each of them. Try it on a copy of the database: on the server, Fenna also owns the folder of notes. The account itself has no random number, and so the copy brings it back, with the name and the hash of the password. The shortest way is a random number for each user as well, in a new step of the schema, and a trigger that uses the same list. `Forget` then has to look into both tables.
 
 </details>
 
@@ -466,7 +469,7 @@ At the end, stop the watcher and the telephone with Ctrl+C. The practice server 
 
 ## Summary
 
-- Decide with the users how much outage is acceptable. 99 percent are seven hours in a month.
+- Decide with the users how much outage is acceptable. 99 percent means seven hours of outage in a month.
 - Metrics say that something is wrong, traces where, logs what. None of them needs names of people or notes.
 - The watcher runs on another computer and visits the service as users do. Every rule needs something that you can do about it.
 - The alarm reports each morning that it works, because a broken one is as silent as a good day.
@@ -475,7 +478,7 @@ At the end, stop the watcher and the telephone with Ctrl+C. The practice server 
 - Watch "I don't know" and the tokens per question, and ask questions with known answers once a week.
 - A review looks for what made the outage possible, and it ends in changes with names and dates.
 
-At the shelter, the telephone rang in December, on a Tuesday at ten: 9 percent of the disk were free. Somebody had put photos of the donkey on the server. Wiebke moved them before lunch, and no volunteer ever heard of it. She brought cake anyway.
+At the shelter, the telephone rang in December, on a Tuesday at ten: 9 percent of the disk was free. Somebody had put photos of the donkey on the server. Wiebke moved them before lunch, and no volunteer ever heard of it. She brought cake anyway.
 
 ### Review questions
 
@@ -504,7 +507,7 @@ observability, metric, trace, alert, availability, recovery, postmortem, deletio
 
 ### What comes next
 
-Aimee is complete: it finds, it answers, it runs on a server, and it calls you when it needs you. You built it over many chapters, each step with a plan that somebody else had made. In the chapter "One idea, one weekend", the plan is yours. You begin on a Friday evening with nothing but an idea, and you have two days.
+Aimee is complete: it finds, it answers, it runs on a server, and it calls you when it needs you. You built it over many chapters, each step with a plan that somebody else had made. In chapter @one-weekend, the plan is yours. You begin on a Friday evening with nothing but an idea, and you have two days.
 
 ## Sources {-}
 

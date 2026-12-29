@@ -45,7 +45,7 @@ numbers-and-text|UTF-8|UTF-8|The usual encoding for Unicode, which stores each c
 files-and-errors|atomic operation|Atomarer Vorgang|An operation that happens completely or not at all, so that nobody ever sees it half done.||
 files-and-errors|error propagation|Fehlerweitergabe|The way of an error from the function where it happens to its caller, and on until somebody handles it.||
 files-and-errors|error value|Fehlerwert|An ordinary value that a function returns to say what went wrong, as usual in Go.||
-files-and-errors|exception|Ausnahme|A report that a step could not be done, which interrupts the program until some place catches it.||both
+files-and-errors|exception|Ausnahme|A report that a step could not be done, which leaves the normal course of the program until some place catches it, or ends the program if none does.||both
 files-and-errors|path|Dateipfad|The description of where a file or folder is, with the names of the folders on the way.||en
 files-and-errors|result type|Ergebnistyp|A type whose value is either a result or an error, such as Result in Rust.||
 memory|address|Adresse|The number of a place in the computer's memory.||both
@@ -72,8 +72,8 @@ data-structures|queue|Warteschlange|A collection that hands out the value that h
 data-structures|hash table|Hashtabelle|An array of places in which a number calculated from the key says where a value is stored.||
 data-structures|cryptographic hash function|Kryptografische Hashfunktion|A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result.||
 data-structures|set|Menge|A collection in which every value occurs only once.||both
-data-structures|tree|Baum|A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders.||both
-data-structures|graph|Graph|A structure of nodes and any connections between them, circles included, like a network of paths.||both
+data-structures|tree|Baum|A structure of points, called nodes, in which every node except the topmost has exactly one parent, like folders in folders.||both
+data-structures|graph|Graph|A structure of points, called nodes, and any connections between them, circles included, like a network of paths.||both
 data-structures|inverted index|Umgekehrter Index|A table that says for every word which documents contain it.||
 data-structures|abstract data type|Abstrakter Datentyp|A kind of data described only by its operations and what they promise, while the way it is stored stays hidden.||
 types|type|Typ|A set of values together with the operations that are possible with them, such as numbers with adding and dividing.||both
@@ -88,7 +88,7 @@ types|enumeration|Aufzählung|A type whose few possible values are all listed by
 types|sum type|Summentyp|A type whose value is exactly one of several listed cases, each of which can carry data of its own.||
 types|interface|Schnittstelle|A list of the operations that a type must offer so that other code can use it without knowing anything else about it.||both
 types|trait|Trait|Rust's form of an interface, which a type has to declare expressly.||en
-types|structural typing|Strukturelle Typisierung|A type fits as soon as it has the demanded fields and operations, without declaring it.||
+types|structural typing|Strukturelle Typisierung|A type fits as soon as it has the required fields and operations, without declaring it.||
 types|null|Nullwert|A special value that stands for a missing one and that many languages accept in place of any reference.||en
 algorithms|algorithm|Algorithmus|A series of exact steps that leads from an input to a result and comes to an end.||
 algorithms|binary search|Binäre Suche|A search in sorted data that looks into the middle and rules out half of the rest with each step.||
@@ -103,10 +103,10 @@ styles|programming paradigm|Programmierparadigma|A basic way to think about a pr
 styles|imperative programming|Imperative Programmierung|A style in which a program is a series of steps that change variables.||
 styles|procedural programming|Prozedurale Programmierung|An imperative style that divides the steps into functions with names, which call each other.||
 styles|object-oriented programming|Objektorientierte Programmierung|A style in which a program consists of objects that keep their own data and are asked to do things.||
-styles|class|Klasse|The plan for objects of one kind: which fields they have and which methods they offer.||both
+styles|class|Klasse|The plan for objects of one kind: which data they keep and which functions work on it.||both
 styles|object|Objekt|Data together with the functions that work on it, made from a class in most languages.||both
-styles|encapsulation|Kapselung|Hiding the inside of an object, so that others use only its methods and the inside can change.||
-styles|inheritance|Vererbung|Building a class from another one: it takes over all its methods and may replace some of them.||both
+styles|encapsulation|Kapselung|Hiding the inside of an object, so that others use only its functions and the inside can change.||
+styles|inheritance|Vererbung|Building a class from another one: it takes over all its functions and may replace some of them.||both
 styles|polymorphism|Polymorphie|The same call works with different kinds of objects, and each one answers in its own way.||
 styles|functional programming|Funktionale Programmierung|A style in which a program consists of functions that calculate new values and change nothing.||
 styles|pure function|Reine Funktion|A function whose result depends only on its inputs and that changes nothing outside itself.||
@@ -119,7 +119,7 @@ declarative|query|Abfrage|A question to a collection of data that describes the 
 declarative|logic programming|Logische Programmierung|A style in which a program consists of facts and rules, and running it means looking for a proof for a question.||
 declarative|fact|Fakt|In logic programming, a statement that is taken as true without conditions.||both
 declarative|rule|Regel|In logic programming, a statement that is true if its conditions are true.||both
-declarative|unification|Unifikation|Finding values for variables so that two sides become the same.||
+declarative|unification|Unifikation|Finding values for variables so that two sides, such as a question and a fact, become the same.||
 declarative|query planner|Abfrageplaner|The part of a database that chooses the steps with which a query is answered.||
 declarative|backtracking|Rücksetzverfahren|A way of searching that goes back to the last choice when it gets stuck and tries the next possibility.||
 first-tests|test|Test|A small program that runs a piece of another program and compares the result with an expected one.||both
@@ -133,7 +133,7 @@ first-tests|test double|Testdoppel|A stand-in that takes the place of a real par
 first-tests|mock object|Mock|A test double that knows which calls to expect and checks whether they were made.||
 first-tests|mutation testing|Mutationstest|A way to judge tests: change the program in one small place and see whether the tests notice.||
 versions|version control system|Versionsverwaltung|A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back.||
-versions|repository|Repository|A folder whose history is kept by Git, together with that history.||
+versions|repository|Repository|A folder whose history is kept by the version control system Git, together with that history.||
 versions|commit|Commit|A kept state of all files in a repository, with author, time, message and a reference to the state before it.||en
 versions|branch|Zweig|A line of work of its own in a repository, in fact a name that points to its latest commit.||both
 versions|merge|Zusammenführung|Bringing two lines of work in a repository together again.||both
@@ -163,7 +163,7 @@ clean-code|refactoring|Refactoring|Changing the inner structure of a program wit
 clean-code|technical debt|Technische Schuld|The gap between the code as it is and the code as it should be, which makes every later change take longer.||
 clean-code|formatter|Formatierer|A program that rewrites the layout of source code according to fixed rules without changing its meaning.||
 clean-code|linter|Linter|A program that reads source code and reports suspicious places without running it.||
-racket|S-expression|S-Ausdruck|The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside.||
+racket|S-expression|S-Ausdruck|The notation of the language Lisp and its relatives: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside.||
 racket|REPL|REPL|A program that reads what you type, evaluates it, prints the result and waits for the next line.||
 racket|closure|Closure|A function together with the variables that were around it when it was made; it keeps them as long as it lives.||
 racket|homoiconicity|Homoikonizität|The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs.||
@@ -172,7 +172,7 @@ source-to-machine|machine instruction|Maschinenbefehl|A single step that a proce
 source-to-machine|assembly language|Assembler|A way to write machine instructions with short names instead of numbers.||
 source-to-machine|register|Register|A place inside the processor that holds one value for the calculation going on at the moment.||both
 source-to-machine|bytecode|Zwischencode|A compact list of small steps into which source code is translated and which a virtual machine carries out.||
-source-to-machine|just-in-time compilation|JIT-Übersetzung|Translating the parts of a program that are used often into machine code while the program is running.||
+source-to-machine|just-in-time compilation|JIT-Übersetzung|Translating the parts of a program that are used often into machine instructions while the program is running.||
 source-to-machine|runtime|Laufzeitumgebung|The code that a language needs to be present whenever one of its programs runs, for example to clear up memory.||
 source-to-machine|library|Bibliothek|A collection of finished code that other programs use.||both
 source-to-machine|dependency|Abhängigkeit|Something that a program cannot be built or run without, often a library from other people.||both
@@ -181,16 +181,16 @@ source-to-machine|linker|Binder|The tool that joins the translated pieces of a p
 source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the same file, byte for byte, whenever the same source code is built in the same way.||
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
-coding-with-ai|code generation|Codeerzeugung|Having source code or machine code written by a program, by fixed rules or by an AI.||
+coding-with-ai|code generation|Codeerzeugung|Having source code or machine instructions written by a program, by fixed rules or by an AI.||
 faster|profiler|Profiler|A tool that shows in which functions a running program spends its time.||
 faster|benchmark|Vergleichsmessung|A measurement that is repeated under the same conditions to compare the speed of programs or versions.||
 faster|CPU cache|Prozessorcache|A small, fast memory in the processor that keeps copies of what was used last and of its neighbors.||
 faster|locality|Lokalität|The habit of programs to use the same data again soon, or data that lies close to it in memory.||
 faster|foreign function interface|Fremdschnittstelle|The way in which a program calls functions that were written in another language.||
-faster|Amdahl's law|Amdahlsches Gesetz|The rule that the part of a program that stays slow limits how much faster the whole can become.||
+faster|Amdahl's law|Amdahlsches Gesetz|The rule that the part of a program that stays as it is limits how much faster the whole can become.||
 smalltalk|message|Nachricht|A request to an object, with a name and sometimes further objects; the object itself decides which code answers it.||both
 smalltalk|late binding|Späte Bindung|Which code a call leads to is decided only at the moment of the call, while the program runs.||
-smalltalk|reflection|Reflexion|The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods.||both
+smalltalk|reflection|Reflexion|The ability of a program to look at itself and change itself while it runs, for example to ask a class for its functions.||both
 smalltalk|virtual machine|Virtuelle Maschine|A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system.||
 smalltalk|Smalltalk image|Smalltalk-Image|A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved.||
 smalltalk|live programming|Live-Programmierung|Changing a program while it runs and seeing the effect at once, without a restart.||
@@ -203,7 +203,7 @@ operating-system|file permissions|Dateirechte|The notes on a file or folder that
 operating-system|environment variable|Umgebungsvariable|A name with a text that a program receives from outside when it starts, often used for settings.||
 operating-system|shell|Shell|The program that reads the commands you type and starts other programs for them.||en
 operating-system|pipe|Pipe|A connection that passes the output of one running program to the next one as its input.||en
-operating-system|service|Dienst|A program that runs in the background without a terminal and is started and watched by the system.||both
+operating-system|service|Dienst|A program that the system starts, watches and keeps running in the background, without a window of its own.||both
 operating-system|least privilege|Minimale Rechte|The rule that every person and every program gets only the rights that the task needs.||
 understanding-ai|machine learning|Maschinelles Lernen|Setting the numbers in a program with the help of many examples, instead of writing the rules by hand.||
 understanding-ai|language model|Sprachmodell|A program that calculates, for a given text, how probable each possible next piece is.||
@@ -217,9 +217,9 @@ understanding-ai|fine-tuning|Nachtrainieren|Training a finished model a little f
 understanding-ai|context window|Kontextfenster|The largest number of tokens that a language model can take into account at once, including its own answer.||
 understanding-ai|bias|Verzerrung|A lean to one side in the results of a model, usually taken over from its training texts.||
 concurrency|concurrency|Nebenläufigkeit|Several activities are under way in the same period of time and may take turns.||
-concurrency|parallelism|Parallelität|Several activities are carried out at the same instant, for example on several processor cores.||
+concurrency|parallelism|Parallelität|Several activities are carried out at the same instant, for example on several cores, the calculating units of a processor.||
 concurrency|thread|Thread|One of several activities inside a running program, which all use the same variables.||en
-concurrency|goroutine|Goroutine|A function in the language Go that runs at the same time as others and costs very little.||
+concurrency|goroutine|Goroutine|A function in the language Go that takes turns with others or runs beside them, and costs very little.||
 concurrency|shared memory|Gemeinsamer Speicher|Memory that several activities read and change.||
 concurrency|message passing|Nachrichtenaustausch|A way of working together in which activities share no data and send each other messages.||
 concurrency|channel|Kanal|A connection through which one activity hands values to another, one after the other.||both
@@ -245,18 +245,18 @@ networking|server|Server|A program that waits for requests and answers them; the
 networking|protocol|Protokoll|An agreement about who sends what, when and in which form.||both
 networking|port|Port|A number that says for which program on a computer the data is meant.||en
 networking|DNS|DNS|The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses.||
-networking|TCP|TCP|The Transmission Control Protocol, which makes a reliable connection out of unreliable packets.||
+networking|TCP|TCP|The Transmission Control Protocol, which makes a reliable connection out of small pieces of data that can get lost on the way.||
 networking|HTTP|HTTP|The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked.||
 networking|statelessness|Zustandslosigkeit|The server keeps nothing about earlier requests, so each request carries everything needed to understand it.||
-networking|TLS|TLS|Transport Layer Security, which protects a connection against reading and changing and proves who is at the other end.||
+networking|TLS|TLS|Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end.||
 networking|serialization|Serialisierung|Turning data from memory into a sequence of bytes that can be sent or stored.||
 networking|JSON|JSON|A text format for data with named fields and lists, which nearly every language can read.||
 networking|API|Programmierschnittstelle|The agreed way in which one program uses another; short for application programming interface.||
-networking|REST|REST|A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them.||
+networking|REST|REST|A style for interfaces on the web: everything has an address, and a few fixed operations such as GET and POST work on all of them.||
 networking|backward compatibility|Abwärtskompatibilität|A new version still works with everything that was made for the old one.||
 networking|API versioning|API-Versionierung|Offering the old and the new form of an interface side by side for a while.||
 networking|timeout|Zeitgrenze|The longest time that a program waits for something before it gives up.||
-databases|relational database|Relationale Datenbank|A program or library that keeps data in tables and answers questions to them in the language SQL.||
+databases|relational database|Relationale Datenbank|A program or library that keeps data in tables and answers questions about them in the language SQL.||
 databases|schema|Schema|The description of a database: its tables and columns, and the rules that the data must follow.||both
 databases|primary key|Primärschlüssel|The column, or the columns together, whose value identifies one row of a table.||
 databases|foreign key|Fremdschlüssel|A column whose value is the primary key of a row in another table.||
@@ -270,28 +270,28 @@ databases|prepared statement|Vorbereitete Anweisung|A command that the database 
 databases|migration|Migration|A step that brings the schema of a database with all its data from one version to the next.||both
 databases|NoSQL database|Nichtrelationale Datenbank|A database that does not arrange its data in tables with fixed columns, for example by key or as whole documents.||
 web-application|frontend|Frontend|The part of a web application that runs in the browser of the visitor.||
-web-application|backend|Backend|The part of a web application that runs on the server and has the last word on every rule.||
+web-application|backend|Backend|The part of a web application that runs on the server, out of reach of the visitor, who can change everything in the browser.||
 web-application|HTML|HTML|The HyperText Markup Language, which says what the parts of a web page are: headings, paragraphs, links, forms.||
 web-application|CSS|CSS|Cascading Style Sheets, the rules that say how the parts of a web page look.||
 web-application|JavaScript|JavaScript|The programming language that every web browser runs.||
 web-application|DOM|DOM|The Document Object Model, the tree of objects into which a browser turns a page and which programs can change.||
 web-application|session|Sitzung|The time between login and logout, during which a server recognizes the same visitor.||both
-web-application|cookie|Cookie|A small value that a server gives to a browser and that the browser sends back with every request.||
+web-application|cookie|Cookie|A small value that a server gives to a browser and that the browser sends back to it with every request.||
 web-application|authentication|Authentifizierung|Checking who somebody is, for example with a password.||
 web-application|authorization|Autorisierung|Deciding what somebody is allowed to do.||
-web-application|OAuth 2.0|OAuth 2.0|A standard with which an application gets limited access to another service without knowing the password.||
+web-application|OAuth 2.0|OAuth 2.0|A standard with which an application gets limited access to somebody's data at another service without knowing the password.||
 web-application|OpenID Connect|OpenID Connect|A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in.||
 web-application|rate limiting|Anfragebegrenzung|Accepting only a certain number of requests in a certain time.||
 web-application|cross-site scripting|Cross-Site-Scripting|An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page.||
 web-application|cross-site request forgery|Cross-Site-Request-Forgery|An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request.||
-web-application|accessibility|Barrierefreiheit|People can use a program whatever they see, hear or type with.||en
+web-application|accessibility|Barrierefreiheit|The property of a program that people can use it whatever they see, hear or type with.||en
 design|module|Modul|A part of a program with a border: outside, what others may use, and inside, the rest.||both
 design|abstraction|Abstraktion|A description that keeps what matters to the user of a thing and leaves out how it works inside.||
 design|information hiding|Geheimnisprinzip|Giving each decision that may change to one module, so that no other part of the program relies on it.||
 design|coupling|Kopplung|How much one part of a program has to know about another, and so how easily a change in one breaks the other.||
 design|cohesion|Kohäsion|How closely the things inside one part of a program belong together.||
 design|separation of concerns|Trennung der Belange|Dividing a program so that each part deals with one question and leaves the others aside.||
-design|law of Demeter|Gesetz von Demeter|The rule that a function should call methods only on its own object, on what it was given and on what it has made itself.||
+design|law of Demeter|Gesetz von Demeter|The rule that a function should call only functions of its own object, of what it was given and of what it has made itself.||
 design|command-query separation|Trennung von Frage und Befehl|The rule that a function either answers a question or changes something, but does not do both.||
 design|design by contract|Entwurf durch Vertrag|A way of building programs in which each function states what it needs from its caller and what it promises in return.||
 design|precondition|Vorbedingung|What must be true before a function is called; the caller is responsible for it.||
@@ -311,7 +311,7 @@ solid|single responsibility principle|Eine Zuständigkeit|The rule that a part o
 solid|open-closed principle|Offen-geschlossen-Prinzip|The rule that a part of a program should be built so that it can be extended without changing what exists.||
 solid|Liskov substitution principle|Liskovsches Substitutionsprinzip|The rule that every implementation keeps what its interface promises, so that one can take the place of another.||
 solid|interface segregation principle|Trennung der Schnittstellen|The rule that no part of a program should depend on functions it does not use.||
-solid|dependency inversion principle|Umkehr der Abhängigkeit|The rule that the core of a program knows only an interface, and that the technology follows this interface.||
+solid|dependency inversion principle|Umkehr der Abhängigkeit|The rule that the core of a program knows only an interface, and that technical parts such as a database are built to fit it.||
 solid|subtype polymorphism|Subtyp-Polymorphie|Values of several types can stand where one common type is expected, and each brings its own behavior.||
 solid|parametric polymorphism|Parametrische Polymorphie|The same code works for many types because the type is a gap that is filled in when it is used.||
 solid|composition|Komposition|Building an object by giving it other objects as parts, in place of inheriting from them.||both
@@ -321,7 +321,7 @@ other-peoples-code|semantic versioning|Semantische Versionierung|A rule for vers
 other-peoples-code|supply chain|Lieferkette|Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools.||both
 other-peoples-code|license|Lizenz|The text in which authors allow others to use their work, and under which conditions.||both
 other-peoples-code|open source|Open Source|Software under a license that lets everybody get the source, change it and pass it on, for any purpose.||
-other-peoples-code|copyleft|Copyleft|A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source.||
+other-peoples-code|copyleft|Copyleft|A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source code.||
 other-peoples-code|legacy system|Altsystem|Software that somebody depends on and that nobody dares to change any more, often because it has no tests.||
 other-peoples-code|characterization test|Charakterisierungstest|A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed.||
 design-patterns|design pattern|Entwurfsmuster|A proven solution for a problem of design that keeps returning, described with its name, its use and its price.||
@@ -334,7 +334,7 @@ design-patterns|composite|Kompositum|A structure in which a whole is made of par
 design-patterns|strategy|Strategie|One of several interchangeable ways to do the same job, chosen from outside.||both
 design-patterns|observer|Beobachter|A part that is told when something happens, without the reporting part knowing who it is.||both
 design-patterns|iterator|Iterator|Something that hands out the elements of a collection one after the other, without showing how they are kept.||
-design-patterns|visitor|Besucher|An operation on a tree, with one method for each kind of node, that stands outside the nodes.||both
+design-patterns|visitor|Besucher|An operation on a tree, with one function for each kind of node, that stands outside the nodes.||both
 design-patterns|command|Kommando|An action kept as a value, so that it can be stored, carried out later or taken back.||both
 design-patterns|dependency injection|Abhängigkeitsinjektion|A part receives from outside what it needs, such as a clock or a database, and does not get it itself.||
 design-patterns|anti-pattern|Antimuster|A solution that looks good at first, is chosen again and again, and does more harm than good.||
@@ -366,7 +366,7 @@ distributed-systems|logical clock|Logische Uhr|A counter that orders events by w
 secure-programs|threat model|Bedrohungsmodell|An ordered answer to the question who could do harm to a program, in which way, and what stops it.||
 secure-programs|trust boundary|Vertrauensgrenze|The line around everything you control yourself; whatever crosses it from outside has to be checked.||
 secure-programs|access control|Zugriffskontrolle|Deciding for every request who may do what with which thing.||
-secure-programs|side channel|Seitenkanal|A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes.||
+secure-programs|side channel|Seitenkanal|A way in which a program gives away information as a by-product, for example through a number, a name or the time it takes.||
 secure-programs|password hash|Passwort-Hash|The result of a slow one-way calculation, which is stored in place of the password and is enough to check it.||
 secure-programs|encryption|Verschlüsselung|Turning data into something unreadable that only the right key turns back.||
 secure-programs|digital signature|Digitale Signatur|A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged.||
@@ -392,13 +392,13 @@ answers-with-sources|retrieval-augmented generation|Abrufgestützte Erzeugung|A 
 answers-with-sources|system prompt|Systemprompt|The part of a request to a language model in which the program, and not its user, sets the rules for the answer.||
 answers-with-sources|structured output|Strukturierte Ausgabe|An answer of a language model in a fixed form with named fields, so that a program can read it.||
 answers-with-sources|answer evaluation|Bewertung|Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right.||
-containers|container|Container|A process, or a few of them, to which the kernel shows a world of its own with its own files, network and users.||both
+containers|container|Container|A process, or a few of them, to which the kernel shows a world of its own, with separate files, network and users.||both
 containers|container image|Container-Image|A packed folder tree with a program, everything that it needs and a note on how to start it, from which any number of containers can be started.||
 containers|image layer|Image-Schicht|The files that one step in building a container image has added, changed or deleted; an image is a stack of such layers.||
 containers|volume|Volume|A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted.||en
 containers|registry|Registry|A server that keeps container images and hands them out by name.||en
-containers|orchestration|Orchestrierung|A program runs many containers on several computers and keeps them in the state that somebody has described.||
-cloud|cloud|Cloud|Computers and services of a provider that you rent over the network, in minutes and by use.||both
+containers|orchestration|Orchestrierung|The work of a program that runs many containers on several computers and keeps them in the state that somebody has described.||
+cloud|cloud|Cloud|Computers and services of a provider that you rent over the network within minutes and pay for by use.||both
 cloud|infrastructure as a service|Infrastruktur als Dienst|Renting servers, disks and networks, while you look after everything from the operating system up yourself.||
 cloud|managed service|Verwalteter Dienst|A finished program, such as a database, that a provider runs, updates and repairs for you.||
 cloud|serverless|Serverless|A way of running code in which the provider starts it only when a request arrives and charges for the time it runs.||
@@ -416,6 +416,6 @@ operations|metric|Messwert|A number that a program keeps counting while it runs,
 operations|trace|Trace|The way of one request through all programs involved, put together from log lines with the same random number.||en
 operations|alert|Alarm|A message to a human that a program sends because a rule has been broken.||both
 operations|availability|Verfügbarkeit|The share of the time in which a service does its job.||both
-operations|recovery|Wiederherstellung|The way from a loss back to a service that works, with a tried copy as its material.||both
+operations|recovery|Wiederherstellung|The way from a loss back to a service that works, with the help of a copy that has been tried out before.||both
 operations|postmortem|Nachbetrachtung|A written review after an outage: what happened, what made it possible, and who changes what by when.||
 operations|deletion policy|Löschkonzept|A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it.||
