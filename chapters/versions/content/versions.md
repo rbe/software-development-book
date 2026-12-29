@@ -495,7 +495,7 @@ bisect found first bad commit
 $ git bisect reset
 ```
 
-Five tests. With a thousand commits it would be about ten. Now look at what happened on that day:
+Five tests. With a thousand commits it would be about ten. Newer versions of Git write `the first 'bad' commit`, with quotes. Now look at what happened on that day:
 
 ```console {os=all}
 $ git show 167d5fb

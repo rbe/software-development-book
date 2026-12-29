@@ -448,7 +448,7 @@ $ git log --oneline --stat
 [...]
 ```
 
-Your identifier and your numbers of lines will differ. In the folder `src/Aimee`, the file `Shelf.class.st` holds the methods in the form in which this chapter has printed them. All you know from chapter @versions works here: branches, diffs, a copy on another computer. In a fresh image, Iceberg loads the package from the repository again.
+Your identifier and your numbers of lines will differ. In the folder `src/Aimee`, the file `Shelf.class.st` holds the methods in the form in which this chapter has printed them. All you know from chapter @versions works here: branches, diffs, a copy on another computer. In a fresh image, Iceberg can load the package from the repository again [7]. We did not try that step.
 
 What does not come along is the rest of the world: the number `Guests`, the open windows, the shelf with forty notes. Git holds what you *wrote*, the image what has *happened* since. That leads to a rule which Pharo's own book gives too: treat images as something to throw away, and keep your code in Git [7]. An image that was never replaced is like a workshop that was never cleared out. Everything works, and nobody can say why.
 
