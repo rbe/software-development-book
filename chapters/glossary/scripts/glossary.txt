@@ -392,3 +392,9 @@ answers-with-sources|retrieval-augmented generation|Abrufgestützte Erzeugung|A 
 answers-with-sources|system prompt|Systemprompt|The part of a request to a language model in which the program, and not its user, sets the rules for the answer.||
 answers-with-sources|structured output|Strukturierte Ausgabe|An answer of a language model in a fixed form with named fields, so that a program can read it.||
 answers-with-sources|answer evaluation|Bewertung|Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right.||
+containers|container|Container|A process, or a few of them, to which the kernel shows a world of its own with its own files, network and users.||both
+containers|container image|Container-Image|A packed folder tree with a program, everything that it needs and a note on how to start it, from which any number of containers can be started.||
+containers|image layer|Image-Schicht|The files that one step in building a container image has added, changed or deleted; an image is a stack of such layers.||
+containers|volume|Volume|A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted.||en
+containers|registry|Registry|A server that keeps container images and hands them out by name.||en
+containers|orchestration|Orchestrierung|A program runs many containers on several computers and keeps them in the state that somebody has described.||

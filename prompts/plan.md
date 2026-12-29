@@ -866,7 +866,7 @@ Proposals, easy to change:
 29. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
 30. **Title:** "Art of Coding", after the name of the project, in both editions.
 31. **Readers:** part I starts without previous knowledge. The parts build on each other.
-32. **Cloud and AI:** explanations hold for all providers, exercises show one each. Which ones is open.
+32. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
 33. **Length:** no page limit.
 34. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
 35. **Further people** besides the four that Ralf named, see the overview above.
@@ -895,4 +895,4 @@ Versions, systems and licenses are checked when the chapter is written, and then
 | Podman | operations | build and start containers | [CHECK] | [CHECK] | @containers |
 | AI assistant and agent | AI | explain, create and change code | open | open | @ai-as-tutor, @coding-with-ai, @ai-agents |
 | Language model and embeddings | AI | search by meaning, answer questions | open | open | @semantic-search, @answers-with-sources |
-| Cloud provider | operations | run in public | open | open | @cloud, @delivery, @operations |
+| A rented server or container service of any provider | operations | run in public | none named | depends on the provider | @cloud, @delivery, @operations |
