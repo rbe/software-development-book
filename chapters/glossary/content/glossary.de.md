@@ -130,6 +130,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Bit** (bit). The smallest piece of information in a computer, either 0 or 1. *Kapitel @numbers-and-text*
 
+**Block** (block). A group of statements that belong together, marked by brackets, indentation or parentheses. *Kapitel @reading-code*
+
 **Byte** (byte). A group of eight bits, which can hold 256 different patterns. *Kapitel @numbers-and-text*
 
 ### C
@@ -193,6 +195,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datenwettlauf** (data race). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Kapitel @concurrency*
 
 **Debugger** (debugger). A tool that carries out another program step by step, stops it and shows its variables. *Kapitel @debugging*
+
+**Deklaration** (declaration). The place in a program where a name is introduced and gets its meaning, such as a variable or a function. *Kapitel @reading-code*
 
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
 
@@ -430,6 +434,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
+**Literal** (literal). A value that is written down in the program as it is, such as 50 or "tea". *Kapitel @reading-code*
+
 **Live-Programmierung** (live programming). Changing a program while it runs and seeing the effect at once, without a restart. *Kapitel @smalltalk*
 
 **Lizenz** (license). The text in which authors allow others to use their work, and under which conditions. *Kapitel @other-peoples-code*
@@ -521,6 +527,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Kapitel @web-application*
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
+
+**Operatorrangfolge** (precedence). The rule that says which operator takes its neighbors first, such as multiplication before addition. *Kapitel @reading-code*
 
 **Optionaler Typ** (optional type). A type that says openly that a value may be missing, so that the case cannot be forgotten. *Kapitel @types*
 
@@ -644,6 +652,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schlüssel** (key). The value under which a map finds something, such as a word in a dictionary. *Kapitel @functions-and-lists*
 
+**Schlüsselwort** (keyword). A word that belongs to a programming language and cannot be used as a name, such as if. *Kapitel @reading-code*
+
 **Schmeichelei** (sycophancy). The tendency of an AI to agree with the user even against the facts. *Kapitel @ai-as-tutor*
 
 **Schnittstelle** (interface). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Kapitel @types*
@@ -723,6 +733,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Subtyp-Polymorphie** (subtype polymorphism). Values of several types can stand where one common type is expected, and each brings its own behavior. *Kapitel @solid*
 
 **Summentyp** (sum type). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Kapitel @types*
+
+**Syntaktischer Zucker** (syntactic sugar). A more comfortable spelling for something that the language can also express without it. *Kapitel @reading-code*
 
 **Syntax** (syntax). The rules for the form of a programming language, such as which brackets belong where. *Kapitel @first-program*
 

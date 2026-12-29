@@ -92,6 +92,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **bit** (Bit). The smallest piece of information in a computer, either 0 or 1. *Chapter @numbers-and-text*
 
+**block** (Block). A group of statements that belong together, marked by brackets, indentation or parentheses. *Chapter @reading-code*
+
 **Boolean value** (Wahrheitswert). A value that is either true or false, for example the answer to a comparison. *Chapter @building-blocks*
 
 **borrowing** (Ausleihe). Handing over a reference to a value in Rust while its owner stays the owner. *Chapter @memory*
@@ -221,6 +223,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **deadlock** (Verklemmung). Several activities wait for each other, so that none of them ever continues. *Chapter @concurrency*
 
 **debugger** (Debugger). A tool that carries out another program step by step, stops it and shows its variables. *Chapter @debugging*
+
+**declaration** (Deklaration). The place in a program where a name is introduced and gets its meaning, such as a variable or a function. *Chapter @reading-code*
 
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
@@ -424,6 +428,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
 
+**keyword** (Schlüsselwort). A word that belongs to a programming language and cannot be used as a name, such as if. *Chapter @reading-code*
+
 **KISS principle** (KISS-Prinzip). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Chapter @clean-code*
 
 ### L
@@ -461,6 +467,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **Liskov substitution principle** (Liskovsches Substitutionsprinzip). The rule that every implementation keeps what its interface promises, so that one can take the place of another. *Chapter @solid*
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
+
+**literal** (Literal). A value that is written down in the program as it is, such as 50 or "tea". *Chapter @reading-code*
 
 **live programming** (Live-Programmierung). Changing a program while it runs and seeing the effect at once, without a restart. *Chapter @smalltalk*
 
@@ -595,6 +603,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
 
 **postmortem** (Nachbetrachtung). A written review after an outage: what happened, what made it possible, and who changes what by when. *Chapter @operations*
+
+**precedence** (Operatorrangfolge). The rule that says which operator takes its neighbors first, such as multiplication before addition. *Chapter @reading-code*
 
 **precision** (Genauigkeit). The share of right results among all results that a search returns. *Chapter @semantic-search*
 
@@ -799,6 +809,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **supply chain** (Lieferkette). Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools. *Chapter @other-peoples-code*
 
 **sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
+
+**syntactic sugar** (Syntaktischer Zucker). A more comfortable spelling for something that the language can also express without it. *Chapter @reading-code*
 
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
 

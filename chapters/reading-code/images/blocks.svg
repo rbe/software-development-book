@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Three ways to say what belongs together</title>
+<desc id="d">The same decision three times: if the total is over 50, the cost is 0. In Go, curly brackets stand around the inner part. In Python, the inner part is indented. In Racket, parentheses stand around the whole and around each part. In all three drawings, the inner part is a box inside the box of the decision.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="330" fill="#ffffff"/>
+<text x="128" y="30" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Go</text>
+<text x="128" y="52" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">brackets</text>
+<rect x="10" y="70" width="236" height="180" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<rect x="54" y="134" width="176" height="48" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="380" y="30" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Python</text>
+<text x="380" y="52" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">indentation</text>
+<rect x="262" y="70" width="236" height="180" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<rect x="306" y="134" width="176" height="48" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="632" y="30" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Racket</text>
+<text x="632" y="52" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">parentheses</text>
+<rect x="514" y="70" width="236" height="180" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<rect x="558" y="134" width="176" height="48" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="24" y="112" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">if total &gt; 50 {</text>
+<text x="66" y="164" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">cost = 0</text>
+<text x="24" y="218" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">}</text>
+<text x="276" y="112" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">if total &gt; 50:</text>
+<text x="318" y="164" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">cost = 0</text>
+<text x="528" y="112" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">(when (&gt; total 50)</text>
+<text x="570" y="164" font-family="monospace" font-size="16" fill="#0f172a" xml:space="preserve">(set! cost 0))</text>
+<text x="380" y="284" font-size="15" text-anchor="middle" fill="#0f172a">Blue: the decision. Yellow: what belongs to it.</text>
+<text x="380" y="308" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">In Python, the end is where the indentation goes back.</text>
+</svg>

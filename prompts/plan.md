@@ -68,6 +68,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Who | Idea | Source | Chapter |
 |---|---|---|---|
 | Dave Thomas and Andy Hunt | Learn a new language every year | The Pragmatic Programmer, 1999; second edition 2019 | @first-program |
+| Peter Landin | Syntactic sugar | The Mechanical Evaluation of Expressions, 1964 | @reading-code |
 | Barbara Liskov | Abstract data types | with Stephen Zilles: Programming with Abstract Data Types, 1974 | @data-structures |
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
@@ -145,6 +146,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map
 - Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
 - Length: 18 pages
+
+### Reading any language: the rules behind the signs (Jede Sprache lesen: die Regeln hinter den Zeichen)
+- File: chapters/reading-code/content/reading-code.md
+- Learning goal: The reader can take a short program in a language they never learned, divide it into its parts, say what it does, and look up only what is really new.
+- Why: Alone: Other people's examples are not always in your language. With AI: it writes in any language, and reading is your part of the work.
+- Must cover: what all languages share and where they differ; little and much syntax; how to read a grammar in a manual; a method for a program one has never seen
+- Concepts: keyword (Schlüsselwort), literal (Literal), block, precedence (Operatorrangfolge), declaration (Deklaration), syntactic sugar (Syntaktischer Zucker)
+- People: Peter Landin (Syntactic sugar)
+- Prerequisites: chapter @functions-and-lists
+- Languages: Python leads; the same function in JavaScript, Go, Rust, C, Haskell and Racket, only to read
+- Aimee: unchanged
+- Exercise: Predict what programs in Racket and Haskell print; decide with a rule from Go's manual what is allowed
+- Figures: blocks.svg shows the same structure in three spellings, because the signs hide that it is the same
+- Length: 16 pages
 
 ### AI as your tutor (Die KI als Lernhilfe)
 - File: chapters/ai-as-tutor/content/ai-as-tutor.md
@@ -772,6 +787,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Programming without previous knowledge | @first-program, @building-blocks, @functions-and-lists |
 | Variables, operators, conditions, loops, input and output | @building-blocks |
 | Functions, scope, recursion | @functions-and-lists |
+| Reading the syntax of any language | @reading-code, a grammar of one's own in @query-language |
 | Lists and maps as tools | @functions-and-lists, how they work inside in @data-structures |
 | Data structures: records, arrays, linked lists, stacks, queues, hash tables, sets, trees, graphs | @data-structures |
 | Searching and sorting | @algorithms |
@@ -857,6 +873,7 @@ Decided by Ralf:
 22. **Tables** have a border around every cell.
 23. **Code in pieces:** no page full of code. Two languages are separated by explanations.
 24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`. It has the MIT license (decided by Ralf on 29 December 2026).
+25. **Later additions (29 December 2026):** a chapter on reading and understanding the syntax of any language (@reading-code), famous software failures (@operations), "maybe" as a prefix (@types), and the two hard things (@clean-code, @distributed-systems).
 
 Proposals, easy to change:
 

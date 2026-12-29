@@ -917,7 +917,7 @@ list, index, map, key, function, parameter, return value, scope, recursion, stan
 
 ### What comes next
 
-Your most frequent word is probably "the", which says little about your life. More about ranking words comes later. First, somebody should look over your shoulder. You can now read a function and say what goes in and what comes out, and that is enough to have your own code explained to you by a tutor who never gets tired, knows every language, and is sometimes wrong without blushing. Chapter @ai-as-tutor shows how to learn from it anyway.
+Your most frequent word is probably "the", which says little about your life. More about ranking words comes later. You can now read a function in three languages and say what goes in and what comes out. How much of that carries over to a language that you have never seen? More than you may think, and chapter @reading-code begins with a proof.
 
 ## Sources {-}
 
