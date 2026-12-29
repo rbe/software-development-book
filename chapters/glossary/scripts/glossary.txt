@@ -421,3 +421,4 @@ operations|availability|Verfügbarkeit|The share of the time in which a service 
 operations|recovery|Wiederherstellung|The way from a loss back to a service that works, with the help of a copy that has been tried out before.||both
 operations|postmortem|Nachbetrachtung|A written review after an outage: what happened, what made it possible, and who changes what by when.||
 operations|deletion policy|Löschkonzept|A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it.||
+operations|canary release|Canary Release|A new version goes to a few computers or users first, and to the others only if these stay well.||

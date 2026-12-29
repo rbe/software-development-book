@@ -730,8 +730,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/operations/content/operations.md
 - Learning goal: The reader learns about an outage before the users do, and finds the cause in the records.
 - Why: Alone: You cannot watch all the time, so the service has to report to you. With AI: some faults in generated code and in answers show up only in operation.
-- Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore
-- Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept)
+- Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore; famous failures (Therac-25, Ariane 5, Patriot, Mars Climate Orbiter, Knight Capital, CrowdStrike) and their common causes
+- Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept), canary release (Canary Release)
 - Prerequisites: chapters @delivery, @debugging
 - Languages: Go leads; Python for the analysis
 - Aimee: Aimee reports outages, rising cost and answers that get worse

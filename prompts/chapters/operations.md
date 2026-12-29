@@ -39,6 +39,18 @@ Wiebke looks after Aimee for an animal shelter. On Friday, a volunteer mentions 
   The report by week, questions with known answers, what is not counted.
 - Postmortem: learn from an outage
   The month of the shelter played in seconds, the review, why `/health` does not write.
+- Famous failures, and what they have in common
+  Six cases from the reports of their investigations, each with a question for the reader's own program. No sum of money without the name of whoever calculated it.
+  - Therac-25: the locks that were taken out
+  - Ariane 5: code that had always worked
+  - Patriot: a tenth of a second, cut off
+  - Mars Climate Orbiter: a number without a unit
+  - Knight Capital: seven servers out of eight
+  - CrowdStrike: everywhere at once
+  - Expensive without a crash
+    Pentium, the year 2000, the English health service.
+  - The same causes, again and again
+    A table with the chapters that help, canary release, invariants checked in a second place.
 - Exercise: break it, and bring it back
 
 ## Figures
@@ -55,10 +67,12 @@ Wiebke looks after Aimee for an animal shelter. On Friday, a volunteer mentions 
 - Copies from before migration 7 know no random numbers and must be deleted.
 - A deletion in the last minutes before a loss of the server is not on the list yet. Say so.
 - This is no legal advice.
+- The cases are told in full only here. Other chapters point to them in one sentence.
+- Patriot: the value was cut off to 24 bits. It was no rounding error of floating-point numbers, as is often written.
 - On macOS, Go ignores `SSL_CERT_FILE`.
 
 ## New terms
-observability (Beobachtbarkeit), metric (Messwert), trace (Trace), alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept)
+observability (Beobachtbarkeit), metric (Messwert), trace (Trace), alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept), canary release (Canary Release)
 
 ## Sources
 - Prometheus documentation, "Overview", <https://prometheus.io/docs/introduction/overview/>, and "Exposition formats", <https://prometheus.io/docs/instrumenting/exposition_formats/>
@@ -70,3 +84,13 @@ observability (Beobachtbarkeit), metric (Messwert), trace (Trace), alert (Alarm)
 - SQLite, "VACUUM", <https://www.sqlite.org/lang_vacuum.html>
 - European Data Protection Board, report on the right to erasure, coordinated enforcement of 2025, <https://www.edpb.europa.eu/system/files/2026-02/edpb_cef-report_2025_right-to-erasure_en.pdf>
 - John Allspaw: "Blameless PostMortems and a Just Culture", 22 May 2012, <https://www.etsy.com/codeascraft/blameless-postmortems>
+- Nancy G. Leveson, Clark S. Turner: "An Investigation of the Therac-25 Accidents", IEEE Computer, July 1993, <https://web.mit.edu/6.033/2004/wwwdocs/papers/Therac_1.html> and the following parts
+- J. L. Lions and others: "Ariane 5: Flight 501 Failure", report by the inquiry board, 19 July 1996, <https://www-users.cse.umn.edu/~arnold/disasters/ariane5rep.html>
+- United States General Accounting Office: "Patriot Missile Defense: Software Problem Led to System Failure at Dhahran, Saudi Arabia", February 1992, <https://www.gao.gov/assets/imtec-92-26.pdf>
+- NASA: "Mars Climate Orbiter Mishap Investigation Board, Phase I Report", 10 November 1999, <https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf>
+- United States Securities and Exchange Commission: order against Knight Capital Americas LLC, 16 October 2013, <https://contracts.justia.com/companies/kcg-holdings-inc-18985/contract/555902>; press release, <https://www.sec.gov/news/press-release/2013-222>
+- CrowdStrike: "Channel File 291 Incident: Root Cause Analysis", 6 August 2024, <https://crowdstrike.com/wp-content/uploads/2024/08/Channel-File-291-Incident-Root-Cause-Analysis-08.06.2024.pdf>; for the times, "Preliminary Post Incident Review", <https://www.crowdstrike.com/en-us/blog/falcon-content-update-preliminary-post-incident-report/>
+- Microsoft: "Helping our customers through the CrowdStrike outage", 20 July 2024, <https://blogs.microsoft.com/blog/2024/07/20/helping-our-customers-through-the-crowdstrike-outage/>; for the estimate by Parametrix, ITPro, <https://www.itpro.com/software/millions-of-devices-bricked-and-dollar54-billion-in-losses-the-cost-of-the-crowdstrike-outage-continues-to-mount>
+- Intel, annual report for 1994, <https://www.intel.com/content/www/us/en/history/history-1994-annual-report.html>; for the cause, Ken Shirriff: "Intel's $475 million error: the silicon behind the Pentium division bug", December 2024, <https://www.righto.com/2024/12/this-die-photo-of-pentium-shows.html>
+- United States Department of Commerce: "The Economics of Y2K and the Impact on the United States", 17 November 1999, <https://2017-2021.commerce.gov/sites/default/files/migrated/reports/y2k_1.pdf>
+- National Audit Office: "The National Programme for IT in the NHS: an update on the delivery of detailed care records systems", 18 May 2011, <https://www.nao.org.uk/wp-content/uploads/2011/05/1012888.pdf>

@@ -136,6 +136,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Cache-Invalidierung** (cache invalidation). Throwing away a kept copy, or marking it as wrong, when the original has changed. *Kapitel @distributed-systems*
 
+**Canary Release** (canary release). A new version goes to a few computers or users first, and to the others only if these stay well. *Kapitel @operations*
+
 **CAP-Theorem** (CAP theorem). If messages between copies can get lost, no system can guarantee both that all copies behave like one and that every request gets an answer. *Kapitel @distributed-systems*
 
 **Charakterisierungstest** (characterization test). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Kapitel @other-peoples-code*

@@ -282,7 +282,7 @@ What is the use of that? Look at the end of the function that fetches the notes:
 
 Suppose it said `hits[:5]`, as many a first draft does. Fenna has 40 notes, and everything is fine. Ben has two, and his start page is broken. With the flag on for fenna only, nobody has noticed. With it on for all, you take one word out of a file, and two seconds later ben has his page back. Then you repair it in peace, with a test that has two notes.
 
-Two warnings. What should `aimeed` do with a name that it does not know, because of a typing error perhaps? Refusing to start would be strict, and it would be a trap: after a rollback, the old version meets the flags of the new one. So it ignores them. And each flag doubles the number of programs that you have. Pete Hodgson compares flags with goods in a warehouse, which cost money as long as they lie there [9]. Write down for each one when it will be removed. For `latest`, that stands in the comment above its name.
+Two warnings. What should `aimeed` do with a name that it does not know, because of a typing error perhaps? Refusing to start would be strict, and it would be a trap: after a rollback, the old version meets the flags of the new one. So it ignores them. And each flag doubles the number of programs that you have. Pete Hodgson compares flags with goods in a warehouse, which cost money as long as they lie there [9]. A flag that was used a second time, for something new, cost the company Knight Capital more than 460 million dollars in 45 minutes (chapter @operations). Write down for each one when it will be removed. For `latest`, that stands in the comment above its name.
 
 ## Rollback: the way back
 

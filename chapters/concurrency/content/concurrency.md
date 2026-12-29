@@ -56,7 +56,7 @@ This is a **race condition**: the result depends on which of several activities 
 
 What happens with a smaller number? With 1,000 children at each door, the program gave the right answer in 196 of 200 runs. A test would have been green. The first door is usually finished before the second one has started.
 
-Such a fault comes rarely, and it is gone when you look. That is hard enough when you are alone with it. In a program from an AI, neither reading it nor a simple test will show you the race. So you need to know where races come from, and you need a tool that finds them.
+Such a fault comes rarely, and it is gone when you look. That is hard enough when you are alone with it. In a program from an AI, neither reading it nor a simple test will show you the race. So you need to know where races come from, and you need a tool that finds them. In a machine for treating cancer, the Therac-25, a race condition killed patients. Chapter @operations tells how.
 
 ## Concurrency and parallelism
 
