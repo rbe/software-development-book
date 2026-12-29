@@ -268,7 +268,7 @@ The object behind it is still the database, and it still has a `Delete`. The pag
 
 The **interface segregation principle** (ISP) says: nobody depends on functions they do not use. Martin wrote it down in 1996, and at that time a very practical reason was building: change a method that only one user needs, and all the others must be compiled again [8]. Go compiles fast enough to make this reason weak. Two others have stayed.
 
-The first is safety. In the Security Book, the chapter ["Hardening servers"](https://github.com/rbe/security-book/blob/main/chapters/hardening-servers/content/hardening-servers.md) explains *least privilege*: each person and each program gets just the rights that the task needs, so that a break-in stays small. A narrow interface is the same idea inside a program. Its limit has to be said as well: it protects against mistakes, not against an attacker who already runs code in the service. (The English edition of that book is still being written, so for now you will find the German text there.)
+The first is safety. In the Security Book, the chapter ["Hardening Servers"](https://github.com/rbe/security-book/blob/main/chapters/hardening-servers/content/hardening-servers.md) explains *least privilege*: each person and each program gets just the rights that the task needs, so that a break-in stays small. A narrow interface is the same idea inside a program. Its limit has to be said as well: it protects against mistakes, not against an attacker who already runs code in the service.
 
 The second is testing. Whoever asks for little is easy to satisfy. `search.Source` has one method, so its stand-in in the tests is one line long.
 

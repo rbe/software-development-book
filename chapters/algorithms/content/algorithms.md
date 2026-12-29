@@ -240,7 +240,7 @@ There is a worse line than n². With 2ⁿ, *one* more item doubles the work. Pas
 | 12 | 3 years |
 | 16 | 1.4 million years |
 
-A computer that is ten times as fast does not even make up for one letter. This holds only for passwords drawn at random. Words and dates are guessed first, and a stolen password is not guessed at all. The chapter ["One password for everything"](https://github.com/rbe/security-book/blob/main/chapters/one-password/content/one-password.md) of the Security Book says what to do instead. Its English edition is still being written, so for now you will find the German text there.
+A computer that is ten times as fast does not even make up for one letter. This holds only for passwords drawn at random. Words and dates are guessed first, and a stolen password is not guessed at all. The chapter ["One Password for Everything"](https://github.com/rbe/security-book/blob/main/chapters/one-password/content/one-password.md) of the Security Book says what to do instead.
 
 ## Divide and conquer
 

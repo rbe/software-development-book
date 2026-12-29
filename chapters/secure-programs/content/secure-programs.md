@@ -50,7 +50,7 @@ This is the most common kind of hole there is. OWASP, an open community for the 
 
 If you work alone, no security team looks at your program after you, and this hole does not show, because you are always logged in as yourself. If you work with an AI, it is worse in one respect: generated code looks finished. The page is there, the login is there, all tests are green. Nothing on the screen says what nobody has asked for.
 
-> **Careful:** Everything in this chapter is aimed at your own Aimee on your own computer. On programs of other people, you need permission first, in writing, also for harmless attempts. The chapter ["What you may test"](https://github.com/rbe/security-book/blob/main/chapters/permission/content/permission.md) of the Security Book explains what is at stake. (Its English edition is being written; for now you will find the German text there. The same holds for the other links to it in this chapter.)
+> **Careful:** Everything in this chapter is aimed at your own Aimee on your own computer. On programs of other people, you need permission first, in writing, also for harmless attempts. The chapter ["What You May Test"](https://github.com/rbe/security-book/blob/main/chapters/permission/content/permission.md) of the Security Book explains what is at stake.
 
 ## Threat model: four questions to your program
 
@@ -76,7 +76,7 @@ The fourth question is the one that makes the model useful to a programmer: *for
 
 Many of the tests existed before, from the chapters that built the protection. When we filled in the table, some fields in the last column stayed empty at first. You will see these holes in this chapter.
 
-Which line comes first? The one where little effort causes much harm. How to weigh that is the topic of the chapter ["Assessing risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book. And look at the table again whenever a new door opens: in part III, an AI model will read the notes.
+Which line comes first? The one where little effort causes much harm. How to weigh that is the topic of the chapter ["Assessing Risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book. And look at the table again whenever a new door opens: in part III, an AI model will read the notes.
 
 ## Trust boundaries
 
@@ -227,7 +227,7 @@ Your query will be another one. Undo the change.
 
 > **Remember:** Check in one place that everybody has to pass, take the owner from the login and never from the request, and test each door with a second user.
 
-There is an entry with this name, A01, in the chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book, along with the nine other kinds of holes on the list.
+There is an entry with this name, A01, in the chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book, along with the nine other kinds of holes on the list.
 
 ## Storing passwords
 
@@ -398,7 +398,7 @@ It is valid, and rightly so. The name belongs to the applicant, and the authorit
 | Who wrote this, and is it unchanged? | digital signature | one signs, all can check |
 | Whose public key is this? | certificate | the authority signs |
 
-Ask first what somebody might do to you, and then take the tool. Encrypting a program that everybody may have protects nobody, and signing a diary does not close it. Both can be combined: TLS uses all of them within the first second. The chapter ["Understanding and using cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book goes on from here, to mail and to keys that you can touch. Certificates for your own services are in ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md).
+Ask first what somebody might do to you, and then take the tool. Encrypting a program that everybody may have protects nobody, and signing a diary does not close it. Both can be combined: TLS uses all of them within the first second. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book goes on from here, to mail and to keys that you can touch. Certificates for your own services are in ["Keys and Certificates in Operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md).
 
 ## Keeping secrets out of the code
 
@@ -432,7 +432,7 @@ AIMEE_SYNC_KEY_FILE=secrets/sync.key
 $ kill $!
 ```
 
-What is visible now is a path. The rights on the file decide who gets further. Under systemd, `LoadCredential=` goes one step further: the file belongs to the administrator, and only this one service gets a copy, for as long as it runs [11]. `deploy/aimeed.service` has the lines ready, as comments. The chapter ["Scripts of your own that give nothing away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book compares more places.
+What is visible now is a path. The rights on the file decide who gets further. Under systemd, `LoadCredential=` goes one step further: the file belongs to the administrator, and only this one service gets a copy, for as long as it runs [11]. `deploy/aimeed.service` has the lines ready, as comments. The chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book compares more places.
 
 Has a secret got into Git, a log or a chat with an AI? Then *make a new one first*, and clean up afterwards. Deleting the line does not help, because the old version is in the history (chapter @versions) and on every computer that has fetched it. So choose secrets that can be exchanged: one for each purpose, with few rights, and with a note of where it is used.
 

@@ -526,7 +526,7 @@ Was it worth it? Put both sides on paper:
 | nothing with forty notes | Rust on every computer that builds Aimee |
 | | two functions with `unsafe`, for good |
 
-For Milan alone, hardly. For a service that splits the notes of many people all day, which is where Aimee is going, it looks better. Security people decide in the same way. They ask how likely the damage is and how large, and compare that with the price of the protection. Otherwise they lock the window of an empty garage while the front door stands open. The chapter ["Assessing risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book shows how to put such a list in order. Its English edition is still being written, so for now you will find the German text there.
+For Milan alone, hardly. For a service that splits the notes of many people all day, which is where Aimee is going, it looks better. Security people decide in the same way. They ask how likely the damage is and how large, and compare that with the price of the protection. Otherwise they lock the window of an empty garage while the front door stands open. The chapter ["Assessing Risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book shows how to put such a list in order.
 
 Before you start, write down a goal: "a search in 2,000 notes takes less than half a second". When it is reached, stop. Without a goal there is always one more function to polish. Stop as well when the profile has become flat, with no single function standing out, and when the next step would make the code hard to read. Otherwise go on in this order:
 

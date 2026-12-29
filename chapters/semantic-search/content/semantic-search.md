@@ -422,7 +422,7 @@ What was deleted *before* this change is still in your file. Stop `aimeed` and l
 
 > **Careful:** "Deleted" is a statement about all copies. A backup from yesterday still has the note, and whoever restores it brings the note back.
 
-What to do about that is a question of how long you keep backups, and the chapter "Operations" takes it up. For your own plan, a table like the one above is a good start: every place, and when the note leaves it. The disk below keeps secrets of its own; there, only encryption helps. The chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows such a plan for a company, with deadlines. Its English edition is still being written, so for now you will find the German text there.
+What to do about that is a question of how long you keep backups, and the chapter "Operations" takes it up. For your own plan, a table like the one above is a good start: every place, and when the note leaves it. The disk below keeps secrets of its own; there, only encryption helps. The chapter ["Data Protection in the Office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows such a plan for a company, with deadlines.
 
 ## Exercise: twenty questions, and one note that has to go
 

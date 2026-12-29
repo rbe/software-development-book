@@ -206,7 +206,7 @@ The part that has the data does the work and gives the smallest answer that help
 
 A `login.User` consists of a number and a name, so there is no hash to leak. And the answer to a wrong password is the same as to an unknown name. `login.Nobody` is a hash that fits no password: with it, the calculation takes about as long for a name that does not exist. The pages could not even betray who has an account, because they do not know.
 
-This is **answers instead of data**: a part offers named questions and never the whole record. The Security Book builds a shop on this idea, in ["A shop that does not know its customers"](https://github.com/rbe/security-book/blob/main/chapters/online-shop/content/online-shop.md). (Its English edition is being written; for now you will find the German text.) The price is work. Every new wish needs a new question, and somebody has to decide whether it may be asked. With the whole record at hand, that decision is made silently, by whoever writes the next page.
+This is **answers instead of data**: a part offers named questions and never the whole record. The Security Book builds a shop on this idea, in ["A Shop That Does Not Know Its Customers"](https://github.com/rbe/security-book/blob/main/chapters/online-shop/content/online-shop.md). The price is work. Every new wish needs a new question, and somebody has to decide whether it may be asked. With the whole record at hand, that decision is made silently, by whoever writes the next page.
 
 ### The second tool: a number for each purpose
 
@@ -257,7 +257,7 @@ In Aimee there is only one purpose so far, so it has no such numbers. The first 
 
 ### What the border does not hold
 
-Both tools work against mistakes and against stolen lists. They do not stop somebody who has broken into `aimeed` itself, because pages, core and store share one memory. The Security Book sorts networks into zones for this, in ["Understanding and planning firewalls"](https://github.com/rbe/security-book/blob/main/chapters/planning-firewalls/content/planning-firewalls.md): things that deserve different trust are separated, so that a break-in ends at a border. For programs, this means: if the register of guests has to survive a break-in at the bar, it must be a program of its own, on a computer of its own, and still answer only questions. That is one good reason for the pattern that comes next.
+Both tools work against mistakes and against stolen lists. They do not stop somebody who has broken into `aimeed` itself, because pages, core and store share one memory. The Security Book sorts networks into zones for this, in ["Understanding and Planning Firewalls"](https://github.com/rbe/security-book/blob/main/chapters/planning-firewalls/content/planning-firewalls.md): things that deserve different trust are separated, so that a break-in ends at a border. For programs, this means: if the register of guests has to survive a break-in at the bar, it must be a program of its own, on a computer of its own, and still answer only questions. That is one good reason for the pattern that comes next.
 
 ## Monolith and microservices
 

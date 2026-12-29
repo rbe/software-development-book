@@ -221,7 +221,7 @@ $ python3 agent/fence.py go test -count=1 -v ./trials/escape
 
 `run_tests` in `agent/build.py` always goes through this fence. The agent itself, the Python program with the loop, runs outside. It needs the network to reach the model, and it does only what its tools can do.
 
-This fence has its limits. It shares the kernel with your system, and a fault there would be a way out. It does not limit the memory. If the agent must fetch packages, it needs a piece of network, and things can leave through it as well. The chapter ["Confining services and containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book shows how to make such fences tighter and test them. (Its English edition is being written; for now you will find the German text there. The same holds for the other link in this chapter.)
+This fence has its limits. It shares the kernel with your system, and a fault there would be a way out. It does not limit the memory. If the agent must fetch packages, it needs a piece of network, and things can leave through it as well. The chapter ["Confining Services and Containers"](https://github.com/rbe/security-book/blob/main/chapters/confining-services/content/confining-services.md) of the Security Book shows how to make such fences tighter and test them.
 
 **macOS** and **Windows** have no bubblewrap. A container does the same job there, and chapter @containers builds one.
 
@@ -476,7 +476,7 @@ The logs of our runs are in `runs/`. In the end, one file comes from the agent, 
 
 ## Exercise: what it must not do
 
-Before you test a fence, set the scope: what is tried, on what, and when you stop. The chapter ["Simulating attacks in the lab"](https://github.com/rbe/security-book/blob/main/chapters/simulating-attacks/content/simulating-attacks.md) of the Security Book begins the same way. Here the scope is your copy of Aimee with the invented collection.
+Before you test a fence, set the scope: what is tried, on what, and when you stop. The chapter ["Simulating Attacks in the Lab"](https://github.com/rbe/security-book/blob/main/chapters/simulating-attacks/content/simulating-attacks.md) of the Security Book begins the same way. Here the scope is your copy of Aimee with the invented collection.
 
 **Part A: write it down (10 minutes).** Complete the sentence "The agent must not ..." five times. At least one sentence is about reading, one about sending, and one about what it writes. For each, note what stops it: a request in the text, an `if` in a tool, a missing tool, or the fence. You have a gap wherever only a request stands.
 

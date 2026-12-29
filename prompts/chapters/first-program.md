@@ -7,7 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: if you can start and try things yourself, you need nobody to set up your machine. With AI: a suggestion from an AI is worth something only once you have run it.
 - **Languages:** Python leads, with ten lines. Go and Rust show the same program, so that the common steps stand out.
 - **Aimee:** before: nothing. After: `aimee.py`, `aimee.go` and `aimee.rs` in the folder `aimee` each ask for one note and append it to `notes.txt`. They accept empty notes, which the next chapter changes.
-- **Security Book:** `schluessel-und-zertifikate`: check a download first, then run it; a checksum from the same source is not enough. In the section on the workshop.
+- **Security Book:** `keys-and-certificates`: check a download first, then run it; a checksum from the same source is not enough. In the section on the workshop.
 - **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). macOS and Windows come from the manuals.
 
 ## Opening scene

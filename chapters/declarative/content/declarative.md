@@ -311,7 +311,7 @@ Follow the first branch with your finger. `mentions(heating, Topic)` fits the fi
 
 Descriptions of this kind run in many places. A *firewall* decides which connections may enter a network. On OpenBSD, you tell it so in a file with rules such as "block everything" and "let in connections to port 22 from this network". Nobody writes down how each packet is to be examined. The rules say what shall hold, and the program `pf` sees to it.
 
-The order still counts there: of all rules that match, the last one decides [8]. Swap two lines, and the same sentences describe another network. The chapter ["Setting up pf on OpenBSD"](https://github.com/rbe/security-book/blob/main/chapters/setting-up-pf/content/setting-up-pf.md) of the Security Book builds such a rule set. Its English edition is still being written, so for now you will find the German text there.
+The order still counts there: of all rules that match, the last one decides [8]. Swap two lines, and the same sentences describe another network. The chapter ["Setting Up pf on OpenBSD"](https://github.com/rbe/security-book/blob/main/chapters/setting-up-pf/content/setting-up-pf.md) of the Security Book builds such a rule set.
 
 ### Logic and control
 

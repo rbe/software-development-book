@@ -202,7 +202,7 @@ The **YAGNI principle** says: do not build something now because you presume tha
 
 Martin Fowler, who tells the story, adds the limit: YAGNI does not apply to work that makes the software easier to change [5]. Tests and good names are not presumed features.
 
-And the line that is switched off "because we may need it again"? Delete it. Git has it. People who run firewalls have to be more careful. The chapter ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) of the Security Book gives tidying up a date twice a year, and an unused rule is first switched off with a `#` and the date, and deleted after four quiet weeks. (Its English edition is still being written, so for now you will find the German text there.) A firewall rule can be needed by somebody you do not know. In your own program, the tests answer at once.
+And the line that is switched off "because we may need it again"? Delete it. Git has it. People who run firewalls have to be more careful. The chapter ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) of the Security Book gives tidying up a date twice a year, and an unused rule is first switched off with a `#` and the date, and deleted after four quiet weeks. A firewall rule can be needed by somebody you do not know. In your own program, the tests answer at once.
 
 ## Code smells and technical debt
 

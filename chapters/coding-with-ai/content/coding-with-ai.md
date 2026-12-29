@@ -307,7 +307,7 @@ The last number is the dangerous one. If a model keeps recommending the same inv
 
 > **Careful:** Before you install a package that an AI names, look it up yourself: does it exist, who maintains it, since when, and who else uses it? "It could be installed" is no answer to any of this.
 
-And ask first whether you need it. Our three importers get along with what Go brings with it. The chapter ["Scripts of your own that give nothing away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book shows how to pin a foreign package to one checked version. Its English edition is still being written, so for now you will find the German text there.
+And ask first whether you need it. Our three importers get along with what Go brings with it. The chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book shows how to pin a foreign package to one checked version.
 
 ## What the compiler already rejects
 
