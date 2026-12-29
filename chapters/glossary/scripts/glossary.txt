@@ -182,16 +182,6 @@ source-to-machine|reproducible build|Reproduzierbarer Bau|A build that gives the
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
 coding-with-ai|code generation|Codeerzeugung|Having source code or machine code written by a program, by fixed rules or by an AI.||
-operating-system|kernel|Betriebssystemkern|The innermost part of an operating system, which alone works with the hardware and decides what each program may do.||
-operating-system|process|Prozess|A program that is running, with its own memory, its open files and a user in whose name it works.||both
-operating-system|signal|Signal|A short message that the kernel delivers to a running program, for example the request to stop.||both
-operating-system|system call|Systemaufruf|The way in which a program asks the operating system to do something, such as opening a file.||
-operating-system|file permissions|Dateirechte|The notes on a file or folder that say who may read, change or start it.||
-operating-system|environment variable|Umgebungsvariable|A name with a text that a program receives from outside when it starts, often used for settings.||
-operating-system|shell|Shell|The program that reads the commands you type and starts other programs for them.||en
-operating-system|pipe|Pipe|A connection that passes the output of one running program to the next one as its input.||en
-operating-system|service|Dienst|A program that runs in the background without a terminal and is started and watched by the system.||both
-operating-system|least privilege|Minimale Rechte|The rule that every person and every program gets only the rights that the task needs.||
 understanding-ai|machine learning|Maschinelles Lernen|Setting the numbers in a program with the help of many examples, instead of writing the rules by hand.||
 understanding-ai|language model|Sprachmodell|A program that calculates, for a given text, how probable each possible next piece is.||
 understanding-ai|tokenizer|Tokenizer|The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number.||
@@ -216,3 +206,13 @@ smalltalk|virtual machine|Virtuelle Maschine|A computer that exists only as a pr
 smalltalk|Smalltalk image|Smalltalk-Image|A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved.||
 smalltalk|live programming|Live-Programmierung|Changing a program while it runs and seeing the effect at once, without a restart.||
 smalltalk|test-driven development|Testgetriebene Entwicklung|A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up.||
+operating-system|kernel|Betriebssystemkern|The innermost part of an operating system, which alone works with the hardware and decides what each program may do.||
+operating-system|process|Prozess|A program that is running, with its own memory, its open files and a user in whose name it works.||both
+operating-system|signal|Signal|A short message that the kernel delivers to a running program, for example the request to stop.||both
+operating-system|system call|Systemaufruf|The way in which a program asks the operating system to do something, such as opening a file.||
+operating-system|file permissions|Dateirechte|The notes on a file or folder that say who may read, change or start it.||
+operating-system|environment variable|Umgebungsvariable|A name with a text that a program receives from outside when it starts, often used for settings.||
+operating-system|shell|Shell|The program that reads the commands you type and starts other programs for them.||en
+operating-system|pipe|Pipe|A connection that passes the output of one running program to the next one as its input.||en
+operating-system|service|Dienst|A program that runs in the background without a terminal and is started and watched by the system.||both
+operating-system|least privilege|Minimale Rechte|The rule that every person and every program gets only the rights that the task needs.||
