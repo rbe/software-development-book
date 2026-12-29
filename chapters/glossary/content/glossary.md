@@ -96,6 +96,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
+**characterization test** (Charakterisierungstest). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Chapter @other-peoples-code*
+
 **class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
@@ -122,6 +124,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **compiler** (Übersetzer). A program that translates source code completely, before the program runs for the first time. *Chapter @first-program*
 
+**composition** (Komposition). Building an object by giving it other objects as parts, in place of inheriting from them. *Chapter @solid*
+
 **computer memory** (Speicher). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Chapter @memory*
 
 **concurrency** (Nebenläufigkeit). Several activities are under way in the same period of time and may take turns. *Chapter @concurrency*
@@ -135,6 +139,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
 
 **cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
+
+**copyleft** (Copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Chapter @other-peoples-code*
 
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
 
@@ -169,6 +175,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
 
 **dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
+
+**dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that the technology follows this interface. *Chapter @solid*
 
 **design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
 
@@ -225,6 +233,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **foreign key** (Fremdschlüssel). A column whose value is the primary key of a row in another table. *Chapter @databases*
 
 **formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
+
+**framework** (Framework). A foundation of ready-made code that has the main program and calls the parts that you fill in, where a library waits to be called. *Chapter @other-peoples-code*
 
 **frontend** (Frontend). The part of a web application that runs in the browser of the visitor. *Chapter @web-application*
 
@@ -290,6 +300,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **interface** (Schnittstelle). A list of the operations that a type must offer so that other code can use it without knowing anything else about it. *Chapter @types*
 
+**interface segregation principle** (Trennung der Schnittstellen). The rule that no part of a program should depend on functions it does not use. *Chapter @solid*
+
 **interpreter** (Interpreter). A program that reads source code and carries it out right away, at every start. *Chapter @first-program*
 
 **invariant** (Invariante). A statement about an object that is true whenever somebody looks at it from outside. *Chapter @design*
@@ -330,9 +342,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
 
+**legacy system** (Altsystem). Software that somebody depends on and that nobody dares to change any more, often because it has no tests. *Chapter @other-peoples-code*
+
 **lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
 
 **library** (Bibliothek). A collection of finished code that other programs use. *Chapter @source-to-machine*
+
+**license** (Lizenz). The text in which authors allow others to use their work, and under which conditions. *Chapter @other-peoples-code*
 
 **lifetime** (Lebensdauer). The part of a program in which a reference may be used, because the value it leads to still exists. *Chapter @memory*
 
@@ -341,6 +357,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **linker** (Binder). The tool that joins the translated pieces of a program into one file and fills in the addresses. *Chapter @source-to-machine*
 
 **linter** (Linter). A program that reads source code and reports suspicious places without running it. *Chapter @clean-code*
+
+**Liskov substitution principle** (Liskovsches Substitutionsprinzip). The rule that every implementation keeps what its interface promises, so that one can take the place of another. *Chapter @solid*
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
@@ -408,6 +426,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
 
+**open source** (Open Source). Software under a license that lets everybody get the source, change it and pass it on, for any purpose. *Chapter @other-peoples-code*
+
+**open-closed principle** (Offen-geschlossen-Prinzip). The rule that a part of a program should be built so that it can be extended without changing what exists. *Chapter @solid*
+
 **OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Chapter @web-application*
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
@@ -418,9 +440,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### P
 
+**package manager** (Paketverwaltung). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Chapter @other-peoples-code*
+
 **parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several processor cores. *Chapter @concurrency*
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
+
+**parametric polymorphism** (Parametrische Polymorphie). The same code works for many types because the type is a gap that is filled in when it is used. *Chapter @solid*
 
 **parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
 
@@ -528,6 +554,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
 
+**semantic versioning** (Semantische Versionierung). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Chapter @other-peoples-code*
+
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
 
 **separation of concerns** (Trennung der Belange). Dividing a program so that each part deals with one question and leaves the others aside. *Chapter @design*
@@ -550,7 +578,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
 
+**single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
+
 **Smalltalk image** (Smalltalk-Image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Chapter @smalltalk*
+
+**SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
 
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
 
@@ -584,9 +616,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
 
+**subtype polymorphism** (Subtyp-Polymorphie). Values of several types can stand where one common type is expected, and each brings its own behavior. *Chapter @solid*
+
 **success metric** (Erfolgsmaß). A number that is chosen before building, together with the value from which on the result counts as a success. *Chapter @scoping*
 
 **sum type** (Summentyp). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Chapter @types*
+
+**supply chain** (Lieferkette). Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools. *Chapter @other-peoples-code*
 
 **sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
 

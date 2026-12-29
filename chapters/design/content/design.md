@@ -539,7 +539,7 @@ module, abstraction, information hiding, coupling, cohesion, separation of conce
 
 ### What comes next
 
-`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Whether that is a problem, and which five questions reveal it, is the subject of the chapter "SOLID: five principles and their price".
+`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Whether that is a problem, and which five questions reveal it, is the subject of chapter @solid.
 
 ## Sources {-}
 

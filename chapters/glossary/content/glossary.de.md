@@ -30,6 +30,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
+**Altsystem** (legacy system). Software that somebody depends on and that nobody dares to change any more, often because it has no tests. *Kapitel @other-peoples-code*
+
 **Amdahlsches Gesetz** (Amdahl's law). The rule that the part of a program that stays slow limits how much faster the whole can become. *Kapitel @faster*
 
 **Anforderung** (requirement). A statement about what a program must do or be, written so that somebody can check whether it holds. *Kapitel @scoping*
@@ -94,6 +96,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### C
 
+**Charakterisierungstest** (characterization test). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Kapitel @other-peoples-code*
+
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Kapitel @clean-code*
 
 **Client** (client). A program that asks another program for something, usually over a network. *Kapitel @networking*
@@ -109,6 +113,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Commit** (commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Kapitel @versions*
 
 **Cookie** (cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Kapitel @web-application*
+
+**Copyleft** (copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Kapitel @other-peoples-code*
 
 **Cross-Site-Request-Forgery** (cross-site request forgery). An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request. *Kapitel @web-application*
 
@@ -160,6 +166,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Eigenschaftsbasierter Test** (property-based testing). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Kapitel @haskell*
 
+**Eine Zuständigkeit** (single responsibility principle). The rule that a part of a program should have only one reason to change. *Kapitel @solid*
+
 **Eingabe und Ausgabe** (input and output). Everything that comes into a program from outside, and everything that it gives away. *Kapitel @building-blocks*
 
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
@@ -181,6 +189,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
 
 **Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
+
+**Framework** (framework). A foundation of ready-made code that has the main program and calls the parts that you fill in, where a library waits to be called. *Kapitel @other-peoples-code*
 
 **Fremdschlüssel** (foreign key). A column whose value is the primary key of a row in another table. *Kapitel @databases*
 
@@ -286,6 +296,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kommentar** (comment). A line in a program that is there for people and that the computer skips. *Kapitel @first-program*
 
+**Komposition** (composition). Building an object by giving it other objects as parts, in place of inheriting from them. *Kapitel @solid*
+
 **Konflikt** (conflict). A place that both sides of a merge have changed in different ways, so that a person must decide. *Kapitel @versions*
 
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
@@ -306,11 +318,17 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Lexer** (lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Kapitel @query-language*
 
+**Lieferkette** (supply chain). Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools. *Kapitel @other-peoples-code*
+
 **Linter** (linter). A program that reads source code and reports suspicious places without running it. *Kapitel @clean-code*
+
+**Liskovsches Substitutionsprinzip** (Liskov substitution principle). The rule that every implementation keeps what its interface promises, so that one can take the place of another. *Kapitel @solid*
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
 **Live-Programmierung** (live programming). Changing a program while it runs and seeing the effect at once, without a restart. *Kapitel @smalltalk*
+
+**Lizenz** (license). The text in which authors allow others to use their work, and under which conditions. *Kapitel @other-peoples-code*
 
 **Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
 
@@ -374,15 +392,23 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Objektorientierte Programmierung** (object-oriented programming). A style in which a program consists of objects that keep their own data and are asked to do things. *Kapitel @styles*
 
+**Offen-geschlossen-Prinzip** (open-closed principle). The rule that a part of a program should be built so that it can be extended without changing what exists. *Kapitel @solid*
+
+**Open Source** (open source). Software under a license that lets everybody get the source, change it and pass it on, for any purpose. *Kapitel @other-peoples-code*
+
 **OpenID Connect**. A standard on top of OAuth 2.0 in which one service tells another, with a signature, who has logged in. *Kapitel @web-application*
 
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
 ### P
 
+**Paketverwaltung** (package manager). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Kapitel @other-peoples-code*
+
 **Parallelität** (parallelism). Several activities are carried out at the same instant, for example on several processor cores. *Kapitel @concurrency*
 
 **Parameter** (parameter). A name in a function for a value that the caller hands over. *Kapitel @functions-and-lists*
+
+**Parametrische Polymorphie** (parametric polymorphism). The same code works for many types because the type is a gap that is filled in when it is used. *Kapitel @solid*
 
 **Parser** (parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Kapitel @query-language*
 
@@ -482,6 +508,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
+**Semantische Versionierung** (semantic versioning). A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs. *Kapitel @other-peoples-code*
+
 **Serialisierung** (serialization). Turning data from memory into a sequence of bytes that can be sent or stored. *Kapitel @networking*
 
 **Server** (server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Kapitel @networking*
@@ -493,6 +521,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
 
 **Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
+
+**SOLID-Prinzipien** (SOLID principles). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Kapitel @solid*
 
 **Sortierverfahren** (sorting algorithm). An algorithm that brings values into order, for example by merging sorted parts. *Kapitel @algorithms*
 
@@ -529,6 +559,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Struct** (struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Kapitel @data-structures*
 
 **Strukturelle Typisierung** (structural typing). A type fits as soon as it has the demanded fields and operations, without declaring it. *Kapitel @types*
+
+**Subtyp-Polymorphie** (subtype polymorphism). Values of several types can stand where one common type is expected, and each brings its own behavior. *Kapitel @solid*
 
 **Summentyp** (sum type). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Kapitel @types*
 
@@ -570,6 +602,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Trennung der Belange** (separation of concerns). Dividing a program so that each part deals with one question and leaves the others aside. *Kapitel @design*
 
+**Trennung der Schnittstellen** (interface segregation principle). The rule that no part of a program should depend on functions it does not use. *Kapitel @solid*
+
 **Trennung von Frage und Befehl** (command-query separation). The rule that a function either answers a question or changes something, but does not do both. *Kapitel @design*
 
 **Turing-Vollständigkeit** (Turing completeness). The property of a language that it can calculate everything a Turing machine can, if there is enough memory. *Kapitel @query-language*
@@ -593,6 +627,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Umgebungsvariable** (environment variable). A name with a text that a program receives from outside when it starts, often used for settings. *Kapitel @operating-system*
 
 **Umgekehrter Index** (inverted index). A table that says for every word which documents contain it. *Kapitel @data-structures*
+
+**Umkehr der Abhängigkeit** (dependency inversion principle). The rule that the core of a program knows only an interface, and that the technology follows this interface. *Kapitel @solid*
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Kapitel @numbers-and-text*
 

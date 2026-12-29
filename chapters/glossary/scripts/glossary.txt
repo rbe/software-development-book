@@ -306,3 +306,21 @@ debugging|breakpoint|Haltepunkt|A mark at a line of a program at which the debug
 debugging|stack trace|Stacktrace|A list of the function calls that are under way at one moment, with file and line, often printed when a program crashes.||
 debugging|logging|Protokollierung|Writing down, while a program runs, what it does and what happens to it.||
 debugging|fuzzing|Zufallstest|Running a program with masses of generated input until something breaks.||
+other-peoples-code|framework|Framework|A foundation of ready-made code that has the main program and calls the parts that you fill in, where a library waits to be called.||
+other-peoples-code|package manager|Paketverwaltung|A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result.||
+other-peoples-code|semantic versioning|Semantische Versionierung|A rule for version numbers with three parts, which say whether a new version breaks something, adds something or only repairs.||
+other-peoples-code|supply chain|Lieferkette|Everything through which foreign code reaches a program: authors, accounts, repositories, package servers and build tools.||both
+other-peoples-code|license|Lizenz|The text in which authors allow others to use their work, and under which conditions.||both
+other-peoples-code|open source|Open Source|Software under a license that lets everybody get the source, change it and pass it on, for any purpose.||
+other-peoples-code|copyleft|Copyleft|A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source.||
+other-peoples-code|legacy system|Altsystem|Software that somebody depends on and that nobody dares to change any more, often because it has no tests.||
+other-peoples-code|characterization test|Charakterisierungstest|A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed.||
+solid|SOLID principles|SOLID-Prinzipien|Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters.||
+solid|single responsibility principle|Eine Zuständigkeit|The rule that a part of a program should have only one reason to change.||
+solid|open-closed principle|Offen-geschlossen-Prinzip|The rule that a part of a program should be built so that it can be extended without changing what exists.||
+solid|Liskov substitution principle|Liskovsches Substitutionsprinzip|The rule that every implementation keeps what its interface promises, so that one can take the place of another.||
+solid|interface segregation principle|Trennung der Schnittstellen|The rule that no part of a program should depend on functions it does not use.||
+solid|dependency inversion principle|Umkehr der Abhängigkeit|The rule that the core of a program knows only an interface, and that the technology follows this interface.||
+solid|subtype polymorphism|Subtyp-Polymorphie|Values of several types can stand where one common type is expected, and each brings its own behavior.||
+solid|parametric polymorphism|Parametrische Polymorphie|The same code works for many types because the type is a gap that is filled in when it is used.||
+solid|composition|Komposition|Building an object by giving it other objects as parts, in place of inheriting from them.||both

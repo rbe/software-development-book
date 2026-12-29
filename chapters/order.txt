@@ -29,7 +29,9 @@ web-application
 clean-code
 coding-with-ai
 design
+solid
 debugging
+other-peoples-code
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping
