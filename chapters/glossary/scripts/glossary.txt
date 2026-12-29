@@ -373,13 +373,6 @@ secure-programs|digital signature|Digitale Signatur|A value calculated from a te
 secure-programs|certificate|Zertifikat|A statement, signed by an authority, that a public key belongs to a certain name for a certain time.||both
 secure-programs|secret|Geheimnis|A short text such as a password or key that gives power to whoever has it.||both
 secure-programs|coordinated disclosure|Koordinierte Offenlegung|An agreement to report a hole in private first and to publish the details once the repair is out.||
-ai-agents|AI agent|KI-Agent|A program that lets a language model decide on the next step, carries it out and shows the model the result, until a goal is reached.||
-ai-agents|tool use|Werkzeugaufruf|A language model writes a request for a function, such as reading a file, and the program around it carries it out.||
-ai-agents|agent loop|Agentenschleife|The repeated sequence in which a model is asked, its request is carried out and the result goes back to it.||
-ai-agents|human in the loop|Mensch in der Schleife|A person without whose decision a certain step of an automatic process does not happen.||
-ai-agents|sandbox|Abgeschottete Umgebung|An environment in which a program finds only what was put there, so that it can do no harm outside.||both
-ai-agents|Model Context Protocol|Model Context Protocol|An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs.||
-ai-agents|prompt injection|Prompt-Injection|An attack in which text that was meant as data is followed by a language model as an instruction.||
 semantic-search|embedding|Embedding|A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows.||
 semantic-search|vector|Vektor|A row of numbers that can be read as a point or a direction in space.||
 semantic-search|similarity measure|Ähnlichkeitsmaß|A calculation that turns two vectors into one number that says how alike they are.||
@@ -388,3 +381,10 @@ semantic-search|hybrid search|Hybride Suche|A search that joins the hits for the
 semantic-search|precision|Genauigkeit|The share of right results among all results that a search returns.||both
 semantic-search|recall|Trefferquote|The share of all right results that a search finds.||en
 semantic-search|personal data|Personenbezogene Daten|All information about a person who is known or could be found out, even if no name is given.||
+ai-agents|AI agent|KI-Agent|A program that lets a language model decide on the next step, carries it out and shows the model the result, until a goal is reached.||
+ai-agents|tool use|Werkzeugaufruf|A language model writes a request for a function, such as reading a file, and the program around it carries it out.||
+ai-agents|agent loop|Agentenschleife|The repeated sequence in which a model is asked, its request is carried out and the result goes back to it.||
+ai-agents|human in the loop|Mensch in der Schleife|A person without whose decision a certain step of an automatic process does not happen.||
+ai-agents|sandbox|Abgeschottete Umgebung|An environment in which a program finds only what was put there, so that it can do no harm outside.||both
+ai-agents|Model Context Protocol|Model Context Protocol|An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs.||
+ai-agents|prompt injection|Prompt-Injection|An attack in which text that was meant as data is followed by a language model as an instruction.||
