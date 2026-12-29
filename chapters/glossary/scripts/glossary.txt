@@ -216,13 +216,6 @@ understanding-ai|temperature|Temperatur|A setting that decides how often a langu
 understanding-ai|fine-tuning|Nachtrainieren|Training a finished model a little further with examples for one purpose.||
 understanding-ai|context window|Kontextfenster|The largest number of tokens that a language model can take into account at once, including its own answer.||
 understanding-ai|bias|Verzerrung|A lean to one side in the results of a model, usually taken over from its training texts.||
-haskell|referential transparency|Referenzielle Transparenz|The property of an expression that it can be replaced by its value without changing what the program does.||
-haskell|lazy evaluation|Bedarfsauswertung|A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed.||
-haskell|pattern matching|Musterabgleich|Choosing a case by the shape of a value and giving names to its parts in the same step.||
-haskell|currying|Currying|Treating a function with several inputs as one that takes the first input and returns a function for the rest.||
-haskell|type class|Typklasse|A set of operations that a type can promise to have, so that one function works for all types with that promise; the model for Rust's traits.||
-haskell|monad|Monade|A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing.||
-haskell|property-based testing|Eigenschaftsbasierter Test|Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it.||
 scoping|requirement|Anforderung|A statement about what a program must do or be, written so that somebody can check whether it holds.||both
 scoping|minimum viable product|Kleinstes nützliches Produkt|The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short.||
 scoping|prototype|Prototyp|Something quickly put together that answers one question about an idea and is thrown away afterwards.||
@@ -240,3 +233,10 @@ concurrency|data race|Datenwettlauf|Two activities use the same place in memory 
 concurrency|lock|Sperre|A sign that only one activity can hold at a time, so that the others wait before they touch the same data.||both
 concurrency|deadlock|Verklemmung|Several activities wait for each other, so that none of them ever continues.||
 concurrency|asynchronous programming|Asynchrone Programmierung|A style in which a function gives up its turn while it waits, so that others can continue.||
+haskell|referential transparency|Referenzielle Transparenz|The property of an expression that it can be replaced by its value without changing what the program does.||
+haskell|lazy evaluation|Bedarfsauswertung|A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed.||
+haskell|pattern matching|Musterabgleich|Choosing a case by the shape of a value and giving names to its parts in the same step.||
+haskell|currying|Currying|Treating a function with several inputs as one that takes the first input and returns a function for the rest.||
+haskell|type class|Typklasse|A set of operations that a type can promise to have, so that one function works for all types with that promise; the model for Rust's traits.||
+haskell|monad|Monade|A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing.||
+haskell|property-based testing|Eigenschaftsbasierter Test|Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it.||
