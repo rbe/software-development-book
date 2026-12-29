@@ -317,7 +317,7 @@ The first function answered the question and turned the week around. Its name do
 
 One protection is data that nobody can change. This property is called **immutability**. If `longest` gets a tuple, `("Monday", "Tuesday", "Wednesday")`, it stops with `AttributeError: 'tuple' object has no attribute 'sort'`. Text and numbers in Python are immutable too, and so are the frozen dataclasses of chapter @types. If you try to change the score of a `Hit`, you read `cannot assign to field 'score'`. Instead of changing it, you make a new one.
 
-An immutable value can be passed to anybody without a second thought. In chapter @memory, two names for one list were a source of surprises. With two names for one immutable value, there is nothing to be surprised about. When several activities run at the same time, in the chapter "Concurrency: several things at once", this will be worth even more.
+An immutable value can be passed to anybody without a second thought. In chapter @memory, two names for one list were a source of surprises. With two names for one immutable value, there is nothing to be surprised about. When several activities run at the same time, in chapter @concurrency, this will be worth even more.
 
 > **Careful:** Python protects only the outer layer. In `("a", ["x"])` you cannot replace the list, but you can still append to it.
 

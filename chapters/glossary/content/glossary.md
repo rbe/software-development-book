@@ -32,6 +32,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **assignment** (Zuweisung). A statement that stores a value under a name, written with = in many languages. *Chapter @building-blocks*
 
+**asynchronous programming** (Asynchrone Programmierung). A style in which a function gives up its turn while it waits, so that others can continue. *Chapter @concurrency*
+
 **atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
 
 **attention** (Attention). The part of a language model that works out, for each token, how much each earlier token matters to it. *Chapter @understanding-ai*
@@ -70,6 +72,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **call stack** (Aufrufstapel). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Chapter @memory*
 
+**channel** (Kanal). A connection through which one activity hands values to another, one after the other. *Chapter @concurrency*
+
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
 **class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
@@ -94,6 +98,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **computer memory** (Speicher). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Chapter @memory*
 
+**concurrency** (Nebenläufigkeit). Several activities are under way in the same period of time and may take turns. *Chapter @concurrency*
+
 **condition** (Bedingung). An expression that is true or false and decides whether a part of the program runs. *Chapter @building-blocks*
 
 **conflict** (Konflikt). A place that both sides of a merge have changed in different ways, so that a person must decide. *Chapter @versions*
@@ -108,9 +114,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
 
+**currying** (Currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Chapter @haskell*
+
 ### D
 
+**data race** (Datenwettlauf). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Chapter @concurrency*
+
 **data structure** (Datenstruktur). A way of arranging data so that certain operations on it are fast. *Chapter @data-structures*
+
+**deadlock** (Verklemmung). Several activities wait for each other, so that none of them ever continues. *Chapter @concurrency*
 
 **declarative programming** (Deklarative Programmierung). A style in which the program describes the result and other software finds the steps that lead there. *Chapter @declarative*
 
@@ -174,6 +186,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **generic type** (Generischer Typ). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Chapter @types*
 
+**goroutine** (Goroutine). A function in the language Go that runs at the same time as others and costs very little. *Chapter @concurrency*
+
 **grammar** (Grammatik). The rules that say which sentences belong to a language and how they are built. *Chapter @query-language*
 
 **graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
@@ -220,6 +234,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **inverted index** (Umgekehrter Index). A table that says for every word which documents contain it. *Chapter @data-structures*
 
+**iteration** (Iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Chapter @scoping*
+
 ### J
 
 **just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine code while the program is running. *Chapter @source-to-machine*
@@ -240,6 +256,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **late binding** (Späte Bindung). Which code a call leads to is decided only at the moment of the call, while the program runs. *Chapter @smalltalk*
 
+**lazy evaluation** (Bedarfsauswertung). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Chapter @haskell*
+
 **least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
 
 **lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
@@ -259,6 +277,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **live programming** (Live-Programmierung). Changing a program while it runs and seeing the effect at once, without a restart. *Chapter @smalltalk*
 
 **locality** (Lokalität). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Chapter @faster*
+
+**lock** (Sperre). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Chapter @concurrency*
 
 **logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
 
@@ -284,7 +304,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **message** (Nachricht). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Chapter @smalltalk*
 
+**message passing** (Nachrichtenaustausch). A way of working together in which activities share no data and send each other messages. *Chapter @concurrency*
+
+**minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
+
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**monad** (Monade). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Chapter @haskell*
 
 **mutation testing** (Mutationstest). A way to judge tests: change the program in one small place and see whether the tests notice. *Chapter @first-tests*
 
@@ -306,11 +332,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### P
 
+**parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several processor cores. *Chapter @concurrency*
+
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
 **parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
 
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
+
+**pattern matching** (Musterabgleich). Choosing a case by the shape of a value and giving names to its parts in the same step. *Chapter @haskell*
 
 **pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
 
@@ -330,6 +360,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
+**property-based testing** (Eigenschaftsbasierter Test). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Chapter @haskell*
+
+**prototype** (Prototyp). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Chapter @scoping*
+
 **pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
 
 **pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
@@ -344,6 +378,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### R
 
+**race condition** (Wettlauf). A fault in which the result depends on which of several activities is faster. *Chapter @concurrency*
+
 **record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
@@ -351,6 +387,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **refactoring** (Refactoring). Changing the inner structure of a program without changing what it does. *Chapter @clean-code*
 
 **reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
+
+**referential transparency** (Referenzielle Transparenz). The property of an expression that it can be replaced by its value without changing what the program does. *Chapter @haskell*
 
 **reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
 
@@ -365,6 +403,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
 
 **reproducible build** (Reproduzierbarer Bau). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Chapter @source-to-machine*
+
+**requirement** (Anforderung). A statement about what a program must do or be, written so that somebody can check whether it holds. *Chapter @scoping*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
@@ -385,6 +425,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
 
 **set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
+
+**shared memory** (Gemeinsamer Speicher). Memory that several activities read and change. *Chapter @concurrency*
 
 **shell** (Shell). The program that reads the commands you type and starts other programs for them. *Chapter @operating-system*
 
@@ -418,6 +460,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
 
+**success metric** (Erfolgsmaß). A number that is chosen before building, together with the value from which on the result counts as a success. *Chapter @scoping*
+
 **sum type** (Summentyp). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Chapter @types*
 
 **sycophancy** (Schmeichelei). The tendency of an AI to agree with the user even against the facts. *Chapter @ai-as-tutor*
@@ -438,6 +482,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **test-driven development** (Testgetriebene Entwicklung). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Chapter @smalltalk*
 
+**thread** (Thread). One of several activities inside a running program, which all use the same variables. *Chapter @concurrency*
+
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
 **token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
@@ -455,6 +501,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **Turing machine** (Turingmaschine). An imagined machine with an endless tape and a table of rules, used to say exactly what can be calculated. *Chapter @query-language*
 
 **type** (Typ). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Chapter @types*
+
+**type class** (Typklasse). A set of operations that a type can promise to have, so that one function works for all types with that promise; the model for Rust's traits. *Chapter @haskell*
 
 **type inference** (Typinferenz). The compiler works out the types that nobody wrote down from the way in which the values are used. *Chapter @types*
 

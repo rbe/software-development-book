@@ -26,9 +26,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Amdahlsches Gesetz** (Amdahl's law). The rule that the part of a program that stays slow limits how much faster the whole can become. *Kapitel @faster*
 
+**Anforderung** (requirement). A statement about what a program must do or be, written so that somebody can check whether it holds. *Kapitel @scoping*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **Assembler** (assembly language). A way to write machine instructions with short names instead of numbers. *Kapitel @source-to-machine*
+
+**Asynchrone Programmierung** (asynchronous programming). A style in which a function gives up its turn while it waits, so that others can continue. *Kapitel @concurrency*
 
 **Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
 
@@ -51,6 +55,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Baum** (tree). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Kapitel @data-structures*
 
 **Bauwerkzeug** (build system). A tool that knows what each part of a program is made from and builds only what is necessary. *Kapitel @source-to-machine*
+
+**Bedarfsauswertung** (lazy evaluation). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Kapitel @haskell*
 
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
@@ -82,6 +88,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Commit** (commit). A kept state of all files in a repository, with author, time, message and a reference to the state before it. *Kapitel @versions*
 
+**Currying** (currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Kapitel @haskell*
+
 ### D
 
 **Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
@@ -91,6 +99,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Datensatz** (record). A value made of a fixed number of named fields that belong together. *Kapitel @data-structures*
 
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
+
+**Datenwettlauf** (data race). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Kapitel @concurrency*
 
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
 
@@ -110,7 +120,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Editor** (editor). A program for writing plain text without fonts or layout, such as source code. *Kapitel @first-program*
 
+**Eigenschaftsbasierter Test** (property-based testing). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Kapitel @haskell*
+
 **Eingabe und Ausgabe** (input and output). Everything that comes into a program from outside, and everything that it gives away. *Kapitel @building-blocks*
+
+**Erfolgsmaß** (success metric). A number that is chosen before building, together with the value from which on the result counts as a success. *Kapitel @scoping*
 
 **Ergebnistyp** (result type). A type whose value is either a result or an error, such as Result in Rust. *Kapitel @files-and-errors*
 
@@ -140,6 +154,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
+**Gemeinsamer Speicher** (shared memory). Memory that several activities read and change. *Kapitel @concurrency*
+
 **Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
 
 **Gewicht** (weight). One of the many numbers inside a model that are set during training and decide what it calculates. *Kapitel @understanding-ai*
@@ -147,6 +163,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Gieriges Verfahren** (greedy algorithm). An algorithm that takes what looks best at each step and never takes a decision back. *Kapitel @algorithms*
 
 **Gleitkommazahl** (floating-point number). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Kapitel @numbers-and-text*
+
+**Goroutine** (goroutine). A function in the language Go that runs at the same time as others and costs very little. *Kapitel @concurrency*
 
 **Grammatik** (grammar). The rules that say which sentences belong to a language and how they are built. *Kapitel @query-language*
 
@@ -180,11 +198,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Interpreter** (interpreter). A program that reads source code and carries it out right away, at every start. *Kapitel @first-program*
 
+**Iteration** (iteration). One round of building, trying out and deciding what comes next, with something usable at its end. *Kapitel @scoping*
+
 ### J
 
 **JIT-Übersetzung** (just-in-time compilation). Translating the parts of a program that are used often into machine code while the program is running. *Kapitel @source-to-machine*
 
 ### K
+
+**Kanal** (channel). A connection through which one activity hands values to another, one after the other. *Kapitel @concurrency*
 
 **Kapselung** (encapsulation). Hiding the inside of an object, so that others use only its methods and the inside can change. *Kapitel @styles*
 
@@ -193,6 +215,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **KISS-Prinzip** (KISS principle). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Kapitel @clean-code*
 
 **Klasse** (class). The plan for objects of one kind: which fields they have and which methods they offer. *Kapitel @styles*
+
+**Kleinstes nützliches Produkt** (minimum viable product). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Kapitel @scoping*
 
 **Kommandozeile** (command line). The place where you start programs by typing their names, one line at a time. *Kapitel @first-program*
 
@@ -244,13 +268,21 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
 
+**Monade** (monad). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Kapitel @haskell*
+
+**Musterabgleich** (pattern matching). Choosing a case by the shape of a value and giving names to its parts in the same step. *Kapitel @haskell*
+
 **Mutationstest** (mutation testing). A way to judge tests: change the program in one small place and see whether the tests notice. *Kapitel @first-tests*
 
 ### N
 
 **Nachricht** (message). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Kapitel @smalltalk*
 
+**Nachrichtenaustausch** (message passing). A way of working together in which activities share no data and send each other messages. *Kapitel @concurrency*
+
 **Nachtrainieren** (fine-tuning). Training a finished model a little further with examples for one purpose. *Kapitel @understanding-ai*
+
+**Nebenläufigkeit** (concurrency). Several activities are under way in the same period of time and may take turns. *Kapitel @concurrency*
 
 **Nullwert** (null). A special value that stands for a missing one and that many languages accept in place of any reference. *Kapitel @types*
 
@@ -265,6 +297,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Operator** (operator). A sign or word that combines or compares values, such as + or and. *Kapitel @building-blocks*
 
 ### P
+
+**Parallelität** (parallelism). Several activities are carried out at the same instant, for example on several processor cores. *Kapitel @concurrency*
 
 **Parameter** (parameter). A name in a function for a value that the caller hands over. *Kapitel @functions-and-lists*
 
@@ -286,6 +320,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
 
+**Prototyp** (prototype). Something quickly put together that answers one question about an idea and is thrown away afterwards. *Kapitel @scoping*
+
 **Prozedurale Programmierung** (procedural programming). An imperative style that divides the steps into functions with names, which call each other. *Kapitel @styles*
 
 **Prozess** (process). A program that is running, with its own memory, its open files and a user in whose name it works. *Kapitel @operating-system*
@@ -303,6 +339,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### R
 
 **Refactoring** (refactoring). Changing the inner structure of a program without changing what it does. *Kapitel @clean-code*
+
+**Referenzielle Transparenz** (referential transparency). The property of an expression that it can be replaced by its value without changing what the program does. *Kapitel @haskell*
 
 **Reflexion** (reflection). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Kapitel @smalltalk*
 
@@ -362,6 +400,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Speicherleck** (memory leak). Memory that is no longer needed is never given back, so the program uses more and more of it. *Kapitel @memory*
 
+**Sperre** (lock). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Kapitel @concurrency*
+
 **Spezifikation** (specification). A description of what a program must do, precise enough to decide whether it does. *Kapitel @coding-with-ai*
 
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
@@ -404,6 +444,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Testgetriebene Entwicklung** (test-driven development). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Kapitel @smalltalk*
 
+**Thread** (thread). One of several activities inside a running program, which all use the same variables. *Kapitel @concurrency*
+
 **Token** (token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Kapitel @query-language*
 
 **Tokenizer** (tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Kapitel @understanding-ai*
@@ -419,6 +461,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Typ** (type). A set of values together with the operations that are possible with them, such as numbers with adding and dividing. *Kapitel @types*
 
 **Typinferenz** (type inference). The compiler works out the types that nobody wrote down from the way in which the values are used. *Kapitel @types*
+
+**Typklasse** (type class). A set of operations that a type can promise to have, so that one function works for all types with that promise; the model for Rust's traits. *Kapitel @haskell*
 
 **Typsystem** (type system). The rules by which a language gives every value or expression a type and refuses what does not fit. *Kapitel @types*
 
@@ -452,6 +496,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
 
+**Verklemmung** (deadlock). Several activities wait for each other, so that none of them ever continues. *Kapitel @concurrency*
+
 **Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
 
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
@@ -467,6 +513,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Warteschlange** (queue). A collection that hands out the value that has been waiting longest. *Kapitel @data-structures*
 
 **Wert** (value). A piece of data that a program works with, such as a number or a text. *Kapitel @building-blocks*
+
+**Wettlauf** (race condition). A fault in which the result depends on which of several activities is faster. *Kapitel @concurrency*
 
 ### Y
 

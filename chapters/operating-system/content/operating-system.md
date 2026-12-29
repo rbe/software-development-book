@@ -616,7 +616,7 @@ kernel, process, signal, system call, file permissions, environment variable, sh
 
 ### What comes next
 
-While `aimeed` waits for two seconds, the processor could have read all your notes. Soon Aimee will read many documents, and one after the other takes time. The chapter "Concurrency: several things at once" lets several workers loose on the same index. The first thing they produce is an entry that vanishes, on some runs and never while you are looking.
+While `aimeed` waits for two seconds, the processor could have read all your notes. Soon Aimee will read many documents, and one after the other takes time. Chapter @concurrency lets several workers loose on the same index. The first thing they produce is an entry that vanishes, on some runs and never while you are looking.
 
 ## Sources {-}
 

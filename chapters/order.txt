@@ -21,9 +21,12 @@ source-to-machine
 faster
 smalltalk
 operating-system
+concurrency
+haskell
 clean-code
 coding-with-ai
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
+scoping
 understanding-ai
 glossary
