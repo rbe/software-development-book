@@ -32,7 +32,7 @@ Nobody broke in. The system was asked whether Wim may read this file, looked it 
 
 Who was asked? An operating system is a large collection of programs, but the decision falls in one of them, the **kernel**. It is started first, runs until the computer is switched off, and is the only one that works with the hardware directly: disk, memory, network. All others, Aimee and `cat` included, must ask it. Linux is, strictly speaking, the name of a kernel. macOS and Windows each have their own.
 
-If you work alone, you will soon run a service yourself, and nobody else will look when it stops at night. If you work with an AI, there is a second reason. You cannot foresee everything that a generated program will do, but you can decide beforehand what it is *able* to do. The kernel keeps to that, whatever the program contains.
+Soon you will run a service of your own, and nobody but you will look when it stops at night. Programs from an AI are a second reason to know the kernel. You cannot foresee everything that such a program will do, but you can decide beforehand what it is *able* to do. The kernel keeps to that, whatever the program contains.
 
 By the end of the chapter, Aimee notices new notes by itself, and Wim learns nothing more.
 
@@ -89,7 +89,7 @@ This is the end of `Look(folder)`. Before it, `os.ReadDir` lists the files. Look
 
 Asking at intervals like this is called *polling*. The kernel can also report changes by itself. On Linux that is called inotify, and it needs no pause, but it works differently on each system and misses changes that other computers make on a shared network folder [1]. Two seconds of delay are fine for notes, and the same code runs everywhere.
 
-Copy the folders `watch`, `cmd/aimeed` and `deploy` and the new `Makefile` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and read `watch.go` and `main.go` once from top to bottom. Then build, and start the service with your own folder of notes:
+Copy the folders `watch`, `cmd/aimeed` and `deploy`, the file `splitter/split.rs` and the new `Makefile` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and read `watch.go` and `main.go` once from top to bottom. (This `Makefile` builds the simple splitter `bin/split` again, because we need it for the section on the command line. The library from chapter @faster returns in the next chapter.) Then build, and start the service with your own folder of notes:
 
 ```console {os="Linux, macOS"}
 $ make

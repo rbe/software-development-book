@@ -4,7 +4,7 @@
 
 **Prerequisites:** none. You can turn to this chapter at any time.
 
-Each entry gives the English term, the German one where it differs, and the chapter that explains it in full.
+Each entry gives the English term, the German one in parentheses where it differs, one sentence of explanation, and the chapter that explains it in full.
 
 ## Terms from A to Z
 
@@ -20,7 +20,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **access control** (Zugriffskontrolle). Deciding for every request who may do what with which thing. *Chapter @secure-programs*
 
-**accessibility** (Barrierefreiheit). People can use a program whatever they see, hear or type with. *Chapter @web-application*
+**accessibility** (Barrierefreiheit). The property of a program that people can use it whatever they see, hear or type with. *Chapter @web-application*
 
 **ACID**. Four promises of a transaction: all or nothing, within the rules, not seen half done, and lasting. *Chapter @databases*
 
@@ -34,9 +34,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **AI assistant** (KI-Assistent). A program that answers questions and requests in ordinary language by writing a text that fits them. *Chapter @ai-as-tutor*
 
+**alert** (Alarm). A message to a human that a program sends because a rule has been broken. *Chapter @operations*
+
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
-**Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
+**Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays as it is limits how much faster the whole can become. *Chapter @faster*
 
 **answer evaluation** (Bewertung). Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right. *Chapter @answers-with-sources*
 
@@ -70,9 +72,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **authorization** (Autorisierung). Deciding what somebody is allowed to do. *Chapter @web-application*
 
+**availability** (Verfügbarkeit). The share of the time in which a service does its job. *Chapter @operations*
+
 ### B
 
-**backend** (Backend). The part of a web application that runs on the server and has the last word on every rule. *Chapter @web-application*
+**backend** (Backend). The part of a web application that runs on the server, out of reach of the visitor, who can change everything in the browser. *Chapter @web-application*
 
 **backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
 
@@ -124,7 +128,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **characterization test** (Charakterisierungstest). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Chapter @other-peoples-code*
 
-**class** (Klasse). The plan for objects of one kind: which fields they have and which methods they offer. *Chapter @styles*
+**class** (Klasse). The plan for objects of one kind: which data they keep and which functions work on it. *Chapter @styles*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
 
@@ -134,7 +138,9 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
 
-**code generation** (Codeerzeugung). Having source code or machine code written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
+**cloud** (Cloud). Computers and services of a provider that you rent over the network within minutes and pay for by use. *Chapter @cloud*
+
+**code generation** (Codeerzeugung). Having source code or machine instructions written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
 
 **code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
 
@@ -166,7 +172,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **conflict** (Konflikt). A place that both sides of a merge have changed in different ways, so that a person must decide. *Chapter @versions*
 
-**container** (Container). A process, or a few of them, to which the kernel shows a world of its own with its own files, network and users. *Chapter @containers*
+**container** (Container). A process, or a few of them, to which the kernel shows a world of its own, with separate files, network and users. *Chapter @containers*
 
 **container image** (Container-Image). A packed folder tree with a program, everything that it needs and a note on how to start it, from which any number of containers can be started. *Chapter @containers*
 
@@ -174,11 +180,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
 
-**cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back with every request. *Chapter @web-application*
+**continuous delivery** (Kontinuierliche Auslieferung). Keeping software in a state in which it can be delivered at any time, in one step. *Chapter @delivery*
+
+**continuous integration** (Kontinuierliche Integration). Bringing everybody's work together in small pieces at least once a day, with a machine that builds and tests each piece. *Chapter @delivery*
+
+**cookie** (Cookie). A small value that a server gives to a browser and that the browser sends back to it with every request. *Chapter @web-application*
 
 **coordinated disclosure** (Koordinierte Offenlegung). An agreement to report a hole in private first and to publish the details once the repair is out. *Chapter @secure-programs*
 
-**copyleft** (Copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source. *Chapter @other-peoples-code*
+**copyleft** (Copyleft). A condition in some licenses: whoever passes the program on, also a changed one, must do so under the same license and with the source code. *Chapter @other-peoples-code*
 
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
 
@@ -212,13 +222,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **decorator** (Dekorierer). A wrapper that looks from outside like the thing inside, passes every call on and adds something of its own. *Chapter @design-patterns*
 
+**deletion policy** (Löschkonzept). A plan that says for each kind of data how long it is kept, what starts the clock and what deletes it. *Chapter @operations*
+
 **delta debugging** (Delta-Debugging). A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed. *Chapter @debugging*
 
 **dependency** (Abhängigkeit). Something that a program cannot be built or run without, often a library from other people. *Chapter @source-to-machine*
 
 **dependency injection** (Abhängigkeitsinjektion). A part receives from outside what it needs, such as a clock or a database, and does not get it itself. *Chapter @design-patterns*
 
-**dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that the technology follows this interface. *Chapter @solid*
+**dependency inversion principle** (Umkehr der Abhängigkeit). The rule that the core of a program knows only an interface, and that technical parts such as a database are built to fit it. *Chapter @solid*
 
 **design by contract** (Entwurf durch Vertrag). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Chapter @design*
 
@@ -254,7 +266,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **embedding** (Embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Chapter @semantic-search*
 
-**encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its methods and the inside can change. *Chapter @styles*
+**encapsulation** (Kapselung). Hiding the inside of an object, so that others use only its functions and the inside can change. *Chapter @styles*
 
 **encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
 
@@ -272,7 +284,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **eventual consistency** (Letztendliche Konsistenz). The promise that all copies become the same in the end, once nobody changes anything and messages get through again. *Chapter @distributed-systems*
 
-**exception** (Ausnahme). A report that a step could not be done, which interrupts the program until some place catches it. *Chapter @files-and-errors*
+**exception** (Ausnahme). A report that a step could not be done, which leaves the normal course of the program until some place catches it, or ends the program if none does. *Chapter @files-and-errors*
 
 **exponential backoff** (Wartezeit mit Zuwachs). Waiting longer after every failed attempt, usually twice as long, up to a limit. *Chapter @distributed-systems*
 
@@ -285,6 +297,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
 
 **factory** (Fabrik). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Chapter @design-patterns*
+
+**feature flag** (Funktionsschalter). A switch that decides while a program runs whether a new part is visible, and for whom. *Chapter @delivery*
 
 **file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
 
@@ -314,11 +328,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **generic type** (Generischer Typ). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Chapter @types*
 
-**goroutine** (Goroutine). A function in the language Go that runs at the same time as others and costs very little. *Chapter @concurrency*
+**goroutine** (Goroutine). A function in the language Go that takes turns with others or runs beside them, and costs very little. *Chapter @concurrency*
 
 **grammar** (Grammatik). The rules that say which sentences belong to a language and how they are built. *Chapter @query-language*
 
-**graph** (Graph). A structure of nodes and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
+**graph** (Graph). A structure of points, called nodes, and any connections between them, circles included, like a network of paths. *Chapter @data-structures*
 
 **greedy algorithm** (Gieriges Verfahren). An algorithm that takes what looks best at each step and never takes a decision back. *Chapter @algorithms*
 
@@ -364,7 +378,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
 
-**inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
+**infrastructure as a service** (Infrastruktur als Dienst). Renting servers, disks and networks, while you look after everything from the operating system up yourself. *Chapter @cloud*
+
+**infrastructure as code** (Infrastruktur als Code). Describing servers, networks and settings in files under version control, from which a tool sets them up. *Chapter @delivery*
+
+**inheritance** (Vererbung). Building a class from another one: it takes over all its functions and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
 
@@ -394,7 +412,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **JSON**. A text format for data with named fields and lists, which nearly every language can read. *Chapter @networking*
 
-**just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine code while the program is running. *Chapter @source-to-machine*
+**just-in-time compilation** (JIT-Übersetzung). Translating the parts of a program that are used often into machine instructions while the program is running. *Chapter @source-to-machine*
 
 ### K
 
@@ -412,7 +430,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **late binding** (Späte Bindung). Which code a call leads to is decided only at the moment of the call, while the program runs. *Chapter @smalltalk*
 
-**law of Demeter** (Gesetz von Demeter). The rule that a function should call methods only on its own object, on what it was given and on what it has made itself. *Chapter @design*
+**law of Demeter** (Gesetz von Demeter). The rule that a function should call only functions of its own object, of what it was given and of what it has made itself. *Chapter @design*
 
 **layered architecture** (Schichtenarchitektur). An arrangement in which the parts lie on top of each other and each uses only what lies below. *Chapter @architecture*
 
@@ -462,6 +480,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
 
+**managed service** (Verwalteter Dienst). A finished program, such as a database, that a provider runs, updates and repairs for you. *Chapter @cloud*
+
 **manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
 
 **map** (Map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Chapter @functions-and-lists*
@@ -477,6 +497,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **message passing** (Nachrichtenaustausch). A way of working together in which activities share no data and send each other messages. *Chapter @concurrency*
 
 **message queue** (Nachrichtenwarteschlange). A store between two programs in which one leaves messages or jobs and the other takes them out when it has time. *Chapter @distributed-systems*
+
+**metric** (Messwert). A number that a program keeps counting while it runs, such as answered requests or used tokens. *Chapter @operations*
 
 **microservice** (Microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Chapter @architecture*
 
@@ -508,11 +530,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### O
 
-**OAuth 2.0**. A standard with which an application gets limited access to another service without knowing the password. *Chapter @web-application*
+**OAuth 2.0**. A standard with which an application gets limited access to somebody's data at another service without knowing the password. *Chapter @web-application*
 
 **object** (Objekt). Data together with the functions that work on it, made from a class in most languages. *Chapter @styles*
 
 **object-oriented programming** (Objektorientierte Programmierung). A style in which a program consists of objects that keep their own data and are asked to do things. *Chapter @styles*
+
+**observability** (Beobachtbarkeit). The property of a system that you can find out from outside what happens inside it, also for questions that nobody had planned. *Chapter @operations*
 
 **observer** (Beobachter). A part that is told when something happens, without the reporting part knowing who it is. *Chapter @design-patterns*
 
@@ -524,7 +548,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **operator** (Operator). A sign or word that combines or compares values, such as + or and. *Chapter @building-blocks*
 
-**orchestration** (Orchestrierung). A program runs many containers on several computers and keeps them in the state that somebody has described. *Chapter @containers*
+**orchestration** (Orchestrierung). The work of a program that runs many containers on several computers and keeps them in the state that somebody has described. *Chapter @containers*
 
 **overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
 
@@ -534,7 +558,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **package manager** (Paketverwaltung). A program that finds libraries, chooses their versions, fetches them together with everything they need, and notes the result. *Chapter @other-peoples-code*
 
-**parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several processor cores. *Chapter @concurrency*
+**parallelism** (Parallelität). Several activities are carried out at the same instant, for example on several cores, the calculating units of a processor. *Chapter @concurrency*
 
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
@@ -554,6 +578,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
 
+**pipeline** (Pipeline). The way of a change from the commit to the user, station by station, each of which can stop it. *Chapter @delivery*
+
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
 
 **polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
@@ -561,6 +587,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **port** (Port). A number that says for which program on a computer the data is meant. *Chapter @networking*
 
 **postcondition** (Nachbedingung). What a function promises to be true after it has ended. *Chapter @design*
+
+**postmortem** (Nachbetrachtung). A written review after an outage: what happened, what made it possible, and who changes what by when. *Chapter @operations*
 
 **precision** (Genauigkeit). The share of right results among all results that a search returns. *Chapter @semantic-search*
 
@@ -618,6 +646,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **record** (Datensatz). A value made of a fixed number of named fields that belong together. *Chapter @data-structures*
 
+**recovery** (Wiederherstellung). The way from a loss back to a service that works, with the help of a copy that has been tried out before. *Chapter @operations*
+
 **recursion** (Rekursion). A function that calls itself, each time with a smaller part of the task. *Chapter @functions-and-lists*
 
 **refactoring** (Refactoring). Changing the inner structure of a program without changing what it does. *Chapter @clean-code*
@@ -626,7 +656,9 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **referential transparency** (Referenzielle Transparenz). The property of an expression that it can be replaced by its value without changing what the program does. *Chapter @haskell*
 
-**reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
+**reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its functions. *Chapter @smalltalk*
+
+**region** (Region). An area in which a provider has data centers, chosen when you order. *Chapter @cloud*
 
 **register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
 
@@ -636,25 +668,27 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **regular expression** (Regulärer Ausdruck). A pattern that describes texts, such as four digits, a hyphen and two digits. *Chapter @query-language*
 
-**relational database** (Relationale Datenbank). A program or library that keeps data in tables and answers questions to them in the language SQL. *Chapter @databases*
+**relational database** (Relationale Datenbank). A program or library that keeps data in tables and answers questions about them in the language SQL. *Chapter @databases*
 
 **REPL**. A program that reads what you type, evaluates it, prints the result and waits for the next line. *Chapter @racket*
 
 **replication** (Replikation). Keeping the same data in several places, so that it is near and survives the loss of one place. *Chapter @distributed-systems*
 
-**repository** (Repository). A folder whose history is kept by Git, together with that history. *Chapter @versions*
+**repository** (Repository). A folder whose history is kept by the version control system Git, together with that history. *Chapter @versions*
 
 **reproducible build** (Reproduzierbarer Bau). A build that gives the same file, byte for byte, whenever the same source code is built in the same way. *Chapter @source-to-machine*
 
 **requirement** (Anforderung). A statement about what a program must do or be, written so that somebody can check whether it holds. *Chapter @scoping*
 
-**REST**. A style for interfaces on the web: everything has an address, and a few methods such as GET and POST work on all of them. *Chapter @networking*
+**REST**. A style for interfaces on the web: everything has an address, and a few fixed operations such as GET and POST work on all of them. *Chapter @networking*
 
 **result type** (Ergebnistyp). A type whose value is either a result or an error, such as Result in Rust. *Chapter @files-and-errors*
 
 **retrieval-augmented generation** (Abrufgestützte Erzeugung). A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short. *Chapter @answers-with-sources*
 
 **return value** (Rückgabewert). The value that a function hands back to the place where it was called. *Chapter @functions-and-lists*
+
+**rollback** (Rücknahme). Putting the version from before back in place after a bad delivery. *Chapter @delivery*
 
 **root cause** (Fehlerursache). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Chapter @debugging*
 
@@ -664,9 +698,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### S
 
-**S-expression** (S-Ausdruck). The notation of Lisp: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
+**S-expression** (S-Ausdruck). The notation of the language Lisp and its relatives: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
 
 **sandbox** (Abgeschottete Umgebung). An environment in which a program finds only what was put there, so that it can do no harm outside. *Chapter @ai-agents*
+
+**scaling** (Skalierung). Fitting the power of a service to the demand, with a bigger server or with more of them. *Chapter @cloud*
 
 **schema** (Schema). The description of a database: its tables and columns, and the rules that the data must follow. *Chapter @databases*
 
@@ -684,7 +720,9 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **server** (Server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Chapter @networking*
 
-**service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
+**serverless** (Serverless). A way of running code in which the provider starts it only when a request arrives and charges for the time it runs. *Chapter @cloud*
+
+**service** (Dienst). A program that the system starts, watches and keeps running in the background, without a window of its own. *Chapter @operating-system*
 
 **session** (Sitzung). The time between login and logout, during which a server recognizes the same visitor. *Chapter @web-application*
 
@@ -694,7 +732,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **shell** (Shell). The program that reads the commands you type and starts other programs for them. *Chapter @operating-system*
 
-**side channel** (Seitenkanal). A path on which a program gives away information as a by-product, for example through a number, a name or the time it takes. *Chapter @secure-programs*
+**side channel** (Seitenkanal). A way in which a program gives away information as a by-product, for example through a number, a name or the time it takes. *Chapter @secure-programs*
 
 **side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
 
@@ -742,7 +780,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **struct** (Struct). The record type of C, Go and Rust, whose fields lie one behind the other in memory. *Chapter @data-structures*
 
-**structural typing** (Strukturelle Typisierung). A type fits as soon as it has the demanded fields and operations, without declaring it. *Chapter @types*
+**structural typing** (Strukturelle Typisierung). A type fits as soon as it has the required fields and operations, without declaring it. *Chapter @types*
 
 **structured output** (Strukturierte Ausgabe). An answer of a language model in a fixed form with named fields, so that a program can read it. *Chapter @answers-with-sources*
 
@@ -764,7 +802,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### T
 
-**TCP**. The Transmission Control Protocol, which makes a reliable connection out of unreliable packets. *Chapter @networking*
+**TCP**. The Transmission Control Protocol, which makes a reliable connection out of small pieces of data that can get lost on the way. *Chapter @networking*
 
 **technical debt** (Technische Schuld). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Chapter @clean-code*
 
@@ -784,7 +822,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
 
-**TLS**. Transport Layer Security, which protects a connection against reading and changing and proves who is at the other end. *Chapter @networking*
+**TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Chapter @networking*
 
 **token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
 
@@ -792,13 +830,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **tool use** (Werkzeugaufruf). A language model writes a request for a function, such as reading a file, and the program around it carries it out. *Chapter @ai-agents*
 
+**trace** (Trace). The way of one request through all programs involved, put together from log lines with the same random number. *Chapter @operations*
+
 **training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
 
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
 
 **transaction** (Transaktion). A group of changes that takes effect as a whole or not at all. *Chapter @databases*
 
-**tree** (Baum). A structure of nodes in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
+**tree** (Baum). A structure of points, called nodes, in which every node except the topmost has exactly one parent, like folders in folders. *Chapter @data-structures*
 
 **trust boundary** (Vertrauensgrenze). The line around everything you control yourself; whatever crosses it from outside has to be checked. *Chapter @secure-programs*
 
@@ -820,7 +860,7 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Chapter @numbers-and-text*
 
-**unification** (Unifikation). Finding values for variables so that two sides become the same. *Chapter @declarative*
+**unification** (Unifikation). Finding values for variables so that two sides, such as a question and a fact, become the same. *Chapter @declarative*
 
 **unit test** (Unittest). A test that checks one small piece of a program by itself, usually a single function. *Chapter @first-tests*
 
@@ -838,11 +878,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **vector index** (Vektorindex). A data structure that finds the nearest vectors without comparing all of them, and may miss some. *Chapter @semantic-search*
 
+**vendor lock-in** (Anbieterbindung). The state in which leaving a provider has become so expensive that you stay. *Chapter @cloud*
+
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 
 **virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
 
-**visitor** (Besucher). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Chapter @design-patterns*
+**visitor** (Besucher). An operation on a tree, with one function for each kind of node, that stands outside the nodes. *Chapter @design-patterns*
 
 **volume** (Volume). A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted. *Chapter @containers*
 
@@ -858,4 +900,71 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ## Self-test: pairs that are easy to confuse
 
-[CHECK: write the self-test once the chapters exist, step 5 in prompts/book.md]
+Each number has two terms and a small situation. Decide which term fits where, and say why in one or two sentences, before you unfold the answers. Take only the parts you have read. Up to one mistake in six is no reason to worry.
+
+**Part I**
+
+1. *Syntax and semantics.* One program does not start, because a bracket is missing. Another one runs to the end and prints the price without the tax. Where is the mistake in each?
+2. *Return value and output.* `area(3, 4)` shows a 12 on the screen. But `area(3, 4) * 2` ends with an error, because there is nothing to multiply. What does the function do, and what did its author forget?
+3. *Memory leak and use after free.* Program A needs a little more memory every day, until the system stops it on Friday. Program B suddenly shows part of a door code in the title of a note about soup. Which fault do you suspect in which program?
+4. *Static typing and strong typing.* Python and Go both refuse `"35" + 1`. Go does it before there is a program, Python only when it reaches the line. What do the two languages have in common, and what not?
+5. *Type inference and dynamic typing.* You write `let mut day = 14;` in Rust and `day = 14` in Python, both without a type. On the next line you want to store `"Friday"` under the same name. Who lets you, and why?
+6. *Exception and error value.* A file is missing. In one language, the call hands you two things, and you have to look at the second one. In the other, the lines below the call are skipped. Name both ways.
+
+**Part II**
+
+7. *Lexer and parser.* Aimee refuses two queries: `sinse:2026-05` and `terrace and and river`. Which part of the program complains about which one?
+8. *Process and thread.* You start the same program twice, and each one counts for itself. Then you start it once and let two activities inside it count, and they get in each other's way. What did you have two of each time?
+9. *Concurrency and parallelism.* A cook stirs the soup, chops an onion, and stirs again. On Saturday a second cook comes, and both work at the same moment. What was there from the start, and what is new on Saturday?
+10. *Primary key and foreign key.* In the table of loans, a row says: loan 12, family 3. The 3 may occur in many rows, the 12 only in this one. Which number is which key?
+11. *Authentication and authorization.* You are logged in under your own name, and the page still says that you may not delete this note. Which check did you pass, and which one stopped you?
+12. *Coupling and cohesion.* You change the form of a date, and four other modules break. In a different corner, one module reads calendars, checks passwords and rounds prices. Which of the two is too high, and which is too low?
+13. *Library and framework.* You call `math.sqrt` when you need a root. You also write a function `test_empty`, and pytest finds it and calls it. Who is in charge in each case?
+14. *Password hash and encryption.* You have forgotten your password, and a shop kindly sends you the old one by mail. What can the shop not have used?
+
+**Part III**
+
+15. *Prototype and minimum viable product.* On Saturday you paste ten notes into a chat window to see whether a model can answer from them at all. In March, three friends use a small page every week. What would you call each, and which one do you throw away?
+16. *Fine-tuning and retrieval-augmented generation.* An assistant should know the opening hours of your club, which change every month. A friend suggests training the model further. What do you suggest?
+17. *Precision and recall.* You have twenty notes about the garden. The search shows five notes, and all five are about the garden. Which number is perfect, and which one is a quarter?
+18. *Container and container image.* You change a file in the running system, delete the thing, start it again, and your change is gone. What did you change, and what did you start from?
+19. *Rollback and recovery.* On Monday, the new version shows an empty page. On Tuesday, the disk of the server is broken. On which day is the version from before enough?
+20. *Metric and trace.* You know that forty requests took longer than ten seconds yesterday. Now you want to know in which of four programs one of them got stuck. What did you look at, and what do you need next?
+
+<details>
+<summary>Answers</summary>
+
+1. The missing bracket breaks the syntax, the form of the language. The forgotten tax is a matter of semantics: the program means something other than you wanted, and no computer reports that. (Chapter @first-program)
+2. It produces output for a person and has no return value for the program. The author wrote `print` and forgot `return`. (Chapter @functions-and-lists)
+3. A has a memory leak: memory that nobody needs is never given back. B uses memory after it was given back, and by now other data lies there. (Chapter @memory)
+4. Both are strongly typed, because they refuse what does not fit. Only Go is statically typed as well: it checks before the start. (Chapter @types)
+5. Python lets you, because there the type belongs to the value and not to the name. Rust has worked out a type for `day` and keeps to it, even though you did not write it down. (Chapter @types)
+6. The second of two results is an error value, as in Go. What skips the lines is an exception, as in Python. (Chapter @files-and-errors)
+7. The lexer refuses `sinse:`, because it cannot say what kind of piece this is. In the other query every piece is fine by itself, and the parser misses a word between the two `and`. (Chapter @query-language)
+8. First two processes, each with its own memory. Then two threads in one process, which share its variables. (Chapters @operating-system and @concurrency)
+9. Concurrency was there from the start: several things are under way, and one cook takes turns. Parallelism needs the second cook. (Chapter @concurrency)
+10. The 12 is the primary key and identifies the loan. The 3 is a foreign key and points to a row in the table of families. (Chapter @databases)
+11. Authentication went well: the page knows who you are. Authorization said no: you may not do this. (Chapter @web-application)
+12. The coupling between the five modules is too high. The cohesion of the module with the three jobs is too low. (Chapter @design)
+13. You call the library. The framework calls you. (Chapter @other-peoples-code)
+14. A password hash, because there is no way back from it. What was encrypted can be decrypted with the key, by the shop and by a thief who finds the key. (Chapter @secure-programs)
+15. The chat window is a prototype. It has answered its question and can go. The page is a minimum viable product: people use it, and it grows. (Chapter @scoping)
+16. Retrieval-augmented generation: a search fetches the current hours and sends them along with the question. After fine-tuning, the hours would be spread over the numbers in the model, and out of date next month. (Chapters @understanding-ai and @answers-with-sources)
+17. The precision is perfect: everything in the list is right. The recall is a quarter, because fifteen notes are missing. (Chapter @semantic-search)
+18. You changed a container and started a new one from the same image, which knows nothing of your change. What should stay belongs in a volume. (Chapter @containers)
+19. On Monday: a rollback puts the old version back in place. On Tuesday the data is gone too, so you need a recovery, and for that a copy on another machine. (Chapters @delivery and @operations)
+20. You looked at a metric, which counts and forgets the single case. A trace shows the way of one request through all four programs. (Chapter @operations)
+
+</details>
+
+### How to check your solution
+
+- You wrote down or said your answer before you unfolded ours, with a reason and not only the name.
+- For every pair that you mixed up, you opened the chapter again and found a situation of your own.
+- Counter-check: explain one of the pairs to somebody who has not read the book. If they can solve your own situation afterwards, you have understood it.
+
+## Where to go from here
+
+Look for the oldest note in Aimee that you wrote yourself, and find it with a search that you built. Then choose something small that annoys you every week, and write a program for it. It may be ugly, as long as you predict what it does before you run it.
+
+If nothing annoys you, open one of your first programs from part I. You will want to change something. Write a test first.

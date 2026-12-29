@@ -6,11 +6,11 @@ The book is written in English and then translated into German. Both editions co
 
 ## State
 
-- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book will contain. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
-- One chapter is written, in English: ["Your first program"](chapters/first-program/content/first-program.md). It is the model for style and depth. The other chapters follow now, and the German translation once the English book is complete.
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved. Section 3 of the plan separates what is decided from what is proposed.
+- All 45 chapters and the glossary are written in English. Each one was read again by a second reader, an AI like the author of the draft; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
-- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. Right now that is a story from Ralf in "Your first program" and the self-test in the glossary.
+- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, that is a story from Ralf in "Your first program".
 
 ## Build
 
@@ -43,7 +43,7 @@ With `make RUN=`, the tools installed on your machine are used instead.
 
 ## Structure
 
-Everything that belongs to a chapter is in one folder. This is what chapter `memory` will look like:
+Everything that belongs to a chapter is in one folder. This is what chapter `memory` looks like once it is translated:
 
 ```text
 chapters/memory/

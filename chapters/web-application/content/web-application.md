@@ -17,7 +17,7 @@ A web application is two programs that look like one. The **frontend** runs in t
 ![On the left the browser with page, look, search.js and cookie. On the right the server with guard, login, pages and database. HTML, CSS and JavaScript travel to the browser as text. Addresses, forms and cookies come back as claims.](../images/browser-and-server.svg)
 *Figure: All files lie on the server. What matters is where they run. Everything on the red arrow is only a claim.*
 
-If you work alone, you can build both halves yourself today, and the figure is what keeps them apart in your head. If an AI builds them, you get a handsome page in a minute, and the page looks the same whether the server checks anything or not.
+One person can build both halves today, and the figure is what keeps them apart in your head. An AI delivers a handsome page in a minute, and the page looks the same whether the server checks anything or not.
 
 ### Aimee gets a face
 
@@ -132,7 +132,7 @@ Now switch JavaScript off in the settings of your browser and search again. It s
 	mux.Handle("POST /new", s.members(s.add, toLogin))
 ```
 
-`{$}` means the address `/` and nothing longer. `members` lets only users in who are logged in and sends the others to `toLogin`. The routes `/search` and `/notes` of the JSON interface have the same guard in front, with an error instead of a page. If you forget them, the page asks for a password, and `curl` gets everything without one.
+`{$}` means the address `/` and nothing longer. `members` lets only users in who are logged in and sends the others to `toLogin`. The routes `/search` and `/notes` of the JSON interface have the same guard in front, with an error instead of a page. If you forget the guard there, the page asks for a password, and `curl` gets everything without one.
 
 `search` in `web/pages.go` asks parser and database as before. In the end, `show` fills a *template*, a page with gaps:
 
@@ -549,7 +549,7 @@ It gives a `400`. `curl -b cookies.txt -X POST http://127.0.0.1:8080/logout` del
 - Frontend is what runs in the browser, and there the visitor is in charge. HTML says what something is, CSS how it looks, JavaScript what it does.
 - The server checks every value again. A rule that exists only in the browser is a request.
 - Authentication asks who you are, authorization what you may do.
-- A session is a random ticket in a cookie. Protect it like a password, and make it end.
+- A session lasts from login to logout. A random ticket in a cookie stands for it: protect it like a password, and make it end.
 - OAuth 2.0 gives limited access without a password. OpenID Connect adds a signed statement about who has logged in. Check signature, issuer, audience, expiry and nonce, and decide yourself who may enter.
 - Slow down guessing in such a way that a stranger cannot lock out the owner.
 - Foreign text stays text, a `GET` changes nothing, and requests from other sites are refused.

@@ -68,7 +68,7 @@ machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer
 - Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang: "Why Language Models Hallucinate", 2025, <https://arxiv.org/abs/2509.04664>
 - Hadas Kotek, Rikker Dockum, David Q. Sun: "Gender bias and stereotypes in Large Language Models", 2023, <https://arxiv.org/abs/2308.14921>
 - Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149, 14 February 2024, <https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf>
-- Anthropic, "Pricing", <https://platform.claude.com/docs/en/about-claude/pricing>
+- Mistral AI, "API pricing", <https://docs.mistral.ai/inference/pricing>
 - German Copyright Act (Urheberrechtsgesetz), section 44b, <https://dejure.org/gesetze/UrhG/44b.html>
 - Regulation (EU) 2024/1689 (AI Act), article 53, <https://artificialintelligenceact.eu/article/53/>
 - Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>

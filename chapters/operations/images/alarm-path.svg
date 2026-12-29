@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The way of an alarm</title>
+<desc id="d">Five stations from left to right: a fault in Aimee, the look from outside every 30 seconds, the rule that wants three bad looks in a row, the message to the telephone, and the human, who opens docs/alarms.md. The look, the rule and the sending of the message run on another computer than Aimee. Below each station stands how it can fail: nobody asks about this fault; the watching computer is off; the rule is too strict, or cries all the time; no network, or the message is sorted out as advertising; the human is asleep, or does not know what to do. At the bottom, an arrow leads from the look to the human: every morning the message that the alarm works, which goes the same way.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="430" fill="#ffffff"/>
+<rect x="154" y="34" width="452" height="146" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="380" y="56" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">on another computer than Aimee</text>
+<rect x="12" y="82" width="116" height="66" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="70" y="109.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Fault</text>
+<text x="70" y="130.75" font-size="15" text-anchor="middle" fill="#0f172a">Aimee</text>
+<rect x="164" y="82" width="116" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="222" y="109.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Look</text>
+<text x="222" y="130.75" font-size="15" text-anchor="middle" fill="#0f172a">every 30 s</text>
+<rect x="316" y="82" width="116" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="374" y="109.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Rule</text>
+<text x="374" y="130.75" font-size="15" text-anchor="middle" fill="#0f172a">3 in a row</text>
+<rect x="468" y="82" width="116" height="66" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="526" y="109.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Message</text>
+<text x="526" y="130.75" font-size="15" text-anchor="middle" fill="#0f172a">POST</text>
+<rect x="632" y="82" width="116" height="66" rx="7" fill="#fdf0d5" stroke="#8a5a00" stroke-width="2"/>
+<text x="690" y="109.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Human</text>
+<text x="690" y="130.75" font-size="15" text-anchor="middle" fill="#0f172a">alarms.md</text>
+<polyline points="128,115 160,115" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="280,115 312,115" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="432,115 464,115" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="584,115 628,115" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<text x="70" y="212" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Can fail:</text>
+<rect x="6" y="226" width="128" height="58" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="70" y="249.9" font-size="14" text-anchor="middle" fill="#0f172a">nobody asks</text>
+<text x="70" y="269.9" font-size="14" text-anchor="middle" fill="#0f172a">about it</text>
+<rect x="158" y="226" width="128" height="58" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="222" y="249.9" font-size="14" text-anchor="middle" fill="#0f172a">this computer</text>
+<text x="222" y="269.9" font-size="14" text-anchor="middle" fill="#0f172a">is off</text>
+<rect x="310" y="226" width="128" height="58" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="374" y="249.9" font-size="14" text-anchor="middle" fill="#0f172a">too strict, or</text>
+<text x="374" y="269.9" font-size="14" text-anchor="middle" fill="#0f172a">always crying</text>
+<rect x="462" y="226" width="128" height="58" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="526" y="249.9" font-size="14" text-anchor="middle" fill="#0f172a">no network, or</text>
+<text x="526" y="269.9" font-size="14" text-anchor="middle" fill="#0f172a">filtered out</text>
+<rect x="626" y="226" width="128" height="58" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="690" y="249.9" font-size="14" text-anchor="middle" fill="#0f172a">asleep, or does</text>
+<text x="690" y="269.9" font-size="14" text-anchor="middle" fill="#0f172a">not know how</text>
+<polyline points="222,340 222,290" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+<polyline points="222,340 690,340" fill="none" stroke="#2f6b3a" stroke-width="2.5"/>
+<polyline points="690,340 690,290" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<text x="456" y="364" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">every morning, the same way: "The alarm works"</text>
+<text x="456" y="386" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">If it does not come, one of the stations is broken.</text>
+</svg>

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles, @first-tests, @versions and @source-to-machine, and the folder `collection` with the invented notes. You install Pharo at the start. Python is needed for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Pharo 14.0 (image of 22 December 2026, virtual machine 12.0.8-beta) and Python 3.14.4. The windows were operated on a virtual screen. The two screenshots come from there and use the light theme, while Pharo starts with a dark one. The hints for macOS and Windows come from the manual and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Pharo 14.0 (image of 22 December 2026, virtual machine 12.0.8-beta) and Python 3.14.4. The windows were operated on a virtual screen. The two screenshots come from there and use the light theme, while Pharo starts with a dark one. Loading a package from Git into a fresh image, macOS and Windows were not tried out; what is said about them comes from the manuals. State: December 2026.
 
 ## A program that never stops
 
@@ -12,11 +12,11 @@ A village fair in October, and the pumpkin contest is on. Philippa sits at the s
 
 `ValueError`. The program ends, and forty-one weights end with it. The repair takes a minute, because it is one line. Then Philippa stands up and asks whether everybody could please bring their pumpkins back.
 
-Nothing about this is unusual. In every language of this book so far, a program starts, works and ends, and you may change it only while it is not there. It took a dead program to repair one line, and with it went everything the program knew.
+Nothing about this is unusual. In every language of this book so far, a program starts, works and ends, and you can change it only while it is not running. To repair one line, the program had to die, and everything it knew died with it.
 
-Smalltalk does it another way. There, the program would have stopped at pumpkin forty-two and stayed. Philippa would have repaired the line while the forty-one weights lay beside it, and clicked "Proceed". You will do exactly that in this chapter. If you work alone, seeing at once what a change does is the fastest feedback there is. If you work with an AI, take home the habit from the second half: a small test, written first, is the clearest request you can hand over.
+Smalltalk does it another way. There, the program would have stopped at pumpkin forty-two and stayed. Philippa would have repaired the line while the forty-one weights lay beside it, and clicked "Proceed". You will do exactly that in this chapter. Seeing at once what a change does is the fastest feedback there is, above all for somebody who works alone. For your work with an AI, take home the habit from the second half: a small test, written first, is the clearest request you can hand over.
 
-Smalltalk was made in the 1970s at a research center of Xerox in Palo Alto. Alan Kay had the idea. Kay writes that it "always belonged more to the people who make it work and got it out the door, especially Dan Ingalls and Adele Goldberg" [1]. Ingalls built one version after another. Goldberg found ways to teach the language to children, and later led the documentation and the release that carried Smalltalk out of the laboratory [1].
+Smalltalk, the second guest of this book, was made in the 1970s at a research center of Xerox in Palo Alto. Alan Kay had the idea. Kay writes that it "always belonged more to the people who make it work and got it out the door, especially Dan Ingalls and Adele Goldberg" [1]. Ingalls built one version after another. Goldberg found ways to teach the language to children, and later led the documentation and the release that carried Smalltalk out of the laboratory [1].
 
 ### Install Pharo
 
@@ -158,7 +158,7 @@ Read it like the bytecode of Python: put the slot `weights`, the class `Number` 
 
 A **virtual machine** is a computer that exists only as a program. It has its own instructions, and it looks the same on every real computer. Pharo's virtual machine is the program `vm/pharo`. It carries out the bytecode, translates busy methods with a JIT compiler, and clears up memory [4].
 
-Python hides its machine inside `python3`. In Smalltalk, the border was drawn on purpose. In 1981, Dan Ingalls listed the design principles, and one of them is that a specification of a virtual machine gives a frame for the technology [5]. Whoever wanted Smalltalk on a new computer had to write the machine once, and everything above it came along. Pharo still works like this. On its server, the image is offered separately for Intel and for ARM processors. The files are the same, bit for bit. Only the virtual machines differ.
+Python hides its machine inside `python3`. In Smalltalk, the border was drawn on purpose. In 1981, Dan Ingalls listed the design principles, and one of them says: "A virtual machine specification establishes a framework for the application of technology" [5]. In plain words: it is written down exactly what the machine must do, and how a computer does that is its own business. Whoever wanted Smalltalk on a new computer had to write the machine once, and everything above it came along. Pharo still works like this. On its server, the image is offered separately for Intel and for ARM processors. The files are the same, bit for bit. Only the virtual machines differ.
 
 Even the machine is mostly written in Smalltalk. A team around Ingalls and Kay did that for Squeak in 1996: they wrote the machine in Smalltalk, tested it there, and let a translator make C from it [6]. Pharo's machine is still made in this way [4].
 
@@ -192,7 +192,7 @@ $ vm/pharo --headless Pharo.image eval "Smalltalk at: #Guests"
 41
 ```
 
-The second command knows a number that the first one set, although that program ended long ago. Nobody wrote it to a file or read it from one. The third command is the counter-check: it did not save, and so its 1000 is gone.
+The second command knows a number that the first one set, although that program ended long ago. You wrote no line that stores this number in a file or reads it back. The whole system was saved, and the number was in it. The third command is the counter-check: it did not save, and so its 1000 is gone.
 
 **macOS and Windows:** Do the same in the Playground, with "Save and quit" after the first line and "Quit" after the third.
 
@@ -263,7 +263,7 @@ Whether 150 is the right number for "over 150" is a question for the referee. An
 
 ## Test-driven development in small steps
 
-Smalltalk had fast feedback and, as Kent Beck complained, no culture of testing. So Beck wrote a small framework in which tests are ordinary objects and methods [8]. It is called SUnit. In 1997, Beck and Erich Gamma wrote its sister JUnit for Java, on a flight to a conference [9]. The module `unittest` of Python names JUnit as its model [10]. Most test tools of today have learned from this family.
+Smalltalk had fast feedback, but it "lacked a testing culture", as Kent Beck complained [8]. So Beck wrote a small framework in which tests are ordinary objects and methods. It is called SUnit. In 1997, Beck and Erich Gamma wrote its sister JUnit for Java, on a flight to a conference [9]. The module `unittest` of Python names JUnit as its model [10]. Most test tools of today have learned from this family.
 
 SUnit led Beck to a second idea. As a child, Beck had read in a book on programming that one should prepare the expected output first, and only then write the program. Years later this came back. Beck tried it with SUnit, writing the test before the code, and stayed with it [11]. The idea was older, and Beck, who calls it a rediscovery, gave it a name and a rhythm.
 
@@ -301,7 +301,7 @@ The package `Aimee` appears in the browser. The method `setUp` in `ShelfTest` ru
 
 ### Step 1: a missing method is no accident
 
-From here on, methods are shown as they stand in a file: first the class, then `>>`, then the name, and the body in brackets. In the browser you type only the name and the body. Choose `ShelfTest`, then "Inst. side method":
+From here on, a method that belongs to a file is shown as it stands there: first the class, then `>>`, then the name, and the body in brackets. In the browser and in the debugger you type only the name and the body. Choose `ShelfTest`, then "Inst. side method":
 
 ```smalltalk {file=src/Aimee/ShelfTest.class.st}
 ShelfTest >> testFindsSharedWord [
@@ -417,7 +417,7 @@ Three green dots. Ask the collection again. Of the 34, 7 notes are left, and the
 
 The note about the heating says that the valve is behind a shelf and that there is paint in the cellar. A person would have named the same two.
 
-Now the honest part. For the beer garden by the river, the first answer is the note about the passport. What they share is the word "takes": the food takes long, the passport takes six weeks. All tests are green, and the answer is nonsense. Tests hold what you thought of. Nobody had thought of this, and no rule about letters will know that a beer garden is closer to a roof café than to an office. The idea is worth keeping, and what it needs is meaning. Part III returns to it, in chapter @semantic-search.
+It does not always go so well. For the beer garden by the river, the first answer is the note about the passport. What they share is the word "takes": the food takes long, the passport takes six weeks. All tests are green, and the answer is nonsense. Tests hold what you thought of. Nobody had thought of this, and no rule about letters will know that a beer garden is closer to a roof café than to an office. The idea is worth keeping, and what it needs is meaning. Part III returns to it, in chapter @semantic-search.
 
 ### What TDD costs, and where it ends
 
@@ -448,7 +448,7 @@ $ git log --oneline --stat
 [...]
 ```
 
-Your identifier and your numbers of lines will differ. In the folder `src/Aimee`, the file `Shelf.class.st` holds the methods in the form in which this chapter has printed them. All you know from chapter @versions works here: branches, diffs, a copy on another computer. In a fresh image, Iceberg can load the package from the repository again [7]. We did not try that step.
+Your identifier and your numbers of lines will differ. In the folder `src/Aimee`, the file `Shelf.class.st` holds the methods in the form in which this chapter has printed them. All you know from chapter @versions works here: branches, diffs, a copy on another computer. In a fresh image, Iceberg can load the package from the repository again [7].
 
 What does not come along is the rest of the world: the number `Guests`, the open windows, the shelf with forty notes. Git holds what you *wrote*, the image what has *happened* since. That leads to a rule which Pharo's own book gives too: treat images as something to throw away, and keep your code in Git [7]. An image that was never replaced is like a workshop that was never cleared out. Everything works, and nobody can say why.
 
@@ -548,7 +548,7 @@ Shelf >> loners [
 - Test-driven development goes from a red test to a green one in small steps. It holds what you thought of, and nothing more.
 - Code belongs in Git, also when it lives in an image. Images are for throwing away.
 
-Back at the village fair, the last pumpkin is on the scales, and Philippa saves the image after each one. The big one won. The referee has decided that "over 150" is a weight, for this year.
+At the next village fair, Philippa weighs in Pharo and saves the image after each pumpkin. The big one from last time won, by the way. The referee decided that "over 150" is a weight, for that year.
 
 ### Review questions
 

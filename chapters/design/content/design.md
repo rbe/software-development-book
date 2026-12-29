@@ -14,7 +14,7 @@ The price is in the settings. It is also in the web form, in the receipt, in the
 
 On the third evening it rains. The show is called off, everybody gets their money back, and the program pays out 8 euros. That was the twelfth file.
 
-No line in this program was badly written. The fault lies between the files: twelve places had to know how a price is stored, and nobody had a list. **Software design** decides which part of a program knows what. If you work alone, good borders let you change one part without having the rest in your head. If you work with an AI, the same borders decide how much it has to read, and how much you have to check afterwards.
+No line in this program was badly written. The fault lies between the files: twelve places had to know how a price is stored, and nobody had a list. **Software design** decides which part of a program knows what. Good borders let you change one part without having the rest in your head, which helps most when yours is the only head. They also decide how much an AI has to read for a change, and how much you have to check afterwards.
 
 ### Count for yourself
 
@@ -539,7 +539,7 @@ module, abstraction, information hiding, coupling, cohesion, separation of conce
 
 ### What comes next
 
-`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Whether that is a problem, and which five questions reveal it, is the subject of chapter @solid.
+`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Chapter @solid asks whether that is a problem, with five questions that you can put to any design.
 
 ## Sources {-}
 

@@ -1,6 +1,6 @@
 # Book plan: Art of Coding
 
-As of 28 December 2026. The single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
+As of 29 December 2026. All chapters are written in English. The single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
 
 The table of contents with the sections of every chapter is in [`CONTENTS.md`](../CONTENTS.md). This plan says what each chapter must achieve.
 

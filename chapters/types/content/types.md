@@ -113,7 +113,7 @@ The rules by which a language gives everything a type and refuses what does not 
 
 Python with mypy lies in between. The language stays dynamic, and the check in advance is voluntary, for as many functions as you like.
 
-What do you pay for the static check? You write more, and the compiler refuses programs that would have worked, because it cannot see that they would. For a script of ten lines that runs once, this is hardly worth it. What you get is a check of *all* lines, also of those that run once a year. If you work alone, this is the colleague who reads everything you write and never gets tired of it. If an AI writes, the types are rules that hold for it as well, and it cannot talk its way out of them.
+What do you pay for the static check? You write more, and the compiler refuses programs that would have worked, because it cannot see that they would. For a script of ten lines that runs once, this is hardly worth it. What you get is a check of *all* lines, also of those that run once a year. If you work alone, this is the colleague who reads everything you write. If an AI writes, the types are rules that hold for it as well, and it cannot talk its way out of them.
 
 ## Strong and weak typing
 
@@ -242,7 +242,7 @@ error[E0004]: non-exhaustive patterns: `&Entry::Photo { .. }` not covered
 ...
 ```
 
-*Exhaustive* means that all cases are covered. In a large program, you get one such message for each `match` that has forgotten the photos. It is a to-do list that nobody had to write.
+You know *exhaustive* from chapter @building-blocks. In a large program, you get one such message for each `match` that has forgotten the photos. It is a to-do list that nobody had to write.
 
 In Python, `Note | Document` is a type hint and means "one of these two", and mypy checks a `match` over it in the same way if the function has to return something. Go has no sum types. Its authors considered them and left them out, because they overlap with interfaces in confusing ways [5]. Interfaces come later in this chapter.
 

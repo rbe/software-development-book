@@ -27,7 +27,7 @@ What does the network change? In the 1990s, engineers at Sun Microsystems collec
 | Transport costs nothing. | Abroad, the phone company sees that differently. |
 | The network is the same everywhere. | Two laptops, two systems, two ideas of a file name. |
 
-If you work alone, two devices of your own are enough for all this, and nobody but you clears up the conflicts. If you work with an AI, ask about the first line of the table in particular: code from an AI often calls another computer as if it were a function next door.
+Two devices of your own are enough for all this, and then nobody but you clears up the conflicts. Keep the first line of the table at hand when you read code from an AI: it often calls another computer as if it were a function next door.
 
 ### Two devices on one computer
 

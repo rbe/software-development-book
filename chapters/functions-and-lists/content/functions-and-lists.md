@@ -72,7 +72,7 @@ This is the off-by-one error again, in the form in which you will meet it most o
 'soup'
 ```
 
-That is convenient, and it has a price. If a calculation gives -1 by mistake, Python does not complain. It politely hands you the last value.
+That is convenient, and it has a price. If a calculation gives -1 by mistake, Python does not complain. It simply hands you the last value.
 
 A piece of a list is written with a colon. `tasks[1:]` is everything from index 1 on, and `tasks[:2]` is everything before index 2. This also explains `sys.argv[1:]` from the last chapter: a list of words, without the first one, which is the name of the program.
 
@@ -442,7 +442,7 @@ Traceback (most recent call last):
 NameError: name 'text' is not defined. Did you mean: 'next'?
 ```
 
-`text` existed only during the calls. (The suggestion is a guess by similar spelling, and a wrong one.)
+`text` existed only during the calls. (The suggestion is a guess by similar spelling, and a wrong one.) Take the line out again, because you will need `shorten.py` in the next chapter.
 
 ### Looking out, but not reaching out
 

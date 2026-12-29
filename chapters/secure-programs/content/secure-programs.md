@@ -48,7 +48,7 @@ Tilda found it, read it and deleted it. Bring it back as Tilda with `curl -s -b 
 
 This is the most common kind of hole there is. OWASP, an open community for the security of web applications, puts it in first place on its list of 2025 and writes that some form of it was found in all the applications tested [1]. It has nothing to do with clever attackers. Somebody changes a name in the address bar.
 
-If you work alone, no security team looks at your program after you, and this hole does not show, because you are always logged in as yourself. If you work with an AI, it is worse in one respect: generated code looks finished. The page is there, the login is there, all tests are green. Nothing on the screen says what nobody has asked for.
+As the only user, you never see this hole, because you are always logged in as yourself, and no security team looks at your program after you. Code from an AI is worse in one respect: it looks finished. The page is there, the login is there, all tests are green. Nothing on the screen says what nobody has asked for.
 
 > **Careful:** Everything in this chapter is aimed at your own Aimee on your own computer. On programs of other people, you need permission first, in writing, also for harmless attempts. The chapter ["What You May Test"](https://github.com/rbe/security-book/blob/main/chapters/permission/content/permission.md) of the Security Book explains what is at stake.
 

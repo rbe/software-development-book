@@ -44,4 +44,8 @@ semantic-search
 answers-with-sources
 ai-agents
 containers
+cloud
+delivery
+operations
+one-weekend
 glossary

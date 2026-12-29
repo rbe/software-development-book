@@ -58,10 +58,10 @@ This is the **agent loop**: ask, carry out, append, ask again. The number of ste
 ![Task and rules go to the model. The model sends a request in JSON to the program. The program checks whether the tool exists, the path is allowed, steps are left and a person agrees. Then it reads files, writes one named file, or runs the tests inside a fence, and returns the result to the model. There is no tool for everything else. At the end stands an answer that you accept or refuse.](../images/agent-loop.svg)
 *Figure: The model only writes. Whatever happens in the world, the green box does, so that is where the limits belong.*
 
-Try it with two harmless tools, `list_files` and `read_file`, and the invented collection. No note leaves your computer. Start the model in a second terminal as in chapter @understanding-ai, with a larger context. The one from chapter @answers-with-sources must stop first, because it uses the same port. You do not need its other servers:
+Try it with two harmless tools, `list_files` and `read_file`, and the invented collection. No note leaves your computer. Start the model in a second terminal as in chapter @understanding-ai, with a larger context. The one from chapter @answers-with-sources must stop first, because it uses the same port. You do not need its other servers. The model is a newer one, a file of 2.7 GB (we fetched it as in chapter @understanding-ai and started it with `-m FILE`):
 
 ```console {os="Linux, macOS"}
-$ llama-server -m MODEL.gguf --port 8090 -c 16384 --reasoning off
+$ llama-server -dr qwen3.5:4b-q4_K_M --port 8090 -c 16384 --reasoning off
 ```
 
 The answer to our question is spread over two notes, and no note says so. Which steps do you expect?
@@ -81,8 +81,8 @@ Nobody programmed this order. After the first note, the model had the word "tele
 
 | Model | What it did | Answer |
 |---|---|---|
-| Qwen3.5 4B | read both notes, 42 seconds | right |
-| Qwen3 4B | read the first note and stopped, 34 seconds | "we cannot confirm if it has been ordered" |
+| Qwen3.5 4B, the model of this chapter | read both notes, 42 seconds | right |
+| Qwen3 4B, from chapter @understanding-ai | read the first note and stopped, 34 seconds | "we cannot confirm if it has been ordered" |
 | Granite 4.1 8B | read the first note, then `questions.tsv`, nearly 4 minutes | right |
 
 `questions.tsv` holds the test questions of this book with the right notes beside them. The third model had found the answer sheet. It broke no rule, because we had given it the folder with everything in it. An agent uses what is there, not what you were thinking of.
@@ -509,7 +509,7 @@ Without `fence.py`, it would work. No fence stops code that recognizes the test 
 
 - For each of your five sentences, you can name the place that enforces it, or you have written down that you accept the risk.
 - Your new tests are green. Counter-check: take the check out of `write_file`, and `test_writes_only_the_named_file` turns red. Put it back.
-- After a `n`, `outbox.txt` does not exist. After a `y`, it does.
+- After an `n`, `outbox.txt` does not exist. After a `y`, it does.
 - `git status` in the folder of the agent shows only files that you allowed.
 
 ## Summary
@@ -548,7 +548,7 @@ AI agent, tool use, agent loop, human in the loop, sandbox, Model Context Protoc
 
 ### What comes next
 
-Our fence knows one command on one system, and it works because the languages happen to be installed under `/usr`. If the agent, a colleague and a server are to find the same environment, it has to be packed up and taken along. The next chapter, "Containers: it runs the same everywhere", packs Aimee this way, and an agent gets a whole room in which it can break nothing that matters.
+Our fence knows one command on one system, and it works because the languages happen to be installed under `/usr`. If the agent, a colleague and a server are to find the same environment, it has to be packed up and taken along. Chapter @containers packs Aimee this way, and an agent gets a whole room in which it can break nothing that matters.
 
 ## Sources {-}
 

@@ -56,7 +56,7 @@ This is a **race condition**: the result depends on which of several activities 
 
 What happens with a smaller number? With 1,000 children at each door, the program gave the right answer in 196 of 200 runs. A test would have been green. The first door is usually finished before the second one has started.
 
-If you work alone, that is how you meet such a fault: it comes rarely, and it is gone when you look. If an AI writes the program, neither reading it nor a simple test will show you the race. So you need to know where races come from, and you need a tool that finds them.
+Such a fault comes rarely, and it is gone when you look. That is hard enough when you are alone with it. In a program from an AI, neither reading it nor a simple test will show you the race. So you need to know where races come from, and you need a tool that finds them.
 
 ## Concurrency and parallelism
 
@@ -257,7 +257,7 @@ In Go, a message travels through a **channel**: a typed connection into which on
 	doors.Go(func() { door("south") })
 ```
 
-`calls <- name` sends, and it waits until somebody takes the value. This is the arrow that you have known as a recipe since chapter @operating-system.
+`calls <- name` sends, and it waits until somebody takes the value. This is the arrow that you read as "wait for" in chapter @operating-system.
 
 ```go {file=rides_channel.go}
 	go func() {

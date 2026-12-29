@@ -4,13 +4,13 @@
 
 **Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. The type hints of the new module were not checked with mypy. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. mypy 1.19.1 finds nothing wrong in the type hints. macOS and Windows were not tried out. State: December 2026.
 
 ## It was fast yesterday: what an algorithm is
 
-Henrike looks after the sheet music of a choir. There are 1,000 titles in the cupboard, and some were bought twice. An AI wrote a program for Henrike that lists those. It is correct, and it answers before the finger has left the Enter key.
+Gesine looks after the sheet music of a choir. There are 1,000 titles in the cupboard, and some were bought twice. An AI wrote a program for Gesine that lists those. It is correct, and it answers before the finger has left the Enter key.
 
-Then the city library asks for the same favor. It has 40,000 titles. Henrike starts the program, waits, and checks whether the plug is still in the wall.
+Then the city library asks for the same favor. It has 40,000 titles. Gesine starts the program, waits, and checks whether the plug is still in the wall.
 
 This is the heart of the program. Copy `twice.py`, `catalog.py` and the other programs of this chapter from the folder `algorithms` of the repository [software-development-examples](https://github.com/rbe/software-development-examples):
 
@@ -50,7 +50,7 @@ $ python3 twice.py
 
 The second column roughly doubles. The first grows about fourfold. With twice as many titles, each title has twice as many partners, and there are twice as many titles that need partners.
 
-So what happens to Henrike? The library has 40 times as many titles, which makes 40 times 40, or 1,600 times the work. From 15.5 milliseconds, that gives 25 seconds. We measured 32 seconds for `by_pairs` and 8 milliseconds for `by_set`.
+So what happens to Gesine? The library has 40 times as many titles, which makes 40 times 40, or 1,600 times the work. From 15.5 milliseconds, that gives 25 seconds. We measured 32 seconds for `by_pairs` and 8 milliseconds for `by_set`.
 
 You can do this calculation before you build anything. If you work alone, that saves you the evening on which a finished program turns out to be useless. If an AI writes the code, it is the question that a correct result does not answer: can you afford the way that led there?
 
@@ -174,7 +174,7 @@ def insertion_sort(values):
     return done
 ```
 
-For each value, the inner loop walks back through half of the sorted cards on average. A loop in a loop, so expect the growth of `by_pairs`. If the list is already sorted, the inner loop stops at once, and one walk is enough. The price of an algorithm can depend on what the data look like, and with real data they are often almost in order.
+For each value, the inner loop walks back through half of the sorted cards on average. A loop in a loop, so expect the growth of `by_pairs`. If the list is already sorted, the inner loop stops at once, and one walk is enough. The price of an algorithm can depend on what the data looks like, and real data is often almost in order.
 
 In your own programs, you call `sorted`, which returns a new list, or the method `sort`, which changes the list itself. With `key` you say what to sort by:
 
@@ -189,7 +189,7 @@ Not every sort makes this promise. In Go, `slices.SortStableFunc` gives it and `
 
 ## Big O notation: how the work grows
 
-"Fourfold when the data double" is a clumsy way to talk. There is a short one. Call the number of items n, and count roughly how the steps grow with n:
+"Fourfold when the data doubles" is a clumsy way to talk. There is a short one. Call the number of items n, and count roughly how the steps grow with n:
 
 - `by_set` takes one step per title: n steps.
 - `by_pairs` compares n · (n − 1) / 2 pairs. For 1,000 titles, that is 499,500.
@@ -330,7 +330,7 @@ def fewest(amount):
     return 1 + min(fewest(amount - stamp) for stamp in STAMPS if stamp <= amount)
 ```
 
-`calls` only counts how often the function is called, and `global` lets it change the variable outside. The amount must be a multiple of 10, or `min` has nothing to choose from.
+`calls` only counts how often the function is called, and `global` lets it change the variable outside. The last line goes through all stamps that are not too large, calls the function for what each of them leaves, and `min` takes the smallest answer. The amount must be a multiple of 10, or `min` has nothing to choose from.
 
 The result is right. The price is terrible, because the function solves the same tasks again and again. It gets to 30 cents by 50, by 40 and 10, by 10 and 40, by five times 10, and every time it starts from zero. A piece of paper helps:
 
@@ -361,7 +361,7 @@ It helps when the same small tasks return. In merge sort they do not, because ev
 
 ## Hard problems and heuristics: when nobody knows a fast way
 
-The choir is giving a concert, and Henrike wants to bring flyers to eight places, starting at the church and ending there. Which round trip is the shortest?
+The choir is giving a concert, and Gesine wants to bring flyers to eight places, starting at the church and ending there. Which round trip is the shortest?
 
 `tour.py` can try every order. The first stop is one of eight, the next one of the remaining seven, and so on: 8 · 7 · 6 · 5 · 4 · 3 · 2 · 1 = 40,320 orders. This product is called the *factorial* of 8, written 8!. Each order took our machine not quite two millionths of a second. Continue the calculation:
 
@@ -552,7 +552,7 @@ In the second search, the first two notes have the same score, so the name decid
 
 ## Exercise: the program that counts too often
 
-Henrike's choir writes a list at the door: one name per visit. Everybody who has come to at least three concerts gets a free ticket. `regulars.py` finds these people, correctly and slowly:
+Gesine's choir writes a list at the door: one name per visit. Everybody who has come to at least three concerts gets a free ticket. `regulars.py` finds these people, correctly and slowly:
 
 ```python {file=regulars.py}
 def regulars(visits):
@@ -626,7 +626,7 @@ At 4,000 visits, the new one is about 500 times faster. At 40,000, the slow one 
 - For some tasks, nobody knows a fast exact way. A heuristic gives a good result without a promise.
 - Aimee now sorts its hits by TF-IDF and forgives one wrong letter.
 
-Henrike's program now needs 8 milliseconds for the 40,000 titles of the library. It found three that had been bought twice. The library knew. They are for the people who write in the margins.
+Gesine's program now needs 8 milliseconds for the 40,000 titles of the library. It found three that had been bought twice. The library knew. They are for the people who write in the margins.
 
 ### Review questions
 
@@ -670,4 +670,4 @@ algorithm, binary search, sorting algorithm, big O notation, time complexity, di
 9. Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
 10. Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>
 
-Henrike, the choir, the library with its 40,000 titles, the drawer with the stamps and all notes are invented.
+Gesine, the choir, the library with its 40,000 titles, the drawer with the stamps and all notes are invented.

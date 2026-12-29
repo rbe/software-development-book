@@ -16,7 +16,7 @@ Nobody can tell in advance that dogs are cheap and spreadsheets are expensive, u
 
 From this follows what good architecture is for. Martin Fowler wrote in 2003 that one of the most important tasks of an architect is "to remove architecture by finding ways to eliminate irreversibility in software designs" [1]. Had one single part of Eskil's program known the spreadsheet, moving would have been a design question, too.
 
-If you work alone, you are the architect, whether you like the word or not, and in two years nobody but you will pay. If you work with an AI, the question becomes more urgent: it builds any architecture you name, in minutes, and one of its own choice if you name none. It cannot see whether that fits forty pitches or forty countries. You have to tell it.
+In a project of your own, you are the architect, whether you like the word or not, and in two years nobody but you will pay. An AI makes the question more urgent: it builds any architecture you name, in minutes, and one of its own choice if you name none. It cannot see whether that fits forty pitches or forty countries. You have to tell it.
 
 An **architectural pattern** is a proven arrangement for a whole system, as a design pattern is one for a few functions. This chapter shows five of them. They do not exclude each other, and Aimee uses three at the same time.
 
@@ -67,7 +67,6 @@ In the **hexagonal architecture**, the rules stand in the middle, and everything
 - An *adapter* translates between a port and a technology: HTTP, SQL, the folder of notes. It is the pattern of chapter @design-patterns, one size larger.
 
 ![Three drawings of the same parts. In layers, the arrows lead from the pages to the rules and on to the database. With ports and adapters, the pages and the database both point at the rules. As services, pages, search and login are separate programs, and two databases stand below.](../images/architecture-patterns.svg)
-
 *Figure: The same Aimee, arranged three times. Compare the arrow at the blue box: on the left the rules need the database, in the middle the database follows the rules. Dashed lines go over a network.*
 
 Robert C. Martin, "Uncle Bob", drew several related ideas together in 2012 under the name "The Clean Architecture", hexagons included. What they share is one rule: "source code dependencies can only point inwards" [4]. It is dependency inversion from chapter @solid on a large scale. There it held for one interface, here it holds for the border around everything that makes the program what it is. For Martin, "The Web is a detail. The database is a detail" [4]. That is worded sharply, and you may disagree: whoever has ever moved a database under a running service will not call it a detail. The rule is still useful, because it keeps such a move away from the rules.
@@ -83,7 +82,17 @@ Look for the inside of Aimee as chapter @design-patterns left it. The rules for 
 
 Every test was green, and the next change would have hurt in each of the four places.
 
-The new package `core` collects them. Copy the folder `architecture` from the examples, or compare it with yours while you read. This is one of its ports, in full:
+The new package `core` collects them. Make a branch and copy the content of the folder `architecture` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. The old homes of the rules have to go, or their tests will no longer compile:
+
+```console {os=all}
+$ git switch -c architecture
+$ git rm -r search
+$ git rm store/store.go store/user.go store/write.go store/sqlite/clock_test.go
+$ git rm query/sql.go query/sql_test.go web/password.go web/bench_test.go
+$ git rm cmd/aimeed/follow.go cmd/aimeed/follow_test.go
+```
+
+Then `make` and `make test`, and commit. This is one of the ports of `core`, in full:
 
 ```go {file=core/ports.go}
 type Writer interface {
@@ -414,7 +423,7 @@ $ git diff --stat
 
 Start `bin/aimeed`, search for something, add a note on the page, and restart.
 
-**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. Name at least two drawbacks of what you choose, and the condition under which you would decide again.
+**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. (The next chapter brings its own record 0004. Give yours the next free number if you keep it.) Name at least two drawbacks of what you choose, and the condition under which you would decide again.
 
 **Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from the section on hidden requirements for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them.
 

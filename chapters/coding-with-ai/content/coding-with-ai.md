@@ -45,7 +45,7 @@ $ go build .
 
 It has never run, because nobody ran it. Having a program written by another program is called **code generation**. That is much older than AI: a compiler generates machine code, by fixed rules, and with the same input it always does the same. A language model generates what usually stands in such a place. The result can be right, and it looks the same when it is wrong.
 
-A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. If you work alone, this is how you get done what would otherwise need a second person. If you let an AI write, the check is the part of the work that is left for you, and this chapter is about doing it well.
+A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. To somebody who works alone, an AI is a second person who writes. The checking stays with you, and this chapter is about doing it well.
 
 By the end, Aimee imports three kinds of files: Markdown with a head of data, tables in CSV, and calendars.
 

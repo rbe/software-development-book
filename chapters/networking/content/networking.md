@@ -451,7 +451,7 @@ And two clients may send the same title at the same moment, the gap from the exe
 
 `O_EXCL` makes "is it there?" and "create it" one step in the kernel, like Python's mode `"x"`. If the name is taken, `Add` tries the next number.
 
-> **Careful:** The loopback keeps other computers out, but not the programs on yours. Your browser is one of them, and it runs code from strangers. That is why `aimeed` refuses a note that does not come as `application/json`: a form on a foreign web page cannot send this type. It is one bolt, and the complete lock comes with "A web application from front to back".
+> **Careful:** The loopback keeps other computers out, but not the programs on yours. Your browser is one of them, and it runs code from strangers. That is why `aimeed` refuses a note that does not come as `application/json`: a form on a foreign web page cannot send this type. It is one bolt, and the complete lock comes in chapter @web-application.
 
 If you run the service under systemd, `fence.conf` has changed: it now allows connections on your own computer, and writing to `/srv/aimee`. The user `aimee` also needs the right to write there, with `sudo chmod g+w /srv/aimee`.
 

@@ -11,7 +11,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not macOS, Windows, or part D with an AI. The pages were tested by programs.
 
 ## Opening scene
-Oda describes a wrapper around the part that lends toys in a long message. Femi answers with one word: "decorator". Femi returns with a label printer made of three patterns, and in the summary.
+Two volunteers write the program of a small toy museum. Oda describes a wrapper around the part that lends toys in a long message. Femi answers with one word: "decorator". Femi returns with a label printer made of three patterns, and in the summary.
 
 ## Outline and content
 - Solved before: what a pattern is, and what it is not

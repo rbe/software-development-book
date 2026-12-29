@@ -14,9 +14,9 @@ its file in `chapters/` if there is one.
 | 6 | checked examples and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
-State on 28 December 2026: step 2 is done. Section 3 of the plan says what is decided. The
-table of contents is approved. Chapter @first-program is approved as the model. The other
-chapters are being written, all of them in English first.
+State on 29 December 2026: step 2 is done, all chapters exist in English (step 3), and chapter
+@glossary has its English self-test (step 5). Section 3 of the plan says what is decided. Chapter
+@first-program is approved as the model. Ralf reads the others. Step 4, the German edition, is next.
 
 # Part A: for every step
 

@@ -12,7 +12,7 @@ An allotment association has 31 people on its waiting list for a garden. The lis
 
 It was the list that got flushed.
 
-Birte could have read the documentation. But another question is more useful: why was a page for printing able to empty the list at all? A colleague would have frowned at that during a review. If you work alone, nobody frowns. If you work with an AI, you receive designs faster than you can form a feeling about them, and "somehow this is wrong" is a poor request for a correction.
+Birte could have read the documentation. But another question is more useful: why was a page for printing able to empty the list at all? A colleague would have frowned at that during a review. At your own desk, nobody frowns. An AI hands you designs faster than you can form a feeling about them, and "somehow this is wrong" is a poor request for a correction.
 
 Five questions can take the place of the frown. Behind each stands a principle, and their first letters make the word **SOLID principles**:
 
@@ -48,7 +48,7 @@ $ git switch -c solid
 $ git rm store/search.go store/schema.go store/users.go store/store_test.go
 ```
 
-Then `make` and `make test`. Aimee answers as before.
+Then `make` and `make test`. Aimee answers as before. Commit the new state.
 
 ## S: single responsibility
 
@@ -328,7 +328,7 @@ pages, err := web.New(notes, notes, address, other(address))
 
 `notes` appears twice in the last line, once as the notes and once as the users. In `web_test.go`, a test passes two different things there: notes in memory, users in SQLite. The pages do not notice.
 
-**The price** is more than the other four cost. In your editor, "go to definition" on `Matches` now leads to a line in an interface, and the reader has to find out which of the two stores is meant. Each exchangeable part needs a contract and a test for it. And most programs never exchange their database. So do not justify this with "maybe we will switch some day". Aimee gets something for it today: the tests of `follower` need no database, and in part III other sources of knowledge will join.
+**The price** is more than the other four cost. In your editor, "go to definition" on `Matches` now leads to a line in an interface, and the reader has to find out which of the two stores is meant. Each exchangeable part needs a contract and a test for it. And most programs never exchange their database. So do not justify this with "maybe we will switch some day". Aimee gets something for it today: the tests of `follower` need no database, and in part III the search by meaning can use the notes without knowing where they are.
 
 What you do not turn around: things that change less often than your own program. Nobody needs an interface in front of `strings.Cut`.
 
@@ -448,7 +448,7 @@ So this is the bill for our own rebuilding, the package `store` before and after
 | What a page can do with the notes | everything | find, show, add |
 | Tests of what happens to a broken file | none | one |
 
-165 more lines have to be read by everybody who works on Aimee from now on. We think that is justified, because the search by meaning is still to come, and with it another source. For a program of 200 lines that you alone use, it would be decoration.
+165 more lines have to be read by everybody who works on Aimee from now on. We think that is justified, because the search by meaning is still to come, and it will need the notes too. For a program of 200 lines that you alone use, it would be decoration.
 
 Three questions help with the decision. Has the change that the principle prepares for already happened once? What does it cost if you do the rebuilding only when it happens? Does the code become easier to read for somebody who does not know the plan? With two bad answers, leave the violation where it is, and write a comment that says why.
 

@@ -26,7 +26,7 @@ Now guess before you go on. A search reads the files, splits them into words, bu
 
 You are in good company if you are wrong. In 1974, Donald Knuth wrote about programmers who had begun to use measuring tools, and what they all found out: "their intuitive guesses fail" [1]. On the same page stands the famous sentence that "premature optimization is the root of all evil" [1]. It is often quoted as an excuse to ignore speed. Knuth went on to say that a small part of a program is worth the effort, about three percent, and that you should work on it once you have found it.
 
-If you work alone, nobody will tell you that you are repairing the television. Only a measurement does. If you work with an AI, you can have "a faster version" of any function in half a minute. It may be faster. It may be the wrong function, or it may give other results. You need the same tools either way.
+Without colleagues, nobody will tell you that you are repairing the television. Only a measurement does. An AI writes you "a faster version" of any function in half a minute. It may really be faster. It may also be the wrong function, or give other results. You need the same tools either way.
 
 ## Measuring running time and its spread
 
@@ -546,7 +546,7 @@ The splitter has been dealt with. Order these by the time they take in the new A
 
 ### Part B: faster without Rust (30 minutes)
 
-Thea has no Rust and uses the fallback. Make `python_split` faster in Python alone.
+Whoever has no Rust gets the fallback. Make `python_split` faster in Python alone.
 
 1. Which function does the profile of the *old* version name, and how often is it called?
 2. For most parts, that function has nothing to do. Find a question that costs little and recognizes these parts. The methods of a Python text are listed with `help(str)`.

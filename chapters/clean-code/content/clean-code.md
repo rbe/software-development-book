@@ -31,7 +31,9 @@ def rank(n, ix, w, flag=True):
 
 Who writes something like that? You ask Git, which knows the author of every line. It was you, on a Tuesday in June, at 23:48. The message says "quick fix, tidy up later".
 
-This is an invented Tuesday, but the file is real enough. It does exactly what your search from chapter @first-tests does, only written the way a tired person writes, or an AI in a hurry. We will work on it for the whole chapter. Get `ranking_messy.py` and `compare.py` from the folder `clean-code` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), put them into your folder `aimee`, keep a copy of your own file, and let the mess take its place:
+This is an invented Tuesday, but the file is real enough. It does exactly what your search from chapter @first-tests does, only written the way a tired person writes, or an AI in a hurry. We will work on it for the whole chapter.
+
+Your own `aimee.py` has learned the query language since then, and it needs a function `order` that this file does not have. So practice on the state from the end of part I. Copy the folder `versions` from the repository [software-development-examples](https://github.com/rbe/software-development-examples) beside your `aimee`, and add `ranking_messy.py` and `compare.py` from the folder `clean-code` and your folder `collection`. Run `git init` in it and commit everything. Then keep a copy of the good file, and let the mess take its place:
 
 ```console {os=all}
 $ cp ranking.py ranking_mine.py
@@ -40,9 +42,9 @@ $ python3 -m pytest -q
 35 passed, 3 xfailed in 0.24s
 ```
 
-All green. The three expected failures are the old ones, and if you wrote more tests, you have more dots. Tests ask whether a program is right, not whether anybody can still understand it.
+All green. The three expected failures are the old ones, and the test that came with chapter @versions gives you one more dot than us. Tests ask whether a program is right, not whether anybody can still understand it.
 
-What makes code **readable** is that a person who does not know it finds out quickly and correctly what it does, and where to change it. That person is rarely the author. If you work alone, it is you in half a year, and you will have forgotten everything except the feeling that it was easy. If you work with an AI, the code arrives without anybody having understood it on the way, and you are the only human being who will ever judge it.
+What makes code **readable** is that a person who does not know it finds out quickly and correctly what it does, and where to change it. That person is rarely the one who has just written it. More often it is you in half a year, when you have forgotten everything except the feeling that it was easy. And code from an AI arrives without anybody having understood it on the way: you are the only human being who will ever judge it.
 
 **Clean Code** is the best-known name for this goal. It is the title of a book by Robert C. Martin, whom many call "Uncle Bob". He wanted to break the habit of very large functions, as he later said, which were common in the early days of the web [1]. The first edition came in 2008, the second, a complete rewrite, in the autumn of 2025 [2]. Its rules have also met with strong contradiction, which gets its own section.
 
@@ -386,7 +388,7 @@ So what should you do? Our own advice, not theirs:
 | you aren't gonna need it | adding it later would be much more expensive than now |
 | always leave it cleaner | nobody touches the place, or you have no tests for it yet |
 
-For Aimee, we stop in the middle: `distance`, `similar` and `score` stand alone, and the rest of `rank` stays in one piece.
+For Aimee, we stop in the middle: `distance`, `similar` and `score` stand alone, and the rest of `rank` stays in one piece. With chapter @design, your own Aimee gets them in this form, together with `order`.
 
 ## Formatters and linters
 

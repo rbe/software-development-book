@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 428" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Who does what</title>
+<desc id="d">Four columns: your own computer, a rented server, a managed service, a function without a server. Five layers, from top to bottom: accounts and data, your program, the software below it, the operating system, and machine, power and building. On your own computer, all layers are yours. On a rented server, the provider runs the lowest layer. For a managed service, the provider runs everything but your accounts and data. For a function, your program is yours too. Accounts and data stay with you in every column.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="428" fill="#ffffff"/>
+<text x="234" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Your own</text>
+<text x="234" y="43" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">computer</text>
+<text x="380" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Rented</text>
+<text x="380" y="43" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">server</text>
+<text x="526" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Managed</text>
+<text x="526" y="43" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">service</text>
+<text x="672" y="24" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">Function</text>
+<text x="672" y="43" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">without a server</text>
+<text x="76" y="89" font-size="14" text-anchor="middle" fill="#0f172a">Accounts, data</text>
+<rect x="166" y="58" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="234" y="90.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="312" y="58" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="90.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="458" y="58" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="526" y="90.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="604" y="58" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="672" y="90.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<text x="76" y="151" font-size="14" text-anchor="middle" fill="#0f172a">Your program</text>
+<rect x="166" y="120" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="234" y="152.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="312" y="120" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="152.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="458" y="120" width="136" height="54" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="526" y="152.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">none</text>
+<rect x="604" y="120" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="672" y="152.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<text x="76" y="204" font-size="14" text-anchor="middle" fill="#0f172a">Software below it:</text>
+<text x="76" y="223" font-size="14" text-anchor="middle" fill="#0f172a">database, Python</text>
+<rect x="166" y="182" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="234" y="214.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="312" y="182" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="214.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="458" y="182" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="526" y="214.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<rect x="604" y="182" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="672" y="214.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<text x="76" y="266" font-size="14" text-anchor="middle" fill="#0f172a">Operating system,</text>
+<text x="76" y="285" font-size="14" text-anchor="middle" fill="#0f172a">updates</text>
+<rect x="166" y="244" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="234" y="276.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="312" y="244" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="380" y="276.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="458" y="244" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="526" y="276.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<rect x="604" y="244" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="672" y="276.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<text x="76" y="328" font-size="14" text-anchor="middle" fill="#0f172a">Machine, power,</text>
+<text x="76" y="347" font-size="14" text-anchor="middle" fill="#0f172a">building</text>
+<rect x="166" y="306" width="136" height="54" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="234" y="338.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">you</text>
+<rect x="312" y="306" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="380" y="338.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<rect x="458" y="306" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="526" y="338.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<rect x="604" y="306" width="136" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="672" y="338.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">provider</text>
+<text x="76" y="392" font-size="14" text-anchor="middle" fill="#0f172a" font-weight="bold">You pay for</text>
+<text x="234" y="392" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">the device,</text>
+<text x="234" y="410" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">once</text>
+<text x="380" y="392" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">each hour,</text>
+<text x="380" y="410" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">used or not</text>
+<text x="526" y="392" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">each hour,</text>
+<text x="526" y="410" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">at a higher price</text>
+<text x="672" y="392" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">each call and</text>
+<text x="672" y="410" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">its seconds</text>
+</svg>

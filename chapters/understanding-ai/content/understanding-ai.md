@@ -29,7 +29,7 @@ This is all that such a model does, and it is enough to write letters, programs 
 ![The text "The main water valve is behind the" goes into the model. It gives each token a probability, kitchen 9.3 percent, washing 0.4 percent. One is drawn by lot, added to the text, and the circle starts again.](../images/next-token.svg)
 *Figure: One round for one piece of text. Many oddities of AI answers follow from this circle.*
 
-If you work alone, this picture saves you from asking around: you can judge for yourself whether a model fits a task. If you work with an AI, it tells you which part of an answer to check first.
+With this picture, you can judge for yourself whether a model fits a task, without asking around. It also tells you which part of an AI's answer to check first.
 
 ## Machine learning in brief
 
@@ -410,14 +410,14 @@ Aimee will get one narrow interface to a model, and behind it either kind can st
 
 ### What an answer costs
 
-Providers charge per token, and what the model writes costs several times what it reads. One example, looked up in December 2026: Anthropic asks 2 dollars for a million tokens in and 10 dollars for a million tokens out for its model Claude Sonnet 5.6 [11]. Prices change quickly, the calculation does not:
+Providers charge per token, and what the model writes often costs several times what it reads. One example, looked up in December 2026: Mistral asks 0.15 dollars for a million tokens in and 0.60 dollars for a million tokens out for its model Mistral Small 4 [11]. Prices change quickly, the calculation does not:
 
 | Request | Tokens in | Tokens out | Cost |
 |---|---|---|---|
-| one question with all forty notes | 1,100 | 100 | 0.0032 dollars |
-| the same with a hundred times the notes | 105,000 | 100 | 0.21 dollars |
+| one question with all forty notes | 1,100 | 100 | 0.0002 dollars |
+| the same with a hundred times the notes | 105,000 | 100 | 0.016 dollars |
 
-A thousand questions a day on the large collection are 211 dollars, every day. And since a conversation is sent again in full with each question, the tenth question costs more than the first. So choose what you send, limit the length of the answer, and set a limit for spending before you start.
+A thousand questions a day on the large collection are 16 dollars, every day. And since a conversation is sent again in full with each question, the tenth question costs more than the first. So choose what you send, limit the length of the answer, and set a limit for spending before you start.
 
 ### Whose text is it?
 
@@ -531,7 +531,7 @@ machine learning, language model, tokenizer, weight, training, attention, infere
 
 ### What comes next
 
-The right five notes in the context are worth more than a larger model. But which five? Aimee's search finds "terrace river" nowhere, because the note about the beer garden says neither terrace nor anything like it. The model, on the other hand, saw at once that chestnut trees and a river go together. The next chapter, "Semantic search: searching by meaning", borrows this ability from it, without letting it write a single word.
+The right five notes in the context are worth more than a larger model. But which five? Aimee's search finds "terrace river" nowhere, because the note about the beer garden says neither terrace nor anything like it. The model, on the other hand, saw at once that chestnut trees and a river go together. Chapter @semantic-search borrows this ability from it, without letting it write a single word.
 
 ## Sources {-}
 
@@ -545,7 +545,7 @@ The right five notes in the context are worth more than a larger model. But whic
 8. Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang: "Why Language Models Hallucinate", 2025, <https://arxiv.org/abs/2509.04664>
 9. Hadas Kotek, Rikker Dockum, David Q. Sun: "Gender bias and stereotypes in Large Language Models", 2023, <https://arxiv.org/abs/2308.14921>
 10. Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149, 14 February 2024, <https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf>
-11. Anthropic, "Pricing", <https://platform.claude.com/docs/en/about-claude/pricing>
+11. Mistral AI, "API pricing", <https://docs.mistral.ai/inference/pricing>
 12. German Copyright Act (Urheberrechtsgesetz), section 44b, <https://dejure.org/gesetze/UrhG/44b.html>
 13. Regulation (EU) 2024/1689 (AI Act), article 53, <https://artificialintelligenceact.eu/article/53/>
 14. Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>

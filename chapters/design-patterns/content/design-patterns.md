@@ -8,7 +8,7 @@
 
 ## Solved before: what a pattern is, and what it is not
 
-A toy library lends out puzzles and wooden trains. Its program was written by two volunteers, Oda and Femi, in the evenings. Oda has had an idea and writes to Femi:
+A small toy museum lends its puzzles and wooden trains to other museums. The program for it was written by two volunteers, Oda and Femi, in the evenings. Oda has had an idea and writes to Femi:
 
 "You know the part that lends a toy? I would build a second one around it. It has the same method, so nobody notices the difference. When somebody calls it, it first passes the call on to the real one, and then it writes a line into a file, who took what. The real one stays as it is and knows nothing about the file. And if we want to know how long it takes, we put a third one around the second."
 
@@ -20,7 +20,7 @@ The idea comes from buildings. In 1977 the architect Christopher Alexander and s
 
 The best-known catalog appeared in 1994: "Design Patterns" by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, with 23 patterns in three groups: for creating objects, for connecting them, and for their behavior [3]. A year before, they had described what they were after: "Design patterns identify, name, and abstract common themes in object-oriented design" [4]. Among the uses they listed, a common vocabulary came up early. That is what happened between Oda and Femi.
 
-If you work alone, a name is an address: under "decorator" you find the experience of thousands of others, including the regrets. If you work with an AI, one word replaces Oda's paragraph in your request. And when the AI has built you an abstract factory, you recognize it and can ask what for.
+Without an Oda to talk to, a name is still an address: under "decorator" you find the experience of thousands of others, including the regrets. In a request to an AI, one word replaces the whole paragraph. And when the AI has built you an abstract factory, you recognize it and can ask what for.
 
 And Alexander? In 1996 the architect spoke at a conference on object-oriented programming, polite and skeptical. The format was neat, and useful for communication. But a pattern language was supposed to make whole things that are good for people, and of that Alexander had not seen much in software [5]. The doubt is healthy: a program made of patterns is not good because of it.
 
@@ -232,7 +232,7 @@ The ladder is in the shed.
 paid for: 1
 ```
 
-The third answer is wrong, delivered at once and free of charge. This is the price of every cache: somebody has to decide when an answer is too old. For Aimee, the answers will have to go when a note changes.
+The third answer is wrong, delivered at once and free of charge. This is the price of every cache: somebody has to decide when an answer is too old. In Aimee, the answers would have to go whenever a note changes.
 
 ### Composite: a whole made of the same parts
 
@@ -500,7 +500,7 @@ Even so, the names keep their use. "Pass the order in as a function" and "make t
 
 ## Anti-patterns: the pattern nobody needed
 
-Femi has read the whole catalog over the holidays. The toy library needs labels for its boxes, with the name and the number of parts. Femi's program does it. Here is the middle of it:
+Femi has read the whole catalog over the holidays. The museum needs labels for its boxes, with the name and the number of parts. Femi's program does it. Here is the middle of it:
 
 ```python {file=parts/labels.py}
 class LabelStrategyFactory:
@@ -632,7 +632,7 @@ design pattern, factory, adapter, facade, decorator, proxy, composite, strategy,
 
 ### What comes next
 
-All twelve patterns answered questions of one size: a few functions, a border between two packages. Nobody has asked yet why Aimee is one program and not three, why its notes lie in SQLite, or who will still know the reasons in two years. Such decisions are made early and are expensive to take back, and there is no undo button for them. They are the subject of chapter @architecture.
+All twelve patterns answered questions of one size: a few functions, a border between two packages. Nobody has asked yet why Aimee is one program and not three, why its notes lie in SQLite, or who will still know the reasons in two years. Such decisions are made early and are expensive to take back, and there is no undo button for them. Chapter @architecture makes them on purpose, and writes the reasons down.
 
 ## Sources {-}
 
@@ -650,4 +650,4 @@ All twelve patterns answered questions of one size: a few functions, a border be
 12. Larry O'Brien: "Design Patterns 15 Years Later", an interview with Erich Gamma, Richard Helm and Ralph Johnson, 22 October 2009, <https://www.informit.com/articles/article.aspx?p=1404056>
 13. Martin Fowler: "AntiPattern", with the definition by Andrew Koenig from the Journal of Object-Oriented Programming, March/April 1995, <https://www.martinfowler.com/bliki/AntiPattern.html>
 
-Oda, Femi and the toy library are invented.
+Oda, Femi and the toy museum are invented.
