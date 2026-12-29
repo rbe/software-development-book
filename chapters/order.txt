@@ -41,5 +41,6 @@ secure-programs
 scoping
 understanding-ai
 semantic-search
+answers-with-sources
 ai-agents
 glossary

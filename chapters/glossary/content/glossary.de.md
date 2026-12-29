@@ -24,6 +24,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Abnahmekriterium** (acceptance criterion). A condition with a clear yes or no that a result must meet before it is accepted. *Kapitel @coding-with-ai*
 
+**Abrufgestützte Erzeugung** (retrieval-augmented generation). A way to answer questions in which a search first finds fitting texts and a language model then writes the answer from them, RAG for short. *Kapitel @answers-with-sources*
+
 **Abstrakter Datentyp** (abstract data type). A kind of data described only by its operations and what they promise, while the way it is stored stays hidden. *Kapitel @data-structures*
 
 **Abstraktion** (abstraction). A description that keeps what matters to the user of a thing and leaves out how it works inside. *Kapitel @design*
@@ -111,6 +113,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Besucher** (visitor). An operation on a tree, with one method for each kind of node, that stands outside the nodes. *Kapitel @design-patterns*
 
 **Betriebssystemkern** (kernel). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Kapitel @operating-system*
+
+**Bewertung** (answer evaluation). Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right. *Kapitel @answers-with-sources*
 
 **Bibliothek** (library). A collection of finished code that other programs use. *Kapitel @source-to-machine*
 
@@ -664,6 +668,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Strukturelle Typisierung** (structural typing). A type fits as soon as it has the demanded fields and operations, without declaring it. *Kapitel @types*
 
+**Strukturierte Ausgabe** (structured output). An answer of a language model in a fixed form with named fields, so that a program can read it. *Kapitel @answers-with-sources*
+
 **Subtyp-Polymorphie** (subtype polymorphism). Values of several types can stand where one common type is expected, and each brings its own behavior. *Kapitel @solid*
 
 **Summentyp** (sum type). A type whose value is exactly one of several listed cases, each of which can carry data of its own. *Kapitel @types*
@@ -673,6 +679,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Syntaxbaum** (abstract syntax tree). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Kapitel @query-language*
 
 **Systemaufruf** (system call). The way in which a program asks the operating system to do something, such as opening a file. *Kapitel @operating-system*
+
+**Systemprompt** (system prompt). The part of a request to a language model in which the program, and not its user, sets the rules for the answer. *Kapitel @answers-with-sources*
 
 ### T
 
