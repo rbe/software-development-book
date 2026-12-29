@@ -41,7 +41,7 @@ The end of each block is fixed, and its content shrinks if necessary. If buildin
 
 ### How careful do you have to be?
 
-Not every project needs what Aimee has. The chapter ["Assessing risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book asks two questions about everything that can go wrong: how often, and how bad? (Its English edition is still being written, so the link leads to the German text for now.) Only then do you decide what to do about it:
+Not every project needs what Aimee has. The chapter ["Assessing Risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book asks two questions about everything that can go wrong: how often, and how bad? Only then do you decide what to do about it:
 
 | What can happen | How often | How bad | What we do |
 |---|---|---|---|

@@ -138,7 +138,7 @@ What happens to your notes there?
 - **Time:** Questions and answers are kept for 30 days, to find abuse. Organizations can apply for less [8].
 - **Training:** Unless you object, Mistral may train with them. That is the switch in step 3. For previews it does not count: whoever uses one agrees to training [9]. So keep your notes away from Nano for now.
 
-The chapter ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book lists what you had better not tell such a machine.
+The chapter ["What Others Know About You"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) of the Security Book lists what you had better not tell such a machine.
 
 ### And with another service?
 
@@ -336,7 +336,7 @@ So count on it that a planted note can spoil the answer to a question for which 
 
 The third line is less harmless than it looks. If a page showed the model's answer as HTML or Markdown, a note could make it write a picture with the address `https://evil.example/?` and your PIN at the end. The browser would fetch the picture at once, and the PIN would be out, without a click. So links in our page come only from Aimee and lead only to notes. The Content Security Policy from chapter @web-application is the second net: it forbids pictures altogether.
 
-`TestAnswersOnThePages` plays the worst model that we could think of. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book puts the attack into the row of its relatives, from SQL to spreadsheets.
+`TestAnswersOnThePages` plays the worst model that we could think of. The chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book puts the attack into the row of its relatives, from SQL to spreadsheets.
 
 ## Measure the answers
 

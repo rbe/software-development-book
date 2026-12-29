@@ -354,7 +354,7 @@ Aimee does not know this account. Log in with your password and connect it first
 
 With a big provider, half the world can prove who they are. Whether they may enter is authorization, and it stays your decision. Only somebody who is logged in already can connect an account. After that, Aimee begins a session of its own with its own cookie, and the ID token has done its work.
 
-What do you hand over? The provider learns that you use Aimee, when and how often. It vouches only for the fact that somebody could open the account there. Whoever takes over that account gets into Aimee, and if the provider locks you out, this door is closed. So Aimee keeps the password as a second one. In return, you may get things that you would not build yourself, such as a second proof on the phone, or *passkeys*, which replace the password by a key in your device. The chapter ["One password for everything"](https://github.com/rbe/security-book/blob/main/chapters/one-password/content/one-password.md) of the Security Book explains them.
+What do you hand over? The provider learns that you use Aimee, when and how often. It vouches only for the fact that somebody could open the account there. Whoever takes over that account gets into Aimee, and if the provider locks you out, this door is closed. So Aimee keeps the password as a second one. In return, you may get things that you would not build yourself, such as a second proof on the phone, or *passkeys*, which replace the password by a key in your device. The chapter ["One Password for Everything"](https://github.com/rbe/security-book/blob/main/chapters/one-password/content/one-password.md) of the Security Book explains them.
 
 ## Limit the attempts to log in
 
@@ -362,7 +362,7 @@ The hash slows down a thief who has the database. Somebody without it can still 
 
 The simple solution counts wrong passwords for each account and locks it after five. Then anybody who knows your name can lock you out by typing nonsense five times, every morning before breakfast.
 
-Counting by network address has two faults. Attackers have many addresses, and a whole office often shares one. For Aimee, every request comes from `127.0.0.1` anyway, because a program in front does the TLS. That program can limit by address. The chapter ["The web proxy as a doorman"](https://github.com/rbe/security-book/blob/main/chapters/web-proxy/content/web-proxy.md) of the Security Book sets one up, and even puts the login in front of an application that has none.
+Counting by network address has two faults. Attackers have many addresses, and a whole office often shares one. For Aimee, every request comes from `127.0.0.1` anyway, because a program in front does the TLS. That program can limit by address. The chapter ["The Web Proxy as a Doorkeeper"](https://github.com/rbe/security-book/blob/main/chapters/web-proxy/content/web-proxy.md) of the Security Book sets one up, and even puts the login in front of an application that has none.
 
 OWASP describes a third way, "device cookies" [9]. After a successful login, the browser gets a second cookie that lasts a year. It opens nothing. It only says "Noor has logged in here before":
 
@@ -463,7 +463,7 @@ $ curl -i -H 'Host: evil.example' http://127.0.0.1:8080/login
 HTTP/1.1 421 Misdirected Request
 ```
 
-This is also why <http://localhost:8080> is refused. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book tries XSS and CSRF with every protection switched on and off.
+This is also why <http://localhost:8080> is refused. The chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book tries XSS and CSRF with every protection switched on and off.
 
 ## Accessibility: usable without a mouse
 

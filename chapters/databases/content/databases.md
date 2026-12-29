@@ -381,7 +381,7 @@ $ cargo run -q --manifest-path trials/Cargo.toml -- aimee.db terrace
 
 The program in Rust prints the same three lines. With `"x' OR '1'='1"` as the word, both print nothing, because no note has such a word.
 
-A placeholder stands for a value and never for the name of a table or a column. If a user may choose the column to sort by, compare the choice with a list of allowed names. The chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book follows the same fault through command lines and web pages.
+A placeholder stands for a value and never for the name of a table or a column. If a user may choose the column to sort by, compare the choice with a list of allowed names. The chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book follows the same fault through command lines and web pages.
 
 > **Remember:** If you see SQL joined with `+` or a format string, ask where each piece comes from. This is the first thing to look for in a generated program.
 
@@ -477,7 +477,7 @@ $ sqlite3 good.db "SELECT count(*) FROM documents"
 40
 ```
 
-The second command is part of it. A backup that was never opened is a hope. To restore, stop the service and start it with the copy: `AIMEE_DB=good.db`. The chapter ["Backups that nobody can delete"](https://github.com/rbe/security-book/blob/main/chapters/server-backup/content/server-backup.md) of the Security Book goes on from here: the database writes a copy first, and the backup takes that along.
+The second command is part of it. A backup that was never opened is a hope. To restore, stop the service and start it with the copy: `AIMEE_DB=good.db`. The chapter ["Backups That Nobody Can Delete"](https://github.com/rbe/security-book/blob/main/chapters/server-backup/content/server-backup.md) of the Security Book goes on from here: the database writes a copy first, and the backup takes that along.
 
 This matters more than before. Your files can fill the database again at any time, but a note that came over the network is only there. `python3 aimee.py` does not see it either, because it still reads the folder.
 

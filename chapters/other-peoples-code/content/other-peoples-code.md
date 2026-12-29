@@ -262,7 +262,7 @@ The number had announced it. But people assign the numbers, and what counts as "
 
 ### Holes in other people's code
 
-A known hole gets a name such as `CVE-2026-56852`, so that everybody talks about the same one. Often it also gets a severity from 0 to 10, the CVSS score. The score rates the hole for the worst sensible case. It knows nothing about your program, so ask first: do I have this version, do I use this part, and can a stranger reach it? The chapter ["Vulnerabilities and warnings"](https://github.com/rbe/security-book/blob/main/chapters/vulnerabilities/content/vulnerabilities.md) of the Security Book turns this into a decision of five minutes.
+A known hole gets a name such as `CVE-2026-56852`, so that everybody talks about the same one. Often it also gets a severity from 0 to 10, the CVSS score. The score rates the hole for the worst sensible case. It knows nothing about your program, so ask first: do I have this version, do I use this part, and can a stranger reach it? The chapter ["Vulnerabilities and Advisories"](https://github.com/rbe/security-book/blob/main/chapters/vulnerabilities/content/vulnerabilities.md) of the Security Book turns this into a decision of five minutes.
 
 For Go, `govulncheck` answers the first two questions. In `choice/tabula`:
 
@@ -287,7 +287,7 @@ For `./cmd/aimee-import`, govulncheck finds nothing that we call. Before you are
 
 ### The supply chain
 
-The **supply chain** is everything through which foreign code reaches your program: authors, their accounts, repositories, package servers, build tools. Whoever wants to attack a hundred programs changes one library that all of them use. The Security Book calls this the detour through the supplier, in ["Understanding common attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md).
+The **supply chain** is everything through which foreign code reaches your program: authors, their accounts, repositories, package servers, build tools. Whoever wants to attack a hundred programs changes one library that all of them use. The Security Book calls this the detour through the supplier, in ["Understanding Common Attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md).
 
 On 29 March 2024, Andres Freund reported such a detour. The package `xz`, which compresses files on many Linux systems, had been given a hidden back door in versions 5.6.0 and 5.6.1. A part of it was only in the finished archives and not in the public repository. Freund had not been looking for attackers: logins on a test system took 0.8 seconds in place of 0.3, and Freund wanted to know why [11].
 

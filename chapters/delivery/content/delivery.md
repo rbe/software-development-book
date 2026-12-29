@@ -145,7 +145,7 @@ The first line printed only stars. The second one printed the key in another spe
 
 > **Remember:** A secret in the pipeline is known to everybody who may push. What protects you is a key that can do little, and a short list of people.
 
-What could a thief still do with ours? Deliver an image of their own, which then reads the notes. We cannot take that away from a key whose job is delivering. So write down which keys exist. The chapter ["Keys and certificates in operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book keeps such a register, with names and places and never the keys themselves.
+What could a thief still do with ours? Deliver an image of their own, which then reads the notes. We cannot take that away from a key whose job is delivering. So write down which keys exist. The chapter ["Keys and Certificates in Operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book keeps such a register, with names and places and never the keys themselves.
 
 | Key | Where it is | What it opens | If it is lost |
 |---|---|---|---|

@@ -304,7 +304,7 @@ So never store such a value in a file, and never compare it with that of another
 (-2, -2)
 ```
 
-In a hash table, a collision costs a comparison. In a checksum, it would be a disaster, because a forged file could then have the number of the real one. A **cryptographic hash function** such as SHA-256 gives the same result everywhere, and nobody knows a practical way to find two inputs with the same one. It takes more time for that. The chapter ["Understanding and using cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains what it is used for.
+In a hash table, a collision costs a comparison. In a checksum, it would be a disaster, because a forged file could then have the number of the real one. A **cryptographic hash function** such as SHA-256 gives the same result everywhere, and nobody knows a practical way to find two inputs with the same one. It takes more time for that. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains what it is used for.
 
 | | Hash function of a map | Cryptographic hash function |
 |---|---|---|

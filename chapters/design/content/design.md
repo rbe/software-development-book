@@ -315,7 +315,7 @@ A panic is harsh. In the part of `aimeed` that reads the folder, it ends the who
 
 Meyer goes further and says that a function should not test its own precondition a second time in its body, which is the opposite of "defensive programming" [12]. In Eiffel, the language can do the checking. In Go we do it once, at the one place through which every document passes.
 
-A contract has a limit: it says whether the program does what was agreed. It does not say whether the agreement was sensible. A login that asks for the place of birth can keep every contract and is still open to all school friends. The list of the most common weaknesses in web applications calls this "insecure design", and correct programming does not cure it. The chapter ["Web applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book advises writing down, next to each requirement, what must *not* be possible. Aimee's version of such a sentence is: no document that skipped a step may ever be stored.
+A contract has a limit: it says whether the program does what was agreed. It does not say whether the agreement was sensible. A login that asks for the place of birth can keep every contract and is still open to all school friends. The list of the most common weaknesses in web applications calls this "insecure design", and correct programming does not cure it. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book advises writing down, next to each requirement, what must *not* be possible. Aimee's version of such a sentence is: no document that skipped a step may ever be stored.
 
 ## State machines
 

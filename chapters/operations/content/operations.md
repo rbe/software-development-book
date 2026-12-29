@@ -158,7 +158,7 @@ var rules = []rule{
 
 The other five concern what will hurt soon, and they wait for the day: no numbers from the server, less than 10 percent of the disk free, a certificate with less than 14 days left, no copy for 26 hours, and the limit for questions reached. The disk is the interesting one. It is a cause and not an effect, and nobody suffers yet. A warning is still right, because it leaves you days to act in peace.
 
-Each rule has a paragraph in `docs/alarms.md`, written on a calm afternoon: what it means, where to look, what to do. If you cannot write the paragraph, delete the rule. The chapter ["Monitoring and detecting"](https://github.com/rbe/security-book/blob/main/chapters/monitoring/content/monitoring.md) of the Security Book adds two more tests for a rule: how often does it ring for nothing, and when did it last ring rightly, if only in a trial? (The English edition of that book is still being written. For now, the links lead to the German text.)
+Each rule has a paragraph in `docs/alarms.md`, written on a calm afternoon: what it means, where to look, what to do. If you cannot write the paragraph, delete the rule. The chapter ["Monitoring and Detecting"](https://github.com/rbe/security-book/blob/main/chapters/monitoring/content/monitoring.md) of the Security Book adds two more tests for a rule: how often does it ring for nothing, and when did it last ring rightly, if only in a trial?
 
 Too many messages are as bad as none. An AI that is asked for monitoring easily delivers thirty rules, one for each number it can find. After a week, you swipe them away unread, and among them the one that matters.
 
@@ -218,7 +218,7 @@ func (s *Store) CopyTo(path string) error {
 }
 ```
 
-`aimeed copy` sends such a copy to its output, and SSH carries it to your computer. The direction matters. The server has no key for the place where the copies lie. Somebody who breaks into the server can spoil the next copy, and cannot touch the old ones. The chapter ["Backups that nobody can delete"](https://github.com/rbe/security-book/blob/main/chapters/server-backup/content/server-backup.md) of the Security Book is built on this idea, and goes on to a second place that accepts additions only. You want that too, in case your own computer burns or gets stolen. The middle of `operations/fetch.sh`:
+`aimeed copy` sends such a copy to its output, and SSH carries it to your computer. The direction matters. The server has no key for the place where the copies lie. Somebody who breaks into the server can spoil the next copy, and cannot touch the old ones. The chapter ["Backups That Nobody Can Delete"](https://github.com/rbe/security-book/blob/main/chapters/server-backup/content/server-backup.md) of the Security Book is built on this idea, and goes on to a second place that accepts additions only. You want that too, in case your own computer burns or gets stolen. The middle of `operations/fetch.sh`:
 
 ```sh {file=operations/fetch.sh}
 	# The proof: this copy can be used, and what was deleted can be taken out of it.
@@ -300,7 +300,7 @@ $ cat backups/deleted
 
 Run the restore from above once more. Now it says `41 notes, and 1 deleted again`. Log in anew, search for "confidence", and you get no hit. `forget` did that, before the copy ever reached the server. It also ended all logins, because somebody may have logged out after the copy was made. What remains is a gap of a few minutes: a note deleted just before the server burns down comes back.
 
-This is the core of a **deletion policy**: it names, for each kind of data, how long it stays, what starts the clock, and what deletes it. The chapter ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows one for a company, with the periods that the law demands. Aimee's stands in `docs/deleting.md`. Some of its lines:
+This is the core of a **deletion policy**: it names, for each kind of data, how long it stays, what starts the clock, and what deletes it. The chapter ["Data Protection in the Office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book shows one for a company, with the periods that the law demands. Aimee's stands in `docs/deleting.md`. Some of its lines:
 
 | What | Until | What deletes it |
 |---|---|---|
@@ -398,7 +398,7 @@ A **postmortem** is a written review after an outage: what happened, why it was 
 - The volunteers did not know whom to tell.
 ```
 
-Four causes, and no name among them. "The assistant forgot a line" would be true and useless, because the next one will forget another line. John Allspaw described in 2012 how they did this at the web shop Etsy: whoever was involved in an outage gives a detailed account, without fear of punishment [9]. The article refers to the safety researcher Sidney Dekker [9]. The reason is practical. The person who made the slip knows best why it looked right at that moment. If they have to be afraid, you will not hear it. The chapter ["Responding and improving"](https://github.com/rbe/security-book/blob/main/chapters/responding/content/responding.md) of the Security Book has five questions for such a review after an attack, and it too looks for causes and not for culprits.
+Four causes, and no name among them. "The assistant forgot a line" would be true and useless, because the next one will forget another line. John Allspaw described in 2012 how they did this at the web shop Etsy: whoever was involved in an outage gives a detailed account, without fear of punishment [9]. The article refers to the safety researcher Sidney Dekker [9]. The reason is practical. The person who made the slip knows best why it looked right at that moment. If they have to be afraid, you will not hear it. The chapter ["Responding and Improving"](https://github.com/rbe/security-book/blob/main/chapters/responding/content/responding.md) of the Security Book has five questions for such a review after an attack, and it too looks for causes and not for culprits.
 
 You can hold a review alone. Write it within a few days, because you will forget quickly how the thing looked before you knew the answer. An AI can sort the times from the log for you. It was not there, though, so what people thought and what they did must come from them.
 

@@ -72,7 +72,7 @@ The gain has a name of its own. If `total [30, 12, 8]` is 50, you may write 50 w
 
 So you can reason about a program as in school algebra, without asking what ran before. Ruben's claim has exactly this form. If you work alone, such a function is a relief: you can understand it, test it and reuse it by itself.
 
-For one function, everything depends on this. The chapter ["Understanding and using cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book uses a hash function as a fingerprint of data. Same data, same fingerprint. If the function looked at the clock as well, a comparison would prove nothing.
+For one function, everything depends on this. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book uses a hash function as a fingerprint of data. Same data, same fingerprint. If the function looked at the clock as well, a comparison would prove nothing.
 
 John Hughes, one of the makers of Haskell, asked in a paper from 1984 what is really gained. "No side effects" only says what is missing. Hughes's answer: you can only divide a problem as well as you can glue the parts together again, and functional languages have two new kinds of glue [3]. One is functions that take functions, as in chapter @styles. The other is laziness.
 

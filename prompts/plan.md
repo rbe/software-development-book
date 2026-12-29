@@ -6,7 +6,7 @@ The table of contents with the sections of every chapter is in [`CONTENTS.md`](.
 
 The way through the book: part I is for beginners and ends with a search that is useful without the cloud and without an AI service. Part II is for advanced readers and turns it into a service on the network. Part III is for experienced readers and brings it to other people quickly, with AI and the cloud.
 
-Chapters and sections stand here without numbers. `@memory` means the chapter in `chapters/memory/`. The three parts are already in `chapters/order.txt`. A chapter is added there once it is written; until then the order here holds. All chapters matter, whether you work alone or with AI. The line "Why" gives the reason for both. The line "Concepts" lists what a chapter names and explains, with the German term in brackets where it differs. Each concept stands with the chapter that explains it. "Security Book" means `IT-Sicherheit für das eigene Netz`, which is moving to an English and a German edition. The English titles here are our own translation until its English edition exists. The name in backticks is the chapter in [rbe/security-book](https://github.com/rbe/security-book).
+Chapters and sections stand here without numbers. `@memory` means the chapter in `chapters/memory/`. The three parts are already in `chapters/order.txt`. A chapter is added there once it is written; until then the order here holds. All chapters matter, whether you work alone or with AI. The line "Why" gives the reason for both. The line "Concepts" lists what a chapter names and explains, with the German term in brackets where it differs. Each concept stands with the chapter that explains it. "Security Book" means `IT Security in Germany` (`IT-Sicherheit für das eigene Netz`), which has an English and a German edition. The name in backticks is the chapter in [rbe/security-book](https://github.com/rbe/security-book).
 
 ### How Aimee grows
 
@@ -112,7 +112,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: none
 - Languages: Python leads; the same program in Go and Rust beside it
 - Aimee: `aimee` takes a note and puts it into a text file
-- Security Book: "Keys and certificates in operation" (`keys-and-certificates`), check a downloaded program first, then run it
+- Security Book: "Keys and Certificates in Operation" (`keys-and-certificates`), check a downloaded program first, then run it
 - Exercise: Predict what the program does with empty input, then check it in all three languages
 - Figures: from-text-to-output.svg shows the stations from source code to screen for interpreter and compiler, because you see only the beginning and the end
 - Length: 14 pages
@@ -126,7 +126,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @first-program
 - Languages: Python leads; Go and Rust show what fixed types change
 - Aimee: `aimee` asks for a note, refuses an empty one and counts the notes in the text file
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), input is always text at first, and it can be anything
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), input is always text at first, and it can be anything
 - Exercise: Predict how often three loops run, then check it; write one that counts the notes, and one that never ends, and stop it
 - Figures: loop.svg shows the way through a loop with its condition, because in the text the way back is invisible
 - Length: 16 pages
@@ -140,7 +140,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @building-blocks
 - Languages: Python leads; Go and Rust show what fixed types change in lists and functions
 - Aimee: `aimee` lists all notes, finds those with a certain word and counts how often each word occurs
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), accept only what you expect
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), accept only what you expect
 - Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map
 - Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
 - Length: 18 pages
@@ -154,7 +154,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; the AI translates a known function to Go and Rust, and the reader checks it
 - Aimee: `aimee` itself stays free of AI; the AI only explains its code
-- Security Book: "What others know about you" (`what-others-know`), what happens to the things you type into an AI service
+- Security Book: "What Others Know About You" (`what-others-know`), what happens to the things you type into an AI service
 - Exercise: Confirm or refute three explanations of your own program by trying them out
 - Figures: none, because the conversation and the experiment are the example
 - Length: 10 pages
@@ -168,7 +168,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; C, Go and Rust for overflow
 - Aimee: Notes with umlauts and dates are read, found and sorted correctly
-- Security Book: "The urgent mail" (`urgent-mail`), an address can look right and be wrong
+- Security Book: "The Mail That Is in a Hurry" (`urgent-mail`), an address can look right and be wrong
 - Exercise: Read a file with umlauts the wrong and the right way; find two words that look the same and differ for the machine
 - Figures: one-byte.svg shows the same byte as number, character and color, because only the reading makes the difference
 - Length: 14 pages
@@ -182,7 +182,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @numbers-and-text
 - Languages: Python leads; Go and Rust return errors as values, and Rust does not let you overlook them
 - Aimee: `aimee` reads a whole folder of notes and documents
-- Security Book: "The day the photos are gone" (`photos-gone`), syncing is not a backup; "Web applications and OWASP" (`owasp`), A10, mishandling exceptional conditions
+- Security Book: "The Day the Photos Are Gone" (`photos-gone`), syncing is not a backup; "Web Applications and OWASP" (`owasp`), A10, mishandling exceptional conditions
 - Exercise: Interrupt the writing halfway and show that the old version is still there
 - Figures: safe-replace.svg shows the order of steps when replacing a file, because only one moment is dangerous
 - Length: 14 pages
@@ -196,7 +196,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @functions-and-lists, @files-and-errors
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
 - Aimee: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
-- Security Book: "Understanding common attacks" (`common-attacks`), the buffer overflow as an attack
+- Security Book: "Understanding Common Attacks" (`common-attacks`), the buffer overflow as an attack
 - Exercise: For each error, draw the memory first, then run the C program with a checking tool, then read the message of the Rust compiler
 - Figures: stack-and-heap.svg shows memory before and after the release, because the source code does not show its state
 - Length: 20 pages
@@ -211,7 +211,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @memory
 - Languages: Python leads; Go and Rust for hash tables and access out of bounds
 - Aimee: An index says for every word which notes contain it
-- Security Book: "Understanding and using cryptography" (`cryptography`), the hash function as a fingerprint, and why the one in a hash table will not do for that
+- Security Book: "Understanding and Using Cryptography" (`cryptography`), the hash function as a fingerprint, and why the one in a hash table will not do for that
 - Exercise: Search with and without the index; estimate first, then measure at three sizes
 - Figures: index.svg shows the way from the word to the notes, because it explains why the number of notes hardly matters
 - Length: 20 pages
@@ -226,7 +226,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @memory, @data-structures
 - Languages: Rust leads because its type system shows the most; Go and Python as counterparts, C for weak typing
 - Aimee: Note, document and hit get types of their own; a hit without a source can no longer be built
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), who takes text for a command? Separate types keep the two apart
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), who takes text for a command? Separate types keep the two apart
 - Exercise: Put the same typo into all three languages and predict when it shows: while writing, while compiling, or at the user's desk
 - Figures: type-systems.svg places Python, C, Go and Rust by static and dynamic, strong and weak, because the two axes are often confused
 - Length: 16 pages
@@ -240,7 +240,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @data-structures
 - Languages: Python leads; the same way in Go and Rust shows what the language changes and what it does not
 - Aimee: `aimee` puts the best hits first and finds a word despite a typo
-- Security Book: "One password for everything" (`one-password`), why a longer password makes guessing unaffordable
+- Security Book: "One Password for Everything" (`one-password`), why a longer password makes guessing unaffordable
 - Exercise: Find a slow program, estimate, speed it up and measure the gain
 - Figures: growth.svg shows four growth curves, because small amounts of data hide the difference
 - Length: 18 pages
@@ -254,7 +254,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @types, @algorithms
 - Languages: Python leads because it allows several styles; Go and Rust show how a language suggests one
 - Aimee: The search in `aimee` is written in four styles, and one stays
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), validate, encode, sanitize: three pure functions that can be tested one by one
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), validate, encode, sanitize: three pure functions that can be tested one by one
 - Exercise: Assign five short programs to a style and rewrite one of them in another, with the same result
 - Figures: styles.svg shows the styles as a family with the languages of the book, because most languages mix several
 - Length: 18 pages
@@ -268,7 +268,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @styles
 - Languages: SQL and Prolog lead with one short example each; the same task step by step in Python beside them
 - Aimee: Rules say which notes belong together without saying how to find them
-- Security Book: "Setting up pf on OpenBSD" (`setting-up-pf`), a rule set describes what shall hold
+- Security Book: "Setting Up pf on OpenBSD" (`setting-up-pf`), a rule set describes what shall hold
 - Exercise: Write three rules about related notes, predict the result, and add a rule without touching the others
 - Figures: what-and-how.svg puts description and steps of the same task side by side, because the gain shows only in comparison
 - Length: 10 pages
@@ -283,7 +283,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @algorithms
 - Languages: Python leads; the same test in Go and Rust
 - Aimee: A small collection with known answers checks the search
-- Security Book: "Simulating attacks in the lab" (`simulating-attacks`), begin with a claim and test it
+- Security Book: "Simulating Attacks in the Lab" (`simulating-attacks`), begin with a claim and test it
 - Exercise: Build faults into `aimee` on purpose and count how many the tests find
 - Figures: kinds-of-tests.svg shows how much of the program each kind of test touches, because speed and meaning follow from it
 - Length: 16 pages
@@ -297,7 +297,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
 - Aimee: The source code gets a history; your own notes stay out of it
-- Security Book: "Understanding and using cryptography" (`cryptography`), hash function and digital signature, both of which are inside commits; "Scripts of your own that give nothing away" (`own-scripts`), a secret that was in Git once is burnt
+- Security Book: "Understanding and Using Cryptography" (`cryptography`), hash function and digital signature, both of which are inside commits; "Scripts of Your Own That Give Nothing Away" (`own-scripts`), a secret that was in Git once is burnt
 - Exercise: Cause a conflict and solve it; use git bisect to find the change that breaks a test
 - Figures: commits.svg shows commits and branches as a graph, because only then do the commands make sense
 - Length: 14 pages
@@ -314,7 +314,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @types, @declarative, @first-tests
 - Languages: Go leads, because the parser moves into the service later; Rust shows how sum types report a forgotten case, Python the shortest version
 - Aimee: Aimee understands queries such as `terrace and not winter since:2026-05`; `aimee` calls the new component in Go for it
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), injection speaks many languages, and yours is now one of them
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), injection speaks many languages, and yours is now one of them
 - Exercise: Extend the language by `or` and parentheses; draw the tree for three queries first, then compare it with the printed one; a wrong query must name the place of the mistake
 - Figures: syntax-tree.svg shows a query as text, as tokens and as a tree, because only the tree shows what belongs together
 - Length: 22 pages
@@ -329,7 +329,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @styles, @query-language
 - Languages: Racket leads; Rust shows macros in a language with another syntax, Python and Go do without
 - Aimee: The query language is built once more in Racket, in a few lines; this brings the idea of saving frequent queries under a name
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), who takes text for a command? Why you never evaluate foreign data as code
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), who takes text for a command? Why you never evaluate foreign data as code
 - Exercise: Write a macro that names a query; write down which code it turns into, then compare
 - Figures: code-as-data.svg puts a Racket expression beside the syntax tree of the chapter before, because both have the same shape
 - Length: 12 pages
@@ -344,7 +344,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @memory, @algorithms, @query-language
 - Languages: Go leads; C shows compiling and linking as single steps, Rust and Python show their build tools
 - Aimee: `aimee` and its component in Go are built with a single command
-- Security Book: "Understanding common attacks" (`common-attacks`), what compiler and operating system do against the buffer overflow, and where that ends
+- Security Book: "Understanding Common Attacks" (`common-attacks`), what compiler and operating system do against the buffer overflow, and where that ends
 - Exercise: Compile a small function and read its instructions; leave out a piece when linking and predict the error message
 - Figures: compilation.svg puts compiler, interpreter and JIT side by side, because the three ways are often confused
 - Length: 16 pages
@@ -358,7 +358,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @memory, @algorithms, @source-to-machine
 - Languages: Rust leads; Python calls Rust, the profilers of Go and Python for comparison
 - Aimee: Python uses the splitter written in Rust, and the gain is measured
-- Security Book: "Assessing risks" (`risks`), weigh benefit against effort
+- Security Book: "Assessing Risks" (`risks`), weigh benefit against effort
 - Exercise: Predict which function takes the most time, look with the profiler, improve one and measure several times
 - Figures: profile.svg shows running time by function as bars, because the guess rarely fits the measurement
 - Length: 14 pages
@@ -373,7 +373,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @styles, @first-tests, @versions, @source-to-machine
 - Languages: Smalltalk leads; Go, Rust and Python as the counter-image with files and compiler or interpreter
 - Aimee: A prototype in Pharo shows the notes related to a note; what proves itself moves into the service later
-- Security Book: "The lab" (`lab`), virtual machines for whole computers, unlike the one of a language
+- Security Book: "The Lab" (`lab`), virtual machines for whole computers, unlike the one of a language
 - Exercise: Write a function as a red test first and add the missing method in the debugger while the program runs; then close the image, open it and show what is still there
 - Figures: image-and-files.svg puts the image beside the way through files, compiler and program, because the difference stays abstract otherwise
 - Length: 16 pages
@@ -387,7 +387,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @source-to-machine
 - Languages: Go leads; Python and Rust when comparing the system calls
 - Aimee: A small service in Go notices new notes by itself
-- Security Book: "Hardening servers" (`hardening-servers`), attack surface and least privilege; "Confining services and containers" (`confining-services`), give a service only what it needs
+- Security Book: "Hardening Servers" (`hardening-servers`), attack surface and least privilege; "Confining Services and Containers" (`confining-services`), give a service only what it needs
 - Exercise: Take away all rights the service does not need; show that it still works and cannot read somebody else's file
 - Figures: system-call.svg shows the border between program and kernel, because rights are checked there
 - Length: 16 pages
@@ -402,7 +402,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; C shows the data race, Rust prevents it, Python shows asynchronous code
 - Aimee: Many documents are read at the same time
-- Security Book: "Web applications and OWASP" (`owasp`), A06, insecure design: two clicks at the same time
+- Security Book: "Web Applications and OWASP" (`owasp`), A06, insecure design: two clicks at the same time
 - Exercise: Let two activities change the same index until an entry gets lost; then fix it and repeat the experiment
 - Figures: race.svg shows two activities on a timeline, because the fault lies only in the order
 - Length: 16 pages
@@ -417,7 +417,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @types, @styles, @first-tests, @concurrency
 - Languages: Haskell leads; Rust shows what it took from there, Python and Go what can be used there too
 - Aimee: The ranking of the hits is put together from small pure functions; the idea returns in chapter @semantic-search
-- Security Book: "Understanding and using cryptography" (`cryptography`), the hash function: same input, same result, like every pure function
+- Security Book: "Understanding and Using Cryptography" (`cryptography`), the hash function: same input, same result, like every pure function
 - Exercise: Predict the type of five functions and compare with the compiler; use an infinite list without the program hanging; test a property of the ranking with a hundred random cases
 - Figures: lazy-evaluation.svg shows which parts of a list are really computed, because you cannot see it in the program
 - Length: 14 pages
@@ -431,7 +431,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
 - Aimee: Aimee answers over the network, at first only on your own machine
-- Security Book: "Network and command line" (`network-and-command-line`), layers, addresses and ports; "Analyzing network traffic" (`traffic-analysis`), what an eavesdropper sees
+- Security Book: "Network and Command Line" (`network-and-command-line`), layers, addresses and ports; "Analyzing Network Traffic" (`traffic-analysis`), what an eavesdropper sees
 - Exercise: Talk to the service with curl and record the request; then stop the service in the middle of the answer
 - Figures: request.svg shows the way of a request and its answer, because every station can fail in its own way
 - Length: 18 pages
@@ -446,7 +446,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @data-structures, @query-language, @concurrency
 - Languages: Go leads, together with SQL; the same query in Python and Rust
 - Aimee: Notes, documents and index move into a database; the query language is translated to SQL
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), SQL injection; "Backups that nobody can delete" (`server-backup`), back up databases and restore them
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), SQL injection; "Backups That Nobody Can Delete" (`server-backup`), back up databases and restore them
 - Exercise: Break off in the middle of writing and show that nothing half-done remains; then try an SQL injection that must fail
 - Figures: data-model.svg shows notes, documents and words with their relations, because they are hard to survey as text
 - Length: 20 pages
@@ -460,7 +460,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
 - Aimee: Aimee gets a search page with a login that also understands the query language
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), XSS, CSRF and cookies; "One password for everything" (`one-password`), passkeys; "The web proxy as a doorman" (`web-proxy`), put the login in front, limit requests
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), XSS, CSRF and cookies; "One Password for Everything" (`one-password`), passkeys; "The Web Proxy as a Doorkeeper" (`web-proxy`), put the login in front, limit requests
 - Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer; after too many wrong passwords, the next attempt has to wait
 - Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
 - Length: 24 pages
@@ -489,7 +489,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
 - Aimee: The AI writes the importers for further file types, and the reader accepts them after a check
-- Security Book: "Scripts of your own that give nothing away" (`own-scripts`), code from others, and package names that an AI invented
+- Security Book: "Scripts of Your Own That Give Nothing Away" (`own-scripts`), code from others, and package names that an AI invented
 - Exercise: Write the same function once yourself and once with AI; compare time, faults and understanding
 - Figures: request-and-check.svg shows the cycle of request, result and check, because the check is what gets skipped
 - Length: 16 pages
@@ -504,7 +504,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @types, @styles, @web-application, @clean-code
 - Languages: Go leads; modules and visibility in Python and Rust for comparison, states as a sum type in Rust
 - Aimee: Reading, searching and displaying are separated; a document passes through fixed states from "new" to "searchable"
-- Security Book: "Web applications and OWASP" (`owasp`), A06, insecure design
+- Security Book: "Web Applications and OWASP" (`owasp`), A06, insecure design
 - Exercise: Predict which files a change will touch, build it in and compare; then try a forbidden change of state that must fail
 - Figures: borders.svg shows the parts of Aimee and their dependencies, because unwanted arrows stand out there
 - Length: 18 pages
@@ -519,7 +519,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @types, @styles, @design
 - Languages: Go leads, which does without inheritance; inheritance in Python and traits in Rust for comparison
 - Aimee: The storage of the notes can be exchanged, and the search page sees only what it needs
-- Security Book: "Hardening servers" (`hardening-servers`), least privilege: a narrow interface is the same thing in code
+- Security Book: "Hardening Servers" (`hardening-servers`), least privilege: a narrow interface is the same thing in code
 - Exercise: Match five short programs to the violated principle, repair two and justify for one why it may stay
 - Figures: solid-storage.svg shows the core, its interface and two storages behind it, because the inverted direction of the dependency is hard to see in text
 - Length: 16 pages
@@ -534,7 +534,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @styles, @query-language, @design, @solid
 - Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
 - Aimee: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
-- Security Book: "The web proxy as a doorman" (`web-proxy`), the proxy pattern, built large
+- Security Book: "The Web Proxy as a Doorkeeper" (`web-proxy`), the proxy pattern, built large
 - Exercise: Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
 - Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
 - Length: 16 pages
@@ -549,7 +549,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @design-patterns, @networking, @databases
 - Languages: none leads; the drawing comes before the code, examples from the service in Go
 - Aimee: Aimee gets an architecture with reasons: one service whose core knows neither database nor web interface
-- Security Book: "Understanding and planning firewalls" (`planning-firewalls`), zones: separate what deserves different trust; "A shop that does not know its customers" (`online-shop`), answers instead of data, an identifier for every purpose
+- Security Book: "Understanding and Planning Firewalls" (`planning-firewalls`), zones: separate what deserves different trust; "A Shop That Does Not Know Its Customers" (`online-shop`), answers instead of data, an identifier for every purpose
 - Exercise: Replace the database by a list in memory and show that the core stays unchanged; record the decision on half a page
 - Figures: architecture-patterns.svg puts the same Aimee side by side in three architectures, because the difference lies only in the arrangement
 - Length: 20 pages
@@ -564,7 +564,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
 - Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
 - Aimee: Two devices sync their notes, even if one was without a network for a while
-- Security Book: "The day the photos are gone" (`photos-gone`), a sync also spreads the deletion
+- Security Book: "The Day the Photos Are Gone" (`photos-gone`), a sync also spreads the deletion
 - Exercise: Separate both devices, change the same note on both and predict what stands there after connecting; then deliver the same message twice and show that only one note arises
 - Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
 - Length: 18 pages
@@ -578,7 +578,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @design
 - Languages: Go leads; one typical fault each from Python, C and Rust
 - Aimee: The search misses a note, and the reader finds out why
-- Security Book: "Running pf" (`running-pf`), finding faults with a system; "Analyzing network traffic" (`traffic-analysis`), narrow down a disturbance step by step
+- Security Book: "Running pf" (`running-pf`), finding faults with a system; "Analyzing Network Traffic" (`traffic-analysis`), narrow down a disturbance step by step
 - Exercise: Search for a prepared fault and keep a log of guess, experiment and result
 - Figures: narrowing.svg shows the cycle of guess and experiment, because beginners leave it at the same place
 - Length: 14 pages
@@ -592,7 +592,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @design, @debugging
 - Languages: all three for package management; old C as an example of a legacy system
 - Aimee: A foreign library reads PDF files, after a choice with reasons
-- Security Book: "Understanding common attacks" (`common-attacks`), the detour through the supplier; "Vulnerabilities and warnings" (`vulnerabilities`), read CVE and CVSS
+- Security Book: "Understanding Common Attacks" (`common-attacks`), the detour through the supplier; "Vulnerabilities and Advisories" (`vulnerabilities`), read CVE and CVSS
 - Exercise: Compare three libraries and choose one; then list its dependencies and check them for known holes
 - Figures: dependencies.svg shows what a single library brings along, because you see only the topmost one
 - Length: 16 pages
@@ -606,7 +606,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @web-application, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Aimee: Several people use Aimee, and each sees only their own notes
-- Security Book: "Assessing risks" (`risks`), the threat model; "Web applications and OWASP" (`owasp`), A01, broken access control; "What you may test" (`permission`), what you may test; "Understanding and using cryptography" (`cryptography`), storing passwords, encryption and signatures; "Keys and certificates in operation" (`keys-and-certificates`), certificates for your own services; "Scripts of your own that give nothing away" (`own-scripts`), where secrets go
+- Security Book: "Assessing Risks" (`risks`), the threat model; "Web Applications and OWASP" (`owasp`), A01, broken access control; "What You May Test" (`permission`), what you may test; "Understanding and Using Cryptography" (`cryptography`), storing passwords, encryption and signatures; "Keys and Certificates in Operation" (`keys-and-certificates`), certificates for your own services; "Scripts of Your Own That Give Nothing Away" (`own-scripts`), where secrets go
 - Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check; then change one byte of a signed file and show that the check of the signature fails
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
 - Length: 20 pages
@@ -622,7 +622,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @design
 - Languages: none; choosing the language is part of the decision
 - Aimee: The step from searching to answering is planned and cut to size
-- Security Book: "Data protection in the office" (`data-protection`), seven principles: collect only what the purpose needs
+- Security Book: "Data Protection in the Office" (`data-protection`), seven principles: collect only what the purpose needs
 - Exercise: Describe an idea of your own on one page and strike things out until it fits a weekend
 - Figures: first-cut.svg shows a thin slice through all layers, because many finish one layer instead
 - Length: 10 pages
@@ -636,7 +636,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @algorithms, @networking
 - Languages: Python leads; a tiny word model to rebuild
 - Aimee: A tiny word model learns from your own notes and invents new ones, visibly wrong
-- Security Book: "What others know about you" (`what-others-know`), questions to the machine; "Data protection in the office" (`data-protection`), AI services in the office
+- Security Book: "What Others Know About You" (`what-others-know`), questions to the machine; "Data Protection in the Office" (`data-protection`), AI services in the office
 - Exercise: Ask a model ten questions, guess first which it gets wrong, and check every answer
 - Figures: next-token.svg shows the choice of the next token, because many oddities follow from it
 - Length: 18 pages
@@ -650,7 +650,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @understanding-ai, @databases
 - Languages: Python leads; comparing the vectors in Rust, tied into the service in Go
 - Aimee: "Where was that place with the terrace?" finds the note about the beer garden; related notes stand beside it, as in the prototype from @smalltalk
-- Security Book: "Data protection in the office" (`data-protection`), what counts as personal data even without a name, and a plan for deleting
+- Security Book: "Data Protection in the Office" (`data-protection`), what counts as personal data even without a name, and a plan for deleting
 - Exercise: Twenty questions with known answers; compare how often word search and search by meaning are right; then delete a note and prove that neither search finds it any more
 - Figures: meaning.svg shows notes as points on a plane, because similarity as distance is clear at once
 - Length: 18 pages
@@ -664,7 +664,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @query-language, @semantic-search, @secure-programs
 - Languages: Go leads; Python for the evaluation
 - Aimee: Aimee answers questions and names the notes the answer comes from; the model searches through the query language, and the parser rejects nonsense
-- Security Book: "Untrusted input and cookies" (`untrusted-input`), prompt injection; "What others know about you" (`what-others-know`), questions to the machine
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), prompt injection; "What Others Know About You" (`what-others-know`), questions to the machine
 - Exercise: Store a note with a planted instruction and show the most it can do
 - Figures: answer-path.svg shows where the model sits and where ordinary code checks, because the responsibility lies in between
 - Length: 18 pages
@@ -678,7 +678,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @coding-with-ai, @secure-programs
 - Languages: all three, depending on the part of Aimee
 - Aimee: Through MCP, Aimee becomes a tool for other assistants, read-only at first; an agent builds a whole feature as a pull request, such as reminders for dates in the notes
-- Security Book: "Confining services and containers" (`confining-services`), fences around a program you do not quite trust; "Simulating attacks in the lab" (`simulating-attacks`), set scope and stop criteria first
+- Security Book: "Confining Services and Containers" (`confining-services`), fences around a program you do not quite trust; "Simulating Attacks in the Lab" (`simulating-attacks`), set scope and stop criteria first
 - Exercise: Set down what the agent must not do; then try to get it to do so, and show that the limit holds
 - Figures: agent-loop.svg shows model, tools and limits, because rights hang on the tools
 - Length: 18 pages
@@ -692,7 +692,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @operating-system, @web-application
 - Languages: all three
 - Aimee: Service, database and AI part run in containers of their own
-- Security Book: "Confining services and containers" (`confining-services`), running containers safely; "Kubernetes: many containers, one cluster" (`kubernetes`), many containers, one cluster
+- Security Book: "Confining Services and Containers" (`confining-services`), running containers safely; "Kubernetes: Many Containers, One Cluster" (`kubernetes`), many containers, one cluster
 - Exercise: Pack Aimee into images, delete the containers and show that the notes are still there
 - Figures: layers.svg shows the layers of an image, because their order decides build time and size
 - Length: 14 pages
@@ -706,7 +706,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @containers, @networking
 - Languages: Go leads; one small job in Python as a function without a server
 - Aimee: Aimee can be reached on the road, with the invented sample collection
-- Security Book: "The office in the cloud" (`office-cloud`), who does what, and how do you move out again; "Central login and administrator accounts" (`central-login`), separate accounts for administration and daily work; "Rented servers in the cloud" (`rented-servers`), what is different from a server of your own
+- Security Book: "The Office in the Cloud" (`office-cloud`), who does what, and how do you move out again; "Central Login and Administrator Accounts" (`central-login`), separate accounts for administration and daily work; "Rented Servers in the Cloud" (`rented-servers`), what is different from a server of your own
 - Exercise: Run it in public, set a cost limit, then delete everything and check that nothing keeps running
 - Figures: who-does-what.svg shows what the provider runs and what you run, because price and effort hang on it
 - Length: 18 pages
@@ -720,7 +720,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @versions, @first-tests, @cloud
 - Languages: all three in one pipeline
 - Aimee: Every accepted change reaches Aimee by itself
-- Security Book: "Running pf" (`running-pf`), change without fear: procedure and fallback; "Keys and certificates in operation" (`keys-and-certificates`), a register of keys
+- Security Book: "Running pf" (`running-pf`), change without fear: procedure and fallback; "Keys and Certificates in Operation" (`keys-and-certificates`), a register of keys
 - Exercise: Hand in a faulty change and show that the pipeline stops it; then take back one that was delivered
 - Figures: pipeline.svg shows the stations from commit to operation, because otherwise you do not see where it stops
 - Length: 14 pages
@@ -734,7 +734,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @delivery, @debugging
 - Languages: Go leads; Python for the analysis
 - Aimee: Aimee reports outages, rising cost and answers that get worse
-- Security Book: "Monitoring and detecting" (`monitoring`), from the alarm to the human; "Backups that nobody can delete" (`server-backup`), the backup nobody can delete; "Responding and improving" (`responding`), what to do in an incident; "Data protection in the office" (`data-protection`), the plan for deleting
+- Security Book: "Monitoring and Detecting" (`monitoring`), from the alarm to the human; "Backups That Nobody Can Delete" (`server-backup`), the backup nobody can delete; "Responding and Improving" (`responding`), what to do in an incident; "Data Protection in the Office" (`data-protection`), the plan for deleting
 - Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup and show that a deleted note does not come back
 - Figures: alarm-path.svg shows the way from the fault to the human, because every station can fail
 - Length: 18 pages
@@ -748,7 +748,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @scoping to @operations
 - Languages: the reader's choice, with reasons
 - Aimee: Aimee helps along: by now it holds your own notes from the whole book
-- Security Book: "Assessing risks" (`risks`), weigh benefit against effort
+- Security Book: "Assessing Risks" (`risks`), weigh benefit against effort
 - Exercise: Carry out your own idea from chapter @scoping and compare the result with the first sheet
 - Figures: schedule.svg shows the hours of the weekend, because beginners underestimate checking and delivering
 - Length: 14 pages

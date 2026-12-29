@@ -82,7 +82,7 @@ curl: (7) Failed to connect to 127.0.0.1 port 8099 after 0 ms: Could not connect
 
 `-S` prints errors in spite of `-s`. In the first case, nobody knows the name. In the second, the computer is there and refuses at once, because no program waits at this port.
 
-How you check all open doors of your computer is a subject of the chapter ["Network and command line"](https://github.com/rbe/security-book/blob/main/chapters/network-and-command-line/content/network-and-command-line.md) of the Security Book.
+How you check all open doors of your computer is a subject of the chapter ["Network and Command Line"](https://github.com/rbe/security-book/blob/main/chapters/network-and-command-line/content/network-and-command-line.md) of the Security Book.
 
 ## TCP in brief
 
@@ -319,7 +319,7 @@ $ curl -4 -s -S --cacert ca.pem 'https://localhost:8443/search?q=beer'
 curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10)
 ```
 
-`curl -v` shows the whole beginning of a connection. Look once with `tcpdump -A` at port 8443 while a request passes. In our recording, neither `beer` nor `chestnut` occurred any more. One word was still readable: `localhost`. The client says at the beginning which name it wants, before there is a key. So an eavesdropper still learns who talks with whom, when, and roughly how much. The chapter ["Analyzing network traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md) of the Security Book looks at such recordings in detail.
+`curl -v` shows the whole beginning of a connection. Look once with `tcpdump -A` at port 8443 while a request passes. In our recording, neither `beer` nor `chestnut` occurred any more. One word was still readable: `localhost`. The client says at the beginning which name it wants, before there is a key. So an eavesdropper still learns who talks with whom, when, and roughly how much. The chapter ["Analyzing Network Traffic"](https://github.com/rbe/security-book/blob/main/chapters/traffic-analysis/content/traffic-analysis.md) of the Security Book looks at such recordings in detail.
 
 ### The option that switches it all off
 

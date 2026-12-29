@@ -37,7 +37,7 @@ You can rent at different heights. The higher you go, the more work the provider
 ![A table with four columns and five layers. On your own computer, you look after everything. On a rented server, the provider has the machine, power and building, and everything from the operating system up is yours. With a managed service, only accounts and data are left to you. With a function, your program and your data are yours, and the rest belongs to the provider. The last line says what you pay for.](../images/who-does-what.svg)
 *Figure: The upper line is blue everywhere. No provider takes your accounts and your data off your hands.*
 
-**Infrastructure as a service** is the second column: you rent servers, disks and networks and look after the rest yourself, from the operating system up. A **managed service** is a finished program that the provider runs for you: a database, a mail server, a registry for images. The provider installs the updates and replaces broken disks. What you store in it, and who gets in, stays your affair. The chapter ["The office in the cloud"](https://github.com/rbe/security-book/blob/main/chapters/office-cloud/content/office-cloud.md) of the Security Book shows with a forgotten link what happens when nobody feels responsible for that part.
+**Infrastructure as a service** is the second column: you rent servers, disks and networks and look after the rest yourself, from the operating system up. A **managed service** is a finished program that the provider runs for you: a database, a mail server, a registry for images. The provider installs the updates and replaces broken disks. What you store in it, and who gets in, stays your affair. The chapter ["The Office in the Cloud"](https://github.com/rbe/security-book/blob/main/chapters/office-cloud/content/office-cloud.md) of the Security Book shows with a forgotten link what happens when nobody feels responsible for that part.
 
 **Serverless** is the last column. There are servers, of course. You just never see one. You hand over a function or an image, and the provider starts it when a request arrives, starts more of them when many arrive, and charges for the time in which they run [2]. If nobody comes, nothing runs, and often nothing is charged.
 
@@ -127,7 +127,7 @@ ready
 
 `prepare.sh` installs Podman and makes an account `aimee` that is not an administrator. It allows SSH only with a key, and lets `aimee` open the ports from 80 on, which is otherwise reserved for root. It also sees to it that Aimee's containers start again after a restart of the server. (Some providers give you an account with `sudo` in place of `root`. Then it is `ssh NAME@server sudo sh < prepare.sh`, and the key must first be in the file for `root`.)
 
-Why so strict? Your server stands on the open Internet from its first second, without your router in front of it. The chapter ["Rented servers in the cloud"](https://github.com/rbe/security-book/blob/main/chapters/rented-servers/content/rented-servers.md) of the Security Book hardens one completely. Do one more thing from there: in the provider's own firewall, open port 22 only for your address, ports 80 and 443 for everybody, and nothing else.
+Why so strict? Your server stands on the open Internet from its first second, without your router in front of it. The chapter ["Rented Servers in the Cloud"](https://github.com/rbe/security-book/blob/main/chapters/rented-servers/content/rented-servers.md) of the Security Book hardens one completely. Do one more thing from there: in the provider's own firewall, open port 22 only for your address, ports 80 and 443 for everybody, and nothing else.
 
 ### A program in front
 
@@ -230,7 +230,7 @@ Does Aimee need one? Not now. One program writes to it, the file is small, and a
 
 ## Accounts and permissions: who may do what
 
-At home, whoever wants your disk must come into your kitchen. At a provider, the password of your account is enough: with it, one can copy the disk, delete the server and order twenty new ones. The account is the most valuable thing you have there. The chapter ["Central login and administrator accounts"](https://github.com/rbe/security-book/blob/main/chapters/central-login/content/central-login.md) of the Security Book gives the rule for it: one account to administer, another one for daily work. Carried over to the cloud:
+At home, whoever wants your disk must come into your kitchen. At a provider, the password of your account is enough: with it, one can copy the disk, delete the server and order twenty new ones. The account is the most valuable thing you have there. The chapter ["Central Login and Administrator Accounts"](https://github.com/rbe/security-book/blob/main/chapters/central-login/content/central-login.md) of the Security Book gives the rule for it: one account to administer, another one for daily work. Carried over to the cloud:
 
 | Who | May | Must not |
 |---|---|---|

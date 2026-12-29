@@ -402,7 +402,7 @@ What does your own computer need? Mainly memory, because all weights are used fo
 
 A downloadable model is often called "open". Look closely at what is open. You get the weights, and a license says what you may do with them; for this model, it is Apache 2.0. The texts it was trained on usually do not come along, and from the weights you cannot see them.
 
-For your notes, the second row of the table decides a lot. Before you send something to a provider, find out whether it is stored, for how long, and whether it is used for training. For documents from work there is another question: does your employer have a contract with this provider at all? The chapters ["What others know about you"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) and ["Data protection in the office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book go into this.
+For your notes, the second row of the table decides a lot. Before you send something to a provider, find out whether it is stored, for how long, and whether it is used for training. For documents from work there is another question: does your employer have a contract with this provider at all? The chapters ["What Others Know About You"](https://github.com/rbe/security-book/blob/main/chapters/what-others-know/content/what-others-know.md) and ["Data Protection in the Office"](https://github.com/rbe/security-book/blob/main/chapters/data-protection/content/data-protection.md) of the Security Book go into this.
 
 Aimee will get one narrow interface to a model, and behind it either kind can stand.
 

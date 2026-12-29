@@ -220,21 +220,20 @@ in a state that the next one can use.
 - "Memory" always means the memory of the computer. The example is called Aimee.
 
 ## Links to the Security Book
-The other book is "IT-Sicherheit für das eigene Netz", in `rbe/security-book`. It is moving to an English and a
-German edition; until then its text is in German. It is only read from here, never changed.
+The other book is "IT Security in Germany", in German "IT-Sicherheit für das eigene Netz", in
+`rbe/security-book`. It has an English and a German edition. It is only read from here, never changed.
 
 - Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
-- An English reader may not be able to read the other book. Explain the idea completely as far as the
+- Not every reader has the other book. Explain the idea completely as far as the
   code needs it, and point to the other book only for depth. Do not copy its text. Encryption, signatures and
   certificates, login through another service, limits on login attempts, answers instead of data, and real
   deletion of personal data are sections of this book and explained in full.
 - Refer to a chapter by its title, never by its number, because numbers there change. In English:
-  `the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book`.
+  `the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book`.
   In German: `[„Fremde Eingaben und Cookies“](….de.md) im Security Book`.
-  `plan.md` has the English titles and the labels. While a chapter has no English edition there, the titles are our
-  own translation: say in the text that the reader finds the German text for now, and compare title and link
-  with the other book before every release.
+  `plan.md` has the English titles and the labels, and `CONTENTS.md` of the other book has the titles in both
+  languages. Compare title and link with it before every release.
   Labels with `@` reach only chapters of this book.
 - Open the other chapter before you refer to it, and check that it still says so.
 - Use its terms in the German edition.

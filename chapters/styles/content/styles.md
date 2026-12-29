@@ -283,7 +283,7 @@ def sanitize(text):
     return "".join([char for char in text if char.isalnum() or char == " "])
 ```
 
-`escape` comes from the module `html`. For the title `Bins <b>today</b>`, `is_word` returns `False`, `encode` gives `Bins &lt;b&gt;today&lt;/b&gt;`, and `sanitize` gives `Bins btodayb`. The last one is safe and ugly, and you see it at once, because nothing else is mixed in. Which protection belongs where is explained in the chapter ["Untrusted input and cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
+`escape` comes from the module `html`. For the title `Bins <b>today</b>`, `is_word` returns `False`, `encode` gives `Bins &lt;b&gt;today&lt;/b&gt;`, and `sanitize` gives `Bins btodayb`. The last one is safe and ugly, and you see it at once, because nothing else is mixed in. Which protection belongs where is explained in the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
 The functional style has its price as well. Nested calls are read from the inside out, which takes practice. New values instead of changed ones cost memory and time. And one sort of work does not fit in at all, as the next section shows.
 
