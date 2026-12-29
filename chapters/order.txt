@@ -44,4 +44,5 @@ semantic-search
 answers-with-sources
 ai-agents
 containers
+cloud
 glossary

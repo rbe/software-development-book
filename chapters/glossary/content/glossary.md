@@ -134,6 +134,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **closure** (Closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Chapter @racket*
 
+**cloud** (Cloud). Computers and services of a provider that you rent over the network, in minutes and by use. *Chapter @cloud*
+
 **code generation** (Codeerzeugung). Having source code or machine code written by a program, by fixed rules or by an AI. *Chapter @coding-with-ai*
 
 **code review** (Codedurchsicht). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Chapter @versions*
@@ -364,6 +366,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
 
+**infrastructure as a service** (Infrastruktur als Dienst). Renting servers, disks and networks, while you look after everything from the operating system up yourself. *Chapter @cloud*
+
 **inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
@@ -461,6 +465,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **machine learning** (Maschinelles Lernen). Setting the numbers in a program with the help of many examples, instead of writing the rules by hand. *Chapter @understanding-ai*
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
+
+**managed service** (Verwalteter Dienst). A finished program, such as a database, that a provider runs, updates and repairs for you. *Chapter @cloud*
 
 **manual memory management** (Manuelle Speicherverwaltung). The program itself must ask for memory and give each piece back exactly once, as in C. *Chapter @memory*
 
@@ -628,6 +634,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
 
+**region** (Region). An area in which a provider has data centers, chosen when you order. *Chapter @cloud*
+
 **register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
 
 **registry** (Registry). A server that keeps container images and hands them out by name. *Chapter @containers*
@@ -668,6 +676,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **sandbox** (Abgeschottete Umgebung). An environment in which a program finds only what was put there, so that it can do no harm outside. *Chapter @ai-agents*
 
+**scaling** (Skalierung). Fitting the power of a service to the demand, with a bigger server or with more of them. *Chapter @cloud*
+
 **schema** (Schema). The description of a database: its tables and columns, and the rules that the data must follow. *Chapter @databases*
 
 **scope** (Gültigkeitsbereich). The part of a program in which a name is valid. *Chapter @functions-and-lists*
@@ -683,6 +693,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **serialization** (Serialisierung). Turning data from memory into a sequence of bytes that can be sent or stored. *Chapter @networking*
 
 **server** (Server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Chapter @networking*
+
+**serverless** (Serverless). A way of running code in which the provider starts it only when a request arrives and charges for the time it runs. *Chapter @cloud*
 
 **service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
 
@@ -837,6 +849,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **vector** (Vektor). A row of numbers that can be read as a point or a direction in space. *Chapter @semantic-search*
 
 **vector index** (Vektorindex). A data structure that finds the nearest vectors without comparing all of them, and may miss some. *Chapter @semantic-search*
+
+**vendor lock-in** (Anbieterbindung). The state in which leaving a provider has become so expensive that you stay. *Chapter @cloud*
 
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 

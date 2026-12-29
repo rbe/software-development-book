@@ -398,3 +398,10 @@ containers|image layer|Image-Schicht|The files that one step in building a conta
 containers|volume|Volume|A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted.||en
 containers|registry|Registry|A server that keeps container images and hands them out by name.||en
 containers|orchestration|Orchestrierung|A program runs many containers on several computers and keeps them in the state that somebody has described.||
+cloud|cloud|Cloud|Computers and services of a provider that you rent over the network, in minutes and by use.||both
+cloud|infrastructure as a service|Infrastruktur als Dienst|Renting servers, disks and networks, while you look after everything from the operating system up yourself.||
+cloud|managed service|Verwalteter Dienst|A finished program, such as a database, that a provider runs, updates and repairs for you.||
+cloud|serverless|Serverless|A way of running code in which the provider starts it only when a request arrives and charges for the time it runs.||
+cloud|scaling|Skalierung|Fitting the power of a service to the demand, with a bigger server or with more of them.||
+cloud|region|Region|An area in which a provider has data centers, chosen when you order.||both
+cloud|vendor lock-in|Anbieterbindung|The state in which leaving a provider has become so expensive that you stay.||

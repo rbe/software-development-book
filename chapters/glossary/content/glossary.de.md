@@ -50,6 +50,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Amdahlsches Gesetz** (Amdahl's law). The rule that the part of a program that stays slow limits how much faster the whole can become. *Kapitel @faster*
 
+**Anbieterbindung** (vendor lock-in). The state in which leaving a provider has become so expensive that you stay. *Kapitel @cloud*
+
 **Anforderung** (requirement). A statement about what a program must do or be, written so that somebody can check whether it holds. *Kapitel @scoping*
 
 **Anfragebegrenzung** (rate limiting). Accepting only a certain number of requests in a certain time. *Kapitel @web-application*
@@ -139,6 +141,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Client-Server-Modell** (client-server model). An arrangement in which one side has the data and the rules, and any number of others ask it. *Kapitel @architecture*
 
 **Closure** (closure). A function together with the variables that were around it when it was made; it keeps them as long as it lives. *Kapitel @racket*
+
+**Cloud** (cloud). Computers and services of a provider that you rent over the network, in minutes and by use. *Kapitel @cloud*
 
 **Codedurchsicht** (code review). Reading a change to a program carefully before it is merged, usually by somebody other than its author. *Kapitel @versions*
 
@@ -329,6 +333,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
 **Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
+
+**Infrastruktur als Dienst** (infrastructure as a service). Renting servers, disks and networks, while you look after everything from the operating system up yourself. *Kapitel @cloud*
 
 **Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
 
@@ -568,6 +574,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
 
+**Region** (region). An area in which a provider has data centers, chosen when you order. *Kapitel @cloud*
+
 **Register** (register). A place inside the processor that holds one value for the calculation going on at the moment. *Kapitel @source-to-machine*
 
 **Registry** (registry). A server that keeps container images and hands them out by name. *Kapitel @containers*
@@ -626,11 +634,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Server** (server). A program that waits for requests and answers them; the word is also used for the computer it runs on. *Kapitel @networking*
 
+**Serverless** (serverless). A way of running code in which the provider starts it only when a request arrives and charges for the time it runs. *Kapitel @cloud*
+
 **Shell** (shell). The program that reads the commands you type and starts other programs for them. *Kapitel @operating-system*
 
 **Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
 
 **Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
+
+**Skalierung** (scaling). Fitting the power of a service to the demand, with a bigger server or with more of them. *Kapitel @cloud*
 
 **Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
 
@@ -791,6 +803,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Verteiltes System** (distributed system). Several computers that work on something together and can talk only by sending messages. *Kapitel @distributed-systems*
 
 **Vertrauensgrenze** (trust boundary). The line around everything you control yourself; whatever crosses it from outside has to be checked. *Kapitel @secure-programs*
+
+**Verwalteter Dienst** (managed service). A finished program, such as a database, that a provider runs, updates and repairs for you. *Kapitel @cloud*
 
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
