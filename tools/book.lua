@@ -308,7 +308,7 @@ end
 -- A paragraph that starts with "**Windows:**" gets the mark too, without the colon.
 local LANGUAGES = {python = 'Python', go = 'Go', rust = 'Rust', c = 'C', sql = 'SQL', javascript = 'JavaScript',
                    haskell = 'Haskell', racket = 'Racket', smalltalk = 'Smalltalk', prolog = 'Prolog', html = 'HTML',
-                   css = 'CSS', make = 'Make', yaml = 'YAML', toml = 'TOML', json = 'JSON', dockerfile = 'Containerfile'}
+                   css = 'CSS', make = 'Make', yaml = 'YAML', toml = 'TOML', json = 'JSON', ini = 'INI', dockerfile = 'Containerfile'}
 local SYSTEMS = {Linux = true, macOS = true, Windows = true}
 
 -- The text of the mark and its color; nil if a name is not a system

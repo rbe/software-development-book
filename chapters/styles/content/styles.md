@@ -206,7 +206,7 @@ Classes, objects and inheritance were first developed in Norway in the 1960s. Ol
 
 The name came from Alan Kay, one of the people behind the language Smalltalk. In a mail from 2003, Kay remembers saying "object-oriented programming" for the first time around 1967, when somebody asked what they were working on. Kay knew Simula and had something else in mind than classes: objects like biological cells, or like computers in a network, each closed in itself, and connected only by the *messages* they send each other. The mail says what matters: "OOP to me means only messaging, local retention and protection and hiding of state-process", and that what a message triggers is decided as late as possible. Inheritance is missing from the list. Kay did not like the way Simula did it and left it out at first [6].
 
-Read `entry.count(["rent"])` in this way: the archive sends the message `count` to an entry and does not know what will happen there. Then `Document` is no special case at all, only another receiver. If you remember one thing about objects, let it be the message, more than the class. The chapter "Guest: Smalltalk, the living system" in part II shows a language in which everything works like this.
+Read `entry.count(["rent"])` in this way: the archive sends the message `count` to an entry and does not know what will happen there. Then `Document` is no special case at all, only another receiver. If you remember one thing about objects, let it be the message, more than the class. Chapter @smalltalk in part II shows a language in which everything works like this.
 
 ## Functional: pure functions, map and filter
 

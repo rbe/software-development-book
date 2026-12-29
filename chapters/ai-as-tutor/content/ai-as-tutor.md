@@ -54,7 +54,7 @@ Found: 1
 
 It is wrong. The hyphens are still there. You know why, because you have read it in the last chapter: `strip` cuts only at the two ends. So the word in the list is `mother-in-law`, and `mother` alone is not in it.
 
-An **AI assistant** is a program that answers requests in ordinary language. It writes its answer piece by piece, and each piece is one that fits well with what stands before it. How this works inside is the subject of the chapter "How a language model works" in part III. For now, one consequence matters: the assistant did not run your function. It wrote what an explanation of such a function usually looks like. "Removes punctuation" is close to what `strip` does, and close is where these mistakes live.
+An **AI assistant** is a program that answers requests in ordinary language. It writes its answer piece by piece, and each piece is one that fits well with what stands before it. How this works inside is the subject of chapter @understanding-ai in part III. For now, one consequence matters: the assistant did not run your function. It wrote what an explanation of such a function usually looks like. "Removes punctuation" is close to what `strip` does, and close is where these mistakes live.
 
 A statement by an AI that sounds plausible and is false is called a **hallucination**. The word suggests fever, but nothing about the answer looks ill. Researchers who studied the causes compare the models to students in an exam where a blank answer gives no points: whoever guesses does better than whoever admits not to know, and most of the tests by which models are compared reward the same behavior [1].
 

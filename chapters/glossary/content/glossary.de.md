@@ -24,11 +24,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Algorithmus** (algorithm). A series of exact steps that leads from an input to a result and comes to an end. *Kapitel @algorithms*
 
+**Amdahlsches Gesetz** (Amdahl's law). The rule that the part of a program that stays slow limits how much faster the whole can become. *Kapitel @faster*
+
 **Anweisung** (statement). One step in a program that tells the computer to do something. *Kapitel @first-program*
 
 **Assembler** (assembly language). A way to write machine instructions with short names instead of numbers. *Kapitel @source-to-machine*
 
 **Atomarer Vorgang** (atomic operation). An operation that happens completely or not at all, so that nobody ever sees it half done. *Kapitel @files-and-errors*
+
+**Attention** (attention). The part of a language model that works out, for each token, how much each earlier token matters to it. *Kapitel @understanding-ai*
 
 **Aufrufstapel** (call stack). The area of memory with the variables of all functions that are running, from which a function's block disappears when it returns. *Kapitel @memory*
 
@@ -51,6 +55,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Bedingung** (condition). An expression that is true or false and decides whether a part of the program runs. *Kapitel @building-blocks*
 
 **Besitz** (ownership). Rust's rule that every value has exactly one owner and is cleared away when that owner goes out of scope. *Kapitel @memory*
+
+**Betriebssystemkern** (kernel). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Kapitel @operating-system*
 
 **Bibliothek** (library). A collection of finished code that other programs use. *Kapitel @source-to-machine*
 
@@ -80,11 +86,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
 
+**Dateirechte** (file permissions). The notes on a file or folder that say who may read, change or start it. *Kapitel @operating-system*
+
 **Datensatz** (record). A value made of a fixed number of named fields that belong together. *Kapitel @data-structures*
 
 **Datenstruktur** (data structure). A way of arranging data so that certain operations on it are fast. *Kapitel @data-structures*
 
 **Deklarative Programmierung** (declarative programming). A style in which the program describes the result and other software finds the steps that lead there. *Kapitel @declarative*
+
+**Dienst** (service). A program that runs in the background without a terminal and is started and watched by the system. *Kapitel @operating-system*
 
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
 
@@ -116,6 +126,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
 
+**Fremdschnittstelle** (foreign function interface). The way in which a program calls functions that were written in another language. *Kapitel @faster*
+
 **Funktion** (function). A named part of a program that does one task and can be called from many places. *Kapitel @functions-and-lists*
 
 **Funktion höherer Ordnung** (higher-order function). A function that takes another function as an input or returns one. *Kapitel @styles*
@@ -129,6 +141,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
 **Generischer Typ** (generic type). A type or function with a gap for another type, such as a list of anything, that is filled in when it is used. *Kapitel @types*
+
+**Gewicht** (weight). One of the many numbers inside a model that are set during training and decide what it calculates. *Kapitel @understanding-ai*
 
 **Gieriges Verfahren** (greedy algorithm). An algorithm that takes what looks best at each step and never takes a decision back. *Kapitel @algorithms*
 
@@ -160,6 +174,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
+**Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
+
 **Integrationstest** (integration test). A test that checks whether several parts of a program work together. *Kapitel @first-tests*
 
 **Interpreter** (interpreter). A program that reads source code and carries it out right away, at every start. *Kapitel @first-program*
@@ -186,6 +202,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Kontext** (context). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Kapitel @ai-as-tutor*
 
+**Kontextfenster** (context window). The largest number of tokens that a language model can take into account at once, including its own answer. *Kapitel @understanding-ai*
+
 **Kryptografische Hashfunktion** (cryptographic hash function). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Kapitel @data-structures*
 
 ### L
@@ -202,7 +220,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Liste** (list). Many values in a fixed order under one name. *Kapitel @functions-and-lists*
 
+**Live-Programmierung** (live programming). Changing a program while it runs and seeing the effect at once, without a restart. *Kapitel @smalltalk*
+
 **Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
+
+**Lokalität** (locality). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Kapitel @faster*
 
 ### M
 
@@ -212,15 +234,23 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Map** (map). A collection that finds a value by its key instead of by its position, called a dictionary in Python. *Kapitel @functions-and-lists*
 
+**Maschinelles Lernen** (machine learning). Setting the numbers in a program with the help of many examples, instead of writing the rules by hand. *Kapitel @understanding-ai*
+
 **Maschinenbefehl** (machine instruction). A single step that a processor can carry out itself, stored as a number of a few bytes. *Kapitel @source-to-machine*
 
 **Menge** (set). A collection in which every value occurs only once. *Kapitel @data-structures*
+
+**Minimale Rechte** (least privilege). The rule that every person and every program gets only the rights that the task needs. *Kapitel @operating-system*
 
 **Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
 
 **Mutationstest** (mutation testing). A way to judge tests: change the program in one small place and see whether the tests notice. *Kapitel @first-tests*
 
 ### N
+
+**Nachricht** (message). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Kapitel @smalltalk*
+
+**Nachtrainieren** (fine-tuning). Training a finished model a little further with examples for one purpose. *Kapitel @understanding-ai*
 
 **Nullwert** (null). A special value that stands for a missing one and that many languages accept in place of any reference. *Kapitel @types*
 
@@ -242,9 +272,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Pfadfinderregel** (boy scout rule). The habit of leaving the code a little cleaner with every change than you found it. *Kapitel @clean-code*
 
+**Pipe** (pipe). A connection that passes the output of one running program to the next one as its input. *Kapitel @operating-system*
+
 **Polymorphie** (polymorphism). The same call works with different kinds of objects, and each one answers in its own way. *Kapitel @styles*
 
 **Position** (index). The number of a place in a list, counted from 0 in most languages. *Kapitel @functions-and-lists*
+
+**Profiler** (profiler). A tool that shows in which functions a running program spends its time. *Kapitel @faster*
 
 **Programm** (program). A list of instructions that a computer carries out. *Kapitel @first-program*
 
@@ -253,6 +287,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Prompt** (prompt). The text that a person or a program sends to an AI, such as a question or an order. *Kapitel @ai-as-tutor*
 
 **Prozedurale Programmierung** (procedural programming). An imperative style that divides the steps into functions with names, which call each other. *Kapitel @styles*
+
+**Prozess** (process). A program that is running, with its own memory, its open files and a user in whose name it works. *Kapitel @operating-system*
+
+**Prozessorcache** (CPU cache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Kapitel @faster*
 
 **Pufferüberlauf** (buffer overflow). A program writes or reads beyond the end of the memory reserved for some data and hits whatever lies next to it. *Kapitel @memory*
 
@@ -265,6 +303,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### R
 
 **Refactoring** (refactoring). Changing the inner structure of a program without changing what it does. *Kapitel @clean-code*
+
+**Reflexion** (reflection). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Kapitel @smalltalk*
 
 **Regel** (rule). In logic programming, a statement that is true if its conditions are true. *Kapitel @declarative*
 
@@ -306,7 +346,15 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Semantik** (semantics). What a piece of source code means, that is, what happens when it runs. *Kapitel @first-program*
 
+**Shell** (shell). The program that reads the commands you type and starts other programs for them. *Kapitel @operating-system*
+
+**Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
+
+**Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
+
 **Sortierverfahren** (sorting algorithm). An algorithm that brings values into order, for example by merging sorted parts. *Kapitel @algorithms*
+
+**Späte Bindung** (late binding). Which code a call leads to is decided only at the moment of the call, while the program runs. *Kapitel @smalltalk*
 
 **Speicher** (computer memory). The long row of numbered bytes in which a running program keeps its data, and whose content is lost without power. *Kapitel @memory*
 
@@ -317,6 +365,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Spezifikation** (specification). A description of what a program must do, precise enough to decide whether it does. *Kapitel @coding-with-ai*
 
 **Sprache des Jahres** (language of the year). The habit of learning one new programming language every year to get to know other ways of thinking. *Kapitel @first-program*
+
+**Sprachmodell** (language model). A program that calculates, for a given text, how probable each possible next piece is. *Kapitel @understanding-ai*
 
 **Sprechender Name** (meaningful name). A name in a program that tells the reader what is behind it without having to look. *Kapitel @clean-code*
 
@@ -338,17 +388,27 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Syntaxbaum** (abstract syntax tree). A tree that shows which parts of a text belong together, without spaces, parentheses and other signs that only separate. *Kapitel @query-language*
 
+**Systemaufruf** (system call). The way in which a program asks the operating system to do something, such as opening a file. *Kapitel @operating-system*
+
 ### T
 
 **Technische Schuld** (technical debt). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Kapitel @clean-code*
 
 **Teile und herrsche** (divide and conquer). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Kapitel @algorithms*
 
+**Temperatur** (temperature). A setting that decides how often a language model takes a less probable token instead of the most probable one. *Kapitel @understanding-ai*
+
 **Test** (test). A small program that runs a piece of another program and compares the result with an expected one. *Kapitel @first-tests*
 
 **Testdoppel** (test double). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Kapitel @first-tests*
 
+**Testgetriebene Entwicklung** (test-driven development). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Kapitel @smalltalk*
+
 **Token** (token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Kapitel @query-language*
+
+**Tokenizer** (tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Kapitel @understanding-ai*
+
+**Training** (training). Changing the weights of a model step by step until its predictions fit the examples better. *Kapitel @understanding-ai*
 
 **Trait** (trait). Rust's form of an interface, which a type has to declare expressly. *Kapitel @types*
 
@@ -368,6 +428,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Übersetzer** (compiler). A program that translates source code completely, before the program runs for the first time. *Kapitel @first-program*
 
+**Umgebungsvariable** (environment variable). A name with a text that a program receives from outside when it starts, often used for settings. *Kapitel @operating-system*
+
 **Umgekehrter Index** (inverted index). A table that says for every word which documents contain it. *Kapitel @data-structures*
 
 **Unicode**. A standard that gives every character of every script a number of its own. *Kapitel @numbers-and-text*
@@ -386,11 +448,17 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Vererbung** (inheritance). Building a class from another one: it takes over all its methods and may replace some of them. *Kapitel @styles*
 
+**Vergleichsmessung** (benchmark). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Kapitel @faster*
+
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
 
 **Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
 
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
+
+**Verzerrung** (bias). A lean to one side in the results of a model, usually taken over from its training texts. *Kapitel @understanding-ai*
+
+**Virtuelle Maschine** (virtual machine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Kapitel @smalltalk*
 
 ### W
 

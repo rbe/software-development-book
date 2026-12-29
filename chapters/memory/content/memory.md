@@ -691,7 +691,7 @@ $ python3 words.py < accent.txt
 café
 ```
 
-The compiler had nothing to say about this. It checks who owns the memory. Whether the words are right is still your question. So Aimee goes on working with `text.py`, and the splitter waits in its folder. In part II, in the chapter "Performance: faster, but measured", it gets a library for the accents and takes over the work.
+The compiler had nothing to say about this. It checks who owns the memory. Whether the words are right is still your question. So Aimee goes on working with `text.py`, and the splitter waits in its folder. In part II, in chapter @faster, it gets a library for the accents and takes over the work.
 
 ## Garbage collection: Python and Go
 

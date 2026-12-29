@@ -623,7 +623,7 @@ machine instruction, assembly language, register, bytecode, just-in-time compila
 
 ### What comes next
 
-Now `make` builds a fast splitter that Aimee never calls. Would it help? Python would first have to call a function in Rust, and the splitting would have to be what takes the time. In the chapter "Performance: faster, but measured", you guess first, then look at the clock, and in all likelihood you will have suspected the wrong function.
+Now `make` builds a fast splitter that Aimee never calls. Would it help? Python would first have to call a function in Rust, and the splitting would have to be what takes the time. In chapter @faster, you guess first, then look at the clock, and in all likelihood you will have suspected the wrong function.
 
 ## Sources {-}
 

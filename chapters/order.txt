@@ -18,8 +18,12 @@ versions
 query-language
 racket
 source-to-machine
+faster
+smalltalk
+operating-system
 clean-code
 coding-with-ai
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
+understanding-ai
 glossary

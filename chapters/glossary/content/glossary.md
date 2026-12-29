@@ -22,6 +22,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **algorithm** (Algorithmus). A series of exact steps that leads from an input to a result and comes to an end. *Chapter @algorithms*
 
+**Amdahl's law** (Amdahlsches Gesetz). The rule that the part of a program that stays slow limits how much faster the whole can become. *Chapter @faster*
+
 **array** (Feld). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Chapter @data-structures*
 
 **assembly language** (Assembler). A way to write machine instructions with short names instead of numbers. *Chapter @source-to-machine*
@@ -32,9 +34,15 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **atomic operation** (Atomarer Vorgang). An operation that happens completely or not at all, so that nobody ever sees it half done. *Chapter @files-and-errors*
 
+**attention** (Attention). The part of a language model that works out, for each token, how much each earlier token matters to it. *Chapter @understanding-ai*
+
 ### B
 
 **backtracking** (Rücksetzverfahren). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Chapter @declarative*
+
+**benchmark** (Vergleichsmessung). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Chapter @faster*
+
+**bias** (Verzerrung). A lean to one side in the results of a model, usually taken over from its training texts. *Chapter @understanding-ai*
 
 **big O notation** (O-Notation). A short way to say how the number of steps grows at most with the amount of data, such as O(n²) for four times the work with twice the data. *Chapter @algorithms*
 
@@ -92,7 +100,11 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **context** (Kontext). Everything an AI has in front of it for an answer: the prompt, the earlier conversation and attached files. *Chapter @ai-as-tutor*
 
+**context window** (Kontextfenster). The largest number of tokens that a language model can take into account at once, including its own answer. *Chapter @understanding-ai*
+
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
+
+**CPU cache** (Prozessorcache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Chapter @faster*
 
 **cryptographic hash function** (Kryptografische Hashfunktion). A calculation that gives every content a number of fixed length, for which nobody can practically find two contents with the same result. *Chapter @data-structures*
 
@@ -126,6 +138,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
+**environment variable** (Umgebungsvariable). A name with a text that a program receives from outside when it starts, often used for settings. *Chapter @operating-system*
+
 **error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
 
 **error value** (Fehlerwert). An ordinary value that a function returns to say what went wrong, as usual in Go. *Chapter @files-and-errors*
@@ -140,7 +154,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **fact** (Fakt). In logic programming, a statement that is taken as true without conditions. *Chapter @declarative*
 
+**file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
+
+**fine-tuning** (Nachtrainieren). Training a finished model a little further with examples for one purpose. *Chapter @understanding-ai*
+
 **floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
+
+**foreign function interface** (Fremdschnittstelle). The way in which a program calls functions that were written in another language. *Chapter @faster*
 
 **formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
 
@@ -184,6 +204,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
 
+**inference** (Inferenz). Using a finished model to calculate an answer, without changing its weights. *Chapter @understanding-ai*
+
 **inheritance** (Vererbung). Building a class from another one: it takes over all its methods and may replace some of them. *Chapter @styles*
 
 **input and output** (Eingabe und Ausgabe). Everything that comes into a program from outside, and everything that it gives away. *Chapter @building-blocks*
@@ -204,13 +226,21 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 ### K
 
+**kernel** (Betriebssystemkern). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Chapter @operating-system*
+
 **key** (Schlüssel). The value under which a map finds something, such as a word in a dictionary. *Chapter @functions-and-lists*
 
 **KISS principle** (KISS-Prinzip). The advice "keep it simple, stupid": of two solutions that work, take the one with less to understand. *Chapter @clean-code*
 
 ### L
 
+**language model** (Sprachmodell). A program that calculates, for a given text, how probable each possible next piece is. *Chapter @understanding-ai*
+
 **language of the year** (Sprache des Jahres). The habit of learning one new programming language every year to get to know other ways of thinking. *Chapter @first-program*
+
+**late binding** (Späte Bindung). Which code a call leads to is decided only at the moment of the call, while the program runs. *Chapter @smalltalk*
+
+**least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
 
 **lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
 
@@ -226,6 +256,10 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **list** (Liste). Many values in a fixed order under one name. *Chapter @functions-and-lists*
 
+**live programming** (Live-Programmierung). Changing a program while it runs and seeing the effect at once, without a restart. *Chapter @smalltalk*
+
+**locality** (Lokalität). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Chapter @faster*
+
 **logic programming** (Logische Programmierung). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Chapter @declarative*
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
@@ -233,6 +267,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 ### M
 
 **machine instruction** (Maschinenbefehl). A single step that a processor can carry out itself, stored as a number of a few bytes. *Chapter @source-to-machine*
+
+**machine learning** (Maschinelles Lernen). Setting the numbers in a program with the help of many examples, instead of writing the rules by hand. *Chapter @understanding-ai*
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
 
@@ -245,6 +281,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
 
 **merge** (Zusammenführung). Bringing two lines of work in a repository together again. *Chapter @versions*
+
+**message** (Nachricht). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Chapter @smalltalk*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
 
@@ -274,11 +312,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **path** (Dateipfad). The description of where a file or folder is, with the names of the folders on the way. *Chapter @files-and-errors*
 
+**pipe** (Pipe). A connection that passes the output of one running program to the next one as its input. *Chapter @operating-system*
+
 **pointer** (Zeiger). A variable whose value is an address in memory. *Chapter @memory*
 
 **polymorphism** (Polymorphie). The same call works with different kinds of objects, and each one answers in its own way. *Chapter @styles*
 
 **procedural programming** (Prozedurale Programmierung). An imperative style that divides the steps into functions with names, which call each other. *Chapter @styles*
+
+**process** (Prozess). A program that is running, with its own memory, its open files and a user in whose name it works. *Chapter @operating-system*
+
+**profiler** (Profiler). A tool that shows in which functions a running program spends its time. *Chapter @faster*
 
 **program** (Programm). A list of instructions that a computer carries out. *Chapter @first-program*
 
@@ -308,6 +352,8 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **reference** (Verweis). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Chapter @memory*
 
+**reflection** (Reflexion). The ability of a program to look at itself and change itself while it runs, for example to ask a class for its methods. *Chapter @smalltalk*
+
 **register** (Register). A place inside the processor that holds one value for the calculation going on at the moment. *Chapter @source-to-machine*
 
 **regression** (Regression). A fault in which something that used to work stops working after a change. *Chapter @first-tests*
@@ -336,9 +382,17 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **semantics** (Semantik). What a piece of source code means, that is, what happens when it runs. *Chapter @first-program*
 
+**service** (Dienst). A program that runs in the background without a terminal and is started and watched by the system. *Chapter @operating-system*
+
 **set** (Menge). A collection in which every value occurs only once. *Chapter @data-structures*
 
+**shell** (Shell). The program that reads the commands you type and starts other programs for them. *Chapter @operating-system*
+
 **side effect** (Seiteneffekt). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Chapter @styles*
+
+**signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
+
+**Smalltalk image** (Smalltalk-Image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Chapter @smalltalk*
 
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
 
@@ -370,17 +424,27 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **syntax** (Syntax). The rules for the form of a programming language, such as which brackets belong where. *Chapter @first-program*
 
+**system call** (Systemaufruf). The way in which a program asks the operating system to do something, such as opening a file. *Chapter @operating-system*
+
 ### T
 
 **technical debt** (Technische Schuld). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Chapter @clean-code*
+
+**temperature** (Temperatur). A setting that decides how often a language model takes a less probable token instead of the most probable one. *Chapter @understanding-ai*
 
 **test** (Test). A small program that runs a piece of another program and compares the result with an expected one. *Chapter @first-tests*
 
 **test double** (Testdoppel). A stand-in that takes the place of a real part during a test, such as a calendar that always shows the same day. *Chapter @first-tests*
 
+**test-driven development** (Testgetriebene Entwicklung). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Chapter @smalltalk*
+
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
 **token** (Token). A piece of a text that belongs together, with its kind, such as a word or an opening parenthesis. *Chapter @query-language*
+
+**tokenizer** (Tokenizer). The part around a language model that cuts a text into tokens, which are words, parts of words or signs, and gives each one its number. *Chapter @understanding-ai*
+
+**training** (Training). Changing the weights of a model step by step until its predictions fit the examples better. *Chapter @understanding-ai*
 
 **trait** (Trait). Rust's form of an interface, which a type has to declare expressly. *Chapter @types*
 
@@ -416,9 +480,13 @@ Each entry gives the English term, the German one where it differs, and the chap
 
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 
+**virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
+
 ### W
 
 **weak typing** (Schwache Typisierung). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Chapter @types*
+
+**weight** (Gewicht). One of the many numbers inside a model that are set during training and decide what it calculates. *Chapter @understanding-ai*
 
 ### Y
 
