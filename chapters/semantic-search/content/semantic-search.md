@@ -288,6 +288,8 @@ On the search page, "words and meaning" is now the first choice. Programs that a
 
 The vectors give us something else for free. In chapter @smalltalk, a prototype showed related notes by counting shared words. Now the page of a note shows the three nearest. Beside the beer garden stand the plan for the garden, the wine bar and the hike to the mill, and beside the Grüne Soße stands the pumpkin soup.
 
+The word search is not outdated by this. Behind many search fields stands *Lucene*, a library that Doug Cutting wrote in 1999, as a fifth search engine after four others, and then gave to everybody. The search server Elasticsearch builds on it [5]. At its heart is what Aimee has had since chapter @data-structures: a map from each word to its places.
+
 ## Precision and recall: measure how good it is
 
 So far we have looked at single questions, and that is how you fool yourself. You remember the hits that shine. So take all twenty questions, whose answers somebody wrote down beforehand.
@@ -297,7 +299,7 @@ Two numbers describe a list of hits:
 - **Recall:** of all the right notes, how many are in the list?
 - **Precision:** of the notes in the list, how many are right?
 
-Each is easy to get alone. Show all notes, and the recall is perfect. Show only one when you are quite sure, and the precision is. So always give both. Testing a search with fixed questions and known answers is older than the computer on your desk: from 1958 on, the librarian Cyril Cleverdon compared ways to index papers like that, at a college of aeronautics in Cranfield [5]. Our `questions.tsv` is a small grandchild of that.
+Each is easy to get alone. Show all notes, and the recall is perfect. Show only one when you are quite sure, and the precision is. So always give both. Testing a search with fixed questions and known answers is older than the computer on your desk: from 1958 on, the librarian Cyril Cleverdon compared ways to index papers like that, at a college of aeronautics in Cranfield [6]. Our `questions.tsv` is a small grandchild of that.
 
 We look at the first five hits, because the language model of the next chapters will get no more than five. `clients/evaluate.py` sends every question to the running Aimee. It needs the ticket from a login:
 
@@ -346,13 +348,13 @@ Marit has written another note, after a talk on the stairs:
 
 > Second floor. The neighbor has lost the job at the bakery. Told me in confidence.
 
-No name anywhere. Still, everybody in the house knows who is meant. **Personal data** is, in the words of the European data protection law, "any information relating to an identified or identifiable natural person" [6]. Identifiable is enough. A floor and a bakery will do.
+No name anywhere. Still, everybody in the house knows who is meant. **Personal data** is, in the words of the European data protection law, "any information relating to an identified or identifiable natural person" [7]. Identifiable is enough. A floor and a bakery will do.
 
-Is the vector of this note personal data too? It consists of 768 numbers that nobody can read. But ask "Who is unemployed?" and it leads straight to the neighbor. In 2023, researchers went further and trained a program to turn embeddings back into text. For texts of 32 tokens, it recovered 92 percent word for word [7]. That was for certain models and short texts. Our note is a short text.
+Is the vector of this note personal data too? It consists of 768 numbers that nobody can read. But ask "Who is unemployed?" and it leads straight to the neighbor. In 2023, researchers went further and trained a program to turn embeddings back into text. For texts of 32 tokens, it recovered 92 percent word for word [8]. That was for certain models and short texts. Our note is a short text.
 
 So treat a vector like the note from which it was made: same owner, same protection, same end. In our database, a search by meaning compares only vectors of the person who asks. `docs/threats.md` has a new line for it, and a test with two users.
 
-A week later the neighbor asks Marit to forget the whole thing. The law gives people such a right in many cases, against companies and offices [8]. A private notebook is usually not meant by it, and this is no legal advice. Marit simply wants to keep a promise.
+A week later the neighbor asks Marit to forget the whole thing. The law gives people such a right in many cases, against companies and offices [9]. A private notebook is usually not meant by it, and this is no legal advice. Marit simply wants to keep a promise.
 
 ### Where the note is
 
@@ -390,7 +392,7 @@ $ python3 parts/traces.py confidence aimee.db
 aimee.db: 3 times
 ```
 
-SQLite marks the space of a deleted row as free and leaves the bytes where they are, until something else needs the place. This is normal, it is fast, and file systems do the same with deleted files. Two settings change it. The first is in the list of `Open`: `secure_delete(1)` makes SQLite overwrite deleted content with zeros [9]. The second is needed because of the log of changes from chapter @databases, the file `aimee.db-wal`, in which the old pages also stand. After each deletion, `wipe` moves its content into the database and cuts it to length 0:
+SQLite marks the space of a deleted row as free and leaves the bytes where they are, until something else needs the place. This is normal, it is fast, and file systems do the same with deleted files. Two settings change it. The first is in the list of `Open`: `secure_delete(1)` makes SQLite overwrite deleted content with zeros [10]. The second is needed because of the log of changes from chapter @databases, the file `aimee.db-wal`, in which the old pages also stand. After each deletion, `wipe` moves its content into the database and cuts it to length 0:
 
 ```go {file=store/sqlite/sqlite.go}
 	if err := s.db.QueryRow("PRAGMA wal_checkpoint(TRUNCATE)").Scan(&busy, &pages, &moved); err != nil {
@@ -510,10 +512,11 @@ Aimee now finds five notes for a whole sentence, and Marit still has to read the
 2. Docker Hub, "ai/granite-embedding-multilingual", <https://hub.docker.com/r/ai/granite-embedding-multilingual>; IBM Research: "Granite Embedding Models", 2025, <https://arxiv.org/abs/2502.20204>
 3. Yu. A. Malkov, D. A. Yashunin: "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", 2016, <https://arxiv.org/abs/1603.09320>
 4. Gordon V. Cormack, Charles L. A. Clarke, Stefan Büttcher: "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods", SIGIR 2009, <https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf>
-5. Stephen Robertson: "On the history of evaluation in IR", Journal of Information Science, 2008, preprint, <https://www.staff.city.ac.uk/~sbrp622/papers/JIS_history_preprint.pdf>
-6. Regulation (EU) 2016/679 (General Data Protection Regulation), article 4, <https://gdpr-info.eu/art-4/>
-7. John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov, Alexander M. Rush: "Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, <https://aclanthology.org/2023.emnlp-main.765>
-8. Regulation (EU) 2016/679, article 17, <https://gdpr-info.eu/art-17/>
-9. SQLite, "Pragma statements", sections "secure_delete" and "wal_checkpoint", <https://www.sqlite.org/pragma.html>, read in Ubuntu's package `sqlite3-doc`
+5. Wikipedia: "Apache Lucene", <https://en.wikipedia.org/wiki/Apache_Lucene>
+6. Stephen Robertson: "On the history of evaluation in IR", Journal of Information Science, 2008, preprint, <https://www.staff.city.ac.uk/~sbrp622/papers/JIS_history_preprint.pdf>
+7. Regulation (EU) 2016/679 (General Data Protection Regulation), article 4, <https://gdpr-info.eu/art-4/>
+8. John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov, Alexander M. Rush: "Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, <https://aclanthology.org/2023.emnlp-main.765>
+9. Regulation (EU) 2016/679, article 17, <https://gdpr-info.eu/art-17/>
+10. SQLite, "Pragma statements", sections "secure_delete" and "wal_checkpoint", <https://www.sqlite.org/pragma.html>, read in Ubuntu's package `sqlite3-doc`
 
 Marit, the friends and the neighbor are invented. The answers of the model are not.

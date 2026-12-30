@@ -130,6 +130,8 @@ We tried the second point at once, with five notes about sitting outside. The an
 
 A paste into a window is easily thrown away. A prototype that is a program and somehow works is harder to part with. It has no tests and does not know what a login is, and if you keep it, you keep that too.
 
+Barry Boehm made a whole method out of this in 1988, the *spiral model*. Each round begins with the question of what could go wrong, and the greatest risk decides what is built next, not the document that happens to come next in the plan [4]. The prototype is one of its tools.
+
 ### Iterations: which slice comes next?
 
 An **iteration** is one round of building, trying out and deciding what comes next. At the end of each one stands something that can be used. Brooks passes on the advice of Harlan Mills from 1971: a system should first be made to run, even if it does nothing useful yet, and then be fleshed out bit by bit [2]. We ask for a little more: it should be useful to somebody each time.
@@ -143,6 +145,8 @@ The prototype has told us the order. Without a search that understands whole que
 | 3. Pass on | let other assistants search in your notes, read-only | @ai-agents |
 
 The first two together are our first version. If you ran out of evenings after the first one, you would still have a better Aimee than today. Check that with every plan: after each line of the table, somebody must have something in their hands.
+
+In February 2001, seventeen developers met in a ski lodge in Utah, among them Kent Beck, Ward Cunningham, Martin Fowler and Robert C. Martin, all of whom you know from this book. They were looking for an alternative to heavy procedures in which the documents came first. The *Agile Manifesto* came out of it, with four sentences such as "Working software over comprehensive documentation" and "Responding to change over following a plan" [5]. *Over* does not mean *instead of*. Today "agile" often stands for meetings and tools, and you need neither to follow the thought: show something that works, listen, and change the plan.
 
 ## What you leave out on purpose
 
@@ -178,7 +182,7 @@ The line "Not now" hurts, and it does the most work. What you leave out silently
 
 Suppose you want to know what people ask, so Aimee keeps each question with the name and the time. After a year you own a list of what three people were worried about and at what hour.
 
-For data about people, leaving out can also be a duty. The data protection law of the European Union has seven principles for it. One of them demands that personal data be "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed" [4]. So name the purpose first, and then see which data it needs. That is useful even where the law does not apply (and this is no legal advice):
+For data about people, leaving out can also be a duty. The data protection law of the European Union has seven principles for it. One of them demands that personal data be "adequate, relevant and limited to what is necessary in relation to the purposes for which they are processed" [6]. So name the purpose first, and then see which data it needs. That is useful even where the law does not apply (and this is no legal advice):
 
 | Data | Needed for the answer? | Decision |
 |---|---|---|
@@ -190,7 +194,7 @@ What you do not have, nobody can steal, and you never have to delete it. The Sec
 
 ## Build or take
 
-Start with the uncomfortable question: has somebody already built the whole idea? Yes. AnythingLLM, for example, lets you chat with your documents, runs with a model on your own computer, shows its sources and, in one of its versions, knows several users. Its license, MIT, allows nearly everything. So say its pages [5]. If you simply want answers from your notes by tonight, install such a program and close this chapter.
+Start with the uncomfortable question: has somebody already built the whole idea? Yes. AnythingLLM, for example, lets you chat with your documents, runs with a model on your own computer, shows its sources and, in one of its versions, knows several users. Its license, MIT, allows nearly everything. So say its pages [7]. If you simply want answers from your notes by tonight, install such a program and close this chapter.
 
 You build all the same, because you want to understand how it works. That is a good reason. Say it aloud, because it leads to other decisions than "I need it by Friday". Selma needed it by Tuesday.
 
@@ -403,7 +407,9 @@ The sheet contains the words "a language model on my own computer" as if that we
 1. Ryan Singer: Shape Up, Basecamp, chapter "Set Boundaries", <https://basecamp.com/shapeup/1.2-chapter-03>
 2. Frederick P. Brooks: "No Silver Bullet: Essence and Accidents of Software Engineering", IEEE Computer 20, April 1987, pages 10 to 19, <https://www.cgl.ucsf.edu/Outreach/pc204/NoSilverBullet>
 3. Eric Ries: "Minimum Viable Product: a guide", 3 August 2009, <http://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html>
-4. Regulation (EU) 2016/679 (General Data Protection Regulation), article 5(1)(c), text as adopted, <https://www.legislation.gov.uk/eur/2016/679/article/5/adopted>
-5. AnythingLLM, README and license, as of 29 December 2026, <https://github.com/Mintplex-Labs/anything-llm>
+4. Barry W. Boehm: "A Spiral Model of Software Development and Enhancement", IEEE Computer, May 1988, <https://faculty.washington.edu/hazeline/misc/reserve/boehm_spiralmodel.pdf>
+5. "Manifesto for Agile Software Development", 2001, <https://agilemanifesto.org/>, with the history by Jim Highsmith, <https://agilemanifesto.org/history.html>
+6. Regulation (EU) 2016/679 (General Data Protection Regulation), article 5(1)(c), text as adopted, <https://www.legislation.gov.uk/eur/2016/679/article/5/adopted>
+7. AnythingLLM, README and license, as of 29 December 2026, <https://github.com/Mintplex-Labs/anything-llm>
 
 Selma, the four families and all notes are invented. The answers of the model are not.

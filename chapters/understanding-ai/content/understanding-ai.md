@@ -186,7 +186,7 @@ $ python3 next_token.py "We sat outside under the chestnut trees by the"
   2.2%  old
 ```
 
-"Chestnut" was cut in two. You know tokens from chapter @query-language, where a lexer cut a query by rules that we had written. The **tokenizer** of a language model has a fixed list of pieces that were frequent in a large amount of text, 151,643 of them in this model [19]. Each has a number, and the model sees only the numbers. Frequent words are one token, rare ones several, and the space in front belongs to the word.
+"Chestnut" was cut in two. You know tokens from chapter @query-language, where a lexer cut a query by rules that we had written. The **tokenizer** of a language model has a fixed list of pieces that were frequent in a large amount of text, 151,643 of them in this model [24]. Each has a number, and the model sees only the numbers. Frequent words are one token, rare ones several, and the space in front belongs to the word.
 
 This has consequences that look odd from outside:
 
@@ -254,15 +254,17 @@ What takes the place of our map? A calculation with very many numbers in it, the
 
 Step 4 sounds impossible. How do you find the right direction for four billion weights, without trying out each one? You go backwards: from the error at the end, layer by layer, you calculate how much each weight contributed to it. The method is called **backpropagation**. David Rumelhart, Geoffrey Hinton and Ronald Williams showed in 1986 that a network trained this way finds useful features by itself, ones that nobody had given it [3]. They made the method known, but they did not invent it. Seppo Linnainmaa had published the calculation in 1970, without neural networks in mind [4].
 
+For a long time, few believed in it. In 1969, Marvin Minsky and Seymour Papert had proved what networks with a single layer can *not* learn, for example whether a number of points is odd. Many took this as a verdict on all networks, and whether the book is to blame for that is disputed to this day [5]. A small group carried on: Hinton, Yann LeCun, whose network read handwriting on checks at Bell Labs, and Yoshua Bengio [6]. What they lacked were examples and computing power. Fei-Fei Li provided the examples and had millions of pictures labeled by hand for *ImageNet*. In 2012, a network by Hinton and two students won the competition with these pictures by a large margin [6][7]. The method was then 26 years old. The data was new.
+
 Nobody has to write the right answers, because the text itself contains them. To predict the next token well, it helps to pick up grammar, then facts, then how an argument usually goes on. All of it ends up spread over the weights. There is no line in there that says "Canberra".
 
-A decisive idea came in 2017. That year, a group at Google and the University of Toronto was working on translation and proposed to build a network almost entirely on **attention** [5]. For each token, the model works out how much each of the earlier ones matters to it, and mixes their meaning in, according to this share. In "She parked the car by the", "parked" and "car" should get a large share, and then the side of the road wins over the river. This happens in every layer, each time with the results of the one before. Which words matter to which is learned like everything else.
+A decisive idea came in 2017. That year, a group at Google and the University of Toronto was working on translation and proposed to build a network almost entirely on **attention** [8]. For each token, the model works out how much each of the earlier ones matters to it, and mixes their meaning in, according to this share. In "She parked the car by the", "parked" and "car" should get a large share, and then the side of the road wins over the river. This happens in every layer, each time with the results of the one before. Which words matter to which is learned like everything else.
 
 Using a finished model is called **inference**. The weights no longer change. So a model learns nothing from your conversation. If a provider uses your chats for training, that happens later, and the result is a new model.
 
 ### From continuing to answering
 
-A model that only continues texts is no assistant yet. After "Who has my spare key?" it may well write a second question, because questions often come in lists. So a second training follows, with examples of requests and good answers. One published recipe from 2022 used people who wrote such answers, and then others that ranked the model's attempts. Judges preferred the answers of a small model with this treatment to those of one more than a hundred times its size without it [6].
+A model that only continues texts is no assistant yet. After "Who has my spare key?" it may well write a second question, because questions often come in lists. So a second training follows, with examples of requests and good answers. One published recipe from 2022 used people who wrote such answers, and then others that ranked the model's attempts. Judges preferred the answers of a small model with this treatment to those of one more than a hundred times its size without it [9].
 
 A chat is still nothing but a text to be continued. This is what the server makes of your question:
 
@@ -274,7 +276,7 @@ Who has my spare key?<|im_end|>
 
 The model predicts what stands next in such a record, until it draws the token for "end".
 
-Training a finished model further with examples of your own is called **fine-tuning**. Methods such as LoRA leave the large weights as they are and train a small addition to them, which costs far less [7]. When does it pay?
+Training a finished model further with examples of your own is called **fine-tuning**. Methods such as LoRA leave the large weights as they are and train a small addition to them, which costs far less [10]. When does it pay?
 
 | You want | Fine-tuning? |
 |---|---|
@@ -319,7 +321,7 @@ Vera has my spare key.
 
 With `--together`, the program sends the whole conversation again with every question. Each chat does this behind the scenes. What looks like remembering is a text that gets longer.
 
-A large window is not read evenly either. Researchers hid the answer to a question in one of twenty documents. With one model of 2023, the share of right answers fell from about 76 percent, when the document came first, to about 54, when it stood in the middle [8]. Newer models may do better. Still, send the five notes that matter instead of all you have. Choosing them is work for a search.
+A large window is not read evenly either. Researchers hid the answer to a question in one of twenty documents. With one model of 2023, the share of right answers fell from about 76 percent, when the document came first, to about 54, when it stood in the middle [11]. Newer models may do better. Still, send the five notes that matter instead of all you have. Choosing them is work for a search.
 
 ## Why models make things up
 
@@ -342,7 +344,7 @@ We also asked who wrote "The Practice of Quiet Code", a book that we had invente
 such as *The Practice of Programming* by Brian W. Kernighan and P. J. Plauger
 ```
 
-This book exists, and its authors are Brian Kernighan and Rob Pike [9]. Asked directly for the author, the same model names both correctly. In passing, in a sentence about something else, it took a name that often stands beside Kernighan's. So the mistake sat in the helpful extra, below a correct answer, where nobody looks for it.
+This book exists, and its authors are Brian Kernighan and Rob Pike [12]. Asked directly for the author, the same model names both correctly. In passing, in a sentence about something else, it took a name that often stands beside Kernighan's. So the mistake sat in the helpful extra, below a correct answer, where nobody looks for it.
 
 From the way a model works, you can derive where to look:
 
@@ -354,11 +356,17 @@ From the way a model works, you can derive where to look:
 | calculating and counting | it predicts the look of a result; letters are hidden in tokens | let it write a program, and run that |
 | what your question already claims | the claim is part of the text to be continued | ask openly |
 
-For the third row there is even an estimate. If a fifth of the facts of one kind, such as birthdays, occur only once in the training texts, then a model will get at least about a fifth of such facts wrong after its first training, even if every text was true [10]. No pattern leads to a birthday. The same authors blame the usual tests for much of the rest: a blank earns nothing there, a lucky guess earns a point.
+For the third row there is even an estimate. If a fifth of the facts of one kind, such as birthdays, occur only once in the training texts, then a model will get at least about a fifth of such facts wrong after its first training, even if every text was true [13]. No pattern leads to a birthday. The same authors blame the usual tests for much of the rest: a blank earns nothing there, a lucky guess earns a point.
 
 > **Careful:** A calm tone tells you nothing. The model has learned how people write who know something, and it writes like that about everything.
 
 Our model also knew that Canberra is the capital of Australia, and what a Python expression returns. Where something is common, stable and often written down, you can expect a good answer.
+
+### It sounds as if somebody were there
+
+In 1950, Alan Turing held the question "Can machines think?" to be too vague and replaced it with a game: somebody asks questions in writing and has to find out whether a machine or a person is answering [14]. A model like ours can keep up in this game for quite a while. What follows from that?
+
+Joseph Weizenbaum had an unpleasant experience with it. ELIZA, a program of the 1960s, looked for a few keywords in a sentence and turned it into a question, like a therapist. It understood nothing. But a secretary who had watched it being built asked Weizenbaum to leave the room in order to talk to it undisturbed. Even explaining how it worked did not help [15]. The feeling that somebody is there arises in us, and with today's models it is far stronger. So do not judge an answer by its tone. An "I am sure" is a likely continuation, like everything else.
 
 ## Bias, and who is responsible
 
@@ -379,11 +387,11 @@ $ python3 next_token.py "My neighbor is a mechanic. Yesterday,"
 ...
 ```
 
-Nobody has told the model anything about these neighbors. It leans to one side because its texts did. Such a lean is called **bias**. A study of 2023 found that four language models chose the occupation that fits the cliché three to six times as often, more than both people's opinions and the statistics of jobs would suggest [11].
+Nobody has told the model anything about these neighbors. It leans to one side because its texts did. Such a lean is called **bias**. A study of 2023 found that four language models chose the occupation that fits the cliché three to six times as often, more than both people's opinions and the statistics of jobs would suggest [16].
 
 In a story about neighbors, this is a nuisance. When a model sorts job applications or decides who gets an apartment, people are harmed, and they never learn why. You can test for it the way we just did: change one word that must not matter, and compare. Do that before other people depend on the result, and with more than two sentences.
 
-So who is responsible? A model signs nothing. In 2022, a chatbot on the website of Air Canada told a customer that they could ask for a cheaper fare for a funeral after the journey. The rules said otherwise. The airline argued, in the words of the tribunal, that the chatbot was "a separate legal entity that is responsible for its own actions". The tribunal called this "a remarkable submission", said that the chatbot was still a part of the website, and in 2024 the airline had to pay [12].
+So who is responsible? A model signs nothing. In 2022, a chatbot on the website of Air Canada told a customer that they could ask for a cheaper fare for a funeral after the journey. The rules said otherwise. The airline argued, in the words of the tribunal, that the chatbot was "a separate legal entity that is responsible for its own actions". The tribunal called this "a remarkable submission", said that the chatbot was still a part of the website, and in 2024 the airline had to pay [17].
 
 It is a small case from one country. As a rule for yourself, it is a good one: whoever puts a model to work answers for what it says. For Aimee, that will be you.
 
@@ -412,7 +420,7 @@ Aimee will get one narrow interface to a model, and behind it either kind can st
 
 ### What an answer costs
 
-Providers charge per token, and what the model writes often costs several times what it reads. One example, looked up in December 2026: Mistral asks 0.15 dollars for a million tokens in and 0.60 dollars for a million tokens out for its model Mistral Small 4 [13]. Prices change quickly, the calculation does not:
+Providers charge per token, and what the model writes often costs several times what it reads. One example, looked up in December 2026: Mistral asks 0.15 dollars for a million tokens in and 0.60 dollars for a million tokens out for its model Mistral Small 4 [18]. Prices change quickly, the calculation does not:
 
 | Request | Tokens in | Tokens out | Cost |
 |---|---|---|---|
@@ -425,11 +433,11 @@ A thousand questions a day on the large collection are 16 dollars, every day. An
 
 These are three questions. The answers differ from country to country, courts are still working on them, and this is no legal advice.
 
-**May a provider train with other people's works?** In the European Union, copying for automated analysis is allowed under conditions, and authors can object to it. In German law, an objection on a website counts only if a machine can read it [14]. Since August 2025, providers of general models must also have a policy for respecting such objections, and publish a summary of what they trained with [15].
+**May a provider train with other people's works?** In the European Union, copying for automated analysis is allowed under conditions, and authors can object to it. In German law, an objection on a website counts only if a machine can read it [19]. Since August 2025, providers of general models must also have a policy for respecting such objections, and publish a summary of what they trained with [20].
 
-**What if the model recites?** You have seen it happen: with three words before, 872 of 1000 "invented" notes were copies. Large models recite as well, more often if they are larger, if a text occurred many times in training, and if the prompt contains more of it [16]. In November 2025, a court in Munich ruled about nine song lyrics that ChatGPT gave out after simple requests. It held that the lyrics were contained in the model, that this is a copy in the sense of the law, and that the operator is liable for the outputs [17]. OpenAI has appealed.
+**What if the model recites?** You have seen it happen: with three words before, 872 of 1000 "invented" notes were copies. Large models recite as well, more often if they are larger, if a text occurred many times in training, and if the prompt contains more of it [21]. In November 2025, a court in Munich ruled about nine song lyrics that ChatGPT gave out after simple requests. It held that the lyrics were contained in the model, that this is a copy in the sense of the law, and that the operator is liable for the outputs [22]. OpenAI has appealed.
 
-**Does the output belong to you?** The Copyright Office of the United States said in January 2025 that a work is protected where a human being determined enough of its expression. Writing a prompt alone is not enough [18]. What you select, change and add yourself can be protected.
+**Does the output belong to you?** The Copyright Office of the United States said in January 2025 that a work is protected where a human being determined enough of its expression. Writing a prompt alone is not enough [23]. What you select, change and add yourself can be protected.
 
 For your programs, this means: be wary if a model delivers a long, finished, strangely specific piece of code. It may be somebody's, and it may come with a license. Search for a striking line before you publish.
 
@@ -541,20 +549,25 @@ The right five notes in the context are worth more than a larger model. But whic
 2. llama.cpp, "Quick start", <https://github.com/ggml-org/llama.cpp>
 3. David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams: "Learning representations by back-propagating errors", Nature 323, 1986, <https://www.doi.org/10.1038/323533A0>
 4. Jürgen Schmidhuber: "Deep Learning in Neural Networks: An Overview", 2014, section 5.5, <https://arxiv.org/pdf/1404.7828>
-5. Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
-6. Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
-7. Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>
-8. Nelson F. Liu and others: "Lost in the Middle: How Language Models Use Long Contexts", 2023, <https://arxiv.org/abs/2307.03172>
-9. Brian W. Kernighan, Rob Pike: The Practice of Programming, Addison-Wesley, 1999, <https://www.informit.com/store/practice-of-programming-9780201615869>
-10. Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang: "Why Language Models Hallucinate", 2025, <https://arxiv.org/abs/2509.04664>
-11. Hadas Kotek, Rikker Dockum, David Q. Sun: "Gender bias and stereotypes in Large Language Models", 2023, <https://arxiv.org/abs/2308.14921>
-12. Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149, 14 February 2024, <https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf>
-13. Mistral AI, "API pricing", <https://docs.mistral.ai/inference/pricing>
-14. German Copyright Act (Urheberrechtsgesetz), section 44b, <https://dejure.org/gesetze/UrhG/44b.html>
-15. Regulation (EU) 2024/1689 (AI Act), article 53, <https://artificialintelligenceact.eu/article/53/>
-16. Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>
-17. European Audiovisual Observatory, IRIS Merlin: "Munich Regional Court upholds GEMA's claim", on the judgment of 11 November 2025, 42 O 14139/24, <https://merlin.obs.coe.int/download/10428/pdf>; on the appeal: <https://ailawsuittracker.com/cases/gema-v-openai/>
-18. United States Copyright Office: NewsNet 1060, on "Copyright and Artificial Intelligence, Part 2: Copyrightability", 29 January 2025, <https://www.copyright.gov/newsnet/2025/1060.html>
-19. Alibaba Cloud, Qwen documentation, "Key Concepts", section "Tokens & Tokenization", <https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/concepts.md>
+5. Wikipedia: "Perceptrons (book)", <https://en.wikipedia.org/wiki/Perceptrons_(book)>
+6. University of Toronto: "A.M. Turing Award, the 'Nobel Prize of computing,' given to Hinton and two other AI pioneers", 2019, <https://www.utoronto.ca/news/am-turing-award-nobel-prize-computing-given-hinton-and-two-other-ai-pioneers>
+7. Wikipedia: "ImageNet", <https://en.wikipedia.org/wiki/ImageNet>
+8. Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
+9. Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
+10. Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>
+11. Nelson F. Liu and others: "Lost in the Middle: How Language Models Use Long Contexts", 2023, <https://arxiv.org/abs/2307.03172>
+12. Brian W. Kernighan, Rob Pike: The Practice of Programming, Addison-Wesley, 1999, <https://www.informit.com/store/practice-of-programming-9780201615869>
+13. Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang: "Why Language Models Hallucinate", 2025, <https://arxiv.org/abs/2509.04664>
+14. Alan M. Turing: "Computing Machinery and Intelligence", Mind, October 1950, <https://web.mit.edu/practicum/www/turingab.htm>
+15. IEEE Spectrum: "Why People Demanded Privacy to Confide in the World's First Chatbot", <https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot>
+16. Hadas Kotek, Rikker Dockum, David Q. Sun: "Gender bias and stereotypes in Large Language Models", 2023, <https://arxiv.org/abs/2308.14921>
+17. Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149, 14 February 2024, <https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf>
+18. Mistral AI, "API pricing", <https://docs.mistral.ai/inference/pricing>
+19. German Copyright Act (Urheberrechtsgesetz), section 44b, <https://dejure.org/gesetze/UrhG/44b.html>
+20. Regulation (EU) 2024/1689 (AI Act), article 53, <https://artificialintelligenceact.eu/article/53/>
+21. Nicholas Carlini and others: "Quantifying Memorization Across Neural Language Models", 2022, <https://arxiv.org/abs/2202.07646>
+22. European Audiovisual Observatory, IRIS Merlin: "Munich Regional Court upholds GEMA's claim", on the judgment of 11 November 2025, 42 O 14139/24, <https://merlin.obs.coe.int/download/10428/pdf>; on the appeal: <https://ailawsuittracker.com/cases/gema-v-openai/>
+23. United States Copyright Office: NewsNet 1060, on "Copyright and Artificial Intelligence, Part 2: Copyrightability", 29 January 2025, <https://www.copyright.gov/newsnet/2025/1060.html>
+24. Alibaba Cloud, Qwen documentation, "Key Concepts", section "Tokens & Tokenization", <https://github.com/QwenLM/Qwen3/blob/main/docs/source/getting_started/concepts.md>
 
 Lotte, her family and the notes are invented, and so is the book "The Practice of Quiet Code". The answers of the model are not.

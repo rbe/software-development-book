@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: faults that show up far from their cause can be explained only with a picture of memory in mind. With AI: generated C can look tidy, pass its tests and still be wrong; with Rust the compiler checks too.
 - **Languages:** C shows the problem and Rust the solution right beside it, with explanation between the two blocks. Python and Go for value and reference and for garbage collection.
 - **Aimee:** before: the state of @files-and-errors. After: the same Python programs, and `splitter/` with `split.c` (faulty) and `split.rs`, which prints one normalized word per line. Aimee does not call it before @faster.
+- **People:** Dennis Ritchie.
 - **Security Book:** `common-attacks`: the buffer overflow as an attack. One paragraph after the three mistakes, no exploitation here.
 - **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS, x86-64, with its packages. macOS and Windows come from the manuals.
 
@@ -76,6 +77,7 @@ computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verw
 - Microsoft, C++ documentation, "/fsanitize (Enable sanitizers)", <https://learn.microsoft.com/en-us/cpp/build/reference/fsanitize>
 - Microsoft, "How to install Linux on Windows with WSL", <https://learn.microsoft.com/windows/wsl/install>
 - Linux manual page malloc(3), <https://man7.org/linux/man-pages/man3/malloc.3.html>
+- Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "What Is Ownership?", <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "References and Borrowing", <https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html>
 - Go documentation, "Frequently Asked Questions", "How do I know whether a variable is allocated on the heap or the stack?", <https://go.dev/doc/faq#stack_or_heap>

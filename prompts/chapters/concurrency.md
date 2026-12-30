@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: these faults come rarely, and never while you are looking. With AI: neither reading nor a simple test shows a race.
 - **Languages:** Go leads. C shows the data race and what the compiler makes of it, Rust refuses it, Python shows `async` and `await`.
 - **Aimee:** before: `aimeed` prints changes and opens no note; the splitter is a Rust library in the other branch. After: both in one state. Package `reader` reads with a fixed number of workers, package `index` holds the inverted index behind a lock, `aimeed` keeps it up to date and answers queries from standard input. Setting `AIMEE_WORKERS`. `make race`.
+- **People:** Edsger Dijkstra, Per Brinch Hansen, with Tony Hoare.
 - **Security Book:** `owasp`, A06, insecure design: two clicks at the same time. In the section on locks.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. macOS and Windows were not tried out.
 
@@ -67,6 +68,8 @@ race condition (Wettlauf), concurrency (Nebenläufigkeit), parallelism (Parallel
 - David Young: "C11 Fails to Define Data Races Involving Interrupts", 2017, on section 5.1.2.4 of the C standard, <https://runtimeverification.com/blog/c11-fails-to-define-data-races-involving-interrupts>
 - "The Go Memory Model", <https://go.dev/ref/mem>
 - Go documentation, "Data Race Detector", <https://go.dev/doc/articles/race_detector>
+- Edsger W. Dijkstra: "Cooperating sequential processes" (EWD123), <https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html>
+- C. A. R. Hoare: "Monitors: An Operating System Structuring Concept", Communications of the ACM, October 1974, <https://www.engineering.upenn.edu/~cis5050/hoare-monitors.pdf>
 - Go documentation, "Frequently Asked Questions", section "Why goroutines instead of threads?", <https://go.dev/doc/faq>
 - C. A. R. Hoare: "Communicating Sequential Processes", Communications of the ACM, volume 21, number 8, August 1978, <https://www.cis.upenn.edu/~lee/07cis505/Lec/78Hoa.pdf>
 - Go documentation, "Effective Go", section "Concurrency", <https://go.dev/doc/effective_go>

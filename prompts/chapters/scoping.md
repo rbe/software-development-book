@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: your own time is the scarcest thing you have. With AI: building is fast now, so it matters all the more what you build.
 - **Languages:** none. Choosing the language is part of "Build or take". No `code/`.
 - **Aimee:** its code stays the same. The step from searching to answering is planned on one sheet: five evenings, three iterations (find, answer, pass on), which are the chapters @semantic-search, @answers-with-sources and @ai-agents.
+- **People:** Barry Boehm, The seventeen authors of the Agile Manifesto.
 - **Security Book:** `data-protection`: seven principles, collect only what the purpose needs, in "What you leave out on purpose".
 - **Box "Tested with":** the searches on Ubuntu 26.04 LTS, Python 3.14.4, Go 1.26.8, state of @coding-with-ai; Qwen3 4B Instruct 2507 with llama.cpp 8681. Not tried: rented AI, macOS, Windows, AnythingLLM.
 
@@ -60,5 +61,7 @@ requirement (Anforderung), minimum viable product (Kleinstes nützliches Produkt
 - Ryan Singer: Shape Up, Basecamp, chapter "Set Boundaries", <https://basecamp.com/shapeup/1.2-chapter-03>
 - Frederick P. Brooks: "No Silver Bullet: Essence and Accidents of Software Engineering", IEEE Computer 20, April 1987, pages 10 to 19, <https://www.cgl.ucsf.edu/Outreach/pc204/NoSilverBullet>
 - Eric Ries: "Minimum Viable Product: a guide", 3 August 2009, <http://www.startuplessonslearned.com/2009/08/minimum-viable-product-guide.html>
+- Barry W. Boehm: "A Spiral Model of Software Development and Enhancement", IEEE Computer, May 1988, <https://faculty.washington.edu/hazeline/misc/reserve/boehm_spiralmodel.pdf>
+- "Manifesto for Agile Software Development", 2001, <https://agilemanifesto.org/>, with the history by Jim Highsmith, <https://agilemanifesto.org/history.html>
 - Regulation (EU) 2016/679 (General Data Protection Regulation), article 5(1)(c), text as adopted, <https://www.legislation.gov.uk/eur/2016/679/article/5/adopted>
 - AnythingLLM, README and license, as of 29 December 2026, <https://github.com/Mintplex-Labs/anything-llm>

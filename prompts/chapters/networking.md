@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: when something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too, and generated code likes to assume that they always answer.
 - **Languages:** Go leads and answers. Python asks, Rust reads the same answer, a small Go client shows the silent zero value.
 - **Aimee:** before: `aimeed` answers queries from standard input. After: `aimeed` answers on `127.0.0.1:8080` with `GET /search`, `GET /notes/{name}` and `POST /notes`. Package `api` is the HTTP part and knows only the interface `api.Notes`; package `folder` implements it with files and the index. Setting `AIMEE_PORT`.
+- **People:** Vint Cerf and Robert Kahn.
 - **Security Book:** `network-and-command-line`: layers, addresses and ports, in the section on addresses; `traffic-analysis`: what an eavesdropper sees, in the section on TLS.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. macOS and Windows were not tried out.
 
@@ -67,6 +68,7 @@ client, server, protocol (Protokoll), port, DNS, TCP, HTTP, statelessness (Zusta
 ## Sources
 - Paul Mockapetris: RFC 1034, "Domain names - concepts and facilities", 1987, <https://www.rfc-editor.org/rfc/rfc1034>
 - RFC 9293, "Transmission Control Protocol (TCP)", 2022, <https://www.rfc-editor.org/rfc/rfc9293>
+- Barry M. Leiner, Vinton G. Cerf, Robert E. Kahn and others: "A Brief History of the Internet", Internet Society, <https://www.internetsociety.org/internet/history-internet/brief-history-internet/>
 - CERN, "A short history of the Web", <https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>
 - Tim Berners-Lee: "The Original HTTP as defined in 1991", <https://www.w3.org/hypertext/WWW/Protocols/HTTP/AsImplemented.html>
 - RFC 9110, "HTTP Semantics", 2022, section 3.3, <https://www.rfc-editor.org/rfc/rfc9110.html>

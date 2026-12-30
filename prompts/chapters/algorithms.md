@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you notice before building what will be too slow with more data. With AI: a correct result can come from a way you cannot afford.
 - **Languages:** Python leads. Linear and binary search also in Go and Rust: the language changes the time of a step, the algorithm the number of steps.
 - **Aimee:** before: typed modules, `search` in `aimee.py` counts the words and lists by name. After: `ranking.py` with `rank(notes, index, words)`, `distance(first, second)` and `similar(word, known_words)`; `aimee.py` has `correct(index, words)` in place of `search`.
+- **People:** Edsger Dijkstra, Tony Hoare, Stephen Cook and Richard Karp, Tim Peters.
 - **Security Book:** `one-password`: why a longer random password makes guessing unaffordable. In the section on big O notation.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. macOS and Windows were not tried.
 
@@ -68,8 +69,12 @@ algorithm (Algorithmus), binary search (Binäre Suche), sorting algorithm (Sorti
 - Python documentation, "Sorting Techniques", <https://docs.python.org/3/howto/sorting.html>
 - Go documentation, package `slices`, <https://pkg.go.dev/slices>
 - Rust documentation, standard library, primitive type `slice`, <https://doc.rust-lang.org/std/primitive.slice.html>
+- Wikipedia: "Quicksort", section "History", <https://en.wikipedia.org/wiki/Quicksort>
+- Tim Peters: "listsort.txt", description in the source code of Python, 2002, <https://svn.python.org/projects/python/trunk/Objects/listsort.txt>
+- Edsger W. Dijkstra in an interview of 2001, printed as "An Interview With Edsger W. Dijkstra", Communications of the ACM, 2010, <https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra>
 - Python documentation, "functools: Higher-order functions and operations on callable objects", <https://docs.python.org/3/library/functools.html>
 - Cornell University, Computational Optimization Open Textbook, "Traveling salesman problem", <https://optimization.cbe.cornell.edu/index.php/Traveling_salesman_problem>
 - Clay Mathematics Institute, "The Millennium Prize Problems", <https://www.claymath.org/millennium-problems>
+- Wikipedia: "Karp's 21 NP-complete problems", on Richard M. Karp: "Reducibility Among Combinatorial Problems", 1972, and the theorem of Stephen Cook, 1971, <https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems>
 - Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
 - Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>

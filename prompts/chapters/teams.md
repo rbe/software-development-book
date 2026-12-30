@@ -7,7 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you work with somebody who will have forgotten everything in half a year. With AI: it starts every task without having been there, and it writes faster than anybody can understand.
 - **Languages:** Python leads. Rust and Go only for the mark "deprecated".
 - **Aimee:** unchanged. The chapter uses `rounds`, a small program with a history by four people.
-- **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution).
+- **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution); also Tom DeMarco and Tim Lister.
 - **Security Book:** none.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. The history of `rounds` is made by a script. Not tried out by hand: macOS, Windows.
 
@@ -34,6 +34,8 @@ Levin has moved away, and nobody knows why the pause is seven seconds. Adaeze ch
     Strong, weak, collective.
   - Two people, one keyboard: pair programming
     Driver and navigator, and when it is worth it.
+  - Quiet, and a door that closes
+    DeMarco and Lister: hours without questions.
   - The first day of somebody new: onboarding
     Brooks's law, the figure, onboarding as a test of maintainability.
 - What makes a program stable
@@ -81,6 +83,7 @@ maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor),
 - Google Engineering Practices, "The Standard of Code Review", <https://google.github.io/eng-practices/review/reviewer/standard.html>
 - Martin Fowler: "Code Ownership", 12 May 2006, <https://martinfowler.com/bliki/CodeOwnership.html>
 - Birgitta Böckeler, Nina Siessegger: "On Pair Programming", 15 January 2020, <https://martinfowler.com/articles/on-pair-programming.html>
+- Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", 1987, after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams>
 - Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
 - Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
 - DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>

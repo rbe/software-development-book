@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 300" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">Where the computer stands, from the 1950s to today</title>
+<desc id="d">Two levels. Below, shared and far away: batch processing in the 1950s, time sharing 1961, cloud 2006, rented AI 2022. Above, your own and close by: the personal computer 1979 and the AI on your own laptop. Arrows lead from left to right.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="800" height="300" fill="#ffffff"/>
+<text x="20" y="30" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">your own, close by</text>
+<text x="20" y="285" font-size="15" text-anchor="start" fill="#0f172a" font-weight="bold">shared, far away</text>
+<rect x="20" y="195" width="115" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="77.5" y="220.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1950s</text>
+<text x="77.5" y="241.75" font-size="15" text-anchor="middle" fill="#0f172a">batch</text>
+<rect x="180" y="195" width="115" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="237.5" y="220.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1961</text>
+<text x="237.5" y="241.75" font-size="15" text-anchor="middle" fill="#0f172a">time sharing</text>
+<rect x="430" y="195" width="115" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="487.5" y="220.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2006</text>
+<text x="487.5" y="241.75" font-size="15" text-anchor="middle" fill="#0f172a">cloud</text>
+<rect x="590" y="195" width="115" height="62" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="647.5" y="220.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">2022</text>
+<text x="647.5" y="241.75" font-size="15" text-anchor="middle" fill="#0f172a">rented AI</text>
+<rect x="290" y="50" width="160" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="370" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">1979</text>
+<text x="370" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">personal computer</text>
+<rect x="640" y="50" width="150" height="62" rx="7" fill="#e0ecf8" stroke="#1d4e89" stroke-width="2"/>
+<text x="715" y="75.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">today</text>
+<text x="715" y="96.75" font-size="15" text-anchor="middle" fill="#0f172a">AI on your laptop</text>
+<polyline points="139,226 176,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="250,192 340,116" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="400,116 475,192" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="549,226 586,226" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="655,192 700,116" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+</svg>

@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: a second style makes some tasks suddenly small. With AI: with the right word you get the style you want.
 - **Languages:** Python leads because it allows several styles. Go and Rust show in one comparison how a language suggests one.
 - **Aimee:** before: `correct` in `aimee.py` prints while it calculates. After: `ranking.py` has `score`, `best_first`, `rank`, `distance`, `similar` and `correct(index, words)`, which returns the words and the messages. All of them are pure, and `aimee.py` prints. The answers stay the same.
+- **People:** Edsger Dijkstra.
 - **Security Book:** `untrusted-input`: validate, encode, sanitize as three pure functions. In the section on functional style.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1). macOS and Windows were not tried.
 
@@ -59,6 +60,7 @@ programming paradigm (Programmierparadigma), imperative programming (Imperative 
 
 ## Sources
 - Robert W. Floyd: "The Paradigms of Programming", Turing Award lecture 1978, Communications of the ACM 22(8), August 1979, <https://courses.cs.umbc.edu/undergraduate/331/fall17/park/resources/papers/floydParadigmsOfProgramming.pdf>
+- Edsger W. Dijkstra: "A Case against the GO TO Statement" (EWD215), printed as "Go To Statement Considered Harmful", Communications of the ACM, March 1968, <https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html>
 - Python tutorial, "Classes", section "Private Variables", <https://docs.python.org/3/tutorial/classes.html#private-variables>
 - Go documentation, "Frequently Asked Questions", "Is Go an object-oriented language?" and "Why is there no type inheritance?", <https://go.dev/doc/faq>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Characteristics of Object-Oriented Languages", <https://doc.rust-lang.org/book/ch18-01-what-is-oo.html>

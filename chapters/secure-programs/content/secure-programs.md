@@ -313,6 +313,8 @@ $ grep -a -c 'Not a word to Tilda' copy.db.locked
 
 Now the counter-check: `open copy.db.locked secrets/backup.key` writes `copy.db.opened`, and `cmp copy.db copy.db.opened` finds no difference. With another key, or after a change to the file, you get `wrong key, or changed`. The second half of this message is not self-evident. Simple encryption hides the content but does not notice when somebody turns over bits in it. `Fernet` adds a check value, so that nothing can be read *or* altered without the key [8]. Look for the word *authenticated* when you choose a method. An AI that writes encryption for you with a "mode" and an "IV" by hand has given you parts and left the assembly to you.
 
+Do honest people need this? In 1991, Phil Zimmermann answered with a question: why do you not send all your letters on postcards? Because envelopes are normal, nobody who uses one is suspicious [9]. In the same year, Zimmermann gave away PGP, a program with which everybody could encrypt their mail, and was investigated for three years, because strong encryption counted as a good that must not be exported from the United States. In 1996, the case was dropped [10]. That you may use this library today without asking anybody is not a matter of course.
+
 ### Where does the key live?
 
 Encryption makes a big secret small. Forty notes became 44 characters of key, and those now have to lie somewhere:
@@ -323,7 +325,7 @@ Encryption makes a big secret small. Forty notes became 44 characters of key, an
 | on the server, the copy elsewhere | loss or theft of the copy | somebody on the server |
 | in your password manager, and on paper in a drawer | both of the above | a fire, if there is only one drawer |
 
-The rule is to keep key and data apart [9], and a key that is lost is as good as a shredder. So write down where it is, and open a backup from time to time.
+The rule is to keep key and data apart [11], and a key that is lost is as good as a shredder. So write down where it is, and open a backup from time to time.
 
 Should Aimee then encrypt the notes in the database as well? It searches in them, so it needs the key all day long, on the same computer. Whoever takes over `aimeed` would have both. What helps against a stolen computer is the encryption of the whole disk, which every system offers. This is data *at rest*. On the way, TLS does the same job (chapter @networking), and `aimee-sync` refuses to send its key without it.
 
@@ -333,7 +335,7 @@ Birk, a friend, would like to have an Aimee too. Juna builds it and sends `bin/a
 
 A checksum beside it does not help: whoever swaps the program swaps the number as well. A common secret, like the key of `aimee-sync`, has another limit. Everybody who can check with it can also produce with it. In a dispute it only says "one of us".
 
-A **digital signature** separates the two. It needs a *key pair*, two numbers that belong together. With the *private* key, only Juna can sign. With the *public* key, everybody can check, and it is of no use for signing. `parts/sign` does this in Rust, with the library `ed25519-dalek`. The method is called *Ed25519*. Its keys have 32 bytes and its signatures 64 [10]. This is the check:
+A **digital signature** separates the two. It needs a *key pair*, two numbers that belong together. With the *private* key, only Juna can sign. With the *public* key, everybody can check, and it is of no use for signing. `parts/sign` does this in Rust, with the library `ed25519-dalek`. The method is called *Ed25519*. Its keys have 32 bytes and its signatures 64 [12]. This is the check:
 
 ```rust {file=parts/sign/src/main.rs}
 fn check(file: &str, name: &str) -> Result<(), Box<dyn Error>> {
@@ -347,6 +349,8 @@ fn check(file: &str, name: &str) -> Result<(), Box<dyn Error>> {
     Ok(())
 }
 ```
+
+That a key can be public sounds like a contradiction. Whitfield Diffie and Martin Hellman had the idea in 1976 (chapter @networking), and in 1977 Ron Rivest, Adi Shamir and Leonard Adleman found a calculation that does it: *RSA*. Two large prime numbers are quickly multiplied, but nobody knows a fast way back from the product to the two. Their paper has signatures in its title, even before encryption [13]. Ed25519 is based on another calculation with the same property: easy in one direction, hopeless in the other.
 
 Juna makes a pair and signs. A stranger does the same with a pair of their own:
 
@@ -413,7 +417,7 @@ AIMEE_SYNC_KEY=practice key, only for this book
 $ kill $!
 ```
 
-`$!` is the number of the program started last. The environment is not public: only the same account and the administrator can read it. But each program that is started from there inherits it by default [11], and error reports like to include it. So both programs now also accept the name of a *file*:
+`$!` is the number of the program started last. The environment is not public: only the same account and the administrator can read it. But each program that is started from there inherits it by default [14], and error reports like to include it. So both programs now also accept the name of a *file*:
 
 ```go {file=secret/secret.go}
 	path := os.Getenv(name + "_FILE")
@@ -432,7 +436,7 @@ AIMEE_SYNC_KEY_FILE=secrets/sync.key
 $ kill $!
 ```
 
-What is visible now is a path. The rights on the file decide who gets further. Under systemd, `LoadCredential=` goes one step further: the file belongs to the administrator, and only this one service gets a copy, for as long as it runs [11]. `deploy/aimeed.service` has the lines ready, as comments. The chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book compares more places.
+What is visible now is a path. The rights on the file decide who gets further. Under systemd, `LoadCredential=` goes one step further: the file belongs to the administrator, and only this one service gets a copy, for as long as it runs [14]. `deploy/aimeed.service` has the lines ready, as comments. The chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book compares more places.
 
 Has a secret got into Git, a log or a chat with an AI? Then *make a new one first*, and clean up afterwards. Deleting the line does not help, because the old version is in the history (chapter @versions) and on every computer that has fetched it. So choose secrets that can be exchanged: one for each purpose, with few rights, and with a note of where it is used.
 
@@ -440,14 +444,14 @@ There is a quieter kind of leak. The deleted note that you can bring back stayed
 
 ## Reporting and fixing holes
 
-Aimee will have more holes. What counts is what happens then. Suppose somebody writes to you: "With a link in the folder, I can read other files." You would be glad to get this mail and not to read it in a forum. So say where to write to. That is what the file `SECURITY.md` in the repository is for, and on a website `/.well-known/security.txt`, whose lines `Contact` and `Expires` are required [12]:
+Aimee will have more holes. What counts is what happens then. Suppose somebody writes to you: "With a link in the folder, I can read other files." You would be glad to get this mail and not to read it in a forum. So say where to write to. That is what the file `SECURITY.md` in the repository is for, and on a website `/.well-known/security.txt`, whose lines `Contact` and `Expires` are required [15]:
 
 ```text
 Contact: mailto:security@aimee.example
 Expires: 2027-06-30T00:00:00Z
 ```
 
-The usual agreement is **coordinated disclosure**: the finder reports in private, you repair, and the details become public once the repair is out. Often the finder sets a deadline, and 90 days is a common one [13]. If you are the finder, the same holds in reverse. Stop when you know that the hole exists, look at nobody's data, and do not ask for money.
+The usual agreement is **coordinated disclosure**: the finder reports in private, you repair, and the details become public once the repair is out. Often the finder sets a deadline, and 90 days is a common one [16]. If you are the finder, the same holds in reverse. Stop when you know that the hole exists, look at nobody's data, and do not ask for money.
 
 When a report arrives:
 
@@ -459,6 +463,8 @@ When a report arrives:
 6. **Add a line to the threat model.**
 
 An AI can help with the third point. Give it the threat model and one door, and ask: "Which of these threats are not stopped here? Name the line." You will get true findings and invented ones. The judge is the test that you write for each.
+
+That such arrangements exist at all goes back to a night in 1988. On 2 November, Robert Tappan Morris, a student at Cornell, let a program loose that copied itself from computer to computer. It used a buffer overflow like the one in chapter @memory, an open test door in a mail program, and weak passwords. It was not meant to destroy anything. But it infected the same machines again and again until they stood still. Often 6,000 computers are named, and that number was only a guess. As a consequence, the first central office for such emergencies was founded, CERT [17]. All three holes are still on today's lists.
 
 ## Exercise: a door too many
 
@@ -568,10 +574,14 @@ Your program now withstands strangers. It must also withstand its friends: sever
 6. Daniel Miessler and others: SecLists, file `100k-most-used-passwords-NCSC.txt`, MIT License, <https://github.com/danielmiessler/SecLists>
 7. Have I Been Pwned, API documentation, section "Pwned Passwords", <https://haveibeenpwned.com/API/V3>
 8. Python Cryptographic Authority, cryptography, "Fernet (symmetric encryption)", <https://cryptography.io/en/latest/fernet/>
-9. OWASP Cheat Sheet Series, "Cryptographic Storage", <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
-10. RFC 8032, "Edwards-Curve Digital Signature Algorithm (EdDSA)", January 2017, <https://www.rfc-editor.org/rfc/rfc8032>
-11. systemd, "System and Service Credentials", <https://systemd.io/CREDENTIALS/>
-12. RFC 9116, "A File Format to Aid in Security Vulnerability Disclosure", April 2022, <https://www.rfc-editor.org/rfc/rfc9116>
-13. OWASP Cheat Sheet Series, "Vulnerability Disclosure", <https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html>
+9. Philip Zimmermann: "Why I Wrote PGP", 1991, updated 1999, <https://www.mit.edu/~prz/EN/essays/WhyIWrotePGP.html>
+10. Philip Zimmermann: "Background", <https://www.mit.edu/~prz/EN/background/background.html>
+11. OWASP Cheat Sheet Series, "Cryptographic Storage", <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
+12. RFC 8032, "Edwards-Curve Digital Signature Algorithm (EdDSA)", January 2017, <https://www.rfc-editor.org/rfc/rfc8032>
+13. Ronald L. Rivest, Adi Shamir, Leonard Adleman: "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems", received in 1977, Communications of the ACM, February 1978, <https://people.csail.mit.edu/vinodv/COURSES/MAT302-S13/RSApaper.pdf>
+14. systemd, "System and Service Credentials", <https://systemd.io/CREDENTIALS/>
+15. RFC 9116, "A File Format to Aid in Security Vulnerability Disclosure", April 2022, <https://www.rfc-editor.org/rfc/rfc9116>
+16. OWASP Cheat Sheet Series, "Vulnerability Disclosure", <https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html>
+17. Wikipedia: "Morris worm", <https://en.wikipedia.org/wiki/Morris_worm>
 
 Juna, Tilda, Birk and the party are invented.

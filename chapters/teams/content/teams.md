@@ -299,9 +299,13 @@ Fowler prefers the collective kind and dislikes the strong one most. Services su
 
 It is worth the two chairs when a part is risky, when nobody knows how to begin, or when one of the two is new. For a change of a label it is not.
 
+### Quiet, and a door that closes
+
+"The major problems of our work are not so much technological as sociological in nature", Tom DeMarco and Tim Lister wrote in "Peopleware" in 1987 [16]. One of their themes is quiet. Whoever thinks about a program holds many things in their head at once, and a short question lets all of it fall down. So agree on hours without questions, write down what can wait, and do not count the messages answered. An AI that reports every two minutes interrupts just as well as a colleague.
+
 ### The first day of somebody new: onboarding
 
-More people do not mean more work done, at least not at once. Fred Brooks led the development of an operating system at IBM in the 1960s, and drew from it the sentence that is now called *Brooks's law*: "Adding manpower to a late software project makes it later" [16]. The newcomers have to be taught by those who know the program, who are the same people that are already late. And if everybody has to agree with everybody, the number of conversations grows much faster than the team:
+More people do not mean more work done, at least not at once. Fred Brooks led the development of an operating system at IBM in the 1960s, and drew from it the sentence that is now called *Brooks's law*: "Adding manpower to a late software project makes it later" [17]. The newcomers have to be taught by those who know the program, who are the same people that are already late. And if everybody has to agree with everybody, the number of conversations grows much faster than the team:
 
 ![Three groups of dots on circles, each dot joined with every other. 3 people have 3 lines, 5 people have 10 lines, 10 people have 45 lines.](../images/ways.svg)
 *Figure: Each line is a pair of people who may misunderstand each other. For n people there are n times (n - 1) divided by 2.*
@@ -331,7 +335,7 @@ Read the table once with a program of your own in mind, and write "yes", "no" or
 
 Two rules hold for all lines. First, **fail loudly and early**. A program that stops with a clear sentence gets repaired. One that goes on with a wrong number is believed. If `text_for` meets a round without stops, a message to Marit is better than an empty one to the driver.
 
-Second, **stay boring**. Each additional language, service and library is something that can break, and something that a new person must learn. Dan McKinley's advice to choose proven technology is known by the words "choose boring technology": a team can afford only a few adventures, so spend them where they make a difference for the users [17]. For the kitchen, that would be the message to the driver, and certainly not a new database.
+Second, **stay boring**. Each additional language, service and library is something that can break, and something that a new person must learn. Dan McKinley's advice to choose proven technology is known by the words "choose boring technology": a team can afford only a few adventures, so spend them where they make a difference for the users [18]. For the kitchen, that would be the message to the driver, and certainly not a new database.
 
 ## What keeps a program maintainable
 
@@ -359,7 +363,7 @@ And sometimes the right answer is to stop. A program that nobody uses does not n
 
 ## An AI in the team
 
-An AI writes changes faster than any of the four. What does it do to a team? DORA's report of 2025 calls it an amplifier: it makes a well-organized team better and shows the weaknesses of the others more clearly. In their survey, more use of AI came with more changes delivered, and also with more delivered changes that caused trouble [18]. That is an answer from a questionnaire, and it does not prove a cause. But it fits what you have seen in this chapter. Writing was never the narrow place. Understanding, checking and agreeing are.
+An AI writes changes faster than any of the four. What does it do to a team? DORA's report of 2025 calls it an amplifier: it makes a well-organized team better and shows the weaknesses of the others more clearly. In their survey, more use of AI came with more changes delivered, and also with more delivered changes that caused trouble [19]. That is an answer from a questionnaire, and it does not prove a cause. But it fits what you have seen in this chapter. Writing was never the narrow place. Understanding, checking and agreeing are.
 
 For everything above, an AI is a new colleague on the first day, every day:
 
@@ -459,7 +463,7 @@ maintainability, stability, bus factor, semantic conflict, deprecation, code own
 
 ### What comes next
 
-Part II ends here. You can now build a program that lasts, and work on it with others. Whether anybody needs it is another question. Part III is about speed: AI, the cloud, and ideas that reach their users within days. Chapter @scoping begins without a line of code, with the question what you can leave out.
+You can now build a program that lasts, and work on it with others. Before part III speeds things up with AI and the cloud, it is worth turning around once. Chapter @history shows how programming became what it is, which promises were made on the way, and what you can learn from them for the next one.
 
 ## Sources {-}
 
@@ -478,8 +482,9 @@ Part II ends here. You can now build a program that lasts, and work on it with o
 13. Google Engineering Practices, "The Standard of Code Review", <https://google.github.io/eng-practices/review/reviewer/standard.html>
 14. Martin Fowler: "Code Ownership", 12 May 2006, <https://martinfowler.com/bliki/CodeOwnership.html>
 15. Birgitta Böckeler, Nina Siessegger: "On Pair Programming", 15 January 2020, <https://martinfowler.com/articles/on-pair-programming.html>
-16. Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
-17. Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
-18. DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>
+16. Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", 1987, after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams>
+17. Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
+18. Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
+19. DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>
 
 The kitchen, its program and its history, Marit, Joon, Adaeze and Levin are invented.

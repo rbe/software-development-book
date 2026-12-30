@@ -276,6 +276,8 @@ Three deliveries, one note. For operations that are not idempotent by nature, su
 
 When the workshop is gone, asking again ten times a second does not bring it back. If it is overloaded, that keeps it down. The usual remedy is **exponential backoff**: double the waiting time after every failure, up to a limit. And then roll a die, because a thousand clients that lost the same server at the same moment would otherwise all return at the same moment. This random part is called *jitter*, and Marc Brooker of Amazon, who compared several forms of it, wants to see it as a standard in every client [10].
 
+The trick comes from the cable in your wall. In the *Ethernet* of Robert Metcalfe and David Boggs at Xerox, described in 1976, all computers hung on one line, and there was nobody to say whose turn it was. If two spoke at once, both stopped, waited for a random time, and doubled the average waiting time with each new collision [11].
+
 ```go {file=sync/exchange.go}
 // Wait returns how long to wait after a number of failures in a row: a random part of 1 s, 2 s, 4 s,
 // and so on, up to 5 minutes. chance is a random number from 0 to 1.
@@ -287,7 +289,7 @@ func Wait(failures int, chance float64) time.Duration {
 
 `time.Second<<3` is a second doubled three times. The random number comes from outside, so that a test can choose it (dependency injection, chapter @design-patterns). `aimee-sync follow` exchanges every two seconds and adds this time after a failure. Stop the workshop, and the train reports waits like these: 2.4, 3.2, 3.5, 2.5, then 16.1 seconds. Yours will differ, and that is the purpose.
 
-Two more rules. Do not repeat what was *refused*: a wrong key does not get better, so `follow` ends there. And repeat in one place only. If five layers above each other each make three attempts, the lowest one gets 3 × 3 × 3 × 3 × 3 = 243 requests [11].
+Two more rules. Do not repeat what was *refused*: a wrong key does not get better, so `follow` ends there. And repeat in one place only. If five layers above each other each make three attempts, the lowest one gets 3 × 3 × 3 × 3 × 3 = 243 requests [12].
 
 ## Caches and stale data
 
@@ -382,9 +384,9 @@ $ python3 trials/jobs.py
 3 printed, 2 stored
 ```
 
-Nothing got lost, but one job was done twice. This is called *at least once*. The opposite, *at most once*, deletes first and loses the job in a crash. "Exactly once" is what everybody wants, and no queue can deliver it alone, for the reason you saw in the trial with the lost answer. What works is *at least once* together with an idempotent receiver. The manual of RabbitMQ, a widely used queue, says so too: receivers have to be prepared for deliveries that they have seen before [12]. Storing the summary was idempotent, the paper was not.
+Nothing got lost, but one job was done twice. This is called *at least once*. The opposite, *at most once*, deletes first and loses the job in a crash. "Exactly once" is what everybody wants, and no queue can deliver it alone, for the reason you saw in the trial with the lost answer. What works is *at least once* together with an idempotent receiver. The manual of RabbitMQ, a widely used queue, says so too: receivers have to be prepared for deliveries that they have seen before [13]. Storing the summary was idempotent, the paper was not.
 
-Mathias Verraes has turned Karlton's saying into a joke about queues: there are "only two hard problems in distributed systems", and they are numbered 2, 1 and 2, exactly-once delivery, the order of messages, and exactly-once delivery [13].
+Mathias Verraes has turned Karlton's saying into a joke about queues: there are "only two hard problems in distributed systems", and they are numbered 2, 1 and 2, exactly-once delivery, the order of messages, and exactly-once delivery [14].
 
 Two questions belong to every queue. What happens when it fills faster than it empties? And what becomes of a job that kills every worker? It needs a limit on attempts and a place where a person looks at it.
 
@@ -406,9 +408,9 @@ Tuned to 442 Hz. Next visit: 3 March.
 Tuned to 442 Hz. Next visit: 3 March.
 ```
 
-The *second* change is gone, on both sides and without a message. The clock that is wrong wins every time, for ten minutes. Clocks in computers drift, and they get corrected, sometimes backwards. Go's manual therefore separates two clocks: one for telling the time, which may jump, and one for measuring, which may not [14]. Neither helps between two computers.
+The *second* change is gone, on both sides and without a message. The clock that is wrong wins every time, for ten minutes. Clocks in computers drift, and they get corrected, sometimes backwards. Go's manual therefore separates two clocks: one for telling the time, which may jump, and one for measuring, which may not [15]. Neither helps between two computers.
 
-Leslie Lamport asked in 1978 what "before" can mean in a distributed system at all [15]. The answer needs no clock. A change happened before another if somebody could have known of it: because both were made on the same computer in this order, or because a message brought the news, or through a chain of both. If neither could have known of the other, the two are *concurrent*, and there is no true answer to which came first. In a comment on the paper, Lamport says that the theory of relativity suggested this view [16].
+Leslie Lamport asked in 1978 what "before" can mean in a distributed system at all [16]. The answer needs no clock. A change happened before another if somebody could have known of it: because both were made on the same computer in this order, or because a message brought the news, or through a chain of both. If neither could have known of the other, the two are *concurrent*, and there is no true answer to which came first. In a comment on the paper, Lamport says that the theory of relativity suggested this view [17].
 
 A **logical clock** counts such knowledge. It has two rules, and in `sync` each is one line. For a change of your own, go one up:
 
@@ -426,6 +428,10 @@ So a change made with knowledge of another always gets the higher number. That i
 
 The reverse does not hold: a higher number does not prove knowledge. If Kaja had changed the note twice, `train 5` and `workshop 4` would still be a conflict. That is why Aimee needs both: the version per device *finds* the conflict, the logical clock *decides* it, and equally everywhere.
 
+### And if a device lies?
+
+So far, our devices were silent or late, but they told the truth. In 1982, Leslie Lamport, Robert Shostak and Marshall Pease asked what happens when some of them say one thing to one side and another thing to the other, out of malice or through a fault. They told it as a story of generals around a city who must agree on an attack, with traitors among them. With plain messages, the loyal ones can only agree if more than two thirds are loyal. With signatures that cannot be forged, it works with any number of traitors [18]. This is called a *Byzantine fault*. In 1999, Miguel Castro and Barbara Liskov showed a method for it that is fast enough for real systems [19]. Aimee does not need that. All your devices belong to you, and a common key keeps strangers out. You need it when the participants do not trust each other.
+
 ## When one machine is enough
 
 Look at the bill. `aimee-sync` has 852 lines without its tests. It brings conflict notes that somebody has to join by hand, a rule that no two devices may ever share a name, and a fault that hid behind 1,500 good runs. What do Kaja and Ulf get for it? They can write in a tunnel.
@@ -436,6 +442,8 @@ If they always had a network, a single `aimeed` in the workshop would do, and bo
 2. **Is one computer really too small?** Measure first (chapter @faster). A larger one is often cheaper than a second one that has to agree with the first.
 3. **Do you want a second one in case the first fails?** Often a backup and an hour of patience are enough.
 4. **Who clears up when the copies disagree?** Without a name here, do not start.
+
+There are tasks for which one computer really is too small. In 2004, Jeffrey Dean and Sanjay Ghemawat of Google described *MapReduce* for them. The programmer writes only two functions. One turns each piece of the data into pairs, the other one summarizes all pairs with the same key, like your word counter. Everything else is done by the system: dividing the data, distributing it to large numbers of ordinary machines, and repeating the work of those that fail [20]. What was new was less the calculation than the fact that a failure became an everyday event which the programmer does not have to think about.
 
 The same questions apply to the microservices of the last chapter, and to an AI that proposes a queue, a cache and three services for forty notes. Every arrow between two boxes that leads over a network has the three results: worked, failed, nobody knows.
 
@@ -527,11 +535,15 @@ The fault behind the 1,500 good runs did not find itself. We had a red test, a n
 8. RFC 9110, "HTTP Semantics", section 9.2.2, "Idempotent Methods", read in the source text at <https://github.com/httpwg/http-core>
 9. IETF, draft "The Idempotency-Key HTTP Header Field", version 09, 21 November 2026, <https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.html>
 10. Marc Brooker: "Exponential Backoff And Jitter", AWS Architecture Blog, 4 March 2015, <https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/>
-11. Amazon Builders' Library: "Timeouts, retries, and backoff with jitter", <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter>
-12. RabbitMQ, "Reliability Guide", <https://www.rabbitmq.com/docs/4.3/reliability>
-13. Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
-14. Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
-15. Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
-16. Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>
+11. Robert M. Metcalfe, David R. Boggs: "Ethernet: Distributed Packet Switching for Local Computer Networks", Communications of the ACM, July 1976, <https://www.cs.cornell.edu/courses/cs414/2004fa/papers/ethernet/ethernet.htm>
+12. Amazon Builders' Library: "Timeouts, retries, and backoff with jitter", <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter>
+13. RabbitMQ, "Reliability Guide", <https://www.rabbitmq.com/docs/4.3/reliability>
+14. Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
+15. Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
+16. Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
+17. Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>
+18. Leslie Lamport, Robert Shostak, Marshall Pease: "The Byzantine Generals Problem", ACM Transactions on Programming Languages and Systems, July 1982, <https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/lamport1982.pdf>
+19. Wikipedia: "Byzantine fault", on the work of Miguel Castro and Barbara Liskov, <https://en.wikipedia.org/wiki/Byzantine_fault>
+20. Jeffrey Dean, Sanjay Ghemawat: "MapReduce: Simplified Data Processing on Large Clusters", OSDI 2004, <https://research.google/pubs/pub62/>
 
 Kaja, Ulf and the organ of St. Anne are invented.

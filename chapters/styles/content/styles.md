@@ -16,7 +16,7 @@ None. They are written in four styles. A **programming paradigm** is a basic way
 
 If you work alone, a second style makes some tasks suddenly small. If you work with an AI, the name of the style is the shortest way to get the one you want. Without a name, you take what comes, like Jasper.
 
-We give the same task to all four: *find the notes that contain all wanted words, and put those first in which the words occur most often.* This is Aimee's search before it learned about rare words. Copy the programs of this chapter from the folder `styles` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee`. The files `search.go` and `search.rs` take the place of those from the last chapter.
+We give the same task to all four: *find the notes that contain all wanted words, and put those first in which the words occur most often.* This is Aimee's search before it learned about rare words. Copy the programs of this chapter from the folder `styles` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee`. The files `search.go` and `search.rs` take the place of those from chapter @algorithms.
 
 ## Imperative: step by step
 
@@ -65,6 +65,8 @@ $ python3 imperative.py the terrace
 ```
 
 The café does not contain 63 of anything. `count` now carries the words of all earlier notes along. This time even the order of the hits is still right, so without the numbers you would never have noticed. Put the line back.
+
+It was once much worse. Older languages had a command `goto`, which jumps to any other line, and a program could go back and forth like a ball of wool. In 1968, Edsger Dijkstra wrote that the quality of programmers falls with the number of `goto` in their programs, and gave the reason: we are good at understanding what stands still, and bad at imagining what happens over time. The text of a program should therefore look as much as possible like the process that runs [2]. Sequence, `if` and loops, each with one entrance and one exit, are what remained. This is called *structured programming*. You have never known anything else, and Python has no `goto`.
 
 ## Procedural: steps with names
 
@@ -167,7 +169,7 @@ Why does it matter who looks where? Suppose that counting is too slow. You repla
 
 The output is the same, and `Archive` did not have to know. That is **encapsulation**: the inside of an object is hidden, others use only its methods, and so the inside can change. It also gives data one guardian. If the archive had an index too, `add` would update both, and nobody could forget one of them.
 
-In Python, the wall is a sign. The underscore in `_words` says "private, please", and by convention people keep to it [2]. Nothing stops `archive._entries.append("nonsense")`. The mistake shows only at the next search, as `TypeError: count() argument 1 must be str, not list`, far from the line that caused it. Go and Rust have real walls: a lower-case name in Go stays inside its package, and a field without `pub` in Rust inside its module.
+In Python, the wall is a sign. The underscore in `_words` says "private, please", and by convention people keep to it [3]. Nothing stops `archive._entries.append("nonsense")`. The mistake shows only at the next search, as `TypeError: count() argument 1 must be str, not list`, far from the line that caused it. Go and Rust have real walls: a lower-case name in Go stays inside its package, and a field without `pub` in Rust inside its module.
 
 ### Inheritance and polymorphism: same question, different answers
 
@@ -198,13 +200,13 @@ $ python3 messages.py
 
 `Archive` was not changed, and it contains no `if` that asks for the kind of entry. The same call, `entry.count(wanted)`, ran two different functions. This is **polymorphism**, from the Greek for "many shapes": the same call works with different kinds of objects, and each one answers in its own way. An invoice or a recipe can join next year without a change in `Archive`.
 
-Polymorphism does not need inheritance. The interfaces of Go and the traits of Rust in chapter @types gave you the same thing, each type with its own `Label`. Inheritance adds that code is taken over, and that is also its price. A `Document` depends on every detail of `Entry`. If somebody adds a method `delete` to `Entry` tomorrow, every `Document` has it too, wanted or not. Go and Rust have no inheritance between types [3][4]. So use it when the one really *is* a kind of the other. To save a few lines, call a function.
+Polymorphism does not need inheritance. The interfaces of Go and the traits of Rust in chapter @types gave you the same thing, each type with its own `Label`. Inheritance adds that code is taken over, and that is also its price. A `Document` depends on every detail of `Entry`. If somebody adds a method `delete` to `Entry` tomorrow, every `Document` has it too, wanted or not. Go and Rust have no inheritance between types [4][5]. So use it when the one really *is* a kind of the other. To save a few lines, call a function.
 
 ### Where objects come from
 
-Classes, objects and inheritance were first developed in Norway in the 1960s. Ole-Johan Dahl and Kristen Nygaard built the language Simula, to imitate processes from the real world on a computer [5]. A ship in the program should have its own data and its own behavior, like a ship in the harbor.
+Classes, objects and inheritance were first developed in Norway in the 1960s. Ole-Johan Dahl and Kristen Nygaard built the language Simula, to imitate processes from the real world on a computer [6]. A ship in the program should have its own data and its own behavior, like a ship in the harbor.
 
-The name came from Alan Kay, one of the people behind the language Smalltalk. In a mail from 2003, Kay remembers saying "object-oriented programming" for the first time around 1967, when somebody asked what they were working on. Kay knew Simula and had something else in mind than classes: objects like biological cells, or like computers in a network, each closed in itself, and connected only by the *messages* they send each other. The mail says what matters: "OOP to me means only messaging, local retention and protection and hiding of state-process", and that what a message triggers is decided as late as possible. Inheritance is missing from the list. Kay did not like the way Simula did it and left it out at first [6].
+The name came from Alan Kay, one of the people behind the language Smalltalk. In a mail from 2003, Kay remembers saying "object-oriented programming" for the first time around 1967, when somebody asked what they were working on. Kay knew Simula and had something else in mind than classes: objects like biological cells, or like computers in a network, each closed in itself, and connected only by the *messages* they send each other. The mail says what matters: "OOP to me means only messaging, local retention and protection and hiding of state-process", and that what a message triggers is decided as late as possible. Inheritance is missing from the list. Kay did not like the way Simula did it and left it out at first [7].
 
 Read `entry.count(["rent"])` in this way: the archive sends the message `count` to an entry and does not know what will happen there. Then `Document` is no special case at all, only another receiver. If you remember one thing about objects, let it be the message, more than the class. Chapter @smalltalk in part II shows a language in which everything works like this.
 
@@ -220,7 +222,7 @@ def count_wanted(found, wanted):
     return sum(counts)
 ```
 
-The first line you know from the last chapter: a list built in one line, here with one number for each wanted word. The search looks stranger:
+The first line you know from chapter @algorithms: a list built in one line, here with one number for each wanted word. The search looks stranger:
 
 ```python {file=functional.py}
 def search(notes, wanted, count=count_wanted):
@@ -325,7 +327,7 @@ Rust turns the rule around: everything is immutable until you write `mut`. Go ha
 
 ### The edge does, the core calculates
 
-A program without any side effect would be useless. It would calculate the answer and tell nobody. So the question is where the effects should be, and one arrangement has proved itself: a core of pure functions that calculates, and a thin edge around it that reads, prints and writes. Destroy All Software described it in a screencast in 2012 under the name "functional core, imperative shell" [7].
+A program without any side effect would be useless. It would calculate the answer and tell nobody. So the question is where the effects should be, and one arrangement has proved itself: a core of pure functions that calculates, and a thin edge around it that reads, prints and writes. Destroy All Software described it in a screencast in 2012 under the name "functional core, imperative shell" [8].
 
 Look at Aimee with this in mind. `ranking.py` calculates. But `correct` in `aimee.py` does two things: it finds the similar word, and it prints a message in the middle. You cannot try it out without text appearing on the screen, and a web page in part II could not use it at all. So `correct` moves to `ranking.py` and *returns* its messages:
 
@@ -397,12 +399,12 @@ This version stays. In Aimee, `text.py`, `index.py` and `ranking.py` now only ca
 
 ## Most languages mix the styles
 
-Python let us write all four programs, and its documentation says openly that it supports several styles [8]. Other languages have a stronger opinion.
+Python let us write all four programs, and its documentation says openly that it supports several styles [9]. Other languages have a stronger opinion.
 
 ![Two branches, imperative and declarative, with four styles: procedural, object-oriented, functional, and logic and queries. Below, a table shows for C, Go, Rust, Python, Smalltalk, Haskell, SQL and Prolog which styles each is built for and which are possible.](../images/styles.svg)
 *Figure: Hardly any language stands in one column only. The entries are our rough judgment, and an empty field means "only against the grain". The last column is the subject of the next chapter.*
 
-Go suggests the plain way. Its FAQ answers the question whether it is an object-oriented language with "Yes and no" [3]. It has methods and interfaces but no classes that inherit. This is the core of the same search:
+Go suggests the plain way. Its FAQ answers the question whether it is an object-oriented language with "Yes and no" [4]. It has methods and interfaces but no classes that inherit. This is the core of the same search:
 
 ```go {file=search.go}
 func search(entries []Entry, wanted []string) []hit {
@@ -435,7 +437,7 @@ fn search<'a>(entries: &'a [Entry], wanted: &[String]) -> Vec<(usize, &'a str)> 
 }
 ```
 
-`iter` walks through the entries, `map` and `filter` do what they do in Python, and `collect` gathers the results in a list. `|entry| ...` is Rust's way to write a small function without a name. `usize` cannot be negative, so the minus trick becomes `usize::MAX - count`. The Rust book names functional programming as a significant influence on the language [9]. The `mut` admits that the list is sorted in place. From outside, the function is pure all the same.
+`iter` walks through the entries, `map` and `filter` do what they do in Python, and `collect` gathers the results in a list. `|entry| ...` is Rust's way to write a small function without a name. `usize` cannot be negative, so the minus trick becomes `usize::MAX - count`. The Rust book names functional programming as a significant influence on the language [10]. The `mut` admits that the list is sorted in place. From outside, the function is pure all the same.
 
 ```console {os=all}
 $ go run search.go the terrace
@@ -639,13 +641,14 @@ programming paradigm, imperative programming, procedural programming, object-ori
 ## Sources {-}
 
 1. Robert W. Floyd: "The Paradigms of Programming", Turing Award lecture 1978, Communications of the ACM 22(8), August 1979, <https://courses.cs.umbc.edu/undergraduate/331/fall17/park/resources/papers/floydParadigmsOfProgramming.pdf>
-2. Python tutorial, "Classes", section "Private Variables", <https://docs.python.org/3/tutorial/classes.html#private-variables>
-3. Go documentation, "Frequently Asked Questions", "Is Go an object-oriented language?" and "Why is there no type inheritance?", <https://go.dev/doc/faq>
-4. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Characteristics of Object-Oriented Languages", <https://doc.rust-lang.org/book/ch18-01-what-is-oo.html>
-5. University of Oslo, Department of Informatics, "Ole-Johan Dahl", <https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/index.html>
-6. Alan Kay, mail to Stefan Ram, 23 July 2003, <https://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en>
-7. Destroy All Software, "Functional Core, Imperative Shell", screencast, 12 July 2012, <https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell>
-8. Python documentation, "Functional Programming HOWTO", <https://docs.python.org/3/howto/functional.html>
-9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Functional Language Features: Iterators and Closures", <https://doc.rust-lang.org/book/ch13-00-functional-features.html>
+2. Edsger W. Dijkstra: "A Case against the GO TO Statement" (EWD215), printed as "Go To Statement Considered Harmful", Communications of the ACM, March 1968, <https://www.cs.utexas.edu/~EWD/transcriptions/EWD02xx/EWD215.html>
+3. Python tutorial, "Classes", section "Private Variables", <https://docs.python.org/3/tutorial/classes.html#private-variables>
+4. Go documentation, "Frequently Asked Questions", "Is Go an object-oriented language?" and "Why is there no type inheritance?", <https://go.dev/doc/faq>
+5. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Characteristics of Object-Oriented Languages", <https://doc.rust-lang.org/book/ch18-01-what-is-oo.html>
+6. University of Oslo, Department of Informatics, "Ole-Johan Dahl", <https://www.mn.uio.no/ifi/english/about/ole-johan-dahl/index.html>
+7. Alan Kay, mail to Stefan Ram, 23 July 2003, <https://userpage.fu-berlin.de/~ram/pub/pub_jf47ht81Ht/doc_kay_oop_en>
+8. Destroy All Software, "Functional Core, Imperative Shell", screencast, 12 July 2012, <https://www.destroyallsoftware.com/screencasts/catalog/functional-core-imperative-shell>
+9. Python documentation, "Functional Programming HOWTO", <https://docs.python.org/3/howto/functional.html>
+10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Functional Language Features: Iterators and Closures", <https://doc.rust-lang.org/book/ch13-00-functional-features.html>
 
 Jasper, the flat with its bills and all notes are invented.

@@ -152,7 +152,7 @@ The files in `prompts/`, the plan included, use the same labels.
 **Languages**
 - Python, Go and Rust are there from the first chapter. C joins to show problems, JavaScript in the browser,
   SQL for databases, and Prolog for one short example. Chapter @reading-code shows the same program in seven
-  languages, only to read.
+  languages, only to read. Chapter @history shows one small task in Fortran, COBOL and BASIC, only to read.
 - Elixir and Kotlin, and in a few words Java, Swift, C# and Zig, appear only as short comparisons where they
   show an idea most clearly. They are no guest languages, and nothing has to be installed for them.
 - Name the leading language at the start of the chapter. Show another one only where the comparison

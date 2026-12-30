@@ -162,6 +162,19 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Hard problems and heuristics: when nobody knows a fast way
 - Ranking the hits, and finding a word with a typo
 
+### Information: make it smaller, keep it correct
+
+`information`, German: Information: kleiner machen, richtig halten
+
+- Too long, and sometimes wrong: a message by radio
+- How much information is in a message?
+- Huffman coding: short codes for frequent characters
+- Say it once: repetition
+- ZIP, gzip and their limits
+- Checksums: notice that something is wrong
+- Hamming code: repair the wrong bit
+- First smaller, then protected: the order matters
+
 ### Programming styles: imperative, object-oriented, functional
 
 `styles`, German: Programmierstile: imperativ, objektorientiert, funktional
@@ -366,6 +379,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - XSS and CSRF: foreign code in your page
 - Accessibility: usable without a mouse
 
+### Usability: programs people understand
+
+`usability`, German: Usability: Programme, die man versteht
+
+- The wrong button: whose fault is it?
+- What people see, and what they think it does
+- From typing to pointing: Sketchpad and the mouse
+- Modes: the same key, another effect
+- Undo is better than "Are you sure?"
+- How fast is fast enough?
+- Count before you build: keystrokes and targets
+- Words on the screen
+- Watch somebody: the usability test
+
 ### Clean Code: readable for the next person
 
 `clean-code`, German: Clean Code: lesbar für den Nächsten
@@ -518,6 +545,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - What makes a program stable
 - What keeps a program maintainable
 - An AI in the team
+
+### How we got here: seventy years of programming in one chapter
+
+`history`, German: Wie wir hierher kamen: siebzig Jahre Programmieren in einem Kapitel
+
+- The end of programming, once again
+- 1945: a program is a pile of cables
+- 1957: the machine shall write the numbers itself
+- 1961: waiting is worse than calculating
+- 1968: the software crisis
+- 1979: a computer of one's own
+- 1983 to 2006: sharing and renting
+- 2022: the scarce thing is no longer the text
+- Five questions for the next revolution
 
 ## Part III: Turning ideas into software fast
 

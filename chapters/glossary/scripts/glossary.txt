@@ -107,6 +107,14 @@ algorithms|divide and conquer|Teile und herrsche|A way to build algorithms that 
 algorithms|greedy algorithm|Gieriges Verfahren|An algorithm that takes what looks best at each step and never takes a decision back.||
 algorithms|dynamic programming|Dynamische Programmierung|A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice.||
 algorithms|heuristic|Heuristik|A rule that usually gives a good result quickly and does not promise the best one.||
+information|information|Information|What the receiver of a message could not have known before, measured in bits.||
+information|entropy|Entropie|The average information of one character or message, in bits: the more predictable, the less.||
+information|lossless compression|Verlustfreie Kompression|To make data smaller so that unpacking gives back exactly the original.||
+information|lossy compression|Verlustbehaftete Kompression|To make data much smaller by throwing away for good what people hardly notice.||
+information|Huffman coding|Huffman-Kodierung|A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible.||
+information|parity bit|Paritätsbit|An extra bit that says whether the number of ones in the data is odd or even.||
+information|checksum|Prüfsumme|A number calculated from data, by which the receiver notices that something has changed.||
+information|error correction|Fehlerkorrektur|Extra bits that are chosen so that the receiver can find and repair errors without asking again.||
 styles|programming paradigm|Programmierparadigma|A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style.||
 styles|imperative programming|Imperative Programmierung|A style in which a program is a series of steps that change variables.||
 styles|procedural programming|Prozedurale Programmierung|An imperative style that divides the steps into functions with names, which call each other.||
@@ -191,6 +199,7 @@ source-to-machine|stored program|Speicherprogrammierung|A program that lies in m
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
 coding-with-ai|code generation|Codeerzeugung|Having source code or machine instructions written by a program, by fixed rules or by an AI.||
+coding-with-ai|vibe coding|Vibe Coding|Letting an AI write a program without reading the code, which is fine for things you throw away.||
 faster|profiler|Profiler|A tool that shows in which functions a running program spends its time.||
 faster|benchmark|Vergleichsmessung|A measurement that is repeated under the same conditions to compare the speed of programs or versions.||
 faster|CPU cache|Prozessorcache|A small, fast memory in the processor that keeps copies of what was used last and of its neighbors.||
@@ -295,6 +304,15 @@ web-application|rate limiting|Anfragebegrenzung|Accepting only a certain number 
 web-application|cross-site scripting|Cross-Site-Scripting|An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page.||
 web-application|cross-site request forgery|Cross-Site-Request-Forgery|An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request.||
 web-application|accessibility|Barrierefreiheit|The property of a program that people can use it whatever they see, hear or type with.||en
+usability|usability|Gebrauchstauglichkeit|How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are.||
+usability|signifier|Signifikator|A sign on a thing that says what can be done with it, such as a label on a button.||
+usability|feedback|Rückmeldung|The answer of a program to an action, by which the user sees that and how it worked.||both
+usability|mental model|Mentales Modell|What a user believes about how a program works inside.||
+usability|direct manipulation|Direkte Manipulation|To see things on the screen, touch and change them at once, instead of describing the change in a command.||
+usability|mode|Modus|A state of a program in which the same action has another effect than usual.||both
+usability|Fitts's law|Fitts' Gesetz|The time to hit a target grows with its distance and shrinks with its size.||
+usability|error message|Fehlermeldung|The text by which a program says what went wrong and, if it is a good one, what to do now.||both
+usability|usability test|Usability-Test|To watch people doing a task with a program, without helping them, to find out where they fail.||
 design|module|Modul|A part of a program with a border: outside, what others may use, and inside, the rest.||both
 design|abstraction|Abstraktion|A description that keeps what matters to the user of a thing and leaves out how it works inside.||
 design|information hiding|Geheimnisprinzip|Giving each decision that may change to one module, so that no other part of the program relies on it.||
@@ -439,3 +457,9 @@ teams|deprecation|Abkündigung|Marking something as still working but no longer 
 teams|code ownership|Code-Eigentum|The agreement in a team about who may change which part of a program, and who looks after it.||
 teams|pair programming|Paarprogrammierung|Two people work on the same change at the same time, one typing, the other watching and thinking ahead.||
 teams|onboarding|Einarbeitung|The way of a new person in a team to the first change of their own.||
+history|punched card|Lochkarte|A piece of cardboard with 80 columns, in which holes stood for characters; one line of a program or of data.||
+history|batch processing|Stapelverarbeitung|Working through a pile of tasks one after the other, without anybody sitting in front of the machine.||
+history|time sharing|Time-Sharing|One computer gives each of many users a small piece of time in turn, so that each seems to have it alone.||
+history|software crisis|Softwarekrise|The insight of the 1960s that large programs came too late, cost too much and were full of errors.||
+history|spreadsheet|Tabellenkalkulation|A table whose cells can contain formulas and are calculated again when another cell changes.||
+history|mainframe|Großrechner|A large computer that many users share and that runs without a break for many years.||

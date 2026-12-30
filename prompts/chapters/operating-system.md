@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: nobody else looks when your service stops at night. With AI: rights decide what a generated program is able to do, whatever it contains.
 - **Languages:** Go leads with `aimeed`. Python, Go and Rust open the same file, so that the common system call shows. Small tools of the command line.
 - **Aimee:** before: programs that finish at once. After: `cmd/aimeed` with the package `watch` prints new, changed and deleted notes and stops cleanly at `SIGINT` and `SIGTERM`. Settings `AIMEE_NOTES` and `AIMEE_INTERVAL`. `deploy/` holds the service for systemd and its fence. `make` builds `bin/aimeed` too.
+- **People:** Ken Thompson and Dennis Ritchie, Linus Torvalds.
 - **Security Book:** `hardening-servers`: attack surface and least privilege; `confining-services`: a service gets only what it needs. Both in the section on services.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the service under systemd 259 in a container. macOS, Windows and WSL come from the manuals; `aimeed` was only compiled for them.
 
@@ -61,6 +62,8 @@ kernel (Betriebssystemkern), process (Prozess), signal (Signal), system call (Sy
 ## Sources
 - Linux man-pages, inotify(7), <https://man7.org/linux/man-pages/man7/inotify.7.html>
 - Linux man-pages, signal(7), <https://man7.org/linux/man-pages/man7/signal.7.html>
+- Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
+- IEEE Spectrum: "Linux at 25: Why It Flourished While Others Fizzled", 2016, <https://spectrum.ieee.org/linux-at-25-why-it-flourished-while-others-fizzled>
 - strace, manual page strace(1), <https://man7.org/linux/man-pages/man1/strace.1.html>
 - Microsoft, Sysinternals, "Process Monitor", <https://learn.microsoft.com/sysinternals/downloads/procmon>
 - Linux man-pages, path_resolution(7), section "Permissions", <https://man7.org/linux/man-pages/man7/path_resolution.7.html>

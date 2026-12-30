@@ -84,6 +84,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **backward compatibility** (Abwärtskompatibilität). A new version still works with everything that was made for the old one. *Chapter @networking*
 
+**batch processing** (Stapelverarbeitung). Working through a pile of tasks one after the other, without anybody sitting in front of the machine. *Chapter @history*
+
 **benchmark** (Vergleichsmessung). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Chapter @faster*
 
 **bias** (Verzerrung). A lean to one side in the results of a model, usually taken over from its training texts. *Chapter @understanding-ai*
@@ -137,6 +139,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **character encoding** (Zeichenkodierung). An agreement about which bytes stand for which characters. *Chapter @numbers-and-text*
 
 **characterization test** (Charakterisierungstest). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Chapter @other-peoples-code*
+
+**checksum** (Prüfsumme). A number calculated from data, by which the receiver notices that something has changed. *Chapter @information*
 
 **class** (Klasse). The plan for objects of one kind: which data they keep and which functions work on it. *Chapter @styles*
 
@@ -254,6 +258,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **digital signature** (Digitale Signatur). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Chapter @secure-programs*
 
+**direct manipulation** (Direkte Manipulation). To see things on the screen, touch and change them at once, instead of describing the change in a command. *Chapter @usability*
+
 **distributed system** (Verteiltes System). Several computers that work on something together and can talk only by sending messages. *Chapter @distributed-systems*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
@@ -286,9 +292,15 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
 
+**entropy** (Entropie). The average information of one character or message, in bits: the more predictable, the less. *Chapter @information*
+
 **enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
 **environment variable** (Umgebungsvariable). A name with a text that a program receives from outside when it starts, often used for settings. *Chapter @operating-system*
+
+**error correction** (Fehlerkorrektur). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Chapter @information*
+
+**error message** (Fehlermeldung). The text by which a program says what went wrong and, if it is a good one, what to do now. *Chapter @usability*
 
 **error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
 
@@ -316,9 +328,13 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **feature flag** (Funktionsschalter). A switch that decides while a program runs whether a new part is visible, and for whom. *Chapter @delivery*
 
+**feedback** (Rückmeldung). The answer of a program to an action, by which the user sees that and how it worked. *Chapter @usability*
+
 **file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
 
 **fine-tuning** (Nachtrainieren). Training a finished model a little further with examples for one purpose. *Chapter @understanding-ai*
+
+**Fitts's law** (Fitts' Gesetz). The time to hit a target grows with its distance and shrinks with its size. *Chapter @usability*
 
 **floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
 
@@ -374,6 +390,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
 
+**Huffman coding** (Huffman-Kodierung). A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible. *Chapter @information*
+
 **human in the loop** (Mensch in der Schleife). A person without whose decision a certain step of an automatic process does not happen. *Chapter @ai-agents*
 
 **hybrid search** (Hybride Suche). A search that joins the hits for the words of a question with the hits for its meaning. *Chapter @semantic-search*
@@ -391,6 +409,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
 
 **inference** (Inferenz). Using a finished model to calculate an answer, without changing its weights. *Chapter @understanding-ai*
+
+**information** (Information). What the receiver of a message could not have known before, measured in bits. *Chapter @information*
 
 **information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
 
@@ -492,6 +512,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
+**lossless compression** (Verlustfreie Kompression). To make data smaller so that unpacking gives back exactly the original. *Chapter @information*
+
+**lossy compression** (Verlustbehaftete Kompression). To make data much smaller by throwing away for good what people hardly notice. *Chapter @information*
+
 ### M
 
 **machine instruction** (Maschinenbefehl). A single step that a processor can carry out itself, stored as a number of a few bytes. *Chapter @source-to-machine*
@@ -499,6 +523,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **machine learning** (Maschinelles Lernen). Setting the numbers in a program with the help of many examples, instead of writing the rules by hand. *Chapter @understanding-ai*
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
+
+**mainframe** (Großrechner). A large computer that many users share and that runs without a break for many years. *Chapter @history*
 
 **maintainability** (Wartbarkeit). How easily a person who did not write a program can understand it, change it and show that the change is right. *Chapter @teams*
 
@@ -511,6 +537,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **meaningful name** (Sprechender Name). A name in a program that tells the reader what is behind it without having to look. *Chapter @clean-code*
 
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
+
+**mental model** (Mentales Modell). What a user believes about how a program works inside. *Chapter @usability*
 
 **merge** (Zusammenführung). Bringing two lines of work in a repository together again. *Chapter @versions*
 
@@ -531,6 +559,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**mode** (Modus). A state of a program in which the same action has another effect than usual. *Chapter @usability*
 
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Chapter @ai-agents*
 
@@ -591,6 +621,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
 **parametric polymorphism** (Parametrische Polymorphie). The same code works for many types because the type is a gap that is filled in when it is used. *Chapter @solid*
+
+**parity bit** (Paritätsbit). An extra bit that says whether the number of ones in the data is odd or even. *Chapter @information*
 
 **parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
 
@@ -655,6 +687,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **pseudonym** (Pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Chapter @architecture*
 
 **pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
+
+**punched card** (Lochkarte). A piece of cardboard with 80 columns, in which holes stood for characters; one line of a program or of data. *Chapter @history*
 
 **pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
 
@@ -770,6 +804,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
 
+**signifier** (Signifikator). A sign on a thing that says what can be done with it, such as a label on a button. *Chapter @usability*
+
 **similarity measure** (Ähnlichkeitsmaß). A calculation that turns two vectors into one number that says how alike they are. *Chapter @semantic-search*
 
 **single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
@@ -778,6 +814,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **software architecture** (Softwarearchitektur). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Chapter @architecture*
 
+**software crisis** (Softwarekrise). The insight of the 1960s that large programs came too late, cost too much and were full of errors. *Chapter @history*
+
 **SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
 
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
@@ -785,6 +823,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
 
 **specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
+
+**spreadsheet** (Tabellenkalkulation). A table whose cells can contain formulas and are calculated again when another cell changes. *Chapter @history*
 
 **SQL injection** (SQL-Injection). Input that was meant as a value is carried out by the database as a part of the command. *Chapter @databases*
 
@@ -860,6 +900,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
 
+**time sharing** (Time-Sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Chapter @history*
+
 **timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
 
 **TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Chapter @networking*
@@ -904,6 +946,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **unit test** (Unittest). A test that checks one small piece of a program by itself, usually a single function. *Chapter @first-tests*
 
+**usability** (Gebrauchstauglichkeit). How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are. *Chapter @usability*
+
+**usability test** (Usability-Test). To watch people doing a task with a program, without helping them, to find out where they fail. *Chapter @usability*
+
 **use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back, where other data may lie by now. *Chapter @memory*
 
 **UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Chapter @numbers-and-text*
@@ -921,6 +967,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **vendor lock-in** (Anbieterbindung). The state in which leaving a provider has become so expensive that you stay. *Chapter @cloud*
 
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
+
+**vibe coding** (Vibe Coding). Letting an AI write a program without reading the code, which is fine for things you throw away. *Chapter @coding-with-ai*
 
 **virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
 

@@ -214,6 +214,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Digitale Signatur** (digital signature). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Kapitel @secure-programs*
 
+**Direkte Manipulation** (direct manipulation). To see things on the screen, touch and change them at once, instead of describing the change in a command. *Kapitel @usability*
+
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Kapitel @networking*
 
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
@@ -244,6 +246,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Embedding** (embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Kapitel @semantic-search*
 
+**Entropie** (entropy). The average information of one character or message, in bits: the more predictable, the less. *Kapitel @information*
+
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
 
 **Entwurfsmuster** (design pattern). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Kapitel @design-patterns*
@@ -262,6 +266,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fassade** (facade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Kapitel @design-patterns*
 
+**Fehlerkorrektur** (error correction). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Kapitel @information*
+
+**Fehlermeldung** (error message). The text by which a program says what went wrong and, if it is a good one, what to do now. *Kapitel @usability*
+
 **Fehlerrückführung** (backpropagation). A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it. *Kapitel @understanding-ai*
 
 **Fehlerursache** (root cause). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Kapitel @debugging*
@@ -271,6 +279,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Fehlerwert** (error value). An ordinary value that a function returns to say what went wrong, as usual in Go. *Kapitel @files-and-errors*
 
 **Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
+
+**Fitts' Gesetz** (Fitts's law). The time to hit a target grows with its distance and shrinks with its size. *Kapitel @usability*
 
 **Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
 
@@ -293,6 +303,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### G
 
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
+
+**Gebrauchstauglichkeit** (usability). How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are. *Kapitel @usability*
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
@@ -322,6 +334,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Grenzfall** (edge case). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Kapitel @first-tests*
 
+**Großrechner** (mainframe). A large computer that many users share and that runs without a break for many years. *Kapitel @history*
+
 **Gültigkeitsbereich** (scope). The part of a program in which a name is valid. *Kapitel @functions-and-lists*
 
 ### H
@@ -346,6 +360,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Kapitel @networking*
 
+**Huffman-Kodierung** (Huffman coding). A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible. *Kapitel @information*
+
 **Hybride Suche** (hybrid search). A search that joins the hits for the words of a question with the hits for its meaning. *Kapitel @semantic-search*
 
 ### I
@@ -357,6 +373,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
 **Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
+
+**Information** (information). What the receiver of a message could not have known before, measured in bits. *Kapitel @information*
 
 **Infrastruktur als Code** (infrastructure as code). Describing servers, networks and settings in files under version control, from which a tool sets them up. *Kapitel @delivery*
 
@@ -450,6 +468,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Lizenz** (license). The text in which authors allow others to use their work, and under which conditions. *Kapitel @other-peoples-code*
 
+**Lochkarte** (punched card). A piece of cardboard with 80 columns, in which holes stood for characters; one line of a program or of data. *Kapitel @history*
+
 **Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
 
 **Logische Uhr** (logical clock). A counter that orders events by who could have known of what, without asking the time of day. *Kapitel @distributed-systems*
@@ -474,6 +494,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Mensch in der Schleife** (human in the loop). A person without whose decision a certain step of an automatic process does not happen. *Kapitel @ai-agents*
 
+**Mentales Modell** (mental model). What a user believes about how a program works inside. *Kapitel @usability*
+
 **Messwert** (metric). A number that a program keeps counting while it runs, such as answered requests or used tokens. *Kapitel @operations*
 
 **Microservice** (microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Kapitel @architecture*
@@ -489,6 +511,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Kapitel @ai-agents*
 
 **Modul** (module). A part of a program with a border: outside, what others may use, and inside, the rest. *Kapitel @design*
+
+**Modus** (mode). A state of a program in which the same action has another effect than usual. *Kapitel @usability*
 
 **Monade** (monad). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Kapitel @haskell*
 
@@ -556,6 +580,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Parametrische Polymorphie** (parametric polymorphism). The same code works for many types because the type is a gap that is filled in when it is used. *Kapitel @solid*
 
+**Paritätsbit** (parity bit). An extra bit that says whether the number of ones in the data is odd or even. *Kapitel @information*
+
 **Parser** (parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Kapitel @query-language*
 
 **Passwort-Hash** (password hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Kapitel @secure-programs*
@@ -599,6 +625,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Prozess** (process). A program that is running, with its own memory, its open files and a user in whose name it works. *Kapitel @operating-system*
 
 **Prozessorcache** (CPU cache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Kapitel @faster*
+
+**Prüfsumme** (checksum). A number calculated from data, by which the receiver notices that something has changed. *Kapitel @information*
 
 **Pseudonym** (pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Kapitel @architecture*
 
@@ -648,6 +676,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
 
+**Rückmeldung** (feedback). The answer of a program to an action, by which the user sees that and how it worked. *Kapitel @usability*
+
 **Rücknahme** (rollback). Putting the version from before back in place after a bad delivery. *Kapitel @delivery*
 
 **Rücksetzverfahren** (backtracking). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Kapitel @declarative*
@@ -694,6 +724,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
 
+**Signifikator** (signifier). A sign on a thing that says what can be done with it, such as a label on a button. *Kapitel @usability*
+
 **Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
 
 **Skalierung** (scaling). Fitting the power of a service to the demand, with a bigger server or with more of them. *Kapitel @cloud*
@@ -701,6 +733,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Smalltalk-Image** (Smalltalk image). A file with all objects of a running Smalltalk system, including classes, data and open windows, which goes on at the next start exactly where it was saved. *Kapitel @smalltalk*
 
 **Softwarearchitektur** (software architecture). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Kapitel @architecture*
+
+**Softwarekrise** (software crisis). The insight of the 1960s that large programs came too late, cost too much and were full of errors. *Kapitel @history*
 
 **SOLID-Prinzipien** (SOLID principles). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Kapitel @solid*
 
@@ -736,6 +770,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
 
+**Stapelverarbeitung** (batch processing). Working through a pile of tasks one after the other, without anybody sitting in front of the machine. *Kapitel @history*
+
 **Starke Typisierung** (strong typing). A language refuses an operation whose types do not fit together and does not convert silently. *Kapitel @types*
 
 **Statische Typisierung** (static typing). The types are checked in the source code, before the program runs. *Kapitel @types*
@@ -766,6 +802,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### T
 
+**Tabellenkalkulation** (spreadsheet). A table whose cells can contain formulas and are calculated again when another cell changes. *Kapitel @history*
+
 **TCP**. The Transmission Control Protocol, which makes a reliable connection out of small pieces of data that can get lost on the way. *Kapitel @networking*
 
 **Technische Schuld** (technical debt). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Kapitel @clean-code*
@@ -783,6 +821,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Testgetriebene Entwicklung** (test-driven development). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Kapitel @smalltalk*
 
 **Thread** (thread). One of several activities inside a running program, which all use the same variables. *Kapitel @concurrency*
+
+**Time-Sharing** (time sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Kapitel @history*
 
 **TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Kapitel @networking*
 
@@ -838,6 +878,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Unveränderlichkeit** (immutability). The property of a value that nobody can change after it was made. *Kapitel @styles*
 
+**Usability-Test** (usability test). To watch people doing a task with a program, without helping them, to find out where they fail. *Kapitel @usability*
+
 **UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Kapitel @numbers-and-text*
 
 ### V
@@ -860,6 +902,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verklemmung** (deadlock). Several activities wait for each other, so that none of them ever continues. *Kapitel @concurrency*
 
+**Verlustbehaftete Kompression** (lossy compression). To make data much smaller by throwing away for good what people hardly notice. *Kapitel @information*
+
+**Verlustfreie Kompression** (lossless compression). To make data smaller so that unpacking gives back exactly the original. *Kapitel @information*
+
 **Verschlüsselung** (encryption). Turning data into something unreadable that only the right key turns back. *Kapitel @secure-programs*
 
 **Versionsverwaltung** (version control system). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Kapitel @versions*
@@ -873,6 +919,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Verweis** (reference). A value that leads to another value stored elsewhere, without letting you calculate with its address. *Kapitel @memory*
 
 **Verzerrung** (bias). A lean to one side in the results of a model, usually taken over from its training texts. *Kapitel @understanding-ai*
+
+**Vibe Coding** (vibe coding). Letting an AI write a program without reading the code, which is fine for things you throw away. *Kapitel @coding-with-ai*
 
 **Virtuelle Maschine** (virtual machine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Kapitel @smalltalk*
 

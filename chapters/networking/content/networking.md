@@ -103,6 +103,8 @@ We saw ten packets for this one small question. Shortened to what matters:
 | 6, 7 | back, there | the answer, 368 bytes, and its confirmation |
 | 8 to 10 | there, back, there | both say goodbye |
 
+That the packets may get lost is no accident. When Robert Kahn wanted to connect several networks in the early 1970s, one rule was that no network had to change for it, and another that the boxes between them should remember nothing about the conversations passing through. So the two ends must see to it that everything arrives. In 1973, Kahn asked Vint Cerf to work out the details, and together they published the design in 1974. Later it was split in two: IP carries single packets, and TCP makes a reliable connection out of them [3]. Because the middle is so simple, everybody can invent something new at the ends without asking for permission. The web was one of these things.
+
 Two things about TCP matter to programmers. The first three packets cost one full round trip before the first word of the question is sent. To another continent you can feel that, so good clients keep a connection open for the next question.
 
 And TCP delivers a stream of bytes, without borders. If one side sends twice, the other may receive it in one piece, or in five. Where a message ends, the next protocol has to say.
@@ -145,7 +147,7 @@ And the answer:
 
 The lines between the first and the empty one are the *headers*. `curl -i` shows the headers of the answer, `curl -v` also those of the request. HTTP/2 and HTTP/3 pack the same things into a compact binary form.
 
-In the beginning, one line was enough. Tim Berners-Lee proposed the web at CERN in March 1989, so that scientists around the world could share information, and by the end of 1990 the first server and the first browser were running there [3]. In the HTTP of 1991, the request was the word `GET` and an address, and the answer was the page, without a status and without headers [4]. In 1993, CERN allowed everybody to use the web without a fee [3].
+In the beginning, one line was enough. Tim Berners-Lee proposed the web at CERN in March 1989, so that scientists around the world could share information, and by the end of 1990 the first server and the first browser were running there [4]. In the HTTP of 1991, the request was the word `GET` and an address, and the answer was the page, without a status and without headers [5]. In 1993, CERN allowed everybody to use the web without a fee [4].
 
 ### The status says whose turn it is
 
@@ -215,7 +217,7 @@ The package `api` knows HTTP and nothing about files. The package `folder` knows
 
 ### The server forgets you
 
-Ask twice, and the server does not know that it was you both times. Every request carries all that is needed to understand it. This is **statelessness**, and HTTP is defined that way [5]. Restart `aimeed` between two requests, and no client notices. Ten copies of it could share the work.
+Ask twice, and the server does not know that it was you both times. Every request carries all that is needed to understand it. This is **statelessness**, and HTTP is defined that way [6]. Restart `aimeed` between two requests, and no client notices. Ten copies of it could share the work.
 
 The price is that whoever wants to be recognized must say in every request who they are. How a login works in spite of this is a topic of chapter @web-application.
 
@@ -233,7 +235,7 @@ User-Agent: curl/8.18.0
 
 On the loopback, only the administrator of your own computer can do this. On the way through the internet, everybody at every station can: whoever runs the wireless network in the café, the provider, and the owner of each router. They can also change what passes by, or answer in place of the server.
 
-**Transport Layer Security** (TLS) puts itself between TCP and HTTP. HTTP over TLS is called HTTPS, and it usually lives at port 443. It promises three things, and each answers one question [6]:
+**Transport Layer Security** (TLS) puts itself between TCP and HTTP. HTTP over TLS is called HTTPS, and it usually lives at port 443. It promises three things, and each answers one question [7]:
 
 | Question | Promise | Means |
 |---|---|---|
@@ -245,7 +247,7 @@ On the loopback, only the administrator of your own computer can do this. On the
 
 *Encryption* turns a text into something unreadable, and only those with the right key can turn it back. In the simple kind, both sides have the *same* key. It is fast and safe, and it has one problem: how does the key get to the other side when everybody is listening?
 
-In 1976, Whitfield Diffie and Martin Hellman published an answer that sounds impossible: two strangers can agree on a secret in public [7]. You can try it with small numbers. `pow(5, 6, 23)` is 5 to the power of 6, and of that the remainder after division by 23. The numbers 5 and 23 are known to everybody:
+In 1976, Whitfield Diffie and Martin Hellman published an answer that sounds impossible: two strangers can agree on a secret in public [8]. You can try it with small numbers. `pow(5, 6, 23)` is 5 to the power of 6, and of that the remainder after division by 23. The numbers 5 and 23 are known to everybody:
 
 ```python
 >>> pow(5, 6, 23)    # Aimee's secret is 6, and it sends 8
@@ -273,7 +275,7 @@ But how do you know that the public key belongs to `example.org`? The server sen
 ![Client and server exchange two halves of a key. From then on, everything is encrypted: the server sends its certificate and a signature with its private key. The client checks both or ends the connection. Then follow the request and the answer.](../images/tls.svg)
 *Figure: Two messages are enough for a common secret. The request is sent only after the client knows with whom it shares that secret.*
 
-What does an authority check before it signs? For the usual certificates, only that you control the name. Let's Encrypt, which issues them free of charge, asks you to put a certain file on the server or a certain entry into the DNS, and then looks whether it is there [8]. A program does this for you and repeats it in time. The validity is short and gets shorter: 90 days at present, 64 from February 2027, 45 from February 2028 [9]. Whoever renews by hand will one day forget it, as the makers of Nadim's heating did.
+What does an authority check before it signs? For the usual certificates, only that you control the name. Let's Encrypt, which issues them free of charge, asks you to put a certain file on the server or a certain entry into the DNS, and then looks whether it is there [9]. A program does this for you and repeats it in time. The validity is short and gets shorter: 90 days at present, 64 from February 2027, 45 from February 2028 [10]. Whoever renews by hand will one day forget it, as the makers of Nadim's heating did.
 
 > **Remember:** A valid certificate proves that you are talking to the owner of this name, and that nobody else is reading along. It does not say that the owner is honest. A fraudster can get one for the fraudster's own name.
 
@@ -333,7 +335,7 @@ TLS protects the way and ends at its two ends. `front.go` sees all requests in p
 
 In memory, a hit is a struct: some bytes here, an address there. The other side has a different memory and perhaps a different language. **Serialization** turns data from memory into a sequence of bytes that can be sent or stored. The way back is *deserialization*.
 
-The most common format for this on the web is **JSON**, the "JavaScript Object Notation". It has texts, numbers, `true` and `false`, `null`, lists in `[ ]`, and objects with named fields in `{ }` [10]. In Go, a mark on each field gives its name in JSON:
+The most common format for this on the web is **JSON**, the "JavaScript Object Notation". It has texts, numbers, `true` and `false`, `null`, lists in `[ ]`, and objects with named fields in `{ }` [11]. In Go, a mark on each field gives its name in JSON:
 
 ```go {file=api/api.go}
 type Hit struct {
@@ -381,7 +383,7 @@ $ curl -s 'http://127.0.0.1:8080/search?q=terrace' | clients/show/target/debug/s
 0.108 Café on the roof (2026-06-11-roof-cafe.txt)
 ```
 
-None of the three knows what the others are written in. What gets lost on the way is the type. JSON has no date, so a date travels as text. It has one kind of number, and beyond 2 to the power of 53 not every program reads the same whole number [10]. Data from outside is only a claim until your program has checked it.
+None of the three knows what the others are written in. What gets lost on the way is the type. JSON has no date, so a date travels as text. It has one kind of number, and beyond 2 to the power of 53 not every program reads the same whole number [11]. Data from outside is only a claim until your program has checked it.
 
 JSON can be read by people, and pays for that with length. CSV is good for tables and knows no nesting. XML is older and more complicated, and you meet it in documents and in interfaces of large companies. Binary formats such as Protocol Buffers are compact, but unreadable without the description of the fields.
 
@@ -389,7 +391,7 @@ JSON can be read by people, and pays for that with length. CSV is good for table
 
 What `aimeed` offers to other programs is an **API**, an "application programming interface": the agreed way in which one program uses another. The functions of a library are one too. Over a network, you know less about those who use it: neither who they are nor when they will update.
 
-In 2000, Roy Fielding, who also worked on HTTP itself, described the style of the web in a dissertation and called it **REST**, "representational state transfer" [11]. The idea in practice: everything the service offers is a *resource* with an address of its own, a few methods work on all of them, and each request stands for itself. In Aimee:
+In 2000, Roy Fielding, who also worked on HTTP itself, described the style of the web in a dissertation and called it **REST**, "representational state transfer" [12]. The idea in practice: everything the service offers is a *resource* with an address of its own, a few methods work on all of them, and each request stands for itself. In Aimee:
 
 | Request | Meaning |
 |---|---|
@@ -399,7 +401,7 @@ In 2000, Roy Fielding, who also worked on HTTP itself, described the style of th
 
 The nouns are in the address, the verb is the method. With addresses such as `/getNote?id=5`, every action would need a name of its own that the client must look up. Fielding's description goes further, and most interfaces that call themselves REST, ours included, follow only this part of it.
 
-The methods come with promises [12], and programs rely on them:
+The methods come with promises [13], and programs rely on them:
 
 | Method | Changes something? | Sent twice, what happens? |
 |---|---|---|
@@ -535,7 +537,7 @@ The server needs limits too. A client that connects and says nothing costs memor
 	}
 ```
 
-The simple call `http.ListenAndServe(address, handler)`, which many examples show, sets none of these times, and then there are none [13].
+The simple call `http.ListenAndServe(address, handler)`, which many examples show, sets none of these times, and then there are none [14].
 
 A client should also say *which* station failed. `ask.py` does it with one branch for each:
 
@@ -645,16 +647,17 @@ Two notes that arrive together no longer overwrite each other. But pull the plug
 
 1. Paul Mockapetris: RFC 1034, "Domain names - concepts and facilities", 1987, <https://www.rfc-editor.org/rfc/rfc1034>
 2. RFC 9293, "Transmission Control Protocol (TCP)", 2022, <https://www.rfc-editor.org/rfc/rfc9293>
-3. CERN, "A short history of the Web", <https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>
-4. Tim Berners-Lee: "The Original HTTP as defined in 1991", <https://www.w3.org/hypertext/WWW/Protocols/HTTP/AsImplemented.html>
-5. RFC 9110, "HTTP Semantics", 2022, section 3.3, <https://www.rfc-editor.org/rfc/rfc9110.html>
-6. Eric Rescorla: RFC 9846, "The Transport Layer Security (TLS) Protocol Version 1.3", July 2026, <https://www.rfc-editor.org/rfc/rfc9846.html>
-7. Whitfield Diffie, Martin E. Hellman: "New Directions in Cryptography", IEEE Transactions on Information Theory, volume 22, number 6, November 1976, <https://ee.stanford.edu/~hellman/publications/24.pdf>
-8. Let's Encrypt, "How It Works", <https://letsencrypt.org/how-it-works/>
-9. Let's Encrypt, "From 90 to 45", 2 December 2025, <https://letsencrypt.org/2025/12/02/from-90-to-45>
-10. Tim Bray (editor): RFC 8259, "The JavaScript Object Notation (JSON) Data Interchange Format", 2017, <https://www.rfc-editor.org/rfc/rfc8259>
-11. Roy Thomas Fielding: "Architectural Styles and the Design of Network-based Software Architectures", dissertation, University of California, Irvine, 2000, chapter 5, <https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style>
-12. MDN Web Docs, "HTTP request methods", <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods>
-13. Go, package net/http, type `Server`, <https://pkg.go.dev/net/http#Server>
+3. Barry M. Leiner, Vinton G. Cerf, Robert E. Kahn and others: "A Brief History of the Internet", Internet Society, <https://www.internetsociety.org/internet/history-internet/brief-history-internet/>
+4. CERN, "A short history of the Web", <https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>
+5. Tim Berners-Lee: "The Original HTTP as defined in 1991", <https://www.w3.org/hypertext/WWW/Protocols/HTTP/AsImplemented.html>
+6. RFC 9110, "HTTP Semantics", 2022, section 3.3, <https://www.rfc-editor.org/rfc/rfc9110.html>
+7. Eric Rescorla: RFC 9846, "The Transport Layer Security (TLS) Protocol Version 1.3", July 2026, <https://www.rfc-editor.org/rfc/rfc9846.html>
+8. Whitfield Diffie, Martin E. Hellman: "New Directions in Cryptography", IEEE Transactions on Information Theory, volume 22, number 6, November 1976, <https://ee.stanford.edu/~hellman/publications/24.pdf>
+9. Let's Encrypt, "How It Works", <https://letsencrypt.org/how-it-works/>
+10. Let's Encrypt, "From 90 to 45", 2 December 2025, <https://letsencrypt.org/2025/12/02/from-90-to-45>
+11. Tim Bray (editor): RFC 8259, "The JavaScript Object Notation (JSON) Data Interchange Format", 2017, <https://www.rfc-editor.org/rfc/rfc8259>
+12. Roy Thomas Fielding: "Architectural Styles and the Design of Network-based Software Architectures", dissertation, University of California, Irvine, 2000, chapter 5, <https://ics.uci.edu/~fielding/pubs/dissertation/rest_arch_style>
+13. MDN Web Docs, "HTTP request methods", <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Methods>
+14. Go, package net/http, type `Server`, <https://pkg.go.dev/net/http#Server>
 
 Nadim, the heating and its app are invented.

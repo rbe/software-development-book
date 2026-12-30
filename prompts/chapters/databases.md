@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: data outlives every program, and so does a bad model. With AI: it proposes tables and migrations without having met the data.
 - **Languages:** Go leads, together with SQL. The same query with a placeholder in Python and Rust.
 - **Aimee:** before: `aimeed` holds the index in memory, and `POST /notes` writes a file. After: package `store` with SQLite implements `api.Notes`, `query.ToSQL` translates the tree, a note over HTTP is only in the database. Setting `AIMEE_DB`. The package `folder` is gone, `index` stays as a twin for the tests.
+- **People:** Charles Bachman, Jim Gray, Michael Stonebraker, Richard Hipp.
 - **Security Book:** `untrusted-input`: SQL injection, in the section on injection. `server-backup`: let the database write a copy first, in the section on migrations.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. A real power failure, systemd, macOS and Windows were not tried out.
 
@@ -67,9 +68,13 @@ relational database (Relationale Datenbank), primary key (Primärschlüssel), fo
 
 ## Sources
 - E. F. Codd: "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, volume 13, number 6, June 1970, <https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf>
+- Charles W. Bachman: "The Programmer as Navigator", Turing Award lecture 1973, Communications of the ACM, November 1973, <https://www.arabou.edu.kw/faculties/computer/Documents/ReadingList/ITC/a1973-bachman.pdf>
 - SQLite, "Appropriate Uses For SQLite", <https://www.sqlite.org/whentouse.html>
+- Wikipedia: "SQLite", section "History", <https://en.wikipedia.org/wiki/SQLite>
+- PostgreSQL documentation, "A Brief History of PostgreSQL", <https://www.postgresql.org/docs/current/history.html>
 - SQLite, "Quirks, Caveats, and Gotchas In SQLite", <https://www.sqlite.org/quirks.html>
 - SQLite, "Query Planning", <https://www.sqlite.org/queryplanner.html>
+- Jim Gray: "The Transaction Concept: Virtues and Limitations", 1981, <https://www.cs.purdue.edu/homes/bb/cs542-06Spr-bb/TCVL-Gray-81.pdf>
 - Theo Haerder and Andreas Reuter: "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, volume 15, number 4, December 1983, <https://cs-people.bu.edu/mathan/reading-groups/papers-classics/recovery.pdf>
 - SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
 - Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>

@@ -10,6 +10,7 @@ memory
 data-structures
 types
 algorithms
+information
 styles
 declarative
 first-tests
@@ -27,6 +28,7 @@ haskell
 networking
 databases
 web-application
+usability
 clean-code
 coding-with-ai
 design
@@ -38,6 +40,7 @@ debugging
 other-peoples-code
 secure-programs
 teams
+history
 
 # Part III: Turning ideas into software fast | Teil III: Ideen schnell umsetzen
 scoping

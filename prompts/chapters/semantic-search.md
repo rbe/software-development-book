@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: a small search of your own is often enough and keeps the notes at home. With AI: an assistant finds only what a good search delivers.
 - **Languages:** Python leads (`embed/`, measuring). Rust compares the vectors, tied into the service in Go through cgo.
 - **Aimee:** before: words only, 0 of 20 whole questions. After: `embed/service.py`, table `vectors`, the ways `words`, `meaning` and `both`, related notes on the page of a note, and a deletion that also reaches the vectors and the bytes in the file.
+- **People:** Doug Cutting.
 - **Security Book:** `data-protection`: what counts as personal data without a name, and a plan for deleting. In the last section.
 - **Box "Tested with":** Ubuntu 26.04 LTS, Go, Rust, Python, llama.cpp 8681, Granite Embedding 278M Multilingual, 29 December 2026. Not run: macOS, Windows, more than 3,040 notes.
 
@@ -62,6 +63,7 @@ embedding (Embedding), vector (Vektor), similarity measure (Ähnlichkeitsmaß), 
 - Docker Hub, "ai/granite-embedding-multilingual", <https://hub.docker.com/r/ai/granite-embedding-multilingual>; IBM Research: "Granite Embedding Models", 2025, <https://arxiv.org/abs/2502.20204>
 - Yu. A. Malkov, D. A. Yashunin: "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", 2016, <https://arxiv.org/abs/1603.09320>
 - Gordon V. Cormack, Charles L. A. Clarke, Stefan Büttcher: "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods", SIGIR 2009, <https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf>
+- Wikipedia: "Apache Lucene", <https://en.wikipedia.org/wiki/Apache_Lucene>
 - Stephen Robertson: "On the history of evaluation in IR", Journal of Information Science, 2008, preprint, <https://www.staff.city.ac.uk/~sbrp622/papers/JIS_history_preprint.pdf>
 - Regulation (EU) 2016/679 (General Data Protection Regulation), article 4, <https://gdpr-info.eu/art-4/>
 - John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov, Alexander M. Rush: "Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, <https://aclanthology.org/2023.emnlp-main.765>
