@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can draw up a threat model for your own program and show a test for every threat, and choose between hash, encryption and signature with reasons.
 
-**Prerequisites:** chapters @web-application and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for the sections on cryptography.
+**Prerequisites:** chapters @web-application and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were macOS, Windows, the online service for known passwords and part D of the exercise. State: December 2026.
 
@@ -112,7 +112,7 @@ Now copy the content of the folder `secure-programs` from [software-development-
 	}
 ```
 
-Repeat the attempt with a new database, and add an honest note as a counter-check. (`noor` can be any user. The next section says why there must be one now.)
+Repeat the attempt with a new database, and add an honest note as a counter-check. (`noor` can be any user. [The next section](#access-control-who-may-do-what) says why there must be one now.)
 
 ```console {os="Linux, macOS"}
 $ export AIMEE_DB=post2.db

@@ -64,7 +64,7 @@ The `$` only shows that a command follows. Do not type it. `mkdir` makes a folde
 
 ### The three languages
 
-Install as little as possible. Every program you install wants updates, takes up space, and is one more thing that can break. Python is enough to begin. You need Go and Rust only when you reach their section, so you can also come back here then.
+Install as little as possible. Every program you install wants updates, takes up space, and is one more thing that can break. Python is enough to begin. You need Go and Rust only when you reach [their section](#the-same-program-in-go-and-rust), so you can also come back here then.
 
 **Linux:** On Ubuntu, Python is already there. Go and Rust come from the package manager, the part of the system that installs and updates programs. `sudo` runs a command with the rights of the administrator, so it asks for your password. In our test, the two languages took up just under 1 GB. Other Linux systems have packages for them too, but the names may differ.
 
@@ -456,7 +456,7 @@ The second row has a trap. A program compiled for Linux does not run on Windows,
 
 ### It is not quite that simple
 
-Python also translates. Before it carries out the first line, it turns the whole file into *bytecode*, a compact intermediate form, and then works through that. Python's own manual calls the line between the two kinds of language "blurry" [8]. For now, this rule is enough: Python translates at the start, Go and Rust before it. What the intermediate form looks like is the subject of a later chapter.
+Python also translates. Before it carries out the first line, it turns the whole file into *bytecode*, a compact intermediate form, and then works through that. Python's own manual calls the line between the two kinds of language "blurry" [8]. For now, this rule is enough: Python translates at the start, Go and Rust before it. What the intermediate form looks like is the subject of chapter @source-to-machine.
 
 ## Reading error messages: syntax and semantics
 
@@ -559,7 +559,7 @@ error: aborting due to 1 previous error
 For more information about this error, try `rustc --explain E0425`.
 ```
 
-No question, no half-done work. The compiler refuses to make a program that contains a name without a meaning. That is what the third row of the table in the last section was about.
+No question, no half-done work. The compiler refuses to make a program that contains a name without a meaning. That is what the third row of the table in [the last section](#interpreter-and-compiler-what-happens-between-start-and-output) was about.
 
 ### When the meaning is wrong
 
@@ -746,7 +746,7 @@ program, editor, command line, source code, statement, comment, interpreter, com
 
 ### What comes next
 
-Aimee accepts everything, even nothing, and it cannot do anything twice. In the next chapter, "The building blocks: variables, conditions and loops", it learns to refuse an empty note and to count the ones it has. That takes three building blocks, and most programs in the world are made of little else.
+Aimee accepts everything, even nothing, and it cannot do anything twice. In [the next chapter](#chapter-building-blocks), "The building blocks: variables, conditions and loops", it learns to refuse an empty note and to count the ones it has. That takes three building blocks, and most programs in the world are made of little else.
 
 ## Sources {-}
 

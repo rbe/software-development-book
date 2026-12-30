@@ -228,7 +228,7 @@ June stands before January. `slices.BinarySearch` looks in the middle and throws
 ]
 ```
 
-`append` puts the new name at the end, wherever it belongs. `exit` leaves the debugger. Now every fact from the beginning has an explanation. At the start, the notes come sorted by name, so "at the end" happens to be right. A changed note is taken out and put back in the last place. The tomatoes survived because their note is the last one in its lists anyway. The restart sorted everything again, until the next change. And the check in the last section, whether the name stands in the list, was too weak a question. It should have been: is the list what it promises to be?
+`append` puts the new name at the end, wherever it belongs. `exit` leaves the debugger. Now every fact from the beginning has an explanation. At the start, the notes come sorted by name, so "at the end" happens to be right. A changed note is taken out and put back in the last place. The tomatoes survived because their note is the last one in its lists anyway. The restart sorted everything again, until the next change. And the check in [the last section](#halve-the-search), whether the name stands in the list, was too weak a question. It should have been: is the list what it promises to be?
 
 ### Stack traces
 
@@ -569,7 +569,7 @@ root cause, minimal example, delta debugging, debugger, breakpoint, stack trace,
 
 ### What comes next
 
-This time you had two packages, a log and the author's comments. The next chapter hands you forty thousand lines by strangers, some of whom have long since changed jobs. In "Libraries, legacy code and open source" you learn to find your way there, and to decide which of these strangers' programs you want to depend on.
+This time you had two packages, a log and the author's comments. [The next chapter](#chapter-other-peoples-code) hands you forty thousand lines by strangers, some of whom have long since changed jobs. In "Libraries, legacy code and open source" you learn to find your way there, and to decide which of these strangers' programs you want to depend on.
 
 ## Sources {-}
 

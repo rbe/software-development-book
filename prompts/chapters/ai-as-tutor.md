@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can have an AI explain code and error messages to you, and find out whether the explanation is right.
-- **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py` and with `shorten.py`. An AI assistant of your choice is useful, but you can do most of the chapter without one. Go and Rust are needed for one section.
+- **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py` and with `shorten.py`. An AI assistant of your choice is useful, but you can do most of the chapter without one. Go and Rust are needed for [one section](#a-known-function-in-go-and-rust).
 - **Why it matters:** Alone: an AI is the colleague at the next desk whom you do not have. With AI: telling a convincing explanation from a correct one is needed every day later, and is easiest to learn on ten lines of your own.
 - **Languages:** Python leads. An AI translates the known function `shorten` to Go and Rust. The compilers find the first mistakes, two more calls find the others, and one in the Python original.
 - **Aimee:** before and after: `aimee.py` from @functions-and-lists, unchanged and free of AI. The AI only explains it.

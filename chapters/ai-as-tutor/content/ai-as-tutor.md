@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can have an AI explain code and error messages to you, and find out whether the explanation is right.
 
-**Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py` and with `shorten.py`. An AI assistant of your choice is useful, but you can do most of the chapter without one. Go and Rust are needed for one section.
+**Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py` and with `shorten.py`. An AI assistant of your choice is useful, but you can do most of the chapter without one. Go and Rust are needed for [one section](#a-known-function-in-go-and-rust).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The answers of the AI are real. They come from four small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0) except where the text says otherwise: SmolLM2 1.7B, Llama 3.2 3B, Qwen3 1.7B and Qwen3 4B, all from the registry Docker Hub. Three dots stand for what was left out, and in the quiz three empty lines for the answers are missing. No rented AI service was tried out, and neither were macOS, Windows and PowerShell.
 
@@ -52,7 +52,7 @@ The soup recipe is from my mother-in-law.
 Found: 1
 ```
 
-It is wrong. The hyphens are still there. You know why, because you have read it in the last chapter: `strip` cuts only at the two ends. So the word in the list is `mother-in-law`, and `mother` alone is not in it.
+It is wrong. The hyphens are still there. You know why, because you have read it in chapter @functions-and-lists: `strip` cuts only at the two ends. So the word in the list is `mother-in-law`, and `mother` alone is not in it.
 
 An **AI assistant** is a program that answers requests in ordinary language. It writes its answer piece by piece, and each piece is one that fits well with what stands before it. How this works inside is the subject of chapter @understanding-ai in part III. For now, one consequence matters: the assistant did not run your function. It wrote what an explanation of such a function usually looks like. "Removes punctuation" is close to what `strip` does, and close is where these mistakes live.
 
@@ -185,7 +185,7 @@ Traceback (most recent call last):
 ...
 ```
 
-`part` was fine both times. It is `tasks` that turned into `None` after the first round, because `append` hands back nothing. You know this trap from the last chapter. The new `if` line had no effect at all. The program was repaired by something that the AI had changed without a word: `tasks = ` is missing before `append`.
+`part` was fine both times. It is `tasks` that turned into `None` after the first round, because `append` hands back nothing. You know this trap from chapter @functions-and-lists. The new `if` line had no effect at all. The program was repaired by something that the AI had changed without a word: `tasks = ` is missing before `append`.
 
 The counter-check: take the faulty program and add only the condition.
 
@@ -280,7 +280,7 @@ The same effect works in your questions. "Why does `strip` remove the hyphens?" 
 
 ### A known function in Go and Rust
 
-You can also let an AI translate. This is a good exercise as long as you know the original well, because you can say what must come out. We asked Llama 3.2 to translate `shorten` from the last chapter to Go, to keep its behavior exactly, and to print two results. The function it wrote:
+You can also let an AI translate. This is a good exercise as long as you know the original well, because you can say what must come out. We asked Llama 3.2 to translate `shorten` from chapter @functions-and-lists to Go, to keep its behavior exactly, and to print two results. The function it wrote:
 
 ```go
 func shorten(text, length int) string {
@@ -341,9 +341,9 @@ panic: runtime error: slice bounds out of range [:-1]
 ...
 ```
 
-The translation behaves differently in both new cases. Go counts bytes where Python counts characters, and an `é` takes up two of them, so the cut went through the middle of the letter. Your terminal may show another sign in its place. What bytes have to do with letters is explained in the next chapter. In the last case, Go stops where Python quietly goes on. A *panic* is Go's way of ending a program that cannot continue.
+The translation behaves differently in both new cases. Go counts bytes where Python counts characters, and an `é` takes up two of them, so the cut went through the middle of the letter. Your terminal may show another sign in its place. What bytes have to do with letters is explained in [the next chapter](#chapter-numbers-and-text). In the last case, Go stops where Python quietly goes on. A *panic* is Go's way of ending a program that cannot continue.
 
-Now look at Python's last line once more. We wanted at most 2 characters and got 10, more than the text had to begin with. `length - 3` is -1, and `text[:-1]` is everything but the last character. The mistake has been in our own function since the last chapter. The stricter language has brought it to light.
+Now look at Python's last line once more. We wanted at most 2 characters and got 10, more than the text had to begin with. `length - 3` is -1, and `text[:-1]` is everything but the last character. The mistake has been in our own function since chapter @functions-and-lists. The stricter language has brought it to light.
 
 The Rust version of the same model fared like the Go version. The compiler refused it with `type annotations needed`. It could not tell what `collect` should build from the single characters. With the answer `String`, and with the same four calls in `main`, it runs until the last one:
 

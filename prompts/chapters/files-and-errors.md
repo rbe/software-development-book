@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can read and write files so that nothing is lost when something fails, and so that the message helps the person who reads it.
-- **Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections.
+- **Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust).
 - **Why it matters:** Alone: nobody else has a copy of the lost file. With AI: an AI tends to write the smooth path first, so the question "what if it stops here?" has to come from the reader.
 - **Languages:** Python leads. Go and Rust solve one small task, the first line of several files, because they return errors as values.
 - **Aimee:** before: the state of chapter @numbers-and-text, one file `notes.txt`. After: the module `notes.py` with `read_folder`, `title_of`, `date_of`, `new_path` and `save`; the option `--notes FOLDER`, by default `notes`; `list` and `find` print the file name and the title; `add` makes one file per note; `move.py` moves the lines of `notes.txt` into the folder.

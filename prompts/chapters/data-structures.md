@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can choose a fitting data structure for a task and justify the choice with a measurement.
-- **Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on records and arrays.
+- **Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on [records](#records-and-structs-fields-that-belong-together) and [arrays](#arrays-and-dynamic-lists).
 - **Why it matters:** Alone: the right structure saves more work than any later improvement. With AI: you can prescribe the structure and its promise instead of taking the first one offered.
 - **Languages:** Python leads. Go shows a struct and a panic beyond the end, Rust `get` with `Some` and `None`. C only in a table.
 - **Aimee:** before: the state of chapter @files-and-errors with `find WORD`. After: the module `index.py` with `build(notes)` and `lookup(index, words)`, which returns a set of names; `search WORD...` replaces `find`.

@@ -524,7 +524,7 @@ So far you decided alone what goes into `main`. When several people work on a pr
 
 For that, the repository also lies in a place that all can reach, for example on GitHub, GitLab or a server of your own. `git clone` fetches a complete copy with the whole history, `git push` sends your new commits there, and `git pull` brings those of the others to you. You push your branch and then open a **pull request**: the proposal to merge this branch into another one, with a page on which others see the changes, comment on single lines and see whether the tests are green [11]. It belongs to these services and not to Git itself. GitLab calls it *merge request*.
 
-Reading a change before it is merged is called **code review**. The reader looks for what the author can no longer see. Read "Shorten tickets()" from the last section as a reviewer would. The message is friendly, the code is shorter, the tests are green. What would you have asked?
+Reading a change before it is merged is called **code review**. The reader looks for what the author can no longer see. Read "Shorten tickets()" from [the last section](#find-the-guilty-change-with-git-bisect) as a reviewer would. The message is friendly, the code is shorter, the tests are green. What would you have asked?
 
 | Look at | For Oskar's change |
 |---|---|
@@ -723,7 +723,7 @@ repository, commit, branch, merge, conflict, pull request, code review, version 
 
 ### What comes next
 
-Search for "terrace" and you get the winter terrace too. You would like to type `terrace and not winter`, but for Aimee, "and" and "not" are only two more words that a note should contain. To understand such a request, it has to know a grammar. The first chapter of part II, "Parsers and interpreters: a small language of your own", builds one. Do it on a new branch.
+Search for "terrace" and you get the winter terrace too. You would like to type `terrace and not winter`, but for Aimee, "and" and "not" are only two more words that a note should contain. To understand such a request, it has to know a grammar. [The first chapter of part II](#chapter-query-language), "Parsers and interpreters: a small language of your own", builds one. Do it on a new branch.
 
 ## Sources {-}
 

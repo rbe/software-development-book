@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can describe the way from source code to processor instruction and build a program of several parts from scratch.
-- **Prerequisites:** chapters @memory, @algorithms and @query-language, and your folder `aimee` as a Git repository with `collection` and `splitter` in it. You need Go, Rust, the C compiler and pytest, all of which you have used before. The section on build tools installs `make`.
+- **Prerequisites:** chapters @memory, @algorithms and @query-language, and your folder `aimee` as a Git repository with `collection` and `splitter` in it. You need Go, Rust, the C compiler and pytest, all of which you have used before. [The section on build tools](#build-tools-for-python-go-rust-and-c) installs `make`.
 - **Why it matters:** Alone: whoever knows what happens during a build can repeat it on the next computer. With AI: an AI builds all day and gets stuck on messages, and the reader must know which step is speaking.
 - **Languages:** Go leads as the main part of the build, with cross compilation and reproducible files. C shows compiling and linking as single steps. Python shows bytecode, JavaScript in Node the JIT compiler, Rust a second program in the build.
 - **Aimee:** before: `go build` typed by hand, the splitter not built at all. After: `make` builds `bin/aimee-query` and `bin/split`, `make test` runs all tests, `make clean` deletes `bin`. New: `Makefile`, `test_splitter.py`, `README.md` with the versions.

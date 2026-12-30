@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can explain why 0.1 + 0.2 is not exactly 0.3 and why "Müller" turns into garbage, and you avoid both in your own programs.
-- **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py`. Go, Rust and a C compiler are needed only in the section on integers.
+- **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py`. Go, Rust and a C compiler are needed only in [the section on integers](#integers-and-overflow).
 - **Why it matters:** Alone: these faults show up only with real data, and then you search alone. With AI: generated code is tried out with "John" and 10.0 and fails at the first umlaut or the price 19.99.
 - **Languages:** Python leads. C appears for the first time and shows overflow, with Go and Rust beside it. No other section needs a compiler.
 - **Aimee:** before: the state of chapter @functions-and-lists, with `clean_word` and `split_words`. After: the module `text.py` with `normalize(text)`, `trim(part)` and `split(text)`; `find` and `words` use it; `list` sorts by the date at the start of a note, with `date_of(note)`. `add` stores the text unchanged.

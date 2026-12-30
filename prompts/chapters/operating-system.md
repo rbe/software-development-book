@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can watch a running program and explain which files, rights and processes it uses.
-- **Prerequisites:** chapter @source-to-machine, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust and Python. The section on system calls installs `strace`.
+- **Prerequisites:** chapter @source-to-machine, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust and Python. [The section on system calls](#system-calls-asking-the-kernel) installs `strace`.
 - **Why it matters:** Alone: nobody else looks when your service stops at night. With AI: rights decide what a generated program is able to do, whatever it contains.
 - **Languages:** Go leads with `aimeed`. Python, Go and Rust open the same file, so that the common system call shows. Small tools of the command line.
 - **Aimee:** before: programs that finish at once. After: `cmd/aimeed` with the package `watch` prints new, changed and deleted notes and stops cleanly at `SIGINT` and `SIGTERM`. Settings `AIMEE_NOTES` and `AIMEE_INTERVAL`. `deploy/` holds the service for systemd and its fence. `make` builds `bin/aimeed` too.

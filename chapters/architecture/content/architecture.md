@@ -37,7 +37,7 @@ Nine nouns do not decide anything yet. Questions about a bad day do:
 
 Write a number behind the answer wherever you can. "Fast" is a wish. "With 2,000 notes, a search answers within half a second" can be tested, and it can turn out to be unnecessary.
 
-The answers contradict each other. A program that keeps running when one computer fails needs a second computer, and with it the troubles of the next chapter. For a campsite with a paper list, that is a bad deal. So put the answers in order and cross out what you can do without.
+The answers contradict each other. A program that keeps running when one computer fails needs a second computer, and with it the troubles of [the next chapter](#chapter-distributed-systems). For a campsite with a paper list, that is a bad deal. So put the answers in order and cross out what you can do without.
 
 These answers belong in a request to an AI as well. "Build a booking program" leaves all six questions open, and the program you get will have answered them silently.
 
@@ -47,7 +47,7 @@ The first pattern is already running on your computer. In the **client-server mo
 
 In Aimee, `aimeed` is the server. The browser, `clients/ask.py` and the small program in Rust are clients. Remember one rule when you review generated code: a client can be changed by whoever holds it. The form in the browser limits the length of a title, and that is a courtesy. The check that counts happens in the server.
 
-Without the server, or without the way to it, no client can do anything. On a hike without a network, Aimee knows nothing. The alternative is that every device has all the notes. Then nobody has to ask, and two devices may hold two different truths. That is the subject of the next chapter.
+Without the server, or without the way to it, no client can do anything. On a hike without a network, Aimee knows nothing. The alternative is that every device has all the notes. Then nobody has to ask, and two devices may hold two different truths. That is the subject of [the next chapter](#chapter-distributed-systems).
 
 ## Layers
 
@@ -174,7 +174,7 @@ $ go test ./core
 
 Take the line out again. With `_ "example.org/aimee/store/sqlite"` in its place, no test is needed: `store/sqlite` already imports the core, and Go refuses a circle with "import cycle not allowed".
 
-Would this test have found the SQL in the query language? It would not. `query/sql.go` imported nothing suspicious. It put texts together, and that these texts were SQL is visible only to a reader. The function has moved to `store/sqlite`. The visitor from the last chapter made that easy: a visitor may stand in another package. A test guards the border that somebody has thought of. For the rest, somebody has to read.
+Would this test have found the SQL in the query language? It would not. `query/sql.go` imported nothing suspicious. It put texts together, and that these texts were SQL is visible only to a reader. The function has moved to `store/sqlite`. The visitor from [the last chapter](#chapter-design-patterns) made that easy: a visitor may stand in another package. A test guards the border that somebody has thought of. For the rest, somebody has to read.
 
 In Rust, the border can be stricter: put the core into a crate of its own, and leave the database out of its `Cargo.toml`. Then the core cannot name it. Python checks nothing by itself, so there a test has to read the imports, as it does here.
 
@@ -282,7 +282,7 @@ BenchmarkInside-4     	44148872	        26.77 ns/op
 BenchmarkOverHTTP-4   	   18714	     61479 ns/op
 ```
 
-That was on a virtual machine with four CPUs of an Intel Xeon at 2.1 GHz. The call took 27 nanoseconds, the request 61 microseconds, about two thousand times as long. In a second run it was 38 microseconds, still more than a thousand times. And no cable was involved yet. One such request bothers nobody. A page that needs forty of them, one after the other, is slow. Worse, a call inside the program arrives, and a request may not. What to do then fills the next chapter.
+That was on a virtual machine with four CPUs of an Intel Xeon at 2.1 GHz. The call took 27 nanoseconds, the request 61 microseconds, about two thousand times as long. In a second run it was 38 microseconds, still more than a thousand times. And no cable was involved yet. One such request bothers nobody. A page that needs forty of them, one after the other, is slow. Worse, a call inside the program arrives, and a request may not. What to do then fills [the next chapter](#chapter-distributed-systems).
 
 | | Monolith | Microservices |
 |---|---|---|
@@ -341,7 +341,7 @@ Both notes were stored although nobody could send a mail, and no mail was lost. 
 
 The zero in the third line is the price. For a while, the parts of the system know different things. Somebody who asks at the wrong moment gets an old answer. And the way of a note through the program stands nowhere any more. Fowler names this as the danger: such a flow can be hard to see, because it is "not explicit in any program text" [10]. If the mails stay away one day, nothing turns red. You have to notice that something did *not* happen.
 
-Use events where the announcer really does not care about the outcome. Where the answer is needed to go on, ask. Our queue also forgets everything when the program ends. How a queue survives that comes in the next chapter.
+Use events where the announcer really does not care about the outcome. Where the answer is needed to go on, ask. Our queue also forgets everything when the program ends. How a queue survives that comes in [the next chapter](#chapter-distributed-systems).
 
 In Aimee, the folder of notes is the source of events: `watch` announces new, changed and deleted files. The core does not listen to `watch`, though. `cmd/aimeed` stands between them and calls `Take` or `Forget`, so that you can still read in one place what happens.
 
@@ -357,7 +357,7 @@ A test for your own code: read a function aloud to somebody who knows the subjec
 
 ### One word, two meanings
 
-A language has borders. At the reception, a "guest" is somebody with an address and a bill. At the bar, it is an open tab. At the gate, it is something with a license plate. A single type `Guest` for all three would have twenty fields, and each of the three would trip over those of the others. Evans calls the area in which a word has exactly one meaning a **bounded context**. In each one, "guest" is small and clear, and at the border somebody translates. The register from the section on privacy did that, with a pseudonym as its dictionary.
+A language has borders. At the reception, a "guest" is somebody with an address and a bill. At the bar, it is an open tab. At the gate, it is something with a license plate. A single type `Guest` for all three would have twenty fields, and each of the three would trip over those of the others. Evans calls the area in which a word has exactly one meaning a **bounded context**. In each one, "guest" is small and clear, and at the border somebody translates. The register from [the section on privacy](#privacy-by-design-answers-instead-of-data) did that, with a pseudonym as its dictionary.
 
 Aimee has the same situation with "note":
 
@@ -423,9 +423,9 @@ $ git diff --stat
 
 Start `bin/aimeed`, search for something, add a note on the page, and restart.
 
-**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. (The next chapter brings its own record 0004. Give yours the next free number if you keep it.) Name at least two drawbacks of what you choose, and the condition under which you would decide again.
+**Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. ([The next chapter](#chapter-distributed-systems) brings its own record 0004. Give yours the next free number if you keep it.) Name at least two drawbacks of what you choose, and the condition under which you would decide again.
 
-**Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from the section on hidden requirements for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them.
+**Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from [the section on hidden requirements](#hidden-requirements-what-nobody-writes-down) for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them.
 
 <details>
 <summary>Hints for the solution</summary>

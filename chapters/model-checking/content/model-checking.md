@@ -25,7 +25,7 @@ Try to find the mistake in Ulf's design before you read on. It is in the descrip
 
 A test by chance takes *one* order of events per run. Unusual orders come up as rarely in the test as they do in life, and in life there are more days than you have test runs. This chapter turns the question around. Leave the network, the files and the speed aside, keep only what can happen, and try *every* order. That is **model checking**.
 
-It fits a time in which an AI writes the code for a design in a minute. The faster code is written, the more a mistake in the design costs, because it is quickly in five places. And an AI can explain convincingly why Ulf's outbox is safe. The program of the next section cannot be convinced.
+It fits a time in which an AI writes the code for a design in a minute. The faster code is written, the more a mistake in the design costs, because it is quickly in five places. And an AI can explain convincingly why Ulf's outbox is safe. The program of [the section after next](#try-every-order-a-checker-in-thirty-lines) cannot be convinced.
 
 ## States and steps
 

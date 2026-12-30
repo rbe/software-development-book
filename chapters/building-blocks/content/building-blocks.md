@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can solve a small task with variables, conditions and loops, and you recognize these blocks in Python, Go and Rust.
 
-**Prerequisites:** chapter @first-program. You need your folder `aimee` with the repaired `aimee.py` and the file `notes.txt`. Go and Rust are needed only in the last section and for one loop of the exercise.
+**Prerequisites:** chapter @first-program. You need your folder `aimee` with the repaired `aimee.py` and the file `notes.txt`. Go and Rust are needed only in [the last section](#the-same-blocks-in-go-and-rust) and for one loop of the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. What is said about the command line of macOS and about PowerShell was not tried out. State: December 2026.
 
@@ -62,7 +62,7 @@ The sign `=` causes trouble because it is known from school, where it states tha
 260
 ```
 
-Python takes the old value 240, adds 20 for the shipping, and stores the result under the same name. The old value is no longer there. Nothing on the screen tells you about it, just as the `"w"` in the last chapter did not.
+Python takes the old value 240, adds 20 for the shipping, and stores the result under the same name. The old value is no longer there. Nothing on the screen tells you about it, just as the `"w"` in [the last chapter](#chapter-first-program) did not.
 
 Now predict the last line of this experiment before you type it:
 
@@ -127,7 +127,7 @@ The type decides what an operation does. Predict both results:
 '24035'
 ```
 
-Between numbers, `+` adds. Between strings, it joins, which is how `note + "\n"` got its end of line in the last chapter. Python prints strings with single quotes. They mean the same as double ones. And if you mix the types?
+Between numbers, `+` adds. Between strings, it joins, which is how `note + "\n"` got its end of line in [the last chapter](#chapter-first-program). Python prints strings with single quotes. They mean the same as double ones. And if you mix the types?
 
 ```python
 >>> "240" + 35
@@ -502,7 +502,7 @@ else:
     note = input("> ")
 ```
 
-`sys.argv` holds the words you typed after `python3`, in their order [3]. It is a *list*, and the next chapter is about lists. For now, three things are enough:
+`sys.argv` holds the words you typed after `python3`, in their order [3]. It is a *list*, and [the next chapter](#chapter-functions-and-lists) is about lists. For now, three things are enough:
 
 | Code | What it gives |
 |---|---|
@@ -572,7 +572,7 @@ This is not nice, but it is honest. The program stops before it calculates with 
 
 The person at the keyboard means no harm, but types "35 euros", or nothing, or -5. You have now met all three. Once a program is used by strangers, some of them will try out on purpose what it does not expect. The habit is the same in both cases: at the place where something comes in, decide what you accept, and refuse the rest *before* you use it.
 
-Aimee still has a hole of this kind. Between quotes, the command line of Linux also accepts a line break. One note then becomes two lines in the file and is counted twice. Checking input continues in the next chapter. What strangers can do with an unchecked input is the subject of the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
+Aimee still has a hole of this kind. Between quotes, the command line of Linux also accepts a line break. One note then becomes two lines in the file and is counted twice. Checking input continues in [the next chapter](#chapter-functions-and-lists). What strangers can do with an unchecked input is the subject of the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
 > **Remember:** Every input is text at first, and it can be any text. Convert it, check it, and only then use it.
 
@@ -606,7 +606,7 @@ The core of `saving.rs`:
     println!("Months: {months}");
 ```
 
-You can read this without help. `let` creates a variable. `mut` you know from the last chapter: without it, a variable keeps its first value forever [9]. Leave it out at `months`, and the compiler objects:
+You can read this without help. `let` creates a variable. `mut` you know from [the last chapter](#chapter-first-program): without it, a variable keeps its first value forever [9]. Leave it out at `months`, and the compiler objects:
 
 ```console {os=all}
 $ rustc --edition 2024 saving.rs
@@ -739,7 +739,7 @@ Decide beforehand how you will notice that it works. What number do you expect, 
 
 1. Write a program `forever.py` that prints a counter, 1, 2, 3 and so on, and never stops. It must not write to a file.
 2. Start it, and stop it with Ctrl and C. How far did it get?
-3. Change one line so that it stops after 5. Which of the two questions from the section on loops did you answer with it?
+3. Change one line so that it stops after 5. Which of the two questions from [the section on loops](#loops-for-while-and-when-to-stop) did you answer with it?
 
 <details>
 <summary>Hints for the solution</summary>

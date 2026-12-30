@@ -12,3 +12,6 @@ sansfont: "DejaVu Sans"
 monofont: "DejaVu Sans Mono"
 monofontoptions: [Scale=0.8]
 colorlinks: true
+linkcolor: link
+urlcolor: link
+toccolor: black

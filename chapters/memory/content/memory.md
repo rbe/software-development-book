@@ -404,7 +404,7 @@ error[E0382]: borrow of moved value: `title`
 ...
 ```
 
-There is no program that could print the wrong text. Compare the two reports: they name the same places, release and use. The difference is *when* you get them. AddressSanitizer needed a run that went past the mistake. The compiler read the text. What "moved" means comes in the next section.
+There is no program that could print the wrong text. Compare the two reports: they name the same places, release and use. The difference is *when* you get them. AddressSanitizer needed a run that went past the mistake. The compiler read the text. What "moved" means comes in [the next section](#ownership-rusts-answer).
 
 ### Double free
 
@@ -522,7 +522,7 @@ fn main() {
 }
 ```
 
-`&` borrows for reading, `&mut` for changing. This is what the `&` meant in the first lines of the Rust functions in the last chapters. The `*` there is the one from C: go to the place and use what lies there. The program prints `2 drinks: ["tea", "milk"]`. In Python, you had to know whether a function changes your list. Here you can see it at the call: `&mut` may change it, `&` may not.
+`&` borrows for reading, `&mut` for changing. This is what the `&` meant in the first lines of the Rust functions in chapters @functions-and-lists and @files-and-errors. The `*` there is the one from C: go to the place and use what lies there. The program prints `2 drinks: ["tea", "milk"]`. In Python, you had to know whether a function changes your list. Here you can see it at the call: `&mut` may change it, `&` may not.
 
 One rule governs all borrowing: at any time there is either one reference for changing or any number for reading [10]. That sounds like red tape. The next pair shows what it is good for.
 

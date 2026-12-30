@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can make a messy program readable in small steps without changing what it does, and say for each rule when to break it.
-- **Prerequisites:** chapters @styles and @first-tests, chapter @versions, and your folder `aimee` with its tests and the folder `collection` in it. Go and Rust are needed only for one section.
+- **Prerequisites:** chapters @styles and @first-tests, chapter @versions, and your folder `aimee` with its tests and the folder `collection` in it. Go and Rust are needed only for [one section](#the-same-in-go-and-rust).
 - **Why it matters:** Alone: in half a year you are the stranger who reads the code. With AI: you are the only human who judges generated code.
 - **Languages:** Python leads. Go and Rust show one small function each, because formatter and linter come with the language there.
 - **Aimee:** before: the modules and tests from @first-tests. In between, `ranking_messy.py` takes the place of `ranking.py`. The reader works in a copy of the state of @versions, because their own `ranking.py` has had `order` since @query-language. After: the same behavior, docstrings in `ranking.py`, one more test in `test_ranking.py`, `compare.py` and `README.md`.

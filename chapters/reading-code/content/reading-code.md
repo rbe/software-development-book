@@ -259,7 +259,7 @@ tent
 
 That is right. You still cannot write Haskell, and you do not know why there is a `_` in `mapM_`. For the question "which things does it show?", you did not need it. Would a loan of exactly 14 days be printed? Now you know where to look: it is `>` again, as in Edda's shop.
 
-What about an AI? It knows every language in this chapter, and it is good at step 6: "What does `mapM_` do in this line? One sentence." It can also turn the whole program into Python for you. Then you have two programs, and you can check whether they do the same by running both with the same input. Do steps 1 to 5 yourself first. Otherwise you cannot tell whether its explanation belongs to this program, and the next chapter shows how convincing a wrong one can be.
+What about an AI? It knows every language in this chapter, and it is good at step 6: "What does `mapM_` do in this line? One sentence." It can also turn the whole program into Python for you. Then you have two programs, and you can check whether they do the same by running both with the same input. Do steps 1 to 5 yourself first. Otherwise you cannot tell whether its explanation belongs to this program, and [the next chapter](#chapter-ai-as-tutor) shows how convincing a wrong one can be.
 
 ## Write it as its people do
 

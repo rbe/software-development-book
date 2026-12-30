@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can make a messy program readable in small steps without changing what it does, and say for each rule when to break it.
 
-**Prerequisites:** chapters @styles and @first-tests, chapter @versions, and your folder `aimee` with its tests and the folder `collection` in it. Go and Rust are needed only for one section.
+**Prerequisites:** chapters @styles and @first-tests, chapter @versions, and your folder `aimee` with its tests and the folder `collection` in it. Go and Rust are needed only for [one section](#the-same-in-go-and-rust).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, black 26.3.1, flake8 7.3.0, Go 1.26.8 and Rust 1.93.1. macOS and Windows were not tried out, and the request to an AI was not sent to one. The second edition of "Clean Code" we know from its table of contents and from the discussion that is printed in its appendix, not from the whole book. State: December 2026.
 
@@ -54,7 +54,7 @@ The strong sense is the one of this chapter: written *for* a human being. The pr
 
 The computer gives you no help with that. The names `n`, `ix` and `w` are as good to it as any others, and the 35 dots just proved it. So a green test is no answer to the question whether code is human readable. Only a human being can give one. The cheapest check takes two minutes: show a function to somebody who has never seen it, and ask them to tell you what it does. Do not explain anything. Where they hesitate, there is something to repair. If nobody is there, wait until next week and be that person yourself.
 
-**Clean Code** is the best-known name for this goal. It is the title of a book by Robert C. Martin, whom many call "Uncle Bob". He wanted to break the habit of very large functions, as he later said, which were common in the early days of the web [3]. The first edition came in 2008, the second, a complete rewrite, in the autumn of 2025 [4]. Its rules have also met with strong contradiction, which gets its own section.
+**Clean Code** is the best-known name for this goal. It is the title of a book by Robert C. Martin, whom many call "Uncle Bob". He wanted to break the habit of very large functions, as he later said, which were common in the early days of the web [3]. The first edition came in 2008, the second, a complete rewrite, in the autumn of 2025 [4]. Its rules have also met with strong contradiction, which gets [its own section](#the-other-side-ousterhouts-objections).
 
 ## Names that say it
 

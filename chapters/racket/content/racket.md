@@ -103,7 +103,7 @@ Lisp only has another habit about the order: what is to be done stands in front.
 
 Go kept a filter and its date in one node. Here, `since` is a small list of its own.
 
-Now the parentheses have an explanation. Other languages have a syntax that is comfortable for people, and a parser turns it into a tree. In Lisp, people do the work of the parser. What they get for it is the subject of the sections on data and macros.
+Now the parentheses have an explanation. Other languages have a syntax that is comfortable for people, and a parser turns it into a tree. In Lisp, people do the work of the parser. What they get for it is the subject of the sections on [data](#code-as-data) and [macros](#macros-extend-the-language).
 
 > **Tip:** Lisp programmers do not count parentheses. An editor that shows the partner of each one does it for them, and the indentation shows the structure. All closing ones stand together at the end of the last line.
 
@@ -368,7 +368,7 @@ The last expression is what you get if you put the pieces in by hand. There, you
 
 ### The same idea in another syntax
 
-Rust has macros as well. You have used one since the first chapter: the exclamation mark in `println!` marks it. Here is `show` in Rust, in `show.rs`:
+Rust has macros as well. You have used one since [the first chapter](#chapter-first-program): the exclamation mark in `println!` marks it. Here is `show` in Rust, in `show.rs`:
 
 ```rust {file=show.rs}
 macro_rules! show {

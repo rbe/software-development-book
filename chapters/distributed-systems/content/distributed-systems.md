@@ -129,7 +129,7 @@ func (v Version) Includes(other Version) bool {
 }
 ```
 
-"Time" is a plain counter here, and the section on logical clocks explains it. What matters now is that two versions can be compared, with one of three results:
+"Time" is a plain counter here, and [the section on logical clocks](#logical-clocks-no-common-time) explains it. What matters now is that two versions can be compared, with one of three results:
 
 | Workshop | Train | What it means |
 |---|---|---|
@@ -445,7 +445,7 @@ If they always had a network, a single `aimeed` in the workshop would do, and bo
 
 There are tasks for which one computer really is too small. In 2004, Jeffrey Dean and Sanjay Ghemawat of Google described *MapReduce* for them. The programmer writes only two functions. One turns each piece of the data into pairs, the other one summarizes all pairs with the same key, like your word counter. Everything else is done by the system: dividing the data, distributing it to large numbers of ordinary machines, and repeating the work of those that fail [20]. What was new was less the calculation than the fact that a failure became an everyday event which the programmer does not have to think about.
 
-The same questions apply to the microservices of the last chapter, and to an AI that proposes a queue, a cache and three services for forty notes. Every arrow between two boxes that leads over a network has the three results: worked, failed, nobody knows.
+The same questions apply to the microservices of [the last chapter](#chapter-architecture), and to an AI that proposes a queue, a cache and three services for forty notes. Every arrow between two boxes that leads over a network has the three results: worked, failed, nobody knows.
 
 ## Exercise: cut the line
 

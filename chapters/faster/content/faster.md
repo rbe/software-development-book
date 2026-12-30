@@ -293,7 +293,7 @@ pub unsafe extern "C" fn splitter_split(start: *const u8, length: usize) -> Word
 }
 ```
 
-`no_mangle` leaves the name as it is, so that the outside can find it. Normally the Rust compiler adds something of its own to each name [10]. The word `unsafe` gets a section to itself. The rest is a translation at the border: bytes become a `&str` after a check that they are valid UTF-8, and the finished words become an address and a length. `Box::into_raw` hands over the ownership. From now on Rust will not clear up this memory by itself, and somebody has to return it by calling the second function, `splitter_free`.
+`no_mangle` leaves the name as it is, so that the outside can find it. Normally the Rust compiler adds something of its own to each name [10]. The word `unsafe` gets [a section to itself](#what-unsafe-means-in-rust). The rest is a translation at the border: bytes become a `&str` after a check that they are valid UTF-8, and the finished words become an address and a length. `Box::into_raw` hands over the ownership. From now on Rust will not clear up this memory by itself, and somebody has to return it by calling the second function, `splitter_free`.
 
 ### The Python side
 

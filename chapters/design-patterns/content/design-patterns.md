@@ -170,7 +170,7 @@ The other doors stay open. `aimee-query` still uses the parser directly, because
 
 **The problem.** We want to know how long searches take in daily use. But no search should contain a stopwatch.
 
-A **decorator** looks from outside like the thing inside, passes every call on, and adds something of its own. In Aimee, a way to search is a function from a query to hits (the type `Way` comes in the section on strategy). So a decorator takes such a function and returns another:
+A **decorator** looks from outside like the thing inside, passes every call on, and adds something of its own. In Aimee, a way to search is a function from a query to hits (the type `Way` comes in [the section on strategy](#strategy-the-same-question-another-way)). So a decorator takes such a function and returns another:
 
 ```go {file=search/ways.go}
 // Measured searches like way. Afterwards it reports the number of hits and the time.
@@ -559,7 +559,7 @@ $ go doc bufio.Scanner
 
 **Part B: remove one (25 minutes).** Take the visitor out of `Wanted`: write `query/wanted.go` as one function with a `switch`, with nothing else in the file. Predict which tests turn red. Then run `make test`.
 
-**Part C: decide (10 minutes).** Add the kind of node `Title` once more, as in the section on the visitor, and look at what the compiler now says about `Wanted`. Then decide which version stays, and justify it in two sentences.
+**Part C: decide (10 minutes).** Add the kind of node `Title` once more, as in [the section on the visitor](#visitor-a-new-question-for-an-old-tree), and look at what the compiler now says about `Wanted`. Then decide which version stays, and justify it in two sentences.
 
 **Part D: a pattern on request (15 minutes).** Ask an AI: "Write a Python program that prints a shopping list sorted by shop. Use suitable design patterns." Then ask for the same without the last sentence. Compare the lines, and go through the four questions for each pattern in the first version.
 

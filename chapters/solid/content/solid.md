@@ -376,7 +376,7 @@ Leave out `dyn` and `Box` and write both sources directly into a list, and the c
 
 Aimee uses both within a few lines. `Find` accepts any `Source`: subtype polymorphism, because each finds in its own way. `slices.SortFunc` sorts hits, names or dates: parametric, because sorting is always the same. This gives you a rule for the choice. If the *behavior* differs, take an interface. If only the *type* differs, take a gap.
 
-Is a `map` from names to functions, as in the section on the letter O, a fifth way? You could call it that. Often it is the shortest.
+Is a `map` from names to functions, as in [the section on the letter O](#o-open-for-extension-closed-for-change), a fifth way? You could call it that. Often it is the shortest.
 
 ## Composition over inheritance
 

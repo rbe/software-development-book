@@ -153,13 +153,16 @@ If the English chapter changes later, `make status` reports the German one as be
 
 ### Order, parts and numbers
 
-There are no numbers in the texts. The build counts:
+There are no numbers in the texts. The build counts, and turns every reference into a link:
 
 | In the text | In the book |
 |---|---|
 | `chapter @memory`, `Kapitel @memory` | number of the chapter in `chapters/memory/` |
 | `section @value-and-reference` | number of the section with the English heading "Value and reference" |
 | `figure @stack-and-heap` | number of the figure `stack-and-heap.svg` |
+| `[the next section](#some-heading)`, `[the last chapter](#chapter-memory)` | the same words, as a link |
+
+Sources, terms, parts of an exercise and names of programs become links by themselves. The table in [`prompts/book.md`](prompts/book.md), "Every reference is a link", shows all of them.
 
 To move a chapter, move its line in `order.txt` and its entries in `CONTENTS.md` and `prompts/plan.md`, then run `make diagrams`, because figures can show chapter numbers. `make check` reminds you. The build stops at an unknown or ambiguous reference.
 

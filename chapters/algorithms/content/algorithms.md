@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can estimate how the running time of a program grows with the data, and check the estimate by measuring.
 
-**Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
+**Prerequisites:** chapter @data-structures. For [the last section](#ranking-the-hits-and-finding-a-word-with-a-typo), you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. mypy 1.19.1 finds nothing wrong in the type hints. macOS and Windows were not tried out. State: December 2026.
 
@@ -472,7 +472,7 @@ These are the scores for "the terrace":
 
 The café has moved from the first place to the last. Check one line with a calculator: 2/21 · log(40/34) + 2/21 · log(40/3).
 
-TF-IDF is a heuristic too. It knows nothing about what you meant, and it prefers short notes, because one word has a larger share in them. Whether an order is good can only be judged with questions whose answers you know. The collection has some in `questions.tsv`, and a later chapter will use them.
+TF-IDF is a heuristic too. It knows nothing about what you meant, and it prefers short notes, because one word has a larger share in them. Whether an order is good can only be judged with questions whose answers you know. The collection has some in `questions.tsv`, and chapter @first-tests will use them.
 
 ### One letter wrong
 
