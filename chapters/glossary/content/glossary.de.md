@@ -214,6 +214,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Digitale Signatur** (digital signature). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Kapitel @secure-programs*
 
+**Direkte Manipulation** (direct manipulation). To see things on the screen, touch and change them at once, instead of describing the change in a command. *Kapitel @usability*
+
 **DNS**. The Domain Name System, a worldwide directory that leads from names such as www.example.org to addresses. *Kapitel @networking*
 
 **Dokumentation** (documentation). Texts that explain a program to the people who use, call or change it. *Kapitel @clean-code*
@@ -266,6 +268,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fehlerkorrektur** (error correction). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Kapitel @information*
 
+**Fehlermeldung** (error message). The text by which a program says what went wrong and, if it is a good one, what to do now. *Kapitel @usability*
+
 **Fehlerrückführung** (backpropagation). A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it. *Kapitel @understanding-ai*
 
 **Fehlerursache** (root cause). The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again. *Kapitel @debugging*
@@ -275,6 +279,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Fehlerwert** (error value). An ordinary value that a function returns to say what went wrong, as usual in Go. *Kapitel @files-and-errors*
 
 **Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
+
+**Fitts' Gesetz** (Fitts's law). The time to hit a target grows with its distance and shrinks with its size. *Kapitel @usability*
 
 **Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
 
@@ -297,6 +303,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 ### G
 
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
+
+**Gebrauchstauglichkeit** (usability). How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are. *Kapitel @usability*
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
@@ -482,6 +490,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Mensch in der Schleife** (human in the loop). A person without whose decision a certain step of an automatic process does not happen. *Kapitel @ai-agents*
 
+**Mentales Modell** (mental model). What a user believes about how a program works inside. *Kapitel @usability*
+
 **Messwert** (metric). A number that a program keeps counting while it runs, such as answered requests or used tokens. *Kapitel @operations*
 
 **Microservice** (microservice). A small program with its own data that does one part of a larger application and can be replaced by itself. *Kapitel @architecture*
@@ -497,6 +507,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Kapitel @ai-agents*
 
 **Modul** (module). A part of a program with a border: outside, what others may use, and inside, the rest. *Kapitel @design*
+
+**Modus** (mode). A state of a program in which the same action has another effect than usual. *Kapitel @usability*
 
 **Monade** (monad). A type with a rule for chaining steps in which each step uses the result of the one before, for example steps that may find nothing. *Kapitel @haskell*
 
@@ -660,6 +672,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Rückgabewert** (return value). The value that a function hands back to the place where it was called. *Kapitel @functions-and-lists*
 
+**Rückmeldung** (feedback). The answer of a program to an action, by which the user sees that and how it worked. *Kapitel @usability*
+
 **Rücknahme** (rollback). Putting the version from before back in place after a bad delivery. *Kapitel @delivery*
 
 **Rücksetzverfahren** (backtracking). A way of searching that goes back to the last choice when it gets stuck and tries the next possibility. *Kapitel @declarative*
@@ -705,6 +719,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Shell** (shell). The program that reads the commands you type and starts other programs for them. *Kapitel @operating-system*
 
 **Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
+
+**Signifikator** (signifier). A sign on a thing that says what can be done with it, such as a label on a button. *Kapitel @usability*
 
 **Sitzung** (session). The time between login and logout, during which a server recognizes the same visitor. *Kapitel @web-application*
 
@@ -849,6 +865,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Unittest** (unit test). A test that checks one small piece of a program by itself, usually a single function. *Kapitel @first-tests*
 
 **Unveränderlichkeit** (immutability). The property of a value that nobody can change after it was made. *Kapitel @styles*
+
+**Usability-Test** (usability test). To watch people doing a task with a program, without helping them, to find out where they fail. *Kapitel @usability*
 
 **UTF-8**. The usual encoding for Unicode, which stores each character in one to four bytes. *Kapitel @numbers-and-text*
 

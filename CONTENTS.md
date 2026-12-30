@@ -379,6 +379,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - XSS and CSRF: foreign code in your page
 - Accessibility: usable without a mouse
 
+### Usability: programs people understand
+
+`usability`, German: Usability: Programme, die man versteht
+
+- The wrong button: whose fault is it?
+- What people see, and what they think it does
+- From typing to pointing: Sketchpad and the mouse
+- Modes: the same key, another effect
+- Undo is better than "Are you sure?"
+- How fast is fast enough?
+- Count before you build: keystrokes and targets
+- Words on the screen
+- Watch somebody: the usability test
+
 ### Clean Code: readable for the next person
 
 `clean-code`, German: Clean Code: lesbar für den Nächsten

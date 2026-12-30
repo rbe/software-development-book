@@ -37,6 +37,7 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | II | TCP, HTTP, TLS, JSON, design of interfaces | `networking` |
 | II | Relational databases, transactions, indexes, NoSQL | `databases` |
 | II | Web pages, forms, sessions, login, attacks on web applications | `web-application` |
+| II | Usability: signifiers, modes, undo, response times, tests with people | `usability` |
 | II | Clean Code and its critics, human readable code, naming, refactoring | `clean-code` |
 | II | Coding with an AI, invented packages, the move of Bun to Rust | `coding-with-ai` |
 | II | Coupling and cohesion, contracts, state machines | `design` |

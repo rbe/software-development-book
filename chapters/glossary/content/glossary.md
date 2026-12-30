@@ -256,6 +256,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **digital signature** (Digitale Signatur). A value calculated from a text with a private key, with which everybody who has the public key can check who signed the text and that it is unchanged. *Chapter @secure-programs*
 
+**direct manipulation** (Direkte Manipulation). To see things on the screen, touch and change them at once, instead of describing the change in a command. *Chapter @usability*
+
 **distributed system** (Verteiltes System). Several computers that work on something together and can talk only by sending messages. *Chapter @distributed-systems*
 
 **divide and conquer** (Teile und herrsche). A way to build algorithms that splits a task into smaller ones of the same kind, solves those and puts the results together. *Chapter @algorithms*
@@ -296,6 +298,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **error correction** (Fehlerkorrektur). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Chapter @information*
 
+**error message** (Fehlermeldung). The text by which a program says what went wrong and, if it is a good one, what to do now. *Chapter @usability*
+
 **error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
 
 **error value** (Fehlerwert). An ordinary value that a function returns to say what went wrong, as usual in Go. *Chapter @files-and-errors*
@@ -322,9 +326,13 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **feature flag** (Funktionsschalter). A switch that decides while a program runs whether a new part is visible, and for whom. *Chapter @delivery*
 
+**feedback** (Rückmeldung). The answer of a program to an action, by which the user sees that and how it worked. *Chapter @usability*
+
 **file permissions** (Dateirechte). The notes on a file or folder that say who may read, change or start it. *Chapter @operating-system*
 
 **fine-tuning** (Nachtrainieren). Training a finished model a little further with examples for one purpose. *Chapter @understanding-ai*
+
+**Fitts's law** (Fitts' Gesetz). The time to hit a target grows with its distance and shrinks with its size. *Chapter @usability*
 
 **floating-point number** (Gleitkommazahl). A number with a point that is stored with limited accuracy, so that 0.1 is only nearly a tenth. *Chapter @numbers-and-text*
 
@@ -526,6 +534,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **memory leak** (Speicherleck). Memory that is no longer needed is never given back, so the program uses more and more of it. *Chapter @memory*
 
+**mental model** (Mentales Modell). What a user believes about how a program works inside. *Chapter @usability*
+
 **merge** (Zusammenführung). Bringing two lines of work in a repository together again. *Chapter @versions*
 
 **message** (Nachricht). A request to an object, with a name and sometimes further objects; the object itself decides which code answers it. *Chapter @smalltalk*
@@ -545,6 +555,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **minimum viable product** (Kleinstes nützliches Produkt). The smallest version of a program that is already of use to somebody and shows whether the idea is right, MVP for short. *Chapter @scoping*
 
 **mock object** (Mock). A test double that knows which calls to expect and checks whether they were made. *Chapter @first-tests*
+
+**mode** (Modus). A state of a program in which the same action has another effect than usual. *Chapter @usability*
 
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Chapter @ai-agents*
 
@@ -786,6 +798,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **signal** (Signal). A short message that the kernel delivers to a running program, for example the request to stop. *Chapter @operating-system*
 
+**signifier** (Signifikator). A sign on a thing that says what can be done with it, such as a label on a button. *Chapter @usability*
+
 **similarity measure** (Ähnlichkeitsmaß). A calculation that turns two vectors into one number that says how alike they are. *Chapter @semantic-search*
 
 **single responsibility principle** (Eine Zuständigkeit). The rule that a part of a program should have only one reason to change. *Chapter @solid*
@@ -919,6 +933,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 **unification** (Unifikation). Finding values for variables so that two sides, such as a question and a fact, become the same. *Chapter @declarative*
 
 **unit test** (Unittest). A test that checks one small piece of a program by itself, usually a single function. *Chapter @first-tests*
+
+**usability** (Gebrauchstauglichkeit). How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are. *Chapter @usability*
+
+**usability test** (Usability-Test). To watch people doing a task with a program, without helping them, to find out where they fail. *Chapter @usability*
 
 **use after free** (Zugriff nach Freigabe). A program uses memory that it has already given back, where other data may lie by now. *Chapter @memory*
 

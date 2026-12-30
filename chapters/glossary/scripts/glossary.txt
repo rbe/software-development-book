@@ -303,6 +303,15 @@ web-application|rate limiting|Anfragebegrenzung|Accepting only a certain number 
 web-application|cross-site scripting|Cross-Site-Scripting|An attack, XSS for short, in which a stranger's text runs as a program in somebody else's web page.||
 web-application|cross-site request forgery|Cross-Site-Request-Forgery|An attack, CSRF for short, in which a foreign web page makes the browser of a logged-in visitor send a request.||
 web-application|accessibility|Barrierefreiheit|The property of a program that people can use it whatever they see, hear or type with.||en
+usability|usability|Gebrauchstauglichkeit|How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are.||
+usability|signifier|Signifikator|A sign on a thing that says what can be done with it, such as a label on a button.||
+usability|feedback|Rückmeldung|The answer of a program to an action, by which the user sees that and how it worked.||both
+usability|mental model|Mentales Modell|What a user believes about how a program works inside.||
+usability|direct manipulation|Direkte Manipulation|To see things on the screen, touch and change them at once, instead of describing the change in a command.||
+usability|mode|Modus|A state of a program in which the same action has another effect than usual.||both
+usability|Fitts's law|Fitts' Gesetz|The time to hit a target grows with its distance and shrinks with its size.||
+usability|error message|Fehlermeldung|The text by which a program says what went wrong and, if it is a good one, what to do now.||both
+usability|usability test|Usability-Test|To watch people doing a task with a program, without helping them, to find out where they fail.||
 design|module|Modul|A part of a program with a border: outside, what others may use, and inside, the rest.||both
 design|abstraction|Abstraktion|A description that keeps what matters to the user of a thing and leaves out how it works inside.||
 design|information hiding|Geheimnisprinzip|Giving each decision that may change to one module, so that no other part of the program relies on it.||

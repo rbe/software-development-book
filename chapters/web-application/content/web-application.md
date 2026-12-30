@@ -582,7 +582,7 @@ frontend, backend, HTML, CSS, JavaScript, DOM, session, cookie, authentication, 
 
 ### What comes next
 
-Aimee now has pages, a login and three locks, and more code than you can keep in your head at once. Before it grows further, chapter @clean-code goes back to one function of the search and asks what makes a program readable for somebody who sees it for the first time. In half a year, that will be you.
+Aimee now has pages, a login and three locks. The browser can use them, and so can you, because you built them. Whether anybody else can is another question, and no test in Go answers it. Chapter @usability shows how to find out.
 
 ## Sources {-}
 

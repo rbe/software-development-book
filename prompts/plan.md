@@ -96,6 +96,14 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Koen Claessen and John Hughes | Property-based tests | QuickCheck, ICFP 2000 | @haskell |
 | Tim Berners-Lee | The web and HTTP | Proposal at CERN, March 1989; The Original HTTP as defined in 1991 | @networking |
 | Edgar F. Codd | The relational model | A Relational Model of Data for Large Shared Data Banks, June 1970 | @databases |
+| Donald Norman | The error of the user is an error of the design | The Design of Everyday Things, 1988, revised 2013 | @usability |
+| Ivan Sutherland | Drawing directly on the screen | Sketchpad, dissertation, January 1963 | @usability |
+| Douglas Engelbart and Bill English | The mouse, and a computer for thinking together | Demonstration in San Francisco, 9 December 1968 | @usability |
+| Larry Tesler | No modes, copy and paste | A Personal History of Modeless Text Editing and Cut/Copy-Paste, 2012 | @usability |
+| Jef Raskin | Undo instead of a warning | The Humane Interface, 2000, read only in summary | @usability |
+| T. V. Raman | Speak the content, not the screen | Emacspeak: A Speech Interface, CHI 1996 | @usability |
+| Paul Fitts | Large and near targets are hit faster | 1954; today's form by MacKenzie | @usability |
+| Jakob Nielsen | Three limits for answers, tests with few people | Articles of 2000 and 2010; objection by Laura Faulkner, 2003 | @usability |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Phil Karlton | "There are only two hard things in Computer Science: cache invalidation and naming things" | A saying, no text by Karlton known; collected by Martin Fowler: Two Hard Things, 14 July 2009, <https://martinfowler.com/bliki/TwoHardThings.html> | @clean-code, @distributed-systems |
@@ -515,6 +523,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
 - Length: 24 pages
 
+### Usability: programs people understand (Usability: Programme, die man versteht)
+- File: chapters/usability/content/usability.md
+- Learning goal: The reader can find the places where people fail with a program, explain why, repair them, and has watched somebody use it.
+- Why: Alone: You know where everything is, so you are the worst judge of your own program. With AI: it builds pages that look like all others, and has never stood in the kitchen where they are used.
+- Must cover: whose fault a wrong click is; undo instead of a question; limits for answers; a model that counts steps, and its error; a test with three people; why "five users are enough" is no promise
+- Concepts: usability (Gebrauchstauglichkeit), signifier (Signifikator), feedback (Rückmeldung), mental model (mentales Modell), direct manipulation (direkte Manipulation), mode (Modus), Fitts's law (Fitts' Gesetz), error message (Fehlermeldung), usability test (Usability-Test)
+- People: Donald Norman (The error is in the design); Ivan Sutherland (Drawing on the screen); Douglas Engelbart and Bill English (The mouse, and a system for thinking together); Larry Tesler (No modes); Jef Raskin (Undo instead of a warning); T. V. Raman (Speak the content, not the screen); Stuart Card, Thomas Moran and Allen Newell (Count keystrokes); Paul Fitts (Large and near); Jakob Nielsen (Limits for answers, tests with few people), with the objection by Laura Faulkner
+- Prerequisites: chapters @web-application, @information
+- Languages: JavaScript in the browser, Python for the calculations
+- Aimee: unchanged; the exercise watches people use the search page
+- Exercise: Write down five guesses, watch three people, compare, and repair one thing
+- Figures: gulfs.svg shows the two ways between person and program, because every problem lies on one of them
+- Length: 16 pages
+
 ### Clean Code: readable for the next person (Clean Code: lesbar für den Nächsten)
 - File: chapters/clean-code/content/clean-code.md
 - Learning goal: The reader can make a messy program readable in small steps without changing what it does, and say for each rule when to break it.
@@ -880,6 +902,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | DRY, KISS, YAGNI, documentation | @clean-code |
 | Divide and conquer, greedy algorithms, dynamic programming | @algorithms |
 | Compression, checksums, error correction | @information |
+| Usability: undo, modes, response times, tests with people | @usability; use without a mouse in @web-application |
 | Regular expressions and their limits | @query-language |
 | Test doubles and property-based tests | @first-tests, @haskell |
 | Build tools, linking, profilers | @source-to-machine, @faster |
@@ -944,7 +967,7 @@ Decided by Ralf:
     - "let it crash" in Elixir (@concurrency)
     - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
-    - chapters on information (@information), wished for on 30 December 2026 with the list of people in Ralf's notebook
+    - chapters on information (@information) and usability (@usability), wished for on 30 December 2026 with the list of people in Ralf's notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 
