@@ -459,7 +459,7 @@ maintainability, stability, bus factor, semantic conflict, deprecation, code own
 
 ### What comes next
 
-Part II ends here. You can now build a program that lasts, and work on it with others. Whether anybody needs it is another question. Part III is about speed: AI, the cloud, and ideas that reach their users within days. Chapter @scoping begins without a line of code, with the question what you can leave out.
+You can now build a program that lasts, and work on it with others. Before part III speeds things up with AI and the cloud, it is worth turning around once. Chapter @history shows how programming became what it is, which promises were made on the way, and what you can learn from them for the next one.
 
 ## Sources {-}
 

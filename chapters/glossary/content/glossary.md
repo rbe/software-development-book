@@ -84,6 +84,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **backward compatibility** (Abwärtskompatibilität). A new version still works with everything that was made for the old one. *Chapter @networking*
 
+**batch processing** (Stapelverarbeitung). Working through a pile of tasks one after the other, without anybody sitting in front of the machine. *Chapter @history*
+
 **benchmark** (Vergleichsmessung). A measurement that is repeated under the same conditions to compare the speed of programs or versions. *Chapter @faster*
 
 **bias** (Verzerrung). A lean to one side in the results of a model, usually taken over from its training texts. *Chapter @understanding-ai*
@@ -522,6 +524,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **macro** (Makro). A rule that turns a piece of code into other code before the program runs. *Chapter @racket*
 
+**mainframe** (Großrechner). A large computer that many users share and that runs without a break for many years. *Chapter @history*
+
 **maintainability** (Wartbarkeit). How easily a person who did not write a program can understand it, change it and show that the change is right. *Chapter @teams*
 
 **managed service** (Verwalteter Dienst). A finished program, such as a database, that a provider runs, updates and repairs for you. *Chapter @cloud*
@@ -684,6 +688,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **pull request** (Pull Request). A proposal on a service such as GitHub to merge a branch, with a page where others can see and discuss the changes. *Chapter @versions*
 
+**punched card** (Lochkarte). A piece of cardboard with 80 columns, in which holes stood for characters; one line of a program or of data. *Chapter @history*
+
 **pure function** (Reine Funktion). A function whose result depends only on its inputs and that changes nothing outside itself. *Chapter @styles*
 
 ### Q
@@ -808,6 +814,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **software architecture** (Softwarearchitektur). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Chapter @architecture*
 
+**software crisis** (Softwarekrise). The insight of the 1960s that large programs came too late, cost too much and were full of errors. *Chapter @history*
+
 **SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
 
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
@@ -815,6 +823,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
 
 **specification** (Spezifikation). A description of what a program must do, precise enough to decide whether it does. *Chapter @coding-with-ai*
+
+**spreadsheet** (Tabellenkalkulation). A table whose cells can contain formulas and are calculated again when another cell changes. *Chapter @history*
 
 **SQL injection** (SQL-Injection). Input that was meant as a value is carried out by the database as a part of the command. *Chapter @databases*
 
@@ -889,6 +899,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **threat model** (Bedrohungsmodell). An ordered answer to the question who could do harm to a program, in which way, and what stops it. *Chapter @secure-programs*
 
 **time complexity** (Laufzeitkomplexität). How the running time of an algorithm depends on the size of its input. *Chapter @algorithms*
+
+**time sharing** (Time-Sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Chapter @history*
 
 **timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
 

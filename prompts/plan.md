@@ -104,6 +104,15 @@ Each person appears where their idea is explained, in a few sentences and withou
 | T. V. Raman | Speak the content, not the screen | Emacspeak: A Speech Interface, CHI 1996 | @usability |
 | Paul Fitts | Large and near targets are hit faster | 1954; today's form by MacKenzie | @usability |
 | Jakob Nielsen | Three limits for answers, tests with few people | Articles of 2000 and 2010; objection by Laura Faulkner, 2003 | @usability |
+| The six programmers of ENIAC | A program of cables and switches | First calculation 10 December 1945; research by Kathy Kleiman | @history |
+| John Backus | The machine translates formulas itself | The History of FORTRAN I, II, and III, 1978 | @history |
+| Jean Sammet | A common language for business | COBOL, 1959 | @history |
+| Fernando Corbató | Time sharing | CTSS, first shown in November 1961 | @history |
+| John Kemeny and Thomas Kurtz | Programming for everybody | BASIC, 1 May 1964 | @history |
+| Gordon Moore | The number of components on a chip doubles | 1965, corrected in 1975 | @history |
+| Gary Kildall | An operating system for the computers of many makers | CP/M, 1974 | @history |
+| Dan Bricklin and Bob Frankston | The spreadsheet | VisiCalc, 1979 | @history |
+| Richard Stallman | Free software | Announcement of GNU, 27 September 1983 | @history |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Phil Karlton | "There are only two hard things in Computer Science: cache invalidation and naming things" | A saying, no text by Karlton known; collected by Martin Fowler: Two Hard Things, 14 July 2009, <https://martinfowler.com/bliki/TwoHardThings.html> | @clean-code, @distributed-systems |
@@ -697,6 +706,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: semantic-conflict.svg shows two green branches and their red merge, because Git reports no conflict; ways.svg shows how the number of pairs grows with the team
 - Length: 18 pages
 
+### How we got here: seventy years of programming in one chapter (Wie wir hierher kamen: siebzig Jahre Programmieren in einem Kapitel)
+- File: chapters/history/content/history.md
+- Learning goal: The reader can judge a new way of programming by the problem it solves and the one it brings, and can read a program that is older than they are.
+- Why: Alone: You can tell a fashion from a step forward. With AI: The end of programming has been announced before, and it helps to know what happened then.
+- Must cover: one scarcity per era and what came after it; the same task in Fortran, COBOL and BASIC, really run; data whose form is only in the program; the swing between shared and own computers; five questions for the next revolution; how a compiler differs from a language model
+- Concepts: punched card (Lochkarte), batch processing (Stapelverarbeitung), time sharing (Time-Sharing), software crisis (Softwarekrise), spreadsheet (Tabellenkalkulation), mainframe (Großrechner)
+- People: The six programmers of ENIAC, Eckert and Mauchly (Programs of cables); John Backus (Automatic programming); Jean Sammet and Grace Hopper (A common language for business); Fernando Corbató (Time sharing); John Kemeny and Thomas Kurtz (Programming for everybody); Gordon Moore (Doubling); Ken Thompson and Dennis Ritchie (Unix in C); Gary Kildall (An operating system for many machines); Dan Bricklin and Bob Frankston (The spreadsheet); Richard Stallman (Free software)
+- Prerequisites: chapters @source-to-machine, @teams
+- Languages: Fortran, COBOL and BASIC to read, Python to run
+- Aimee: not touched
+- Exercise: Read a COBOL program, accept a point on a card, judge a promise with five questions, ask somebody who was there
+- Figures: pendulum.svg shows the computer moving between shared and own, because the pattern is hard to see in the text
+- Length: 16 pages
+
 **Part III: Turning ideas into software fast** (Teil III: Ideen schnell umsetzen)
 
 ### From the idea to the first version (Von der Idee zur ersten Fassung)
@@ -902,6 +925,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | DRY, KISS, YAGNI, documentation | @clean-code |
 | Divide and conquer, greedy algorithms, dynamic programming | @algorithms |
 | Compression, checksums, error correction | @information |
+| History: what each step made easy, and what became scarce afterwards | @history |
 | Usability: undo, modes, response times, tests with people | @usability; use without a mouse in @web-application |
 | Regular expressions and their limits | @query-language |
 | Test doubles and property-based tests | @first-tests, @haskell |
@@ -967,7 +991,7 @@ Decided by Ralf:
     - "let it crash" in Elixir (@concurrency)
     - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
-    - chapters on information (@information) and usability (@usability), wished for on 30 December 2026 with the list of people in Ralf's notebook
+    - chapters on information (@information), usability (@usability) and the history of programming (@history), wished for on 30 December 2026 with the list of people in Ralf's notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 

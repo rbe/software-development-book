@@ -546,6 +546,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - What keeps a program maintainable
 - An AI in the team
 
+### How we got here: seventy years of programming in one chapter
+
+`history`, German: Wie wir hierher kamen: siebzig Jahre Programmieren in einem Kapitel
+
+- The end of programming, once again
+- 1945: a program is a pile of cables
+- 1957: the machine shall write the numbers itself
+- 1961: waiting is worse than calculating
+- 1968: the software crisis
+- 1979: a computer of one's own
+- 1983 to 2006: sharing and renting
+- 2022: the scarce thing is no longer the text
+- Five questions for the next revolution
+
 ## Part III: Turning ideas into software fast
 
 *Teil III: Ideen schnell umsetzen*

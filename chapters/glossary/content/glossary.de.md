@@ -334,6 +334,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Grenzfall** (edge case). An input at a place where something begins, ends or is missing, such as an empty text or the last free day. *Kapitel @first-tests*
 
+**Großrechner** (mainframe). A large computer that many users share and that runs without a break for many years. *Kapitel @history*
+
 **Gültigkeitsbereich** (scope). The part of a program in which a name is valid. *Kapitel @functions-and-lists*
 
 ### H
@@ -465,6 +467,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Live-Programmierung** (live programming). Changing a program while it runs and seeing the effect at once, without a restart. *Kapitel @smalltalk*
 
 **Lizenz** (license). The text in which authors allow others to use their work, and under which conditions. *Kapitel @other-peoples-code*
+
+**Lochkarte** (punched card). A piece of cardboard with 80 columns, in which holes stood for characters; one line of a program or of data. *Kapitel @history*
 
 **Logische Programmierung** (logic programming). A style in which a program consists of facts and rules, and running it means looking for a proof for a question. *Kapitel @declarative*
 
@@ -730,6 +734,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Softwarearchitektur** (software architecture). The large parts of a system, how they depend on each other, and the decisions behind it that are expensive to take back. *Kapitel @architecture*
 
+**Softwarekrise** (software crisis). The insight of the 1960s that large programs came too late, cost too much and were full of errors. *Kapitel @history*
+
 **SOLID-Prinzipien** (SOLID principles). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Kapitel @solid*
 
 **Sortierverfahren** (sorting algorithm). An algorithm that brings values into order, for example by merging sorted parts. *Kapitel @algorithms*
@@ -764,6 +770,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Stapel** (stack). A collection that hands out the value that was put in last. *Kapitel @data-structures*
 
+**Stapelverarbeitung** (batch processing). Working through a pile of tasks one after the other, without anybody sitting in front of the machine. *Kapitel @history*
+
 **Starke Typisierung** (strong typing). A language refuses an operation whose types do not fit together and does not convert silently. *Kapitel @types*
 
 **Statische Typisierung** (static typing). The types are checked in the source code, before the program runs. *Kapitel @types*
@@ -794,6 +802,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 ### T
 
+**Tabellenkalkulation** (spreadsheet). A table whose cells can contain formulas and are calculated again when another cell changes. *Kapitel @history*
+
 **TCP**. The Transmission Control Protocol, which makes a reliable connection out of small pieces of data that can get lost on the way. *Kapitel @networking*
 
 **Technische Schuld** (technical debt). The gap between the code as it is and the code as it should be, which makes every later change take longer. *Kapitel @clean-code*
@@ -811,6 +821,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Testgetriebene Entwicklung** (test-driven development). A way of working in small steps: first a test that fails, then just enough code to make it pass, then tidying up. *Kapitel @smalltalk*
 
 **Thread** (thread). One of several activities inside a running program, which all use the same variables. *Kapitel @concurrency*
+
+**Time-Sharing** (time sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Kapitel @history*
 
 **TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Kapitel @networking*
 

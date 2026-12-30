@@ -23,4 +23,4 @@ Nothing is worked out yet.
 
 Proposals that have no place in the book plan yet:
 
-- **Looking back on 40 years.** What has changed in programming and what stayed the same, from Ralf's experience. Place: introduction, or short boxes in the chapters.
+- **Ralf's stories.** Three boxes `[CHECK: story from Ralf …]` wait for them: one in `@first-program`, two in `@history`.

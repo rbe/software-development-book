@@ -49,6 +49,7 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | II | Choosing libraries, licenses, supply chain, legacy code, open source | `other-peoples-code` |
 | II | Threat model, access control, passwords, encryption, signatures | `secure-programs` |
 | II | Working in teams, stable and maintainable programs | `teams` |
+| II | How we got here: from cables and punched cards to AI, Fortran, COBOL and BASIC to read | `history` |
 | III | From an idea to a small first version | `scoping` |
 | III | Tokens, training, context, probability, limits and bias of a language model | `understanding-ai` |
 | III | Embeddings, vector search, deleting for real | `semantic-search` |
@@ -65,7 +66,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 ## State
 
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with two chapters that Ralf asked for later: `reading-code` and `teams`. Section 3 of the plan separates what is decided from what is proposed.
-- All 47 chapters and the glossary are written in English. Each one was read again by a second reader, an AI like the author of the draft; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
+- All 50 chapters and the glossary are written in English. The first 47 were read again by a second reader, an AI like the author of the draft, and the chapters on information, usability and history came later; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, that is a story from Ralf in "Your first program".
