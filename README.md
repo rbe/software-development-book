@@ -21,6 +21,7 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | I | Arrays, linked lists, stacks, queues, hash tables, sets, trees, graphs | `data-structures` |
 | I | Type systems, type inference, generics, null and the "billion dollar mistake", `maybe` | `types` |
 | I | Running time, searching and sorting, dynamic programming, ranking | `algorithms` |
+| I | Entropy, compression, ZIP, checksums, error correction | `information` |
 | I | Imperative, procedural, object-oriented and functional style | `styles` |
 | I | SQL and Prolog: declarative and logic programming | `declarative` |
 | I | Unit and integration tests, test doubles, counter-checks | `first-tests` |

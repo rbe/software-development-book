@@ -78,6 +78,11 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Barbara Liskov | Abstract data types | with Stephen Zilles: Programming with Abstract Data Types, 1974 | @data-structures |
 | Tony Hoare | The null reference, which Hoare called a "billion dollar mistake" | Talk "Null References: The Billion Dollar Mistake", QCon London 2009 | @types |
 | Robin Milner | Type inference with polymorphism | A Theory of Type Polymorphism in Programming, 1978 | @types |
+| Claude Shannon | Information can be measured | A Mathematical Theory of Communication, 1948; the word bit is by John Tukey | @information, and as the first language model in @understanding-ai |
+| David Huffman | The shortest codes for single characters | A Method for the Construction of Minimum-Redundancy Codes, September 1952 | @information |
+| Jacob Ziv and Abraham Lempel | Pointers to what was there before | A Universal Algorithm for Sequential Data Compression, May 1977 | @information |
+| Phil Katz | Deflate, the format behind ZIP and gzip | RFC 1951, May 1996, which names Katz as its designer | @information |
+| Richard Hamming | A code that repairs errors | Error Detecting and Error Correcting Codes, April 1950 | @information |
 | Edsger Dijkstra | Tests show the presence of faults, never their absence | The Humble Programmer, 1972 | @first-tests |
 | Alan Turing | Limits of the computable | On Computable Numbers, 1936 | @query-language |
 | John McCarthy | Lisp: programs as data | Recursive Functions of Symbolic Expressions, 1960 | @racket |
@@ -274,6 +279,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Exercise: Find a slow program, estimate, speed it up and measure the gain
 - Figures: growth.svg shows four growth curves, because small amounts of data hide the difference
 - Length: 18 pages
+
+### Information: make it smaller, keep it correct (Information: kleiner machen, richtig halten)
+- File: chapters/information/content/information.md
+- Learning goal: The reader can measure how much information is in a text, make a file smaller without loss, and notice and repair errors on the way.
+- Why: Alone: Backups, downloads and web pages all go through these methods, and a damaged packed file is lost as a whole. With AI: it may promise a method that packs everything, and one calculation shows that this cannot be.
+- Must cover: why no method makes every file smaller; with and without loss; a limit when unpacking files from others; a checksum is no protection against forgery; first pack, then protect
+- Concepts: information (Information), entropy (Entropie), lossless compression (verlustfreie Kompression), lossy compression (verlustbehaftete Kompression), Huffman coding (Huffman-Kodierung), parity bit (Paritätsbit), checksum (Prüfsumme), error correction (Fehlerkorrektur)
+- People: Claude Shannon (Information can be measured); David Huffman (The shortest codes); Jacob Ziv and Abraham Lempel (Pointers to what was there before); Phil Katz (Deflate and ZIP); Richard Hamming (A code that repairs)
+- Prerequisites: chapters @numbers-and-text, @algorithms
+- Languages: Python alone, because the ideas are the same everywhere
+- Aimee: unchanged; the programs work with the invented log of a weather hut
+- Exercise: Predict what can be packed, repair the coder for a text of one letter, and make the Hamming code survive a long disturbance
+- Figures: huffman-tree.svg shows the way to each character as its code, because in the program the tree is hidden; hamming.svg shows which check watches which place, because the failing checks add up to the wrong place
+- Length: 16 pages
 
 ### Programming styles: imperative, object-oriented, functional (Programmierstile: imperativ, objektorientiert, funktional)
 - File: chapters/styles/content/styles.md
@@ -860,6 +879,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Law of Demeter, command-query separation, invariants, state machines | @design |
 | DRY, KISS, YAGNI, documentation | @clean-code |
 | Divide and conquer, greedy algorithms, dynamic programming | @algorithms |
+| Compression, checksums, error correction | @information |
 | Regular expressions and their limits | @query-language |
 | Test doubles and property-based tests | @first-tests, @haskell |
 | Build tools, linking, profilers | @source-to-machine, @faster |
@@ -924,6 +944,7 @@ Decided by Ralf:
     - "let it crash" in Elixir (@concurrency)
     - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
+    - chapters on information (@information), wished for on 30 December 2026 with the list of people in Ralf's notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 

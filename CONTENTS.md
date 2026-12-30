@@ -162,6 +162,19 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Hard problems and heuristics: when nobody knows a fast way
 - Ranking the hits, and finding a word with a typo
 
+### Information: make it smaller, keep it correct
+
+`information`, German: Information: kleiner machen, richtig halten
+
+- Too long, and sometimes wrong: a message by radio
+- How much information is in a message?
+- Huffman coding: short codes for frequent characters
+- Say it once: repetition
+- ZIP, gzip and their limits
+- Checksums: notice that something is wrong
+- Hamming code: repair the wrong bit
+- First smaller, then protected: the order matters
+
 ### Programming styles: imperative, object-oriented, functional
 
 `styles`, German: Programmierstile: imperativ, objektorientiert, funktional

@@ -244,6 +244,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Embedding** (embedding). A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows. *Kapitel @semantic-search*
 
+**Entropie** (entropy). The average information of one character or message, in bits: the more predictable, the less. *Kapitel @information*
+
 **Entwurf durch Vertrag** (design by contract). A way of building programs in which each function states what it needs from its caller and what it promises in return. *Kapitel @design*
 
 **Entwurfsmuster** (design pattern). A proven solution for a problem of design that keeps returning, described with its name, its use and its price. *Kapitel @design-patterns*
@@ -261,6 +263,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Fakt** (fact). In logic programming, a statement that is taken as true without conditions. *Kapitel @declarative*
 
 **Fassade** (facade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Kapitel @design-patterns*
+
+**Fehlerkorrektur** (error correction). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Kapitel @information*
 
 **Fehlerrückführung** (backpropagation). A method of training: calculate backwards from the error, layer by layer, how much each weight contributed to it. *Kapitel @understanding-ai*
 
@@ -346,6 +350,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Kapitel @networking*
 
+**Huffman-Kodierung** (Huffman coding). A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible. *Kapitel @information*
+
 **Hybride Suche** (hybrid search). A search that joins the hits for the words of a question with the hits for its meaning. *Kapitel @semantic-search*
 
 ### I
@@ -357,6 +363,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Imperative Programmierung** (imperative programming). A style in which a program is a series of steps that change variables. *Kapitel @styles*
 
 **Inferenz** (inference). Using a finished model to calculate an answer, without changing its weights. *Kapitel @understanding-ai*
+
+**Information** (information). What the receiver of a message could not have known before, measured in bits. *Kapitel @information*
 
 **Infrastruktur als Code** (infrastructure as code). Describing servers, networks and settings in files under version control, from which a tool sets them up. *Kapitel @delivery*
 
@@ -556,6 +564,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Parametrische Polymorphie** (parametric polymorphism). The same code works for many types because the type is a gap that is filled in when it is used. *Kapitel @solid*
 
+**Paritätsbit** (parity bit). An extra bit that says whether the number of ones in the data is odd or even. *Kapitel @information*
+
 **Parser** (parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Kapitel @query-language*
 
 **Passwort-Hash** (password hash). The result of a slow one-way calculation, which is stored in place of the password and is enough to check it. *Kapitel @secure-programs*
@@ -599,6 +609,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Prozess** (process). A program that is running, with its own memory, its open files and a user in whose name it works. *Kapitel @operating-system*
 
 **Prozessorcache** (CPU cache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Kapitel @faster*
+
+**Prüfsumme** (checksum). A number calculated from data, by which the receiver notices that something has changed. *Kapitel @information*
 
 **Pseudonym** (pseudonym). An identifier that stands for a person and can be translated back only with a separate table or key. *Kapitel @architecture*
 
@@ -859,6 +871,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Verkettete Liste** (linked list). A list in which every value is stored together with a reference to the next one. *Kapitel @data-structures*
 
 **Verklemmung** (deadlock). Several activities wait for each other, so that none of them ever continues. *Kapitel @concurrency*
+
+**Verlustbehaftete Kompression** (lossy compression). To make data much smaller by throwing away for good what people hardly notice. *Kapitel @information*
+
+**Verlustfreie Kompression** (lossless compression). To make data smaller so that unpacking gives back exactly the original. *Kapitel @information*
 
 **Verschlüsselung** (encryption). Turning data into something unreadable that only the right key turns back. *Kapitel @secure-programs*
 

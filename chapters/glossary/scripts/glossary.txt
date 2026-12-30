@@ -107,6 +107,14 @@ algorithms|divide and conquer|Teile und herrsche|A way to build algorithms that 
 algorithms|greedy algorithm|Gieriges Verfahren|An algorithm that takes what looks best at each step and never takes a decision back.||
 algorithms|dynamic programming|Dynamische Programmierung|A way to build algorithms that solves a large task from the stored answers to smaller ones, so that none is computed twice.||
 algorithms|heuristic|Heuristik|A rule that usually gives a good result quickly and does not promise the best one.||
+information|information|Information|What the receiver of a message could not have known before, measured in bits.||
+information|entropy|Entropie|The average information of one character or message, in bits: the more predictable, the less.||
+information|lossless compression|Verlustfreie Kompression|To make data smaller so that unpacking gives back exactly the original.||
+information|lossy compression|Verlustbehaftete Kompression|To make data much smaller by throwing away for good what people hardly notice.||
+information|Huffman coding|Huffman-Kodierung|A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible.||
+information|parity bit|Paritätsbit|An extra bit that says whether the number of ones in the data is odd or even.||
+information|checksum|Prüfsumme|A number calculated from data, by which the receiver notices that something has changed.||
+information|error correction|Fehlerkorrektur|Extra bits that are chosen so that the receiver can find and repair errors without asking again.||
 styles|programming paradigm|Programmierparadigma|A basic way to think about a program and build it, such as the object-oriented or the functional one; also called a programming style.||
 styles|imperative programming|Imperative Programmierung|A style in which a program is a series of steps that change variables.||
 styles|procedural programming|Prozedurale Programmierung|An imperative style that divides the steps into functions with names, which call each other.||

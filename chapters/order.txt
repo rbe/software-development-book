@@ -10,6 +10,7 @@ memory
 data-structures
 types
 algorithms
+information
 styles
 declarative
 first-tests

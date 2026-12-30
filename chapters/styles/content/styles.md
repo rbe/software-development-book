@@ -16,7 +16,7 @@ None. They are written in four styles. A **programming paradigm** is a basic way
 
 If you work alone, a second style makes some tasks suddenly small. If you work with an AI, the name of the style is the shortest way to get the one you want. Without a name, you take what comes, like Jasper.
 
-We give the same task to all four: *find the notes that contain all wanted words, and put those first in which the words occur most often.* This is Aimee's search before it learned about rare words. Copy the programs of this chapter from the folder `styles` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee`. The files `search.go` and `search.rs` take the place of those from the last chapter.
+We give the same task to all four: *find the notes that contain all wanted words, and put those first in which the words occur most often.* This is Aimee's search before it learned about rare words. Copy the programs of this chapter from the folder `styles` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee`. The files `search.go` and `search.rs` take the place of those from chapter @algorithms.
 
 ## Imperative: step by step
 
@@ -220,7 +220,7 @@ def count_wanted(found, wanted):
     return sum(counts)
 ```
 
-The first line you know from the last chapter: a list built in one line, here with one number for each wanted word. The search looks stranger:
+The first line you know from chapter @algorithms: a list built in one line, here with one number for each wanted word. The search looks stranger:
 
 ```python {file=functional.py}
 def search(notes, wanted, count=count_wanted):

@@ -138,6 +138,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **characterization test** (Charakterisierungstest). A test that records what an existing program does, right or wrong, so that a change cannot alter it unnoticed. *Chapter @other-peoples-code*
 
+**checksum** (Prüfsumme). A number calculated from data, by which the receiver notices that something has changed. *Chapter @information*
+
 **class** (Klasse). The plan for objects of one kind: which data they keep and which functions work on it. *Chapter @styles*
 
 **Clean Code**. A name for code that is easy to read and to change, after a book by Robert C. Martin. *Chapter @clean-code*
@@ -286,9 +288,13 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **encryption** (Verschlüsselung). Turning data into something unreadable that only the right key turns back. *Chapter @secure-programs*
 
+**entropy** (Entropie). The average information of one character or message, in bits: the more predictable, the less. *Chapter @information*
+
 **enumeration** (Aufzählung). A type whose few possible values are all listed by name. *Chapter @types*
 
 **environment variable** (Umgebungsvariable). A name with a text that a program receives from outside when it starts, often used for settings. *Chapter @operating-system*
+
+**error correction** (Fehlerkorrektur). Extra bits that are chosen so that the receiver can find and repair errors without asking again. *Chapter @information*
 
 **error propagation** (Fehlerweitergabe). The way of an error from the function where it happens to its caller, and on until somebody handles it. *Chapter @files-and-errors*
 
@@ -374,6 +380,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **HTTP**. The Hypertext Transfer Protocol of the web: one request, one answer, with a status that says whether it worked. *Chapter @networking*
 
+**Huffman coding** (Huffman-Kodierung). A way to give frequent characters short codes and rare ones long codes, so that the text gets as short as possible. *Chapter @information*
+
 **human in the loop** (Mensch in der Schleife). A person without whose decision a certain step of an automatic process does not happen. *Chapter @ai-agents*
 
 **hybrid search** (Hybride Suche). A search that joins the hits for the words of a question with the hits for its meaning. *Chapter @semantic-search*
@@ -391,6 +399,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **index** (Position). The number of a place in a list, counted from 0 in most languages. *Chapter @functions-and-lists*
 
 **inference** (Inferenz). Using a finished model to calculate an answer, without changing its weights. *Chapter @understanding-ai*
+
+**information** (Information). What the receiver of a message could not have known before, measured in bits. *Chapter @information*
 
 **information hiding** (Geheimnisprinzip). Giving each decision that may change to one module, so that no other part of the program relies on it. *Chapter @design*
 
@@ -492,6 +502,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
 
+**lossless compression** (Verlustfreie Kompression). To make data smaller so that unpacking gives back exactly the original. *Chapter @information*
+
+**lossy compression** (Verlustbehaftete Kompression). To make data much smaller by throwing away for good what people hardly notice. *Chapter @information*
+
 ### M
 
 **machine instruction** (Maschinenbefehl). A single step that a processor can carry out itself, stored as a number of a few bytes. *Chapter @source-to-machine*
@@ -591,6 +605,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **parameter** (Parameter). A name in a function for a value that the caller hands over. *Chapter @functions-and-lists*
 
 **parametric polymorphism** (Parametrische Polymorphie). The same code works for many types because the type is a gap that is filled in when it is used. *Chapter @solid*
+
+**parity bit** (Paritätsbit). An extra bit that says whether the number of ones in the data is odd or even. *Chapter @information*
 
 **parser** (Parser). The part of a program that checks the pieces of a text against the grammar and builds a tree from them. *Chapter @query-language*
 

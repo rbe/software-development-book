@@ -655,7 +655,7 @@ algorithm, binary search, sorting algorithm, big O notation, time complexity, di
 
 ### What comes next
 
-`rank` collects its hits with a loop and a list that grows. The exercise built its list in a single line that only says which names belong in it. Both work, and they are written in two different ways of thinking. Chapter @styles gives these ways their names and writes Aimee's search in four of them.
+So far, the price of an algorithm was time. The next one is paid in bytes. Chapter @information asks how short a message can become without losing anything, meets a greedy algorithm that is provably right, and then makes the message a little longer again, so that it repairs itself.
 
 ## Sources {-}
 
