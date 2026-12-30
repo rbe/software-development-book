@@ -521,7 +521,7 @@ distributed system, partial failure, replication, CAP theorem, eventual consiste
 
 ### What comes next
 
-The fault behind the 1,500 good runs did not find itself. We had a red test, a number that repeats it, and three folders that did not match. From there to the cause was a search, and one can search by guessing or by plan. Chapter @debugging takes the second way.
+Fifteen hundred good runs, and then a fault. A test by chance finds rare orders of events only if it runs long enough, and nobody knows how long that is. For a small picture of the system, one can try *every* order. Chapter @model-checking does that with an exchange that Ulf has made simpler, and finds two mistakes in it.
 
 ## Sources {-}
 

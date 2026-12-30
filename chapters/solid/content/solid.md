@@ -30,7 +30,7 @@ All five were written down for languages with classes and inheritance. Go has no
 
 ### Before you take over the new state
 
-Chapter @design ended with a doubt: `web` holds the whole store in its hands. A second doubt is new. Does the search, which only sorts numbers, need a database? Write down your guess. Then ask in your folder, in the old state:
+Chapter @reasoning ended with a doubt: `web` holds the whole store in its hands. A second doubt is new. Does the search, which only sorts numbers, need a database? Write down your guess. Then ask in your folder, in the old state:
 
 ```console {os="Linux, macOS"}
 $ go list -deps ./search | grep sqlite

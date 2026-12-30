@@ -562,7 +562,7 @@ threat model, trust boundary, access control, side channel, password hash, encry
 
 ### What comes next
 
-Your program now withstands strangers. It must also withstand its friends: several people who change it at the same time, and one of them who leaves and takes the most important sentence along. Chapter @teams is about working on one program together, so that it stays stable and can still be changed in three years.
+Your program now withstands the strangers you have thought of. For a small core, such as a check of permissions, one would like to know more: that it is right for *every* input. Chapter @machine-proofs lets a tool prove it, and shows what such a proof is worth when an AI has written it.
 
 ## Sources {-}
 

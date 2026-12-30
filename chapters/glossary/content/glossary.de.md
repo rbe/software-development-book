@@ -122,6 +122,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Betriebssystemkern** (kernel). The innermost part of an operating system, which alone works with the hardware and decides what each program may do. *Kapitel @operating-system*
 
+**Beweisassistent** (proof assistant). A tool in which a person or an AI writes a proof step by step and the machine checks each step, such as Lean, Rocq or Isabelle. *Kapitel @machine-proofs*
+
 **Bewertung** (answer evaluation). Asking a fixed set of questions with known right answers, and counting separately how often the search, the source and the content were right. *Kapitel @answers-with-sources*
 
 **Bibliothek** (library). A collection of finished code that other programs use. *Kapitel @source-to-machine*
@@ -185,6 +187,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Currying** (currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Kapitel @haskell*
 
 ### D
+
+**Dafny**. A programming language in which conditions and invariants stand beside the code, and a tool proves or refuses them. *Kapitel @machine-proofs*
 
 **Dateipfad** (path). The description of where a file or folder is, with the names of the folders on the way. *Kapitel @files-and-errors*
 
@@ -262,6 +266,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Fabrik** (factory). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Kapitel @design-patterns*
 
+**Fairness** (fairness). The assumption that a step which stays possible, or becomes possible again and again, happens at some point. *Kapitel @model-checking*
+
 **Fakt** (fact). In logic programming, a statement that is taken as true without conditions. *Kapitel @declarative*
 
 **Fassade** (facade). A simple entrance to several parts that belong together, so that a user need not know them one by one. *Kapitel @design-patterns*
@@ -281,6 +287,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Feld** (array). A row of values of the same size that lie directly behind each other in memory, so that each is reached at once by its number. *Kapitel @data-structures*
 
 **Fitts' Gesetz** (Fitts's law). The time to hit a target grows with its distance and shrinks with its size. *Kapitel @usability*
+
+**Formale Verifikation** (formal verification). To prove by the rules of logic, and let a tool check it, that a program keeps a precisely written promise. *Kapitel @machine-proofs*
 
 **Formatierer** (formatter). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Kapitel @clean-code*
 
@@ -305,6 +313,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Ganzzahl** (integer). A whole number, positive, negative or zero. *Kapitel @numbers-and-text*
 
 **Gebrauchstauglichkeit** (usability). How well certain people reach their goal with a program in a certain situation, with how much effort, and how content they are. *Kapitel @usability*
+
+**Gegenbeispiel** (counterexample). A series of steps that leads to a state in which a claimed rule is broken. *Kapitel @model-checking*
 
 **Gegenprobe** (counter-check). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Kapitel @first-tests*
 
@@ -353,6 +363,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Heuristik** (heuristic). A rule that usually gives a good result quickly and does not promise the best one. *Kapitel @algorithms*
 
 **Hexagonale Architektur** (hexagonal architecture). An arrangement with the rules in the middle and everything technical, such as web and database, connected from outside; also called ports and adapters. *Kapitel @architecture*
+
+**Hoare-Tripel** (Hoare triple). A program between two sentences: if the first is true and the program comes to an end, the second is true afterwards. *Kapitel @reasoning*
 
 **Homoikonizität** (homoiconicity). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Kapitel @racket*
 
@@ -448,7 +460,13 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Laufzeitumgebung** (runtime). The code that a language needs to be present whenever one of its programs runs, for example to clear up memory. *Kapitel @source-to-machine*
 
+**Lean**. A functional language and proof assistant, used for mathematics and for proofs about programs. *Kapitel @machine-proofs*
+
+**Lebendigkeitseigenschaft** (liveness property). A rule that says that something good happens in the end. *Kapitel @model-checking*
+
 **Lebensdauer** (lifetime). The part of a program in which a reference may be used, because the value it leads to still exists. *Kapitel @memory*
+
+**Lemma** (lemma). A sentence with a proof of its own that serves other proofs as a step. *Kapitel @machine-proofs*
 
 **Letztendliche Konsistenz** (eventual consistency). The promise that all copies become the same in the end, once nobody changes anything and messages get through again. *Kapitel @distributed-systems*
 
@@ -508,7 +526,11 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Mock** (mock object). A test double that knows which calls to expect and checks whether they were made. *Kapitel @first-tests*
 
+**Model Checking** (model checking). To let a program visit every state that a model can reach, and look for one that breaks a rule. *Kapitel @model-checking*
+
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Kapitel @ai-agents*
+
+**Modell eines Entwurfs** (model of a design). A small picture of a system for a checker: a state of a few values, and the steps that can follow. *Kapitel @model-checking*
 
 **Modul** (module). A part of a program with a border: outside, what others may use, and inside, the rest. *Kapitel @design*
 
@@ -599,6 +621,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Port** (port). A number that says for which program on a computer the data is meant. *Kapitel @networking*
 
 **Position** (index). The number of a place in a list, counted from 0 in most languages. *Kapitel @functions-and-lists*
+
+**Postausgang** (outbox). A place where a program keeps messages until their arrival has been confirmed. *Kapitel @model-checking*
 
 **Primärschlüssel** (primary key). The column, or the columns together, whose value identifies one row of a table. *Kapitel @databases*
 
@@ -692,6 +716,10 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Schleife** (loop). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Kapitel @building-blocks*
 
+**Schleifeninvariante** (loop invariant). A sentence that is true before the first round of a loop and is kept true by each round. *Kapitel @reasoning*
+
+**Schleifenvariante** (loop variant). A whole number that gets smaller in every round and cannot do so forever. It shows that the loop ends. *Kapitel @reasoning*
+
 **Schlüssel** (key). The value under which a map finds something, such as a word in a dictionary. *Kapitel @functions-and-lists*
 
 **Schlüsselwort** (keyword). A word that belongs to a programming language and cannot be used as a name, such as if. *Kapitel @reading-code*
@@ -703,6 +731,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Schrittweise Verfeinerung** (stepwise refinement). To replace each instruction of a rough plan by more detailed ones, until everything can be said in a programming language. *Kapitel @building-blocks*
 
 **Schwache Typisierung** (weak typing). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Kapitel @types*
+
+**Schwächste Vorbedingung** (weakest precondition). The sentence that must be true before a statement so that a goal holds after it, and that demands nothing beyond that. *Kapitel @reasoning*
 
 **Seiteneffekt** (side effect). Anything a function does besides returning its result, such as printing, writing a file or changing a list of its caller. *Kapitel @styles*
 
@@ -722,6 +752,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Shell** (shell). The program that reads the commands you type and starts other programs for them. *Kapitel @operating-system*
 
+**Sicherheitseigenschaft** (safety property). A rule that says that something bad never happens. One bad state is enough to break it. *Kapitel @model-checking*
+
 **Signal** (signal). A short message that the kernel delivers to a running program, for example the request to stop. *Kapitel @operating-system*
 
 **Signifikator** (signifier). A sign on a thing that says what can be done with it, such as a label on a button. *Kapitel @usability*
@@ -737,6 +769,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Softwarekrise** (software crisis). The insight of the 1960s that large programs came too late, cost too much and were full of errors. *Kapitel @history*
 
 **SOLID-Prinzipien** (SOLID principles). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Kapitel @solid*
+
+**Solver** (solver). A program that looks for values that make a logical sentence true, or shows that there are none. Dafny uses the solver Z3. *Kapitel @machine-proofs*
 
 **Sortierverfahren** (sorting algorithm). An algorithm that brings values into order, for example by merging sorted parts. *Kapitel @algorithms*
 
@@ -823,6 +857,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Thread** (thread). One of several activities inside a running program, which all use the same variables. *Kapitel @concurrency*
 
 **Time-Sharing** (time sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Kapitel @history*
+
+**TLA+**. A language by Leslie Lamport for describing designs as states and steps. The program TLC checks them. *Kapitel @model-checking*
 
 **TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Kapitel @networking*
 
@@ -977,6 +1013,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 **Zustand** (state). Everything a program remembers at one moment and that can change later. *Kapitel @styles*
 
 **Zustandsautomat** (state machine). A fixed number of states and a list of the steps that are allowed between them. *Kapitel @design*
+
+**Zustandsexplosion** (state explosion). The rapid growth of the number of states with every part that is added to a model. *Kapitel @model-checking*
 
 **Zustandslosigkeit** (statelessness). The server keeps nothing about earlier requests, so each request carries everything needed to understand it. *Kapitel @networking*
 

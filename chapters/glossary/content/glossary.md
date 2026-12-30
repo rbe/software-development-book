@@ -208,6 +208,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **counter-check** (Gegenprobe). A trial that should fail, for example a fault put in on purpose, to show that a test can turn red at all. *Chapter @first-tests*
 
+**counterexample** (Gegenbeispiel). A series of steps that leads to a state in which a claimed rule is broken. *Chapter @model-checking*
+
 **coupling** (Kopplung). How much one part of a program has to know about another, and so how easily a change in one breaks the other. *Chapter @design*
 
 **CPU cache** (Prozessorcache). A small, fast memory in the processor that keeps copies of what was used last and of its neighbors. *Chapter @faster*
@@ -223,6 +225,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **currying** (Currying). Treating a function with several inputs as one that takes the first input and returns a function for the rest. *Chapter @haskell*
 
 ### D
+
+**Dafny**. A programming language in which conditions and invariants stand beside the code, and a tool proves or refuses them. *Chapter @machine-proofs*
 
 **data race** (Datenwettlauf). Two activities use the same place in memory without an agreed order, and at least one of them writes. *Chapter @concurrency*
 
@@ -326,6 +330,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **factory** (Fabrik). The one place in a program that decides which thing is made or chosen, so that the others need not know. *Chapter @design-patterns*
 
+**fairness** (Fairness). The assumption that a step which stays possible, or becomes possible again and again, happens at some point. *Chapter @model-checking*
+
 **feature flag** (Funktionsschalter). A switch that decides while a program runs whether a new part is visible, and for whom. *Chapter @delivery*
 
 **feedback** (Rückmeldung). The answer of a program to an action, by which the user sees that and how it worked. *Chapter @usability*
@@ -341,6 +347,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **foreign function interface** (Fremdschnittstelle). The way in which a program calls functions that were written in another language. *Chapter @faster*
 
 **foreign key** (Fremdschlüssel). A column whose value is the primary key of a row in another table. *Chapter @databases*
+
+**formal verification** (Formale Verifikation). To prove by the rules of logic, and let a tool check it, that a program keeps a precisely written promise. *Chapter @machine-proofs*
 
 **formatter** (Formatierer). A program that rewrites the layout of source code according to fixed rules without changing its meaning. *Chapter @clean-code*
 
@@ -383,6 +391,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **hexagonal architecture** (Hexagonale Architektur). An arrangement with the rules in the middle and everything technical, such as web and database, connected from outside; also called ports and adapters. *Chapter @architecture*
 
 **higher-order function** (Funktion höherer Ordnung). A function that takes another function as an input or returns one. *Chapter @styles*
+
+**Hoare triple** (Hoare-Tripel). A program between two sentences: if the first is true and the program comes to an end, the second is true afterwards. *Chapter @reasoning*
 
 **homoiconicity** (Homoikonizität). The property of a language that its programs are written in the form of its own ordinary data, so that a program can read and build programs. *Chapter @racket*
 
@@ -474,9 +484,13 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **lazy evaluation** (Bedarfsauswertung). A way to run programs in which an expression is calculated only when its value is needed, and only as far as needed. *Chapter @haskell*
 
+**Lean**. A functional language and proof assistant, used for mathematics and for proofs about programs. *Chapter @machine-proofs*
+
 **least privilege** (Minimale Rechte). The rule that every person and every program gets only the rights that the task needs. *Chapter @operating-system*
 
 **legacy system** (Altsystem). Software that somebody depends on and that nobody dares to change any more, often because it has no tests. *Chapter @other-peoples-code*
+
+**lemma** (Lemma). A sentence with a proof of its own that serves other proofs as a step. *Chapter @machine-proofs*
 
 **lexer** (Lexer). The part of a program that cuts a text into pieces and says of what kind each one is. *Chapter @query-language*
 
@@ -500,6 +514,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **live programming** (Live-Programmierung). Changing a program while it runs and seeing the effect at once, without a restart. *Chapter @smalltalk*
 
+**liveness property** (Lebendigkeitseigenschaft). A rule that says that something good happens in the end. *Chapter @model-checking*
+
 **locality** (Lokalität). The habit of programs to use the same data again soon, or data that lies close to it in memory. *Chapter @faster*
 
 **lock** (Sperre). A sign that only one activity can hold at a time, so that the others wait before they touch the same data. *Chapter @concurrency*
@@ -511,6 +527,10 @@ Each entry gives the English term, the German one in parentheses where it differ
 **logical clock** (Logische Uhr). A counter that orders events by who could have known of what, without asking the time of day. *Chapter @distributed-systems*
 
 **loop** (Schleife). A part of a program that is repeated, once for each thing in a collection or as long as a condition is true. *Chapter @building-blocks*
+
+**loop invariant** (Schleifeninvariante). A sentence that is true before the first round of a loop and is kept true by each round. *Chapter @reasoning*
+
+**loop variant** (Schleifenvariante). A whole number that gets smaller in every round and cannot do so forever. It shows that the loop ends. *Chapter @reasoning*
 
 **lossless compression** (Verlustfreie Kompression). To make data smaller so that unpacking gives back exactly the original. *Chapter @information*
 
@@ -562,7 +582,11 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **mode** (Modus). A state of a program in which the same action has another effect than usual. *Chapter @usability*
 
+**model checking** (Model Checking). To let a program visit every state that a model can reach, and look for one that breaks a rule. *Chapter @model-checking*
+
 **Model Context Protocol**. An open agreement, MCP for short, on how an assistant finds and uses the tools of other programs. *Chapter @ai-agents*
+
+**model of a design** (Modell eines Entwurfs). A small picture of a system for a checker: a state of a few values, and the steps that can follow. *Chapter @model-checking*
 
 **module** (Modul). A part of a program with a border: outside, what others may use, and inside, the rest. *Chapter @design*
 
@@ -605,6 +629,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **optional type** (Optionaler Typ). A type that says openly that a value may be missing, so that the case cannot be forgotten. *Chapter @types*
 
 **orchestration** (Orchestrierung). The work of a program that runs many containers on several computers and keeps them in the state that somebody has described. *Chapter @containers*
+
+**outbox** (Postausgang). A place where a program keeps messages until their arrival has been confirmed. *Chapter @model-checking*
 
 **overflow** (Überlauf). What happens when the result of a calculation does not fit into the space reserved for it. *Chapter @numbers-and-text*
 
@@ -675,6 +701,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **prompt** (Prompt). The text that a person or a program sends to an AI, such as a question or an order. *Chapter @ai-as-tutor*
 
 **prompt injection** (Prompt-Injection). An attack in which text that was meant as data is followed by a language model as an instruction. *Chapter @ai-agents*
+
+**proof assistant** (Beweisassistent). A tool in which a person or an AI writes a proof step by step and the machine checks each step, such as Lean, Rocq or Isabelle. *Chapter @machine-proofs*
 
 **property-based testing** (Eigenschaftsbasierter Test). Testing a statement that must hold for all inputs with many random inputs, in search of one that breaks it. *Chapter @haskell*
 
@@ -764,6 +792,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **S-expression** (S-Ausdruck). The notation of the language Lisp and its relatives: a single thing, such as a number or a name, or a pair of parentheses with more such expressions inside. *Chapter @racket*
 
+**safety property** (Sicherheitseigenschaft). A rule that says that something bad never happens. One bad state is enough to break it. *Chapter @model-checking*
+
 **sandbox** (Abgeschottete Umgebung). An environment in which a program finds only what was put there, so that it can do no harm outside. *Chapter @ai-agents*
 
 **scaling** (Skalierung). Fitting the power of a service to the demand, with a bigger server or with more of them. *Chapter @cloud*
@@ -818,6 +848,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **SOLID principles** (SOLID-Prinzipien). Five rules for dividing programs into parts that rely on each other as little as possible; the word is made of their first letters. *Chapter @solid*
 
+**solver** (Solver). A program that looks for values that make a logical sentence true, or shows that there are none. Dafny uses the solver Z3. *Chapter @machine-proofs*
+
 **sorting algorithm** (Sortierverfahren). An algorithm that brings values into order, for example by merging sorted parts. *Chapter @algorithms*
 
 **source code** (Quelltext). The text of a program as people write and read it. *Chapter @first-program*
@@ -837,6 +869,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **standard library** (Standardbibliothek). The collection of ready-made functions and tools that comes with a programming language. *Chapter @functions-and-lists*
 
 **state** (Zustand). Everything a program remembers at one moment and that can change later. *Chapter @styles*
+
+**state explosion** (Zustandsexplosion). The rapid growth of the number of states with every part that is added to a model. *Chapter @model-checking*
 
 **state machine** (Zustandsautomat). A fixed number of states and a list of the steps that are allowed between them. *Chapter @design*
 
@@ -903,6 +937,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 **time sharing** (Time-Sharing). One computer gives each of many users a small piece of time in turn, so that each seems to have it alone. *Chapter @history*
 
 **timeout** (Zeitgrenze). The longest time that a program waits for something before it gives up. *Chapter @networking*
+
+**TLA+**. A language by Leslie Lamport for describing designs as states and steps. The program TLC checks them. *Chapter @model-checking*
 
 **TLS**. Transport Layer Security, which protects a connection against strangers who read or change it, and proves who is at the other end. *Chapter @networking*
 
@@ -979,6 +1015,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 ### W
 
 **weak typing** (Schwache Typisierung). A language converts values of types that do not fit together without being asked, even if the result makes no sense. *Chapter @types*
+
+**weakest precondition** (Schwächste Vorbedingung). The sentence that must be true before a statement so that a goal holds after it, and that demands nothing beyond that. *Chapter @reasoning*
 
 **weight** (Gewicht). One of the many numbers inside a model that are set during training and decide what it calculates. *Chapter @understanding-ai*
 

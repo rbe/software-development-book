@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 330" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">One test walks one way, the checker walks them all</title>
+<desc id="d">A net of states, from the start on the left. A test follows one way along the top and ends well. The checker follows every arrow and finds the bad state below: text 2 is written before the receipt for text 1 arrives.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="800" height="330" fill="#ffffff"/>
+<rect x="10" y="60" width="90" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="55" y="92.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">start</text>
+<rect x="140" y="60" width="110" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="195" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">text 1</text>
+<text x="195" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">on its way</text>
+<rect x="290" y="60" width="120" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="350" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">workshop</text>
+<text x="350" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">has text 1</text>
+<rect x="450" y="60" width="120" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="510" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">confirmed,</text>
+<text x="510" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">outbox empty</text>
+<rect x="610" y="60" width="170" height="54" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="695" y="81.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">text 2 written,</text>
+<text x="695" y="102.75" font-size="15" text-anchor="middle" fill="#0f172a">sent, confirmed</text>
+<rect x="140" y="200" width="110" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="195" y="221.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">text 2</text>
+<text x="195" y="242.75" font-size="15" text-anchor="middle" fill="#0f172a">is written</text>
+<rect x="290" y="200" width="120" height="54" rx="7" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/>
+<text x="350" y="221.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">workshop</text>
+<text x="350" y="242.75" font-size="15" text-anchor="middle" fill="#0f172a">has text 1</text>
+<rect x="450" y="200" width="330" height="54" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="615" y="221.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">receipt 1 arrives: outbox empty,</text>
+<text x="615" y="242.75" font-size="15" text-anchor="middle" fill="#0f172a">and text 2 was never sent</text>
+<polyline points="100,87 136,87" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="250,87 286,87" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="410,87 446,87" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="570,87 606,87" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
+<polyline points="195,116 195,196" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="350,116 350,196" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="250,227 286,227" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<polyline points="410,227 446,227" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
+<text x="400" y="35" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">one good test</text>
+<text x="400" y="295" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">one of the other orders, and only one of many</text>
+</svg>

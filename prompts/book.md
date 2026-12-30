@@ -155,6 +155,8 @@ The files in `prompts/`, the plan included, use the same labels.
   languages, only to read. Chapter @history shows one small task in Fortran, COBOL and BASIC, only to read.
 - Elixir and Kotlin, and in a few words Java, Swift, C# and Zig, appear only as short comparisons where they
   show an idea most clearly. They are no guest languages, and nothing has to be installed for them.
+- Chapters @model-checking and @machine-proofs bring TLA+ and Dafny, one tool each, and a look at Lean.
+  No other chapter needs them. Their tests try them only where they are installed.
 - Name the leading language at the start of the chapter. Show another one only where the comparison
   teaches something, and say what.
 - A comparison solves the same task, with the same input and the same output.

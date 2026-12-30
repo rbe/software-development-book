@@ -41,13 +41,16 @@ The [table of contents](CONTENTS.md) lists every section. The names in the last 
 | II | Clean Code and its critics, human readable code, naming, refactoring | `clean-code` |
 | II | Coding with an AI, invented packages, the move of Bun to Rust | `coding-with-ai` |
 | II | Coupling and cohesion, contracts, state machines | `design` |
+| II | Reasoning about programs: conditions, loop invariants, why a loop ends | `reasoning` |
 | II | SRP, OCP, LSP, ISP and DIP, one by one | `solid` |
 | II | Twelve design patterns | `design-patterns` |
 | II | Layers, hexagons, events, domain-driven design, decision records, answers instead of data | `architecture` |
 | II | CAP, eventual consistency, idempotence, queues, cache invalidation | `distributed-systems` |
+| II | Model checking: states and steps, safety and liveness, TLA+ | `model-checking` |
 | II | Debugger, logs, fuzzing, regression tests | `debugging` |
 | II | Choosing libraries, licenses, supply chain, legacy code, open source | `other-peoples-code` |
 | II | Threat model, access control, passwords, encryption, signatures | `secure-programs` |
+| II | Machine-checked proofs: Dafny, a look at Lean, CompCert and seL4, proofs by an AI | `machine-proofs` |
 | II | Working in teams, stable and maintainable programs | `teams` |
 | II | How we got here: from cables and punched cards to AI, Fortran, COBOL and BASIC to read | `history` |
 | III | From an idea to a small first version | `scoping` |
@@ -66,7 +69,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 ## State
 
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with two chapters that Ralf asked for later: `reading-code` and `teams`. Section 3 of the plan separates what is decided from what is proposed.
-- All 50 chapters and the glossary are written in English. The first 47 were read again by a second reader, an AI like the author of the draft, and the chapters on information, usability and history came later; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
+- All 53 chapters and the glossary are written in English. The first 47 were read again by a second reader, an AI like the author of the draft, and the chapters on information, usability, history and proving programs right came later; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, that is a story from Ralf in "Your first program".
