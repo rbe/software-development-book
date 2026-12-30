@@ -154,6 +154,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 | The seventeen authors of the Agile Manifesto | Working software, and change | February 2001 | @scoping |
 | Tom DeMarco and Tim Lister | Quiet, and people before technology | Peopleware, 1987 | @teams |
 | Ralph Merkle | The hash tree | Patent of 1979 | @versions |
+| Alan Turing | Checking a large routine | Talk in Cambridge, 1949 | @reasoning |
+| Robert Floyd | A sentence at every arrow of a program, and why it ends | Assigning Meanings to Programs, 1967 | @reasoning |
+| Tony Hoare | Rules for proving programs | An Axiomatic Basis for Computer Programming, October 1969 | @reasoning |
+| Edsger Dijkstra | Weakest precondition; the Dutch flag | Guarded commands (EWD472), 1975; A Discipline of Programming, 1976 | @reasoning |
+| Stijn de Gouw, Frank de Boer | A failed proof finds the fault in TimSort | Fixing the Sorting Algorithm for Android, Java and Python, 2015 | @reasoning |
+| Leslie Lamport, Yuan Yu | Safety and liveness; TLA+ and its checker TLC | Proving the Correctness of Multiprocess Programs, March 1977; Specifying Concurrent Systems with TLA+, 1999 | @model-checking |
+| Edmund Clarke, Allen Emerson, Joseph Sifakis, Jean-Pierre Queille | Model checking | 1981 and 1982; Turing Award for 2007 | @model-checking |
+| Gary Peterson | A lock for two without a device | Myths About the Mutual Exclusion Problem, 1981 | @model-checking |
+| Daniel Jackson | Many bugs have small counterexamples | Talk in York, February 2004 | @model-checking |
+| Chris Newcombe and colleagues | TLA+ at Amazon, a fault 35 steps deep | How Amazon Web Services Uses Formal Methods, April 2015 | @model-checking |
+| K. Rustan M. Leino | Dafny | Microsoft Research, around 2008 | @machine-proofs |
+| Xavier Leroy | CompCert, a compiler with a proof | Formal Certification of a Compiler Back-end, 2006 | @machine-proofs |
+| Gerwin Klein and colleagues | seL4, a kernel with a proof | seL4: Formal Verification of an OS Kernel, 2009 | @machine-proofs |
+| Leonardo de Moura | Z3 and Lean | Lean, since 2013 | @machine-proofs |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Phil Karlton | "There are only two hard things in Computer Science: cache invalidation and naming things" | A saying, no text by Karlton known; collected by Martin Fowler: Two Hard Things, 14 July 2009, <https://martinfowler.com/bliki/TwoHardThings.html> | @clean-code, @distributed-systems |
@@ -638,6 +652,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: borders.svg shows the parts of Aimee and their dependencies, because unwanted arrows stand out there
 - Length: 18 pages
 
+### Reasoning about programs: why it is right (Über Programme nachdenken: warum es stimmt)
+- File: chapters/reasoning/content/reasoning.md
+- Learning goal: The reader can say what must be true before, during and after a loop, show on paper that a small program is right, and let the program watch these sentences while it runs.
+- Why: Alone: you stop shifting `+ 1` until the tests are green. With AI: you read code whose author cannot be asked, and the invariant is the question to put to it.
+- Must cover: Hoare's triple; the lazy program as a test of a postcondition; backwards through an assignment; the three questions for an invariant; binary search on paper; why a loop ends; sorting; the same sentences as `assert`, with their price; the limit of a proof (Bloch and Bentley)
+- Concepts: Hoare triple (Hoare-Tripel), weakest precondition (schwächste Vorbedingung), loop invariant (Schleifeninvariante), loop variant (Schleifenvariante)
+- People: Alan Turing (Checking a large routine, 1949); Robert Floyd (A sentence at every arrow, and termination); Tony Hoare (Rules for programs); Edsger Dijkstra (Weakest precondition, the flag); Stijn de Gouw and Frank de Boer (The fault in TimSort); Joshua Bloch and Jon Bentley (A proof with a gap)
+- Prerequisites: chapters @algorithms, @design
+- Languages: Python, Rust for `debug_assert!`
+- Aimee: unchanged
+- Exercise: Write the invariant before the loop: the largest number, Dijkstra's flag, a loop of your own
+- Figures: zones.svg shows the invariant of the binary search as three zones
+- Length: 14 pages
+
 ### SOLID: five principles and their price (SOLID: fünf Prinzipien und ihr Preis)
 - File: chapters/solid/content/solid.md
 - Learning goal: The reader can explain each of the five principles, recognize a violation and say when the repair is not worth it.
@@ -698,6 +726,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
 - Length: 18 pages
 
+### Model checking: try every order (Model Checking: jede Reihenfolge ausprobieren)
+- File: chapters/model-checking/content/model-checking.md
+- Learning goal: The reader can describe a design as states and steps, let a program try every order of events, and read the shortest way to a mistake, in Python and in TLA+.
+- Why: Alone: nobody else thinks of the order in which it goes wrong. With AI: code for a design is there in a minute, so a mistake in the design spreads faster, and the checker cannot be convinced.
+- Must cover: a design with a mistake that a test by chance finds only after thousands of runs; a checker in Python; the second mistake behind the first; safety and liveness; the lazy design; TLA+ and TLC; fairness; a lock; state explosion; Amazon; the gap between model and program
+- Concepts: model checking, model of a design (Modell eines Entwurfs), counterexample (Gegenbeispiel), safety property (Sicherheitseigenschaft), liveness property (Lebendigkeitseigenschaft), TLA+, fairness (Fairness), state explosion (Zustandsexplosion), outbox (Postausgang)
+- People: Leslie Lamport (Safety and liveness, TLA+); Yuan Yu (The checker TLC); Edmund Clarke, Allen Emerson, Joseph Sifakis and Jean-Pierre Queille (Model checking); Gary Peterson (A lock for two); Daniel Jackson (Small scope); Chris Newcombe and colleagues (TLA+ at Amazon)
+- Prerequisites: chapters @distributed-systems, @reasoning
+- Languages: Python, TLA+
+- Aimee: unchanged; a simpler exchange with an outbox is modeled
+- Exercise: Extend the exchange by a power failure and repair it until the checker finds nothing
+- Figures: orders.svg shows the one way of a test and another order that loses a text
+- Length: 18 pages
+
 ### Debugging: finding faults (Debugging: Fehler finden)
 - File: chapters/debugging/content/debugging.md
 - Learning goal: The reader can narrow down a fault by plan instead of guessing, and proves the cause.
@@ -741,6 +783,20 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Exercise: As a second user, fetch somebody else's note; close the hole and repeat the attempt, with a note of your own as counter-check; then change one byte of a signed file and show that the check of the signature fails
 - Figures: trust.svg shows the places where foreign data comes in, because checks belong there
 - Length: 20 pages
+
+### Proofs a machine checks (Beweise, die eine Maschine prüft)
+- File: chapters/machine-proofs/content/machine-proofs.md
+- Learning goal: The reader can write a promise for a function, let a tool prove that the program keeps it, and judge what a proof written by an AI is worth.
+- Why: Alone: the tool checks what you only believed on paper. With AI: a proof is the kind of text for which nobody has to trust the author, but the promise must be read.
+- Must cover: a proved and useless program; `requires`, `ensures`, `invariant`; three refusals and what they mean; "not proved" is not "wrong"; the overflow of `low + high`; the missing sentence; what CompCert, seL4 and the AWS permission check prove and assume; Lean; `assume` and the audit; four rules for proofs by an AI; where a proof pays
+- Concepts: formal verification (formale Verifikation), Dafny, solver (Solver), lemma (Lemma), proof assistant (Beweisassistent), Lean
+- People: K. Rustan M. Leino (Dafny); Xavier Leroy (CompCert); John Regehr and colleagues (Testing compilers with programs made by chance); Gerwin Klein and colleagues (seL4); Leonardo de Moura (Z3, Lean)
+- Prerequisites: chapters @reasoning, @coding-with-ai
+- Languages: Dafny; a look at Lean
+- Aimee: unchanged
+- Exercise: Write a promise that no lazy program can keep, and let an AI prove it
+- Figures: trust.svg shows who has to be trusted when a machine checks the proof
+- Length: 15 pages
 
 ### Writing software in a team: stable and maintainable programs (Software im Team schreiben: stabile und wartbare Programme)
 - File: chapters/teams/content/teams.md
@@ -978,6 +1034,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Divide and conquer, greedy algorithms, dynamic programming | @algorithms |
 | Compression, checksums, error correction | @information |
 | History: what each step made easy, and what became scarce afterwards | @history |
+| Proving programs right: invariants on paper, model checking with TLA+, machine-checked proofs with Dafny | @reasoning, @model-checking, @machine-proofs |
 | Usability: undo, modes, response times, tests with people | @usability; use without a mouse in @web-application |
 | Regular expressions and their limits | @query-language |
 | Test doubles and property-based tests | @first-tests, @haskell |
@@ -1044,6 +1101,7 @@ Decided by Ralf:
     - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
     - chapters on information (@information), usability (@usability) and the history of programming (@history), wished for on 30 December 2026 with the list of people in Ralf's notebook
+    - three chapters on proving programs right (@reasoning, @model-checking, @machine-proofs), chosen on 30 December 2026 as the "big version" of the fourth proposal from the notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
 27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 
@@ -1061,7 +1119,7 @@ Proposals, easy to change:
 37. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
 38. **Further people** besides the four that Ralf named, see the overview above.
 39. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-40. **Not in the book:** apps for phone and desktop, the mathematics of machine learning, and formal proofs. Each of them needs a book of its own.
+40. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them on 30 December 2026, see decision 25.)
 
 ## 4. Tools
 

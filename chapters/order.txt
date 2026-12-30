@@ -32,13 +32,16 @@ usability
 clean-code
 coding-with-ai
 design
+reasoning
 solid
 design-patterns
 architecture
 distributed-systems
+model-checking
 debugging
 other-peoples-code
 secure-programs
+machine-proofs
 teams
 history
 

@@ -326,6 +326,10 @@ design|precondition|Vorbedingung|What must be true before a function is called; 
 design|postcondition|Nachbedingung|What a function promises to be true after it has ended.||
 design|invariant|Invariante|A statement about an object that is true whenever somebody looks at it from outside.||
 design|state machine|Zustandsautomat|A fixed number of states and a list of the steps that are allowed between them.||
+reasoning|Hoare triple|Hoare-Tripel|A program between two sentences: if the first is true and the program comes to an end, the second is true afterwards.||
+reasoning|weakest precondition|Schwächste Vorbedingung|The sentence that must be true before a statement so that a goal holds after it, and that demands nothing beyond that.||
+reasoning|loop invariant|Schleifeninvariante|A sentence that is true before the first round of a loop and is kept true by each round.||
+reasoning|loop variant|Schleifenvariante|A whole number that gets smaller in every round and cannot do so forever. It shows that the loop ends.||
 debugging|root cause|Fehlerursache|The first place in the chain that leads to a fault: if it is changed, the fault cannot come from there again.||
 debugging|minimal example|Minimalbeispiel|A case that shows a fault and from which nothing more can be taken away without losing it.||
 debugging|delta debugging|Delta-Debugging|A method that makes the input of a failing program smaller by taking parts away and trying again, until every part left is needed.||
@@ -392,6 +396,15 @@ distributed-systems|cache|Zwischenspeicher|A copy kept nearby so that the slow w
 distributed-systems|cache invalidation|Cache-Invalidierung|Throwing away a kept copy, or marking it as wrong, when the original has changed.||
 distributed-systems|message queue|Nachrichtenwarteschlange|A store between two programs in which one leaves messages or jobs and the other takes them out when it has time.||
 distributed-systems|logical clock|Logische Uhr|A counter that orders events by who could have known of what, without asking the time of day.||
+model-checking|model checking|Model Checking|To let a program visit every state that a model can reach, and look for one that breaks a rule.||
+model-checking|model of a design|Modell eines Entwurfs|A small picture of a system for a checker: a state of a few values, and the steps that can follow.||
+model-checking|counterexample|Gegenbeispiel|A series of steps that leads to a state in which a claimed rule is broken.||
+model-checking|safety property|Sicherheitseigenschaft|A rule that says that something bad never happens. One bad state is enough to break it.||
+model-checking|liveness property|Lebendigkeitseigenschaft|A rule that says that something good happens in the end.||
+model-checking|TLA+|TLA+|A language by Leslie Lamport for describing designs as states and steps. The program TLC checks them.||
+model-checking|fairness|Fairness|The assumption that a step which stays possible, or becomes possible again and again, happens at some point.||
+model-checking|state explosion|Zustandsexplosion|The rapid growth of the number of states with every part that is added to a model.||
+model-checking|outbox|Postausgang|A place where a program keeps messages until their arrival has been confirmed.||
 secure-programs|threat model|Bedrohungsmodell|An ordered answer to the question who could do harm to a program, in which way, and what stops it.||
 secure-programs|trust boundary|Vertrauensgrenze|The line around everything you control yourself; whatever crosses it from outside has to be checked.||
 secure-programs|access control|Zugriffskontrolle|Deciding for every request who may do what with which thing.||
@@ -402,6 +415,12 @@ secure-programs|digital signature|Digitale Signatur|A value calculated from a te
 secure-programs|certificate|Zertifikat|A statement, signed by an authority, that a public key belongs to a certain name for a certain time.||both
 secure-programs|secret|Geheimnis|A short text such as a password or key that gives power to whoever has it.||both
 secure-programs|coordinated disclosure|Koordinierte Offenlegung|An agreement to report a hole in private first and to publish the details once the repair is out.||
+machine-proofs|formal verification|Formale Verifikation|To prove by the rules of logic, and let a tool check it, that a program keeps a precisely written promise.||
+machine-proofs|Dafny|Dafny|A programming language in which conditions and invariants stand beside the code, and a tool proves or refuses them.||
+machine-proofs|solver|Solver|A program that looks for values that make a logical sentence true, or shows that there are none. Dafny uses the solver Z3.||
+machine-proofs|lemma|Lemma|A sentence with a proof of its own that serves other proofs as a step.||
+machine-proofs|proof assistant|Beweisassistent|A tool in which a person or an AI writes a proof step by step and the machine checks each step, such as Lean, Rocq or Isabelle.||
+machine-proofs|Lean|Lean|A functional language and proof assistant, used for mathematics and for proofs about programs.||
 semantic-search|embedding|Embedding|A row of numbers that a model calculates from a text, so that texts with a similar meaning get similar rows.||
 semantic-search|vector|Vektor|A row of numbers that can be read as a point or a direction in space.||
 semantic-search|similarity measure|Ähnlichkeitsmaß|A calculation that turns two vectors into one number that says how alike they are.||

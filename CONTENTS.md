@@ -435,6 +435,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - State machines
 - Where to cut Aimee
 
+### Reasoning about programs: why it is right
+
+`reasoning`, German: Über Programme nachdenken: warum es stimmt
+
+- The coat that is not there: what four good tests say
+- Before and after: what a program promises
+- Backwards through an assignment
+- What is true in every round: the loop invariant
+- The proof on paper: a binary search
+- Why does it end?
+- The same for sorting
+- Let the program watch the proof
+- What a proof on paper does not say
+
 ### SOLID: five principles and their price
 
 `solid`, German: SOLID: fünf Prinzipien und ihr Preis
@@ -490,6 +504,19 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Logical clocks: no common time
 - When one machine is enough
 
+### Model checking: try every order
+
+`model-checking`, German: Model Checking: jede Reihenfolge ausprobieren
+
+- A thousand green tests, one lost note
+- States and steps
+- Try every order: a checker in thirty lines
+- Nothing bad, and something good in the end
+- TLA+: a language for designs
+- A lock: the cook, the waiter, and one door
+- The price: when the states explode
+- What Amazon found, and what a model does not say
+
 ### Debugging: finding faults
 
 `debugging`, German: Debugging: Fehler finden
@@ -529,6 +556,19 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Digital signatures and certificates: who sent this?
 - Keeping secrets out of the code
 - Reporting and fixing holes
+
+### Proofs a machine checks
+
+`machine-proofs`, German: Beweise, die eine Maschine prüft
+
+- Proved, and still wrong
+- Dafny: a language that asks for reasons
+- The search again, and now a machine reads along
+- How a machine finds a proof
+- The sentence that was missing
+- What has been proved, and what has not
+- Lean: proofs like programs
+- An AI writes the proof, the machine checks it
 
 ### Writing software in a team: stable and maintainable programs
 

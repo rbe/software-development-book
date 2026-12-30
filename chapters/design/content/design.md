@@ -539,7 +539,7 @@ module, abstraction, information hiding, coupling, cohesion, separation of conce
 
 ### What comes next
 
-`search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Chapter @solid asks whether that is a problem, with five questions that you can put to any design.
+A contract says what a function promises. Whether the ten lines inside keep the promise is another question, and so far we answered it with tests. Chapter @reasoning answers it with a pencil: why must this loop be right, for every input, and why does it end?
 
 ## Sources {-}
 
