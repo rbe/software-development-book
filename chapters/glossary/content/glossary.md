@@ -968,6 +968,8 @@ Each entry gives the English term, the German one in parentheses where it differ
 
 **version control system** (Versionsverwaltung). A program that keeps every state of a folder that you tell it to keep, with date, author and reason, and can bring any of them back. *Chapter @versions*
 
+**vibe coding** (Vibe Coding). Letting an AI write a program without reading the code, which is fine for things you throw away. *Chapter @coding-with-ai*
+
 **virtual machine** (Virtuelle Maschine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Chapter @smalltalk*
 
 **visitor** (Besucher). An operation on a tree, with one function for each kind of node, that stands outside the nodes. *Chapter @design-patterns*

@@ -173,7 +173,7 @@ The next steps are close to what you use every day, and most of them have their 
 - **The web.** Tim Berners-Lee connected documents across all computers (chapter @networking). Programs no longer had to be installed. Suddenly every program was reachable for everybody, attackers included.
 - **The cloud.** On 14 March 2006, Amazon opened a storage service that anybody could rent by the amount they used [16], and computers followed the same way. Nobody has to buy a server in order to try an idea. **Scarce afterwards:** an overview of the bill, and independence from the landlord. Part III deals with both.
 
-Do you notice something? The computer of 1961 stood far away, and many shared it. That of 1979 stood on your own desk. The one in the cloud stands far away again, and many share it. And a language model that runs on your own laptop, as in chapter @running-models, is the way back to the desk.
+Do you notice something? The computer of 1961 stood far away, and many shared it. That of 1979 stood on your own desk. The one in the cloud stands far away again, and many share it. And a language model that runs on your own laptop, as in chapter @understanding-ai, is the way back to the desk.
 
 ![A line that swings between two levels. Below, shared and far away: batch processing in the 1950s, 1961 time sharing, 2006 cloud, 2022 rented AI. Above, your own and close by: 1979 personal computer, and the AI on your own laptop.](../images/pendulum.svg)
 *Figure: Where the computer stands has changed several times. Each swing had good reasons, and each one paid for them with what the other side does better.*
@@ -184,7 +184,7 @@ A **mainframe** is not old-fashioned and a cloud is not modern. Both share an ex
 
 With AI, writing the text of a program has become cheap. You have seen it since part I of this book. After seventy years, the pattern is familiar: a difficulty that filled working days disappears, the experts say it cannot be done well, others say that nobody will be needed, and the number of programs goes up.
 
-What is scarce afterwards? Look at what this book spends its pages on. To know what is wanted (chapter @scoping). To cut a problem into pieces that can be understood (chapter @design). To check whether something is right, when it came into being faster than you can read (chapter @testing-in-depth). And to be responsible for it.
+What is scarce afterwards? Look at what this book spends its pages on. To know what is wanted (chapter @scoping). To cut a problem into pieces that can be understood (chapter @design). To check whether something is right, when it came into being faster than you can read (chapter @coding-with-ai). And to be responsible for it.
 
 There is also an honest difference. Fortran's compiler translated the same text into the same program each time, and you could rely on it without looking. A language model does not do that. It takes over more, and you have to look. Whether that remains so, this book cannot tell you. Whoever says they know has probably got something to sell.
 

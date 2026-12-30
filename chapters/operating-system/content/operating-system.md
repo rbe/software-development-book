@@ -158,17 +158,19 @@ These lines in `main` are what makes `aimeed` stop politely:
 
 `NotifyContext` turns the two signals into the end of `ctx`, a *context*: a value that is passed from function to function and says when to stop. `os.Interrupt` is Ctrl and C. The loop in `watch` notices it at its `select` and returns.
 
+Files, processes and rights look so similar on Linux and macOS because both follow the same model. Ken Thompson wrote the first *Unix* at Bell Labs for a small computer with 8K words of memory, and Dennis Ritchie made the language C for it. In 1973, the kernel was rewritten in C [3], and from then on it could move from one kind of computer to the next. In August 1991, Linus Torvalds announced a kernel of the same kind on the internet, "just a hobby", nothing big and professional [4]. That was Linux. A few months later, it was under a license that allows everybody to change it, and a great many people have done so since.
+
 ## System calls: asking the kernel
 
 How does a program ask the kernel? In chapter @source-to-machine, you saw that a program is a sequence of machine instructions. One of them is special. It hands over to the kernel, with a number for the request and a few values. Such a request is a **system call**. Opening a file is one, and so are writing, starting a process and asking for more memory.
 
-On Linux, `strace` shows the system calls of a process [3]:
+On Linux, `strace` shows the system calls of a process [5]:
 
 ```console {os=Linux}
 $ sudo apt install strace
 ```
 
-**macOS, Windows:** There is no `strace`. Windows has Process Monitor from Microsoft, which shows accesses to files and new processes in a window [4]. On macOS, the simplest way is a Linux in a virtual machine.
+**macOS, Windows:** There is no `strace`. Windows has Process Monitor from Microsoft, which shows accesses to files and new processes in a window [6]. On macOS, the simplest way is a Linux in a virtual machine.
 
 ### Three languages, one question
 
@@ -231,7 +233,7 @@ total 4
 
 The file has an *owner* and a *group*, here both `you`. A group is a list of users, and most Linux systems give each user one of the same name. In front stand the **file permissions**: after the first character, which marks the kind of file, come three letters each for the owner, the group and all others. `r` is reading, `w` writing, `x` starting it as a program. So the owner may read and write, and everybody else may read.
 
-The kernel takes exactly one of the three [5]. If the process belongs to the owner, the first counts. If not, but it is in the group, the second. Otherwise it is the third. Wim is among the others, finds an `r`, and reads.
+The kernel takes exactly one of the three [7]. If the process belongs to the owner, the first counts. If not, but it is in the group, the second. Otherwise it is the third. Wim is among the others, finds an `r`, and reads.
 
 `chmod` changes the rights, and it usually takes them as numbers: 4 for `r`, 2 for `w`, 1 for `x`, added up. `600` is reading and writing for you and nothing for anybody else:
 
@@ -290,7 +292,7 @@ Whoever may use `sudo` on your computer can read your notes. Rights separate the
 
 **macOS:** Owner, group and `chmod` work the same way.
 
-**Windows:** Files have no such three groups. Each has a list of users and groups with their rights, an *access control list*. `icacls NAME` shows it [6]. The idea is the same: the system decides, and it decides by user.
+**Windows:** Files have no such three groups. Each has a list of users and groups with their rights, an *access control list*. `icacls NAME` shows it [8]. The idea is the same: the system decides, and it decides by user.
 
 ## Environment variables and settings
 
@@ -324,7 +326,7 @@ $ AIMEE_INTERVAL=2 bin/aimeed
 AIMEE_INTERVAL needs a time such as 2s or 1m
 ```
 
-A process passes a *copy* of its environment to every process that it starts [7]. `export` puts a variable into the environment of your terminal, so that all later commands get it. What a child changes stays with the child. Predict the two lines that this prints:
+A process passes a *copy* of its environment to every process that it starts [9]. `export` puts a variable into the environment of your terminal, so that all later commands get it. What a child changes stays with the child. Predict the two lines that this prints:
 
 ```console {os="Linux, macOS"}
 $ export AIMEE_NOTES=collection
@@ -337,7 +339,7 @@ $ unset AIMEE_NOTES
 
 You have used an environment variable since chapter @first-program without seeing it. `PATH` holds a list of folders, and when you type `python3`, they are searched from left to right for a file of that name. "Command not found" means that it was in none of them. The folder you are in is usually not on the list, hence the `./` in front of your own programs.
 
-> **Careful:** An environment variable is not a safe. Every process that a service starts gets a copy, and the manual of systemd advises against passing passwords this way [8]. An option on the command line is worse, because `ps` shows it to all users. A file that only the service may read is better.
+> **Careful:** An environment variable is not a safe. Every process that a service starts gets a copy, and the manual of systemd advises against passing passwords this way [10]. An option on the command line is worse, because `ps` shows it to all users. A file that only the service may read is better.
 
 ## The command line: small tools, combined
 
@@ -367,7 +369,7 @@ Aimee's own command `words` gives the same numbers. Compare with `python3 aimee.
 
 All six processes run at the same time. The kernel keeps a small buffer in each pipe. If it is full, the writer waits, and if it is empty, the reader does. This is why a pipe can handle a file that is larger than the memory.
 
-In 1978, Doug McIlroy of Bell Laboratories, who had insisted on pipes until Unix got them in 1972 [10], wrote down with two colleagues what had grown out of them. "Make each program do one thing well" is the first rule. The second is to expect that the output of a program becomes the input of another one that nobody has thought of yet [9]. `bin/split` keeps both, without having been planned that way.
+In 1978, Doug McIlroy of Bell Laboratories, who had insisted on pipes until Unix got them in 1972 [12], wrote down with two colleagues what had grown out of them. "Make each program do one thing well" is the first rule. The second is to expect that the output of a program becomes the input of another one that nobody has thought of yet [11]. `bin/split` keeps both, without having been planned that way.
 
 Combining also explains strange programs. Which system calls does `title.py` make most often?
 
@@ -475,13 +477,13 @@ It has a new number, so this is a new process of the same program. systemd notic
 
 Finally, `sudo systemctl enable aimeed` makes it start with the computer, `stop` sends the `SIGTERM` that you know, and `disable` takes back the `enable`.
 
-**macOS:** The process with the number 1 is `launchd`. It reads descriptions of services from `/Library/LaunchDaemons`, calls "always running" `KeepAlive`, and also sends `SIGTERM` when it wants a service to stop [11].
+**macOS:** The process with the number 1 is `launchd`. It reads descriptions of services from `/Library/LaunchDaemons`, calls "always running" `KeepAlive`, and also sends `SIGTERM` when it wants a service to stop [13].
 
-**Windows:** The system has services as well, but a program must be written for that and answer the service manager. `aimeed` is not. In the current Ubuntu for WSL, systemd is running [12], so this section works there.
+**Windows:** The system has services as well, but a program must be written for that and answer the service manager. `aimeed` is not. In the current Ubuntu for WSL, systemd is running [14], so this section works there.
 
 ### Least privilege
 
-We gave the service its own user, one folder and no right to write there. That follows a rule which Jerome Saltzer and Michael Schroeder wrote down in 1975: "Every program and every user of the system should operate using the least set of privileges necessary to complete the job" [13]. It is called **least privilege**. It prevents no mistake in the program. It limits what a mistake, or somebody who exploits it, can reach.
+We gave the service its own user, one folder and no right to write there. That follows a rule which Jerome Saltzer and Michael Schroeder wrote down in 1975: "Every program and every user of the system should operate using the least set of privileges necessary to complete the job" [15]. It is called **least privilege**. It prevents no mistake in the program. It limits what a mistake, or somebody who exploits it, can reach.
 
 The price is work. You have to find out what the program needs, and each new feature may need something more. When you do that for the first time, something will not start, and the message is then usually "Permission denied". Give back the one right that is missing.
 
@@ -526,7 +528,7 @@ What does the journal say, and why did the own user not prevent it?
 
 ### Part C: put up the fence (20 minutes)
 
-`deploy/fence.conf` takes away the rest. Look up two of the lines in the manual, with `man systemd.exec` or on the web [8]:
+`deploy/fence.conf` takes away the rest. Look up two of the lines in the manual, with `man systemd.exec` or on the web [10]:
 
 ```ini {file=deploy/fence.conf}
 NoNewPrivileges=yes
@@ -622,16 +624,18 @@ While `aimeed` waits for two seconds, the processor could have read all your not
 
 1. Linux man-pages, inotify(7), <https://man7.org/linux/man-pages/man7/inotify.7.html>
 2. Linux man-pages, signal(7), <https://man7.org/linux/man-pages/man7/signal.7.html>
-3. strace, manual page strace(1), <https://man7.org/linux/man-pages/man1/strace.1.html>
-4. Microsoft, Sysinternals, "Process Monitor", <https://learn.microsoft.com/sysinternals/downloads/procmon>
-5. Linux man-pages, path_resolution(7), section "Permissions", <https://man7.org/linux/man-pages/man7/path_resolution.7.html>
-6. Microsoft, Windows commands, "icacls", <https://learn.microsoft.com/windows-server/administration/windows-commands/icacls>
-7. Linux man-pages, environ(7), <https://man7.org/linux/man-pages/man7/environ.7.html>
-8. systemd, manual page systemd.exec(5), <https://man7.org/linux/man-pages/man5/systemd.exec.5.html>
-9. M. D. McIlroy, E. N. Pinson, B. A. Tague: "UNIX Time-Sharing System: Foreword", The Bell System Technical Journal, July-August 1978, <https://ia902701.us.archive.org/12/items/bstj57-6-1899/bstj57-6-1899_text.pdf>
-10. Dennis M. Ritchie: "The Evolution of the Unix Time-sharing System", section "Pipes", <https://cseweb.ucsd.edu/~ricko/CSE80/Evolution_Unix_hist.html>
-11. Apple, Documentation Archive, "Creating Launch Daemons and Agents", <https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatinglaunchdJobs.html>
-12. Microsoft, "Use systemd to manage Linux services with WSL", <https://learn.microsoft.com/windows/wsl/systemd>
-13. Jerome H. Saltzer, Michael D. Schroeder: "The Protection of Information in Computer Systems", 1975, <https://web.mit.edu/Saltzer/www/publications/protection/Basic.html>
+3. Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
+4. IEEE Spectrum: "Linux at 25: Why It Flourished While Others Fizzled", 2016, <https://spectrum.ieee.org/linux-at-25-why-it-flourished-while-others-fizzled>
+5. strace, manual page strace(1), <https://man7.org/linux/man-pages/man1/strace.1.html>
+6. Microsoft, Sysinternals, "Process Monitor", <https://learn.microsoft.com/sysinternals/downloads/procmon>
+7. Linux man-pages, path_resolution(7), section "Permissions", <https://man7.org/linux/man-pages/man7/path_resolution.7.html>
+8. Microsoft, Windows commands, "icacls", <https://learn.microsoft.com/windows-server/administration/windows-commands/icacls>
+9. Linux man-pages, environ(7), <https://man7.org/linux/man-pages/man7/environ.7.html>
+10. systemd, manual page systemd.exec(5), <https://man7.org/linux/man-pages/man5/systemd.exec.5.html>
+11. M. D. McIlroy, E. N. Pinson, B. A. Tague: "UNIX Time-Sharing System: Foreword", The Bell System Technical Journal, July-August 1978, <https://ia902701.us.archive.org/12/items/bstj57-6-1899/bstj57-6-1899_text.pdf>
+12. Dennis M. Ritchie: "The Evolution of the Unix Time-sharing System", section "Pipes", <https://cseweb.ucsd.edu/~ricko/CSE80/Evolution_Unix_hist.html>
+13. Apple, Documentation Archive, "Creating Launch Daemons and Agents", <https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatinglaunchdJobs.html>
+14. Microsoft, "Use systemd to manage Linux services with WSL", <https://learn.microsoft.com/windows/wsl/systemd>
+15. Jerome H. Saltzer, Michael D. Schroeder: "The Protection of Information in Computer Systems", 1975, <https://web.mit.edu/Saltzer/www/publications/protection/Basic.html>
 
 Wim, the computer in the hall and the notes in `/srv/aimee` are invented.

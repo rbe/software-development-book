@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you get done what would otherwise need a second person. With AI: a precise request and a check replace hoping.
 - **Languages:** Go leads, for the importers. One small task in Python, Go and Rust shows which faults each compiler reports.
 - **Aimee:** before: the module of @query-language. After: package `importer` for `.md`, `.csv` and `.ics`, and `cmd/aimee-import`, which the exercise completes.
+- **People:** Andrej Karpathy.
 - **Security Book:** `own-scripts`: code from others, and package names that an AI invented. In the section on the review.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The code by the AI is real, from small local models, with name and date. No rented service, macOS or Windows.
 
@@ -55,9 +56,10 @@ The book club has moved into a calendar app. One vague sentence brings 134 lines
 - Check the invented package names again before a release: somebody may have registered them. Do not tell readers to install them.
 
 ## New terms
-specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
+specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung), vibe coding (Vibe Coding)
 
 ## Sources
+- Simon Willison: "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 19 March 2025, with the text by Andrej Karpathy, <https://simonwillison.net/2025/Mar/19/vibe-coding/>
 - Joseph Spracklen and others: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", 2024, version of March 2025, <https://arxiv.org/abs/2406.10279>
 - Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
 - METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>

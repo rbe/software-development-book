@@ -183,7 +183,9 @@ No file is different, and still the number has changed from `526d59d` to `a08fe1
 
 The number of a commit covers its tree and its parent, and the parent covers its own parent. If somebody changes a file in an old commit, its number changes, and with it the numbers of all commits after it. Nobody can change the past without a trace, as long as you know the number of the latest commit.
 
-There are two limits. Git still uses SHA-1 for this, an old hash function for which attacks are known. Git has protections against those, and version 3.0 is going to use SHA-256 for new repositories [5]. And the numbers do not prove *who* made a commit. The name in it is whatever somebody typed into `git config`. For that there is the digital signature. With `git commit -S`, you sign a commit with your secret key, and others can check it with the public one [6]. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains both tools.
+A tree in which each number covers the numbers below it is called a *hash tree* or *Merkle tree*, after Ralph Merkle, who applied for a patent on it in 1979 [5]. One number at the top is enough to check any amount of data below. You will meet it again wherever many copies are to be compared quickly.
+
+There are two limits. Git still uses SHA-1 for this, an old hash function for which attacks are known. Git has protections against those, and version 3.0 is going to use SHA-256 for new repositories [6]. And the numbers do not prove *who* made a commit. The name in it is whatever somebody typed into `git config`. For that there is the digital signature. With `git commit -S`, you sign a commit with your secret key, and others can check it with the public one [7]. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book explains both tools.
 
 ## Branches
 
@@ -247,7 +249,7 @@ Aimee knows these commands: [--notes FOLDER] add TEXT..., list, search WORD..., 
 
 The old line is back. Git has put the files of `main` into your folder. The new ones are safe in the commit on `usage`.
 
-What is a branch, then? Less than the name suggests. It is a name that points to one commit [7]. When you commit, the name moves on to the new commit. That is why a new branch costs nothing, and you can make one for every idea and every attempt of an AI.
+What is a branch, then? Less than the name suggests. It is a name that points to one commit [8]. When you commit, the name moves on to the new commit. That is why a new branch costs nothing, and you can make one for every idea and every attempt of an AI.
 
 ## Merging and conflicts
 
@@ -418,7 +420,7 @@ $ git reset --hard c8c83b2
 HEAD is now at c8c83b2 Revert "Show more words"
 ```
 
-There they are again. The diary is not kept forever. By default, Git may drop entries for such lost commits after 30 days [8]. It exists only on your computer, and it cannot help with changes that you never committed.
+There they are again. The diary is not kept forever. By default, Git may drop entries for such lost commits after 30 days [9]. It exists only on your computer, and it cannot help with changes that you never committed.
 
 | Where is the mistake? | Command | What you should know |
 |---|---|---|
@@ -456,7 +458,7 @@ def test_all_tickets_are_in_the_drum():
     assert len(tickets(1, 300)) == 300
 ```
 
-It is red, with `assert 299 == 300`. Now, in which of the 24 commits did this begin? You could try them one after the other. But the history is sorted: up to some commit, all are good, and from there on, all are bad. In chapter @algorithms you searched a sorted list by halving it. `git bisect` does the same with commits [9].
+It is red, with `assert 299 == 300`. Now, in which of the 24 commits did this begin? You could try them one after the other. But the history is sorted: up to some commit, all are good, and from there on, all are bad. In chapter @algorithms you searched a sorted list by halving it. `git bisect` does the same with commits [10].
 
 Git needs one bad commit and one good one. The bad one is where you are. The function was written in the second commit, so try that one, with `git log --oneline` to find its number. We begin by hand:
 
@@ -514,13 +516,13 @@ $ git show 167d5fb
 
 The commit is small, so finding the commit meant finding the line. If Oskar had committed once a year, `bisect` would have said "it was some time last year".
 
-`bisect run` believes the exit code: 0 means good, almost everything else means bad. If some commits cannot be tested at all, for instance because the program does not start there, your test command should end with 125. Then Git skips them [9]. Otherwise it blames a commit for a fault of another kind.
+`bisect run` believes the exit code: 0 means good, almost everything else means bad. If some commits cannot be tested at all, for instance because the program does not start there, your test command should end with 125. Then Git skips them [10]. Otherwise it blames a commit for a fault of another kind.
 
 ## Pull requests and code review
 
 So far you decided alone what goes into `main`. When several people work on a program, it is usual that somebody else looks first.
 
-For that, the repository also lies in a place that all can reach, for example on GitHub, GitLab or a server of your own. `git clone` fetches a complete copy with the whole history, `git push` sends your new commits there, and `git pull` brings those of the others to you. You push your branch and then open a **pull request**: the proposal to merge this branch into another one, with a page on which others see the changes, comment on single lines and see whether the tests are green [10]. It belongs to these services and not to Git itself. GitLab calls it *merge request*.
+For that, the repository also lies in a place that all can reach, for example on GitHub, GitLab or a server of your own. `git clone` fetches a complete copy with the whole history, `git push` sends your new commits there, and `git pull` brings those of the others to you. You push your branch and then open a **pull request**: the proposal to merge this branch into another one, with a page on which others see the changes, comment on single lines and see whether the tests are green [11]. It belongs to these services and not to Git itself. GitLab calls it *merge request*.
 
 Reading a change before it is merged is called **code review**. The reader looks for what the author can no longer see. Read "Shorten tickets()" from the last section as a reviewer would. The message is friendly, the code is shorter, the tests are green. What would you have asked?
 
@@ -531,7 +533,7 @@ Reading a change before it is merged is called **code review**. The reader looks
 | The tests: is there one that would have turned red? | no, they only check the first ticket |
 | Can I understand it? | yes, and that makes it so convincing |
 
-Google's published advice for reviewers names similar questions, and it reminds them that somebody has to check whether the tests would fail at all [11]. For authors, it recommends small changes with one purpose. Around 100 lines are usually fine, and 1,000 are usually too many [12]. Whoever gets a thousand lines to read finds a spelling mistake and says "looks good".
+Google's published advice for reviewers names similar questions, and it reminds them that somebody has to check whether the tests would fail at all [12]. For authors, it recommends small changes with one purpose. Around 100 lines are usually fine, and 1,000 are usually too many [13]. Whoever gets a thousand lines to read finds a spelling mistake and says "looks good".
 
 ### Review without a second person
 
@@ -601,7 +603,7 @@ $ git show ae822be:service.py
 KEY = "k-7f3a-not-a-real-key"
 ```
 
-The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [13]. Tidying up comes later, if at all.
+The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [14]. Tidying up comes later, if at all.
 
 ## Exercise: cause a conflict, then find a fault
 
@@ -729,14 +731,15 @@ Search for "terrace" and you get the winter terrace too. You would like to type 
 2. Scott Chacon, Ben Straub: Pro Git, section "Installing Git", <https://git-scm.com/book/en/v2/Getting-Started-Installing-Git>
 3. Git documentation, "gitignore", <https://git-scm.com/docs/gitignore>
 4. Scott Chacon, Ben Straub: Pro Git, section "What is Git?", <https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F>
-5. Git documentation, "BreakingChanges", section "Git 3.0", <https://git-scm.com/docs/BreakingChanges>
-6. Scott Chacon, Ben Straub: Pro Git, section "Signing Your Work", <https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work>
-7. Scott Chacon, Ben Straub: Pro Git, section "Branches in a Nutshell", <https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell>
-8. Git documentation, "git-reflog", <https://git-scm.com/docs/git-reflog>
-9. Git documentation, "git-bisect", <https://git-scm.com/docs/git-bisect>
-10. GitHub documentation, "About pull requests", <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>
-11. Google Engineering Practices, "What to look for in a code review", <https://google.github.io/eng-practices/review/reviewer/looking-for.html>
-12. Google Engineering Practices, "Small CLs", <https://google.github.io/eng-practices/review/developer/small-cls.html>
-13. GitHub documentation, "Removing sensitive data from a repository", <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository>
+5. Wikipedia: "Merkle tree", <https://en.wikipedia.org/wiki/Merkle_tree>
+6. Git documentation, "BreakingChanges", section "Git 3.0", <https://git-scm.com/docs/BreakingChanges>
+7. Scott Chacon, Ben Straub: Pro Git, section "Signing Your Work", <https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work>
+8. Scott Chacon, Ben Straub: Pro Git, section "Branches in a Nutshell", <https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell>
+9. Git documentation, "git-reflog", <https://git-scm.com/docs/git-reflog>
+10. Git documentation, "git-bisect", <https://git-scm.com/docs/git-bisect>
+11. GitHub documentation, "About pull requests", <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>
+12. Google Engineering Practices, "What to look for in a code review", <https://google.github.io/eng-practices/review/reviewer/looking-for.html>
+13. Google Engineering Practices, "Small CLs", <https://google.github.io/eng-practices/review/developer/small-cls.html>
+14. GitHub documentation, "Removing sensitive data from a repository", <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository>
 
 Oskar, the raffle and its history, Kim Example and all notes are invented.

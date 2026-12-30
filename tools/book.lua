@@ -306,7 +306,7 @@ end
 -- operating systems of a command. The Markdown file names them:
 --   ```python {file=aimee.py}     ```console {os="Linux, macOS"}     ```console {os=all}
 -- A paragraph that starts with "**Windows:**" gets the mark too, without the colon.
-local LANGUAGES = {python = 'Python', go = 'Go', rust = 'Rust', c = 'C', sql = 'SQL', javascript = 'JavaScript',
+local LANGUAGES = {python = 'Python', go = 'Go', rust = 'Rust', c = 'C', sql = 'SQL', fortran = 'Fortran', cobol = 'COBOL', basic = 'BASIC', javascript = 'JavaScript',
                    haskell = 'Haskell', racket = 'Racket', smalltalk = 'Smalltalk', elixir = 'Elixir', kotlin = 'Kotlin', prolog = 'Prolog', html = 'HTML',
                    css = 'CSS', make = 'Make', yaml = 'YAML', toml = 'TOML', json = 'JSON', ini = 'INI', dockerfile = 'Containerfile'}
 local SYSTEMS = {Linux = true, macOS = true, Windows = true}

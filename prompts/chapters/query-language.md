@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: whoever has built a parser is not afraid of any file format. With AI: a narrow language limits what a model can ask for, and some questions no program can answer.
 - **Languages:** Go leads, in the reader's first larger program: module, package, struct with methods, interface, `go test`. Rust shows that a sum type reports a forgotten case, Python the shortest version. Python also has the Turing machine and the halting problem, because they need few lines there.
 - **Aimee:** before: `search` finds notes with all words. After: package `query` (`Parse`, node types, `Match`, `String`, `*Error` with the position) and `cmd/aimee-query`, which `aimee.py search` calls. The order of the hits and the correction of words stay in Python.
+- **People:** John Backus and Peter Naur, Alfred Aho and Jeffrey Ullman.
 - **Security Book:** `untrusted-input`: injection speaks many languages, and the reader's is now one of them. In the section on why the language does less.
 - **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, pytest 9.0.2 and Rust 1.93.1. macOS and Windows were not tried out.
 
@@ -66,7 +67,9 @@ domain-specific language (Domänenspezifische Sprache), regular expression (Regu
 ## Sources
 - Python documentation, "Regular Expression HOWTO", <https://docs.python.org/3/howto/regex.html>
 - The Go Programming Language Specification, section "Notation", <https://go.dev/ref/spec>
+- Pete Jinks: "BNF/EBNF variants", with a section on the history, University of Manchester, <https://www.cs.man.ac.uk/~pjj/bnf/bnf.html>
 - Go documentation, "Organizing a Go module", <https://go.dev/doc/modules/layout>
+- Association for Computing Machinery: "ACM Turing Award Honors Innovators Who Shaped the Foundations of Programming Language Compilers and Algorithms", 2020, <https://awards.acm.org/about/2020-turing>
 - Alan M. Turing: "On Computable Numbers, with an Application to the Entscheidungsproblem", 1936, sections 1, 6 and 8, <https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf>
 - Liesbeth De Mol: "Turing Machines", Stanford Encyclopedia of Philosophy, <https://plato.stanford.edu/archives/sum2024/entries/turing-machine/>
 - David Barina: "Improved verification limit for the convergence of the Collatz conjecture", The Journal of Supercomputing 81, article 810, 2025, <https://link.springer.com/article/10.1007/s11227-025-07337-0>

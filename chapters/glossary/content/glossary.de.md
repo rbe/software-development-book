@@ -920,6 +920,8 @@ Jeder Eintrag nennt den deutschen Begriff, die englische Bezeichnung und das Kap
 
 **Verzerrung** (bias). A lean to one side in the results of a model, usually taken over from its training texts. *Kapitel @understanding-ai*
 
+**Vibe Coding** (vibe coding). Letting an AI write a program without reading the code, which is fine for things you throw away. *Kapitel @coding-with-ai*
+
 **Virtuelle Maschine** (virtual machine). A computer that exists only as a program: it carries out the bytecode of a language, or it imitates a whole computer with its own operating system. *Kapitel @smalltalk*
 
 **Volume** (volume). A folder that is kept outside of all containers and put into one, so that data stays when the container is deleted. *Kapitel @containers*

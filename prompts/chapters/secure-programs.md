@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: no security team looks it over again, and the hole does not show, because you are always logged in as yourself. With AI: generated code looks finished and can still have a hole.
 - **Languages:** Go leads, because the holes are in Aimee. Python encrypts a backup with the library `cryptography`, Rust signs a file with `ed25519-dalek`.
 - **Aimee:** before: the state of chapter @other-peoples-code, in which every user sees, deletes and brings back all notes. After: every note has an owner, and every method of `core.Notes` and `core.Aimee` takes `core.Owner` first. The folder of notes belongs to one user (`AIMEE_OWNER`). A link does not lead out of the folder. The database is private to its account. Known passwords are refused. Secrets come from files (`..._FILE`, package `secret`). A deleted note is forgotten at the logout. New: `docs/threats.md`, `SECURITY.md`, decision record 5. `aimee-sync` has no owners, because its folder belongs to one person.
+- **People:** Phil Zimmermann, Ron Rivest, Adi Shamir and Leonard Adleman, Robert Tappan Morris.
 - **Security Book:** `permission`: test only your own programs, in the first section; `risks`: weigh harm and likelihood, in the threat model; `owasp`: A01, in access control; `cryptography` and `keys-and-certificates`: for depth, after the table hash, encryption or signature; `own-scripts`: where secrets go, in the section on secrets.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not tried out: the lines for systemd, macOS, Windows, Have I Been Pwned, part D.
 
@@ -72,8 +73,12 @@ threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access contr
 - Daniel Miessler and others: SecLists, file `100k-most-used-passwords-NCSC.txt`, MIT License, <https://github.com/danielmiessler/SecLists>
 - Have I Been Pwned, API documentation, section "Pwned Passwords", <https://haveibeenpwned.com/API/V3>
 - Python Cryptographic Authority, cryptography, "Fernet (symmetric encryption)", <https://cryptography.io/en/latest/fernet/>
+- Philip Zimmermann: "Why I Wrote PGP", 1991, updated 1999, <https://www.mit.edu/~prz/EN/essays/WhyIWrotePGP.html>
+- Philip Zimmermann: "Background", <https://www.mit.edu/~prz/EN/background/background.html>
 - OWASP Cheat Sheet Series, "Cryptographic Storage", <https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html>
 - RFC 8032, "Edwards-Curve Digital Signature Algorithm (EdDSA)", January 2017, <https://www.rfc-editor.org/rfc/rfc8032>
+- Ronald L. Rivest, Adi Shamir, Leonard Adleman: "A Method for Obtaining Digital Signatures and Public-Key Cryptosystems", received in 1977, Communications of the ACM, February 1978, <https://people.csail.mit.edu/vinodv/COURSES/MAT302-S13/RSApaper.pdf>
 - systemd, "System and Service Credentials", <https://systemd.io/CREDENTIALS/>
 - RFC 9116, "A File Format to Aid in Security Vulnerability Disclosure", April 2022, <https://www.rfc-editor.org/rfc/rfc9116>
 - OWASP Cheat Sheet Series, "Vulnerability Disclosure", <https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html>
+- Wikipedia: "Morris worm", <https://en.wikipedia.org/wiki/Morris_worm>

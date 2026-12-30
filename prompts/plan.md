@@ -113,6 +113,47 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Gary Kildall | An operating system for the computers of many makers | CP/M, 1974 | @history |
 | Dan Bricklin and Bob Frankston | The spreadsheet | VisiCalc, 1979 | @history |
 | Richard Stallman | Free software | Announcement of GNU, 27 September 1983 | @history |
+| Edsger Dijkstra | The shortest path | Designed 1956, published 1959 | @algorithms |
+| Tony Hoare | Quicksort | 1959, published 1961 | @algorithms |
+| Stephen Cook and Richard Karp | NP-complete problems | 1971 and 1972 | @algorithms |
+| Tim Peters | Timsort | 2002 | @algorithms |
+| Edsger Dijkstra | Structured programming instead of goto | Go To Statement Considered Harmful, March 1968 | @styles |
+| John Backus and Peter Naur | A notation for grammars | Report on Algol 60 | @query-language |
+| Alfred Aho and Jeffrey Ullman | How a compiler is divided | Principles of Compiler Design, 1977 | @query-language |
+| Dennis Ritchie | C, close to the machine | The Development of the C Language, 1993 | @memory |
+| Edsger Dijkstra | The semaphore | Cooperating sequential processes (EWD123) | @concurrency |
+| Per Brinch Hansen, with Tony Hoare | The monitor | Hoare's paper of October 1974 | @concurrency |
+| Ken Thompson and Dennis Ritchie | Unix, a kernel that can be moved | Kernel in C, 1973 | @operating-system |
+| Linus Torvalds | Linux | Announced in August 1991 | @operating-system |
+| Vint Cerf and Robert Kahn | TCP and IP: a simple middle, clever ends | Design of 1974 | @networking |
+| Håkon Wium Lie and Bert Bos | Style sheets that flow together | Proposal, October 1994 | @web-application |
+| Brendan Eich | JavaScript | Ten days in May 1995 | @web-application |
+| Lou Montulli | The cookie | 1994 | @web-application |
+| Charles Bachman | The programmer as navigator | Turing Award lecture, 1973 | @databases |
+| Jim Gray | The transaction | The Transaction Concept, 1981 | @databases |
+| Michael Stonebraker | POSTGRES | From 1986 | @databases |
+| Richard Hipp | SQLite | 2000 | @databases |
+| Phil Zimmermann | Encryption for everybody | PGP, 1991 | @secure-programs |
+| Ron Rivest, Adi Shamir and Leonard Adleman | RSA: keys that can be public | 1977, printed 1978 | @secure-programs |
+| Robert Tappan Morris | The first famous worm | 2 November 1988 | @secure-programs |
+| Robert Metcalfe and David Boggs | Wait at random after a collision | Ethernet, 1976 | @distributed-systems |
+| Leslie Lamport, Robert Shostak and Marshall Pease | Byzantine faults | The Byzantine Generals Problem, 1982 | @distributed-systems |
+| Miguel Castro and Barbara Liskov | Byzantine faults in real systems | 1999 | @distributed-systems |
+| Jeffrey Dean and Sanjay Ghemawat | Work for many machines | MapReduce, 2004 | @distributed-systems |
+| Richard Stallman | Free software and copyleft | GNU, 1983 | @other-peoples-code |
+| Bruce Perens | The definition of open source | Debian guidelines 1997, definition 1998 | @other-peoples-code |
+| Eric Raymond | Building in the open | The Cathedral and the Bazaar, 1997 | @other-peoples-code |
+| Marvin Minsky and Seymour Papert | Limits of a single layer | Perceptrons, 1969 | @understanding-ai |
+| Yann LeCun and Yoshua Bengio | Neural networks when few believed in them | Turing Award 2018 | @understanding-ai |
+| Fei-Fei Li | The examples | ImageNet, 2009 | @understanding-ai |
+| Alan Turing | The imitation game | Computing Machinery and Intelligence, 1950 | @understanding-ai |
+| Joseph Weizenbaum | A program that seems to understand | ELIZA, 1966 | @understanding-ai |
+| Andrej Karpathy | Vibe coding | February 2025; objection by Simon Willison | @coding-with-ai |
+| Doug Cutting | Word search for everybody | Lucene, 1999 | @semantic-search |
+| Barry Boehm | The greatest risk decides | A Spiral Model, May 1988 | @scoping |
+| The seventeen authors of the Agile Manifesto | Working software, and change | February 2001 | @scoping |
+| Tom DeMarco and Tim Lister | Quiet, and people before technology | Peopleware, 1987 | @teams |
+| Ralph Merkle | The hash tree | Patent of 1979 | @versions |
 | Robert C. Martin ("Uncle Bob") | Rules for readable code | Clean Code, 2008; second edition 2025 | @clean-code |
 | John Ousterhout | The objection: a few deep functions instead of many small ones, and more comments | A Philosophy of Software Design, second edition July 2021; debate with Martin, September 2024 to February 2025, <https://github.com/johnousterhout/aposd-vs-clean-code> | @clean-code |
 | Phil Karlton | "There are only two hard things in Computer Science: cache invalidation and naming things" | A saying, no text by Karlton known; collected by Martin Fowler: Two Hard Things, 14 July 2009, <https://martinfowler.com/bliki/TwoHardThings.html> | @clean-code, @distributed-systems |
@@ -245,6 +286,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Crashes and creeping faults can be explained only with a picture of memory in mind. With AI: you cannot see whether generated C is safe; with Rust the compiler checks too.
 - Must cover: buffer overflow, use after free and double free; three strategies and their price: by hand in C, garbage collection in Python and Go, ownership in Rust; what Rust does not prevent
 - Concepts: computer memory (Speicher), address (Adresse), pointer (Zeiger), reference (Verweis), call stack (Aufrufstapel), heap (Halde), buffer overflow (Pufferüberlauf), use after free (Zugriff nach Freigabe), ownership (Besitz), borrowing (Ausleihe), lifetime (Lebensdauer), manual memory management (Manuelle Speicherverwaltung), garbage collection (Speicherbereinigung), memory leak (Speicherleck)
+- People: Dennis Ritchie (C, close to the machine)
 - Prerequisites: chapters @functions-and-lists, @files-and-errors
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
 - Aimee: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
@@ -289,6 +331,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: You notice before building what will be too slow with more data. With AI: a correct result can come from a way you cannot afford.
 - Must cover: tasks for which nobody knows a fast way; ready-made procedures instead of your own
 - Concepts: algorithm (Algorithmus), time complexity (Laufzeitkomplexität), sorting algorithm (Sortierverfahren), big O notation (O-Notation), binary search (Binäre Suche), heuristic (Heuristik), divide and conquer (Teile und herrsche), greedy algorithm (Gieriges Verfahren), dynamic programming (Dynamische Programmierung)
+- People: Edsger Dijkstra (The shortest path); Tony Hoare (Quicksort); Stephen Cook and Richard Karp (NP-complete problems); Tim Peters (Timsort)
 - Prerequisites: chapter @data-structures
 - Languages: Python leads; the same way in Go and Rust shows what the language changes and what it does not
 - Aimee: `aimee` puts the best hits first and finds a word despite a typo
@@ -317,6 +360,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: A second style makes some tasks suddenly small. With AI: with the right word you get the style you want.
 - Must cover: every style short, with the same small task; state and side effects, and what pure functions and immutable data make easier
 - Concepts: programming paradigm (Programmierparadigma), imperative programming (Imperative Programmierung), procedural programming (Prozedurale Programmierung), object-oriented programming (Objektorientierte Programmierung), class (Klasse), object (Objekt), encapsulation (Kapselung), inheritance (Vererbung), polymorphism (Polymorphie), functional programming (Funktionale Programmierung), pure function (Reine Funktion), state (Zustand), side effect (Seiteneffekt), immutability (Unveränderlichkeit), higher-order function (Funktion höherer Ordnung)
+- People: Edsger Dijkstra (Structured programming instead of goto)
 - Prerequisites: chapters @types, @algorithms
 - Languages: Python leads because it allows several styles; Go and Rust show how a language suggests one
 - Aimee: The search in `aimee` is written in four styles, and one stays
@@ -360,6 +404,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: You can try anything and always get back. With AI: small commits make every change by an AI visible and reversible.
 - Must cover: what never belongs in a repository
 - Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request, code review (Codedurchsicht), version control system (Versionsverwaltung)
+- People: Ralph Merkle (The hash tree)
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
 - Aimee: The source code gets a history; your own notes stay out of it
@@ -376,7 +421,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Once you have built a parser, no file format scares you. With AI: a narrow language of your own limits what a model can ask for, and some questions no program can answer.
 - Must cover: good error messages with the place of the mistake; why the language is not Turing complete, on purpose; Turing completeness: what all big languages can do
 - Concepts: domain-specific language (Domänenspezifische Sprache), regular expression (Regulärer Ausdruck), grammar (Grammatik), lexer, parser, abstract syntax tree (Syntaxbaum), evaluation (Auswertung), Turing completeness (Turing-Vollständigkeit), halting problem (Halteproblem), Turing machine (Turingmaschine)
-- People: Alan Turing (Limits of the computable)
+- People: Alan Turing (Limits of the computable); John Backus and Peter Naur (A notation for grammars); Alfred Aho and Jeffrey Ullman (How a compiler is divided)
 - Prerequisites: chapters @types, @declarative, @first-tests
 - Languages: Go leads, because the parser moves into the service later; Rust shows how sum types report a forgotten case, Python the shortest version
 - Aimee: Aimee understands queries such as `terrace and not winter since:2026-05`; `aimee` calls the new component in Go for it
@@ -450,6 +495,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: You run the service yourself and must be able to watch it. With AI: rights limit what a generated program can do.
 - Must cover: combining small tools on the command line
 - Concepts: kernel (Betriebssystemkern), process (Prozess), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte), signal, file permissions (Dateirechte), shell, pipe
+- People: Ken Thompson and Dennis Ritchie (Unix, a kernel that can be moved); Linus Torvalds (Linux)
 - Prerequisites: chapter @source-to-machine
 - Languages: Go leads; Python and Rust when comparing the system calls
 - Aimee: A small service in Go notices new notes by itself
@@ -464,7 +510,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: These faults come rarely, and never while you are looking. With AI: you notice a race neither by reading nor in a simple test.
 - Must cover: three models compared; "let it crash" in Elixir, in short; why Rust rejects the data race at compile time; immutable data as the simplest protection
 - Concepts: concurrency (Nebenläufigkeit), parallelism (Parallelität), thread, goroutine, shared memory (Gemeinsamer Speicher), message passing (Nachrichtenaustausch), channel (Kanal), race condition (Wettlauf), data race (Datenwettlauf), lock (Sperre), deadlock (Verklemmung), asynchronous programming (Asynchrone Programmierung)
-- People: Tony Hoare (Activities that work together through messages)
+- People: Tony Hoare (Activities that work together through messages); Edsger Dijkstra (The semaphore); Per Brinch Hansen, with Tony Hoare (The monitor)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; C shows the data race, Rust prevents it, Python shows asynchronous code
 - Aimee: Many documents are read at the same time
@@ -494,7 +540,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: When something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too: they answer slowly, wrongly or not at all.
 - Must cover: TCP in brief; TLS as an overview; time limits
 - Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität), client, server, DNS
-- People: Tim Berners-Lee (The web and HTTP)
+- People: Tim Berners-Lee (The web and HTTP); Vint Cerf and Robert Kahn (TCP and IP: a simple middle, clever ends)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
 - Aimee: Aimee answers over the network, at first only on your own machine
@@ -509,7 +555,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Data outlives every program, and so does a bad model. With AI: you must understand a generated change to the schema before it meets real data.
 - Must cover: never paste values into a command
 - Concepts: relational database (Relationale Datenbank), schema, primary key (Primärschlüssel), foreign key (Fremdschlüssel), join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, prepared statement (Vorbereitete Anweisung), migration, NoSQL database (Nichtrelationale Datenbank)
-- People: Edgar F. Codd (The relational model)
+- People: Edgar F. Codd (The relational model); Charles Bachman (The programmer as navigator); Jim Gray (The transaction); Michael Stonebraker (POSTGRES); Richard Hipp (SQLite)
 - Prerequisites: chapters @data-structures, @query-language, @concurrency
 - Languages: Go leads, together with SQL; the same query in Python and Rust
 - Aimee: Notes, documents and index move into a database; the query language is translated to SQL
@@ -524,6 +570,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: One person can build everything today, from page to database, if they keep the overview. With AI: an interface is generated quickly, but you cannot see whether the server checks anything.
 - Must cover: HTML, CSS and JavaScript as an overview; secure cookies; what another service learns and vouches for when it does the login; slow down guessing without locking out the owner
 - Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung), cross-site scripting (Cross-Site-Scripting), cross-site request forgery (Cross-Site-Request-Forgery)
+- People: Håkon Wium Lie and Bert Bos (Style sheets that flow together); Brendan Eich (JavaScript); Lou Montulli (The cookie)
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
 - Aimee: Aimee gets a search page with a login that also understands the query language
@@ -566,7 +613,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can have an AI write a function and prove themselves that it is right.
 - Why: Alone: You get more done than one person otherwise could. With AI: a precise request and an acceptance check replace hoping.
 - Must cover: request with goal, material and acceptance; how much the compilers of Go and Rust already reject; a million lines at once: the case of Bun, with the objection
-- Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung)
+- Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung), vibe coding (Vibe Coding)
+- People: Andrej Karpathy (Vibe coding)
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
 - Languages: all three; the same task in Python, Go and Rust shows which faults show up when
 - Aimee: The AI writes the importers for further file types, and the reader accepts them after a check
@@ -641,7 +689,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
 - Must cover: what the CAP theorem does not say; cache invalidation as the other hard thing
 - Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
-- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation)
+- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation); Robert Metcalfe and David Boggs (Wait at random after a collision); Leslie Lamport, Robert Shostak and Marshall Pease (Byzantine faults); Miguel Castro and Barbara Liskov (Byzantine faults in real systems); Jeffrey Dean and Sanjay Ghemawat (Work for many machines)
 - Prerequisites: chapters @concurrency, @networking, @databases, @architecture
 - Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
 - Aimee: Two devices sync their notes, even if one was without a network for a while
@@ -670,6 +718,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Every library is a promise that you have to keep up yourself. With AI: an AI suggests libraries quickly, also outdated ones or some that do not exist.
 - Must cover: package managers of the three languages; changing old systems without breaking them
 - Concepts: framework, package manager (Paketverwaltung), semantic versioning (Semantische Versionierung), license (Lizenz), open source, legacy system (Altsystem), supply chain (Lieferkette), copyleft, characterization test (Charakterisierungstest)
+- People: Richard Stallman (Free software and copyleft); Bruce Perens (The definition of open source); Eric Raymond (Building in the open)
 - Prerequisites: chapters @design, @debugging
 - Languages: all three for package management; old C as an example of a legacy system
 - Aimee: A foreign library reads PDF files, after a choice with reasons
@@ -684,6 +733,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: No security team looks it over again. With AI: generated code can look good and still have a hole.
 - Must cover: storing passwords; secrets outside the source code; encrypt data at rest and on the way, and where the key lives; what a certificate proves and what it does not; all explained in full, because the German reference is no help to an English reader
 - Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat), side channel (Seitenkanal), coordinated disclosure (Koordinierte Offenlegung)
+- People: Phil Zimmermann (Encryption for everybody); Ron Rivest, Adi Shamir and Leonard Adleman (RSA: keys that can be public); Robert Tappan Morris (The first famous worm)
 - Prerequisites: chapters @web-application, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Aimee: Several people use Aimee, and each sees only their own notes
@@ -698,7 +748,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: In half a year you are the colleague who has forgotten everything. With AI: it starts every task without having been there, and writes faster than anybody can understand.
 - Must cover: what stable and maintainable mean, and what threatens both, with pointers to the chapters that explain the protection; agreements that a program checks, among them the prefix `maybe`; small changes merged often; review as a conversation; ownership, pairs and new people; changing what others use
 - Concepts: maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
-- People: Fred Brooks (More people make a late project later); Meir Lehman (Laws of software evolution)
+- People: Fred Brooks (More people make a late project later); Meir Lehman (Laws of software evolution); Tom DeMarco and Tim Lister (Quiet, and people before technology)
 - Prerequisites: chapters @versions, @clean-code, @other-peoples-code
 - Languages: Python leads; Rust and Go only for the mark "deprecated"
 - Aimee: unchanged; the chapter uses `rounds`, a small program with a history by four people
@@ -728,6 +778,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: Your own time is the scarcest thing you have. With AI: building is fast now, so it matters all the more what you build.
 - Must cover: an AI as opponent for the idea
 - Concepts: requirement (Anforderung), minimum viable product (Kleinstes nützliches Produkt), prototype (Prototyp), iteration, success metric (Erfolgsmaß)
+- People: Barry Boehm (The greatest risk decides); The seventeen authors of the Agile Manifesto (Working software, and change)
 - Prerequisites: chapter @design
 - Languages: none; choosing the language is part of the decision
 - Aimee: The step from searching to answering is planned and cut to size
@@ -742,7 +793,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: You can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
 - Must cover: model at a provider or on your own machine; copyright; fine-tuning in brief
 - Concepts: backpropagation (Fehlerrückführung), machine learning (Maschinelles Lernen), language model (Sprachmodell), token, training, inference (Inferenz), context window (Kontextfenster), temperature (Temperatur), fine-tuning (Nachtrainieren), bias (Verzerrung), tokenizer, weight (Gewicht), attention
-- People: Geoffrey Hinton, with David Rumelhart and Ronald Williams (Backpropagation)
+- People: Geoffrey Hinton, with David Rumelhart and Ronald Williams (Backpropagation); Marvin Minsky and Seymour Papert (Limits of a single layer); Yann LeCun and Yoshua Bengio (Neural networks when few believed in them); Fei-Fei Li (The examples); Alan Turing (The imitation game); Joseph Weizenbaum (A program that seems to understand)
 - Prerequisites: chapters @algorithms, @networking
 - Languages: Python leads; a tiny word model to rebuild
 - Aimee: A tiny word model learns from your own notes and invents new ones, visibly wrong
@@ -757,6 +808,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: A small search of your own is often enough and keeps the data at home. With AI: an assistant too finds only what a good search delivers.
 - Must cover: combining word search and search by meaning; an embedding of a note is personal data too; a deleted note has to leave index and embeddings as well
 - Concepts: embedding, vector (Vektor), similarity measure (Ähnlichkeitsmaß), vector index (Vektorindex), hybrid search (Hybride Suche), precision (Genauigkeit), recall (Trefferquote), personal data (Personenbezogene Daten)
+- People: Doug Cutting (Word search for everybody)
 - Prerequisites: chapters @understanding-ai, @databases
 - Languages: Python leads; comparing the vectors in Rust, tied into the service in Go
 - Aimee: "Where was that place with the terrace?" finds the note about the beer garden; related notes stand beside it, as in the prototype from @smalltalk

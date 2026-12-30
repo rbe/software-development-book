@@ -153,6 +153,8 @@ The rest stays the same. `go run rides_lock.go` prints `2000000 of 2000000`, and
 
 Look at what the lock does not do. It knows nothing about `rides`. That the pen belongs to the number is an agreement, and any other line may change `rides` without asking.
 
+The pen has a history. In the 1960s, Edsger Dijkstra described the *semaphore*: a number that several processes share. Whoever wants to go on lowers it by one and has to wait if it is zero. Whoever is done raises it again. Both steps cannot be divided, and that is the whole trick [5]. With the number 1 it is our pen, and with 4 it lets four in at a time. You will use that at the end of the chapter. Per Brinch Hansen and Tony Hoare went one step further and tied the lock to the data that it protects. In a *monitor*, the data can only be reached through functions that take the lock by themselves [6]. That closes the gap of the last paragraph, and Rust's `Mutex` follows the same thought.
+
 ### Two clicks at the same time
 
 A lock around each access is still not enough. Suppose there is one seat left, and two parents click on "Book" at the same moment. For each of them, the program asks "is a seat free?", hears yes, and books it. Even if every question and every booking takes the lock, the seat is sold twice, because the answer was out of date before it was used. What belongs together is the question *and* the booking, so both must happen under one lock.
@@ -239,9 +241,9 @@ A deadlock with two locks needs opposite orders. So the cure is a rule: everybod
 
 ## Goroutines and channels: passing messages
 
-What `doors.Go` started was a **goroutine**: a function that runs concurrently with others, managed by the runtime of Go and not by the kernel. Go spreads its goroutines over a few threads. When one goroutine has to wait, its place goes to the next. A new one gets only a few kilobytes of memory, so a program can have hundreds of thousands of them [5]. The bare form is `go`, in front of a call: `go door()`.
+What `doors.Go` started was a **goroutine**: a function that runs concurrently with others, managed by the runtime of Go and not by the kernel. Go spreads its goroutines over a few threads. When one goroutine has to wait, its place goes to the next. A new one gets only a few kilobytes of memory, so a program can have hundreds of thousands of them [7]. The bare form is `go`, in front of a call: `go door()`.
 
-The fire station has another way out, without a pen. The doors do not write at all. They call the names to one person who sits at the only list. This is **message passing**: activities share nothing and send each other messages. In 1978, Tony Hoare described programs that way in "Communicating Sequential Processes", a paper from his years in Belfast. Each process has its own variables, they work together only by input and output, and the sender waits until the receiver is ready [6]. The authors of Go name this paper as the origin of their approach and made a slogan of it: "Do not communicate by sharing memory; instead, share memory by communicating" [7].
+The fire station has another way out, without a pen. The doors do not write at all. They call the names to one person who sits at the only list. This is **message passing**: activities share nothing and send each other messages. In 1978, Tony Hoare described programs that way in "Communicating Sequential Processes", a paper from his years in Belfast. Each process has its own variables, they work together only by input and output, and the sender waits until the receiver is ready [8]. The authors of Go name this paper as the origin of their approach and made a slogan of it: "Do not communicate by sharing memory; instead, share memory by communicating" [9].
 
 In Go, a message travels through a **channel**: a typed connection into which one goroutine puts values and from which another takes them.
 
@@ -283,15 +285,15 @@ The map has no lock, and it needs none: only one goroutine ever touches it. The 
 
 `select`, which you have seen in `watch`, waits for several channels at once and takes the first one that is ready. `ctx.Done()` and `time.After` both return a channel.
 
-Is that better than a lock? For a number, a lock is shorter and faster, and the manual of Go says so itself: this approach "can be taken too far" [7]. Channels are good where work or data moves on from one to the next. Locks are good where many need short access to the same thing. Aimee uses both.
+Is that better than a lock? For a number, a lock is shorter and faster, and the manual of Go says so itself: this approach "can be taken too far" [9]. Channels are good where work or data moves on from one to the next. Locks are good where many need short access to the same thing. Aimee uses both.
 
 ### Let it crash: processes and supervisors in Erlang and Elixir
 
 What if somebody calls in nonsense, and the one person at the list faints? In Go, a panic in one goroutine that nobody catches ends the whole program, with all the others in it. So Aimee checks its input and returns errors, and a broken note is reported and skipped.
 
-Erlang was designed the other way round, and Elixir, a younger language, runs on the same virtual machine. All code there runs in *processes*. They have nothing to do with those of the operating system: they are far lighter, share no memory, and only send each other messages. When one of them dies, the state of the others is untouched [11]. Joe Armstrong, one of the makers of Erlang, gave the principle in 2003 as "let some other process fix the error" [12]. In short, people say *let it crash*.
+Erlang was designed the other way round, and Elixir, a younger language, runs on the same virtual machine. All code there runs in *processes*. They have nothing to do with those of the operating system: they are far lighter, share no memory, and only send each other messages. When one of them dies, the state of the others is untouched [13]. Joe Armstrong, one of the makers of Erlang, gave the principle in 2003 as "let some other process fix the error" [14]. In short, people say *let it crash*.
 
-The other process is a **supervisor**: it does no work of its own, watches the workers and starts a new one when one dies [13]. Here a desk keeps the number of seats taken. It can add, and it expects numbers:
+The other process is a **supervisor**: it does no work of its own, watches the workers and starts a new one when one dies [15]. Here a desk keeps the number of seats taken. It can add, and it expects numbers:
 
 ```elixir {file=desk.exs}
   def start_link(_), do: GenServer.start_link(__MODULE__, 0, name: Desk)
@@ -317,7 +319,7 @@ taken: 3
 
 The desk died of the word, and there is no line in the program that catches this. The supervisor started a new desk, and the third message was answered as if nothing had happened. But the two seats from before are gone.
 
-That is the price, and also the point. After an unexpected error, nobody knows what else in the state is wrong, so the new process begins with a clean one. Whatever must survive has to be kept elsewhere, in a file or a database. Against a fault that comes every time, a new start does not help either: after more than three within five seconds, Elixir's supervisor gives up by default and dies itself [14]. Then it is the turn of the supervisor above it.
+That is the price, and also the point. After an unexpected error, nobody knows what else in the state is wrong, so the new process begins with a clean one. Whatever must survive has to be kept elsewhere, in a file or a database. Against a fault that comes every time, a new start does not help either: after more than three within five seconds, Elixir's supervisor gives up by default and dies itself [16]. Then it is the turn of the supervisor above it.
 
 You know this pattern on a larger scale. `Restart=on-failure` makes systemd the supervisor of `aimeed`, which builds its index anew from the files. So expected errors are handled in the program, such as a note that is not in UTF-8. For the unexpected ones, a clean new start is often better than a guess.
 
@@ -357,7 +359,7 @@ all at once: 1.0 s
 
 Three seconds of waiting fit into one. Nothing was computed faster.
 
-Now the trap. Replace `await asyncio.sleep(1)` by `time.sleep(1)`, which waits without giving up its turn, and run it again. The second time is now `3.0 s` too. One function that blocks stops all the others, and there is no error message. A long calculation does the same. The manual of Python warns about both [8]. It is a common mistake in generated code, because the program still gives the right answers.
+Now the trap. Replace `await asyncio.sleep(1)` by `time.sleep(1)`, which waits without giving up its turn, and run it again. The second time is now `3.0 s` too. One function that blocks stops all the others, and there is no error message. A long calculation does the same. The manual of Python warns about both [10]. It is a common mistake in generated code, because the program still gives the right answers.
 
 Races do not disappear either. Between two `await`s, nobody else gets a turn, so `rides = rides + 1` is safe. But if there is an `await` between the question about the free seat and the booking, the seat can be sold twice, on one thread.
 
@@ -369,7 +371,7 @@ Rust has `async` and `await` as well, with a library that does the switching. Go
 | Message passing | nothing, messages move | nobody receives, or nobody closes | work that is handed on |
 | `async` and `await` | everything, but only one runs at a time | a call that blocks | very many things that wait |
 
-The threads of Python are a special case. In the usual version, a global lock lets only one of them carry out Python code at a time, so they help with waiting but not with computing [9]. A version without that lock exists.
+The threads of Python are a special case. In the usual version, a global lock lets only one of them carry out Python code at a time, so they help with waiting but not with computing [11]. A version without that lock exists.
 
 ## Why Rust refuses the data race
 
@@ -417,7 +419,7 @@ The way out is the lock, and in Rust it contains the number:
 
 The only way to the number leads through `lock()`. Forgetting the pen is no longer possible, and it is given back by itself at the end of the statement. The program prints `2000000 of 2000000`.
 
-What Rust does not prevent: a deadlock, and a race condition of several steps. If you lock, read, unlock, and then lock again to write, the program compiles and loses children. Its own documentation says plainly that Rust "does not prevent general race conditions" [10]. And in `unsafe` code, you are responsible for data races too.
+What Rust does not prevent: a deadlock, and a race condition of several steps. If you lock, read, unlock, and then lock again to write, the program compiles and loses children. Its own documentation says plainly that Rust "does not prevent general race conditions" [12]. And in `unsafe` code, you are responsible for data races too.
 
 ## Limit the work in progress
 
@@ -642,15 +644,17 @@ Every race in this chapter had somebody who wrote. What if a language let nobody
 2. David Young: "C11 Fails to Define Data Races Involving Interrupts", 2017, on section 5.1.2.4 of the C standard, <https://runtimeverification.com/blog/c11-fails-to-define-data-races-involving-interrupts>
 3. "The Go Memory Model", <https://go.dev/ref/mem>
 4. Go documentation, "Data Race Detector", <https://go.dev/doc/articles/race_detector>
-5. Go documentation, "Frequently Asked Questions", section "Why goroutines instead of threads?", <https://go.dev/doc/faq>
-6. C. A. R. Hoare: "Communicating Sequential Processes", Communications of the ACM, volume 21, number 8, August 1978, <https://www.cis.upenn.edu/~lee/07cis505/Lec/78Hoa.pdf>
-7. Go documentation, "Effective Go", section "Concurrency", <https://go.dev/doc/effective_go>
-8. Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
-9. Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
-10. The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
-11. Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
-12. Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
-13. Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
-14. Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+5. Edsger W. Dijkstra: "Cooperating sequential processes" (EWD123), <https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html>
+6. C. A. R. Hoare: "Monitors: An Operating System Structuring Concept", Communications of the ACM, October 1974, <https://www.engineering.upenn.edu/~cis5050/hoare-monitors.pdf>
+7. Go documentation, "Frequently Asked Questions", section "Why goroutines instead of threads?", <https://go.dev/doc/faq>
+8. C. A. R. Hoare: "Communicating Sequential Processes", Communications of the ACM, volume 21, number 8, August 1978, <https://www.cis.upenn.edu/~lee/07cis505/Lec/78Hoa.pdf>
+9. Go documentation, "Effective Go", section "Concurrency", <https://go.dev/doc/effective_go>
+10. Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
+11. Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
+12. The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
+13. Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+14. Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
+15. Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
+16. Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>
 
 Greta, Yusuf, Matteo, Ida and the open day are invented, and so are the reports in `big`.

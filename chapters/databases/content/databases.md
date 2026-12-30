@@ -23,9 +23,13 @@ Nobody was careless here. The sheet asked for the same fact three times and had 
 
 A **relational database** takes over these jobs. It keeps data in tables, and other programs change and query them through one language, SQL. The idea comes from Edgar F. Codd of IBM. In 1970 he wrote that users must be "protected from having to know how the data is organized in the machine" [1]. Until then, a program followed the paths on which its data was stored, and broke when somebody rearranged them. Codd proposed to describe data only by its *relations*, which are tables without an order of the rows, and to leave the ways to the system.
 
+The old way had good arguments too. Charles Bachman, who had built one of the first database systems, called the programmer a *navigator* who steers from record to record, in a Turing Award lecture of 1973 [2]. This is fast if you know the way. The two camps argued for years. The tables won, because questions come up that nobody has built a way for, and because computers became fast enough to look for the way themselves.
+
 Your data will outlive every program you write for it. A bad model lives just as long, and if you work alone, you are the one who lives with it. An AI that writes the program also proposes the tables, and it has never met your data. You have to judge them before they are full.
 
-We use SQLite. It is a library that keeps a whole database in one file. Its makers say that it competes with `fopen`, the function that opens a file in C, and not with database servers [2]. A server such as PostgreSQL is the better choice if many programs on several computers write at the same time. The SQL in this chapter works there with small changes.
+We use SQLite. It is a library that keeps a whole database in one file. Its makers say that it competes with `fopen`, the function that opens a file in C, and not with database servers [3]. A server such as PostgreSQL is the better choice if many programs on several computers write at the same time. The SQL in this chapter works there with small changes.
+
+Both have a history that explains their character. Richard Hipp began SQLite in 2000 while working on software for ships of the American navy. It should run without anybody having to install and look after a database system [4]. PostgreSQL goes back to a research project that Michael Stonebraker led in Berkeley from 1986, and it learned SQL only in 1994 [5].
 
 A file is still right for a photo, a letter, or settings that you edit by hand. Your notes stay readable files too, as you will see.
 
@@ -78,7 +82,7 @@ Runtime error: FOREIGN KEY constraint failed (19)
 
 Lending the cello to a second family fails as well, with `UNIQUE constraint failed`. That is the last seat from chapter @concurrency: two clicks at the same time cannot book the same cello, because question and booking are one step inside the database. Such a rule holds for every program that will ever use the file, the careless ones included.
 
-> **Careful:** SQLite checks foreign keys only if you ask for it with `PRAGMA foreign_keys = ON`, in every new connection, so that old databases keep working [3]. Without that line, family 9 gets a violin. SQLite is also relaxed about types and stores the text `last Tuesday` in a column for numbers unless the table is marked `STRICT` [3].
+> **Careful:** SQLite checks foreign keys only if you ask for it with `PRAGMA foreign_keys = ON`, in every new connection, so that old databases keep working [6]. Without that line, family 9 gets a violin. SQLite is also relaxed about types and stores the text `last Tuesday` in a column for numbers unless the table is marked `STRICT` [6].
 
 ## SQL: ask and change
 
@@ -211,7 +215,7 @@ $ sqlite3 aimee.db "SELECT word, count FROM words WHERE document_id = 1 ORDER BY
 
 ## Indexes: find rows quickly
 
-You know the difference between walking through a list and looking something up. A database has the same choice. A **database index** is an extra, sorted structure that leads from the values of a column to the rows. SQLite keeps it as a tree on the disk and finds an entry by halving, like the binary search in chapter @algorithms [4].
+You know the difference between walking through a list and looking something up. A database has the same choice. A **database index** is an extra, sorted structure that leads from the values of a column to the rows. SQLite keeps it as a tree on the disk and finds an entry by halving, like the binary search in chapter @algorithms [7].
 
 Every primary key and every `UNIQUE` column has an index already. The schema of Aimee adds one more, because `words` is sorted by word first and by document second. That order is useless for the question "which words does document 1000 have?", and SQLite asks it for every document you delete or replace:
 
@@ -265,7 +269,9 @@ SELECT count(*) FROM loans;
 
 The answers are 0 and 4. Inside, you see your own changes. After the `ROLLBACK`, nothing has happened.
 
-What a transaction promises has four parts. In 1983, Theo Härder and Andreas Reuter gave them the short name **ACID** [5]:
+The idea is older than the computer. In 1981, Jim Gray derived it from contracts and explained it with a wedding: both are asked, both say yes, and only then does it hold, for both and at the same moment. If one of them says no, nobody is half married [8].
+
+What a transaction promises has four parts. In 1983, Theo Härder and Andreas Reuter gave them the short name **ACID** [9]:
 
 | Letter | Promise | At the music school |
 |---|---|---|
@@ -307,7 +313,7 @@ Everything after that goes through `tx`. The `defer` takes care of every early `
 	return tx.Commit()
 ```
 
-Only the last line makes it real. A search that runs at the same moment sees the old version, with all its words. The lock of the package `index` is no longer needed. In the mode that `Open` switches on, called WAL for "write-ahead log", readers and a writer do not wait for each other, but there is only one writer at a time [6]. The others wait up to five seconds for their turn.
+Only the last line makes it real. A search that runs at the same moment sees the old version, with all its words. The lock of the package `index` is no longer needed. In the mode that `Open` switches on, called WAL for "write-ahead log", readers and a writer do not wait for each other, but there is only one writer at a time [10]. The others wait up to five seconds for their turn.
 
 ## SQL injection: never paste values into a command
 
@@ -345,7 +351,7 @@ $ sqlite3 copy.db "SELECT count(*) FROM documents WHERE text = ''"
 
 The program only wanted to search, and all forty texts are gone. This is **SQL injection**: input that was meant as a value is read as a part of the command.
 
-Do not try to filter apostrophes. Jana's birthday needs one. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [7]:
+Do not try to filter apostrophes. Jana's birthday needs one. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [11]:
 
 ```go {file=store/store.go}
 	_, err := s.db.Exec("DELETE FROM documents WHERE name = ?", name)
@@ -469,7 +475,7 @@ $ sqlite3 wrong.db "SELECT count(*) FROM documents"
 Error: in prepare, no such table: documents
 ```
 
-The new data was still in `fresh.db-wal`, a second file that belongs to the database while it is in use. The copy lacks it, and nobody would have noticed before the day it was needed. SQLite makes a correct copy itself, even while others write [8]:
+The new data was still in `fresh.db-wal`, a second file that belongs to the database while it is in use. The copy lacks it, and nobody would have noticed before the day it was needed. SQLite makes a correct copy itself, even while others write [12]:
 
 ```console {os=all}
 $ sqlite3 fresh.db ".backup good.db"
@@ -483,7 +489,7 @@ This matters more than before. Your files can fill the database again at any tim
 
 ## NoSQL: when a table does not fit
 
-Under the name **NoSQL database**, people collect databases that do without the relational model. The name became popular through a meeting in San Francisco in 2009 and says little about what they have in common [9]. There are four usual kinds:
+Under the name **NoSQL database**, people collect databases that do without the relational model. The name became popular through a meeting in San Francisco in 2009 and says little about what they have in common [13]. There are four usual kinds:
 
 | Kind | Stores | Fits |
 |---|---|---|
@@ -492,7 +498,7 @@ Under the name **NoSQL database**, people collect databases that do without the 
 | wide-column | rows with changing columns, spread over many machines | very many measurements and events |
 | graph | nodes and edges | networks, "friends of friends" |
 
-The documentation of MongoDB, a document database, gives the opposite advice to normalization: "data that's accessed together should be stored together" [10]. A loan would then carry the family inside it. One read brings everything, without a join. The phone number is in several places again, and keeping them equal is the job of your program. The database does not force a schema on you either. There is still one, but it is now spread over all the programs that read the data.
+The documentation of MongoDB, a document database, gives the opposite advice to normalization: "data that's accessed together should be stored together" [14]. A loan would then carry the family inside it. One read brings everything, without a join. The phone number is in several places again, and keeping them equal is the job of your program. The database does not force a schema on you either. There is still one, but it is now spread over all the programs that read the data.
 
 So ask what you want to do. If you do not know yet which questions will come, tables are the safe start, because any column can be joined and searched later. Data in the shape of JSON is no reason to leave: SQLite and PostgreSQL both store it in a column. Choose another kind when you can name the query or the amount of data that tables cannot handle.
 
@@ -595,14 +601,18 @@ The notes now survive a restart, and other programs can ask for them in JSON. Wh
 ## Sources {-}
 
 1. E. F. Codd: "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, volume 13, number 6, June 1970, <https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf>
-2. SQLite, "Appropriate Uses For SQLite", <https://www.sqlite.org/whentouse.html>
-3. SQLite, "Quirks, Caveats, and Gotchas In SQLite", <https://www.sqlite.org/quirks.html>
-4. SQLite, "Query Planning", <https://www.sqlite.org/queryplanner.html>
-5. Theo Haerder and Andreas Reuter: "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, volume 15, number 4, December 1983, <https://cs-people.bu.edu/mathan/reading-groups/papers-classics/recovery.pdf>
-6. SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
-7. Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>
-8. SQLite, "How To Corrupt An SQLite Database File", section "Backup or restore while a transaction is active", <https://www.sqlite.org/howtocorrupt.html>
-9. Martin Fowler: "NosqlDefinition", <https://www.martinfowler.com/bliki/NosqlDefinition.html>
-10. MongoDB Manual 8.0, "Data Modeling", <https://mongodb.com/docs/v8.0/data-modeling>
+2. Charles W. Bachman: "The Programmer as Navigator", Turing Award lecture 1973, Communications of the ACM, November 1973, <https://www.arabou.edu.kw/faculties/computer/Documents/ReadingList/ITC/a1973-bachman.pdf>
+3. SQLite, "Appropriate Uses For SQLite", <https://www.sqlite.org/whentouse.html>
+4. Wikipedia: "SQLite", section "History", <https://en.wikipedia.org/wiki/SQLite>
+5. PostgreSQL documentation, "A Brief History of PostgreSQL", <https://www.postgresql.org/docs/current/history.html>
+6. SQLite, "Quirks, Caveats, and Gotchas In SQLite", <https://www.sqlite.org/quirks.html>
+7. SQLite, "Query Planning", <https://www.sqlite.org/queryplanner.html>
+8. Jim Gray: "The Transaction Concept: Virtues and Limitations", 1981, <https://www.cs.purdue.edu/homes/bb/cs542-06Spr-bb/TCVL-Gray-81.pdf>
+9. Theo Haerder and Andreas Reuter: "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, volume 15, number 4, December 1983, <https://cs-people.bu.edu/mathan/reading-groups/papers-classics/recovery.pdf>
+10. SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
+11. Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>
+12. SQLite, "How To Corrupt An SQLite Database File", section "Backup or restore while a transaction is active", <https://www.sqlite.org/howtocorrupt.html>
+13. Martin Fowler: "NosqlDefinition", <https://www.martinfowler.com/bliki/NosqlDefinition.html>
+14. MongoDB Manual 8.0, "Data Modeling", <https://mongodb.com/docs/v8.0/data-modeling>
 
 Ludmila, the music school, its families, the bakery and the reports in `big` are invented.

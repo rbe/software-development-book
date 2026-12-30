@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often calls another computer like a function next door, so ask about the outage.
 - **Languages:** Go leads, because `sync` is in Go. Python damages the connection, keeps copies and plays a queue. Rust delivers a change three times, to show that the protocol knows no language.
 - **Aimee:** before: the state of "Software architecture: arranging the whole" without `parts/`. After: package `sync` with `sync/folder` and `sync/wire`, program `aimee-sync`, decision record 4. `aimeed` is unchanged and sees a note from another device as a new file.
+- **People:** Robert Metcalfe and David Boggs, Leslie Lamport, Robert Shostak and Marshall Pease, Miguel Castro and Barbara Liskov, Jeffrey Dean and Sanjay Ghemawat.
 - **Security Book:** `photos-gone`: a sync also spreads the deletion. In the section on replication.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, with both devices as folders on one computer. Not two real computers, macOS, Windows, or part D with an AI.
 
@@ -39,6 +40,8 @@ Kaja and Ulf look after organs and change the same note, one in a train without 
   A worker dies before it reports "done". At least once, at most once.
 - Logical clocks: no common time
   `cp -u` with a clock that is ahead. Lamport, before and concurrent, two rules in two lines.
+  - And if a device lies?
+    Byzantine faults, and why Aimee does not need protection from them.
 - When one machine is enough
   The bill for our own code, and four questions.
 - Exercise: cut the line
@@ -75,9 +78,13 @@ distributed system (Verteiltes System), partial failure (Teilausfall), replicati
 - RFC 9110, "HTTP Semantics", section 9.2.2, "Idempotent Methods", read in the source text at <https://github.com/httpwg/http-core>
 - IETF, draft "The Idempotency-Key HTTP Header Field", version 09, 21 November 2026, <https://www.ietf.org/archive/id/draft-ietf-httpapi-idempotency-key-header-09.html>
 - Marc Brooker: "Exponential Backoff And Jitter", AWS Architecture Blog, 4 March 2015, <https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/>
+- Robert M. Metcalfe, David R. Boggs: "Ethernet: Distributed Packet Switching for Local Computer Networks", Communications of the ACM, July 1976, <https://www.cs.cornell.edu/courses/cs414/2004fa/papers/ethernet/ethernet.htm>
 - Amazon Builders' Library: "Timeouts, retries, and backoff with jitter", <https://builder.aws.com/content/3EumjoZascWd1oZiEgL8ORlv3qE/timeouts-retries-and-backoff-with-jitter>
 - RabbitMQ, "Reliability Guide", <https://www.rabbitmq.com/docs/4.3/reliability>
 - Martin Fowler: "Two Hard Things", 14 July 2009, with later additions, <https://martinfowler.com/bliki/TwoHardThings.html>
 - Go, package `time`, section "Monotonic Clocks", <https://pkg.go.dev/time>
 - Leslie Lamport: "Time, Clocks, and the Ordering of Events in a Distributed System", Communications of the ACM, July 1978, <https://amturing.acm.org/p558-lamport.pdf>
 - Leslie Lamport, comment on this paper, <https://www.microsoft.com/en-us/research/publication/time-clocks-ordering-events-distributed-system>
+- Leslie Lamport, Robert Shostak, Marshall Pease: "The Byzantine Generals Problem", ACM Transactions on Programming Languages and Systems, July 1982, <https://www.andrew.cmu.edu/course/15-440-sp15/assets/READINGS/lamport1982.pdf>
+- Wikipedia: "Byzantine fault", on the work of Miguel Castro and Barbara Liskov, <https://en.wikipedia.org/wiki/Byzantine_fault>
+- Jeffrey Dean, Sanjay Ghemawat: "MapReduce: Simplified Data Processing on Large Clusters", OSDI 2004, <https://research.google/pubs/pub62/>

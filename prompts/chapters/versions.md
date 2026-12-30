@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you can try anything and always get back. With AI: small commits make every change by an AI visible and reversible.
 - **Languages:** none leads, because Git treats all languages alike. The examples are in Python.
 - **Aimee:** before: the modules and tests from the chapter on testing. After: the same, in a Git repository, with `.gitignore`, `README.md`, `test_more.py`, a usage text with one line per command, and a test for it.
+- **People:** Ralph Merkle.
 - **Security Book:** `cryptography`: hash function and digital signature, both of which are inside commits, in the section on commits. `own-scripts`: a secret that was in Git once is burnt, in the section on what stays out.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS with Git 2.53.0, Python 3.14.4 and pytest 9.0.2. macOS and Windows were not tried. Nothing was sent to GitHub.
 
@@ -67,6 +68,7 @@ version control system (Versionsverwaltung), repository (Repository), commit (Co
 - Scott Chacon, Ben Straub: Pro Git, section "Installing Git", <https://git-scm.com/book/en/v2/Getting-Started-Installing-Git>
 - Git documentation, "gitignore", <https://git-scm.com/docs/gitignore>
 - Scott Chacon, Ben Straub: Pro Git, section "What is Git?", <https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F>
+- Wikipedia: "Merkle tree", <https://en.wikipedia.org/wiki/Merkle_tree>
 - Git documentation, "BreakingChanges", section "Git 3.0", <https://git-scm.com/docs/BreakingChanges>
 - Scott Chacon, Ben Straub: Pro Git, section "Signing Your Work", <https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work>
 - Scott Chacon, Ben Straub: Pro Git, section "Branches in a Nutshell", <https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell>

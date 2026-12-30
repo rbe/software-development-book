@@ -472,13 +472,15 @@ The parameter `title: String` says that `show` takes the title over. After the c
 
 All three mistakes make a program read or change data that it was never meant to touch. If the input comes from a stranger, the stranger has a say in what is overwritten. That is why such faults count among the serious security holes, and why updates for browsers and operating systems so often mention them. The chapter ["Understanding Common Attacks"](https://github.com/rbe/security-book/blob/main/chapters/common-attacks/content/common-attacks.md) of the Security Book looks at the buffer overflow from that side.
 
+Why does C allow it at all? Dennis Ritchie made the language in the early 1970s at Bell Labs, step by step out of a smaller one called B, in order to write the operating system Unix with it. B came from a computer with 8K words of memory. On such a machine, a language has to stay close to the hardware, and a check before each access is a luxury. Ritchie later called C "quirky, flawed, and an enormous success" [8]. The success is the reason why the flaw concerns us to this day.
+
 For your own programs, the rule is simple: whatever comes from outside may be longer than you think. Check the length before you copy, or use a language that does it.
 
 > **Remember:** A C program with a memory error can run, print the right answer and pass its tests. Build it with `-g -fsanitize=address,undefined` while you develop, and feed it the longest, the shortest and the strangest input you can think of.
 
 ## Ownership: Rust's answer
 
-Rust has neither a `free` that you must not forget nor somebody who clears up behind you while the program runs. It has **ownership**, a set of rules that the compiler checks [8]:
+Rust has neither a `free` that you must not forget nor somebody who clears up behind you while the program runs. It has **ownership**, a set of rules that the compiler checks [9]:
 
 1. Every value has an owner, a variable.
 2. There is only one owner at a time.
@@ -522,7 +524,7 @@ fn main() {
 
 `&` borrows for reading, `&mut` for changing. This is what the `&` meant in the first lines of the Rust functions in the last chapters. The `*` there is the one from C: go to the place and use what lies there. The program prints `2 drinks: ["tea", "milk"]`. In Python, you had to know whether a function changes your list. Here you can see it at the call: `&mut` may change it, `&` may not.
 
-One rule governs all borrowing: at any time there is either one reference for changing or any number for reading [9]. That sounds like red tape. The next pair shows what it is good for.
+One rule governs all borrowing: at any time there is either one reference for changing or any number for reading [10]. That sounds like red tape. The next pair shows what it is good for.
 
 ### A list that moves house
 
@@ -706,11 +708,11 @@ func bestPrice() *int {
 }
 ```
 
-`go run gone.go` prints `Best price: 19`, and here you may rely on it. The compiler sees that the address leaves the function and puts `best` on the heap [10]. Ask it with `go build -gcflags=-m gone.go`, and among other things it reports `moved to heap: best`.
+`go run gone.go` prints `Best price: 19`, and here you may rely on it. The compiler sees that the address leaves the function and puts `best` on the heap [11]. Ask it with `go build -gcflags=-m gone.go`, and among other things it reports `moved to heap: best`.
 
 ### Python counts
 
-The usual Python has a counter in every value: how many references lead here? At zero, the value is cleared away at once [11]. You can watch it. `weakref.finalize` calls a function when a value goes. It does not work with a plain list, but it does with a `Counter`. `del` removes a name:
+The usual Python has a counter in every value: how many references lead here? At zero, the value is cleared away at once [12]. You can watch it. `weakref.finalize` calls a function when a value goes. It does not work with a plain list, but it does with a `Counter`. `del` removes a name:
 
 ```python
 >>> import gc, weakref
@@ -735,11 +737,11 @@ cleared away
 2
 ```
 
-After `del`, nobody can reach the value, but its counter stands at 1, thanks to itself. For such circles Python has a second collector, which follows the references. It starts by itself from time to time, and `gc.collect()` starts it now. (The last line is the number of things it found.) Do not build anything on the exact moment. Python's manual says so expressly and advises closing files yourself [11], which is what `with` does.
+After `del`, nobody can reach the value, but its counter stands at 1, thanks to itself. For such circles Python has a second collector, which follows the references. It starts by itself from time to time, and `gc.collect()` starts it now. (The last line is the number of things it found.) Do not build anything on the exact moment. Python's manual says so expressly and advises closing files yourself [12], which is what `with` does.
 
 ### Go searches
 
-Go does not count. Its collector follows the references from time to time while the program is running, marks everything it reaches, and gives the rest back [12]. The program `forget.go` makes a list of about 100 megabytes and keeps it under two names, a variable and an entry in a map. The function `report` starts the collector and prints how much of the heap is in use:
+Go does not count. Its collector follows the references from time to time while the program is running, marks everything it reaches, and gives the rest back [13]. The program `forget.go` makes a list of about 100 megabytes and keeps it under two names, a variable and an entry in a map. The function `report` starts the collector and prints how much of the heap is in use:
 
 ```go {file=forget.go}
 	report("at the start: ")
@@ -773,19 +775,19 @@ Look at the third line. The program no longer needs the list, but the map still 
 | Memory leak | easily, a forgotten `free` | if something still leads to it | rare, but possible |
 | You pay with | your attention, forever | time and memory during the run | time while learning and writing |
 
-The last row explains why all three exist. An elevator controller with a few kilobytes has no room for a collector. A script that runs for two seconds is not worth a discussion with a strict compiler. How much a collector costs depends on how much the program keeps and how often it makes new values. For Go, you can even choose: more memory for less work, or the other way round [12].
+The last row explains why all three exist. An elevator controller with a few kilobytes has no room for a collector. A script that runs for two seconds is not worth a discussion with a strict compiler. How much a collector costs depends on how much the program keeps and how often it makes new values. For Go, you can even choose: more memory for less work, or the other way round [13].
 
-In old and large programs, people do not switch everything over. Google writes more and more of the new code for Android in Rust, beside the existing C and C++. In 2025, memory errors made up less than 20 percent of the security holes in Android for the first time, and in the Rust code the company counted about a thousand times fewer of them per line [13]. These are the company's own figures about its own product.
+In old and large programs, people do not switch everything over. Google writes more and more of the new code for Android in Rust, beside the existing C and C++. In 2025, memory errors made up less than 20 percent of the security holes in Android for the first time, and in the Rust code the company counted about a thousand times fewer of them per line [14]. These are the company's own figures about its own product.
 
 ### What Rust does not prevent
 
 - **Wrong results.** The accent in `café` is an example.
 - **A stop while it runs.** An index beyond the end ends the program. That is better than damage, but the user is still left without an answer.
 - **An integer overflow** in a program built with `-O`. It wraps around, as you saw in chapter @numbers-and-text.
-- **A memory leak.** Two values that share ownership and lead to each other are never dropped. The Rust book says openly that preventing leaks is not among the guarantees [14].
+- **A memory leak.** Two values that share ownership and lead to each other are never dropped. The Rust book says openly that preventing leaks is not among the guarantees [15].
 - **Mistakes in `unsafe`.**
 
-The last point needs a look. Some things the compiler cannot check, such as talking to hardware or calling a function in C. For these there is a block that begins with `unsafe`. It allows a few additional actions, above all following a *raw pointer*, an address without owner or lifetime, as in C. All other checks stay on [15]. This is the loop of `neighbor.rs` again, written with such a pointer:
+The last point needs a look. Some things the compiler cannot check, such as talking to hardware or calling a function in C. For these there is a block that begins with `unsafe`. It allows a few additional actions, above all following a *raw pointer*, an address without owner or lifetime, as in C. All other checks stay on [16]. This is the loop of `neighbor.rs` again, written with such a pointer:
 
 ```rust {file=trust.rs}
     let start = entry.word.as_mut_ptr();
@@ -922,13 +924,14 @@ You now know that a list is an address, a length, and a row of values on the hea
 5. Microsoft, C++ documentation, "/fsanitize (Enable sanitizers)", <https://learn.microsoft.com/en-us/cpp/build/reference/fsanitize>
 6. Microsoft, "How to install Linux on Windows with WSL", <https://learn.microsoft.com/windows/wsl/install>
 7. Linux manual page malloc(3), <https://man7.org/linux/man-pages/man3/malloc.3.html>
-8. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "What Is Ownership?", <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>
-9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "References and Borrowing", <https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html>
-10. Go documentation, "Frequently Asked Questions", "How do I know whether a variable is allocated on the heap or the stack?", <https://go.dev/doc/faq#stack_or_heap>
-11. Python documentation, "Data model", section "Objects, values and types", <https://docs.python.org/3/reference/datamodel.html>
-12. Go documentation, "A Guide to the Go Garbage Collector", <https://go.dev/doc/gc-guide>
-13. Jeff Vander Stoep: "Rust in Android: move fast and fix things", Google, 13 November 2025, <https://blog.google/security/rust-in-android-move-fast-fix-things/>
-14. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Reference Cycles Can Leak Memory", <https://doc.rust-lang.org/book/ch15-06-reference-cycles.html>
-15. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Unsafe Rust", <https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html>
+8. Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
+9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "What Is Ownership?", <https://doc.rust-lang.org/book/ch04-01-what-is-ownership.html>
+10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "References and Borrowing", <https://doc.rust-lang.org/book/ch04-02-references-and-borrowing.html>
+11. Go documentation, "Frequently Asked Questions", "How do I know whether a variable is allocated on the heap or the stack?", <https://go.dev/doc/faq#stack_or_heap>
+12. Python documentation, "Data model", section "Objects, values and types", <https://docs.python.org/3/reference/datamodel.html>
+13. Go documentation, "A Guide to the Go Garbage Collector", <https://go.dev/doc/gc-guide>
+14. Jeff Vander Stoep: "Rust in Android: move fast and fix things", Google, 13 November 2025, <https://blog.google/security/rust-in-android-move-fast-fix-things/>
+15. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Reference Cycles Can Leak Memory", <https://doc.rust-lang.org/book/ch15-06-reference-cycles.html>
+16. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Unsafe Rust", <https://doc.rust-lang.org/book/ch20-01-unsafe-rust.html>
 
 Bruno, his splitter and the notes are invented.

@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you can judge without outside advice what a model will do for you. With AI: if you know how mistakes arise, you look for them in the right place.
 - **Languages:** Python leads. Go and Rust have no part here, because the idea lies in the counting and not in the language.
 - **Aimee:** its own code stays the same. A side experiment beside it: `wordmodel.py` learns from the collection or from the reader's notes and invents new ones. `next_token.py` and `ask.py` look into a local model.
+- **People:** Marvin Minsky and Seymour Papert, Yann LeCun and Yoshua Bengio, Fei-Fei Li, Alan Turing, Joseph Weizenbaum.
 - **Security Book:** `what-others-know`: what happens with text that goes to an AI service; `data-protection`: AI services at work. Both in the section on cloud or desk.
 - **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, llama.cpp 8681, Qwen3 4B Instruct 2507. Not run: the download with `-dr`, macOS, Windows, a rented service.
 
@@ -34,6 +35,8 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
   The note in the context changes 0.4 to 91.5 percent. The limit, and no learning from a conversation.
 - Why models make things up
   Real wrong answers, and a table from which the reader can predict them.
+  - It sounds as if somebody were there
+    Turing's game, and Weizenbaum's experience with ELIZA.
 - Bias, and who is responsible
   Nurse and mechanic. Moffatt v. Air Canada.
 - In the cloud or on your desk
@@ -70,12 +73,17 @@ machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer
 - llama.cpp, "Quick start", <https://github.com/ggml-org/llama.cpp>
 - David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams: "Learning representations by back-propagating errors", Nature 323, 1986, <https://www.doi.org/10.1038/323533A0>
 - Jürgen Schmidhuber: "Deep Learning in Neural Networks: An Overview", 2014, section 5.5, <https://arxiv.org/pdf/1404.7828>
+- Wikipedia: "Perceptrons (book)", <https://en.wikipedia.org/wiki/Perceptrons_(book)>
+- University of Toronto: "A.M. Turing Award, the 'Nobel Prize of computing,' given to Hinton and two other AI pioneers", 2019, <https://www.utoronto.ca/news/am-turing-award-nobel-prize-computing-given-hinton-and-two-other-ai-pioneers>
+- Wikipedia: "ImageNet", <https://en.wikipedia.org/wiki/ImageNet>
 - Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
 - Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
 - Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>
 - Nelson F. Liu and others: "Lost in the Middle: How Language Models Use Long Contexts", 2023, <https://arxiv.org/abs/2307.03172>
 - Brian W. Kernighan, Rob Pike: The Practice of Programming, Addison-Wesley, 1999, <https://www.informit.com/store/practice-of-programming-9780201615869>
 - Adam Tauman Kalai, Ofir Nachum, Santosh S. Vempala, Edwin Zhang: "Why Language Models Hallucinate", 2025, <https://arxiv.org/abs/2509.04664>
+- Alan M. Turing: "Computing Machinery and Intelligence", Mind, October 1950, <https://web.mit.edu/practicum/www/turingab.htm>
+- IEEE Spectrum: "Why People Demanded Privacy to Confide in the World's First Chatbot", <https://spectrum.ieee.org/why-people-demanded-privacy-to-confide-in-the-worlds-first-chatbot>
 - Hadas Kotek, Rikker Dockum, David Q. Sun: "Gender bias and stereotypes in Large Language Models", 2023, <https://arxiv.org/abs/2308.14921>
 - Civil Resolution Tribunal of British Columbia: Moffatt v. Air Canada, 2024 BCCRT 149, 14 February 2024, <https://s3.amazonaws.com/IGG/AI+Part+1+-+Materials/Moffatt+v.+Air+Canada.pdf>
 - Mistral AI, "API pricing", <https://docs.mistral.ai/inference/pricing>

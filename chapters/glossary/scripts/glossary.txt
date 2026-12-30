@@ -199,6 +199,7 @@ source-to-machine|stored program|Speicherprogrammierung|A program that lies in m
 coding-with-ai|specification|Spezifikation|A description of what a program must do, precise enough to decide whether it does.||
 coding-with-ai|acceptance criterion|Abnahmekriterium|A condition with a clear yes or no that a result must meet before it is accepted.||
 coding-with-ai|code generation|Codeerzeugung|Having source code or machine instructions written by a program, by fixed rules or by an AI.||
+coding-with-ai|vibe coding|Vibe Coding|Letting an AI write a program without reading the code, which is fine for things you throw away.||
 faster|profiler|Profiler|A tool that shows in which functions a running program spends its time.||
 faster|benchmark|Vergleichsmessung|A measurement that is repeated under the same conditions to compare the speed of programs or versions.||
 faster|CPU cache|Prozessorcache|A small, fast memory in the processor that keeps copies of what was used last and of its neighbors.||

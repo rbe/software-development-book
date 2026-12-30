@@ -312,6 +312,8 @@ Code belongs to those who wrote it. If a repository has no license, you may look
 
 **Copyleft** uses copyright to keep a program free for the next person too. Linux is the best-known program under such a license. The aim is a good one. It only has to fit yours. MuPDF, the engine of go-fitz, is under the AGPL, or under a paid license from its maker. As long as you alone run `aimee-import`, that changes little. But whoever passes it on would have to pass on everything in it under the terms of the AGPL. We want to decide about Aimee's license ourselves, so go-fitz was out.
 
+Two attitudes stand behind this table. Richard Stallman began the GNU project in 1983, out of the conviction that whoever likes a program must be allowed to share it [14]. Copyleft is the tool for that, and Stallman speaks of *free software*, meaning freedom and not the price. Bruce Perens wrote down guidelines for the Linux distribution Debian in 1997, by which it could decide what to take in. They became the definition of *open source* a year later [15], a word that stresses the practical advantage. The licenses are largely the same. The question is what you want to achieve with yours.
+
 Three habits save trouble later:
 
 1. Look at the file `LICENSE` in the version you use, not at the badge on a page. Every yellow box in the figure was checked that way.
@@ -324,7 +326,7 @@ If an AI writes a long, strangely specific piece of code, it may be somebody's. 
 
 The minutes contain a task: from January on, the club observes on Saturdays and no longer on Fridays, and Mr. Łukasik changes "the old program". It prints the evenings of a year on which the moon does not disturb. It is from 1994, has two letters as the only trace of its author, and nobody has touched it since, because it works.
 
-A **legacy system** is software that somebody depends on and that nobody dares to change any more. Michael Feathers, who wrote a well-known book about it in 2004, has a shorter definition: "code without tests" [14]. By that measure, legacy code can be written this afternoon, also by an AI. Others find that too narrow. Nicolas Carlo, for example, calls it valuable code that you are afraid to change [14]. The two fit together, because a test is what helps against the fear.
+A **legacy system** is software that somebody depends on and that nobody dares to change any more. Michael Feathers, who wrote a well-known book about it in 2004, has a shorter definition: "code without tests" [16]. By that measure, legacy code can be written this afternoon, also by an AI. Others find that too narrow. Nicolas Carlo, for example, calls it valuable code that you are afraid to change [16]. The two fit together, because a test is what helps against the fear.
 
 Copy the folder `legacy` too. `nights.c` has 48 lines. Here is the middle:
 
@@ -357,7 +359,7 @@ $ wc -l before.txt
 1738 before.txt
 ```
 
-This is a **characterization test**, a term of Feathers: it records what a system does, not what it should do [15]. It is no proof of correctness. If the program has been wrong since 1994, the recording is wrong as well, and that is intended, because somebody may have got used to it.
+This is a **characterization test**, a term of Feathers: it records what a system does, not what it should do [17]. It is no proof of correctness. If the program has been wrong since 1994, the recording is wrong as well, and that is intended, because somebody may have got used to it.
 
 ### Tidy up, then change
 
@@ -408,7 +410,7 @@ In that week, the children walk up the hill with their lanterns, and "the field 
 
 > **Careful:** Odd code in an old program is a question. Find out who asked for it before you delete it.
 
-For a large system, the same idea works in pieces. Put a border around one part, as with the PDF library, build the new part behind it, compare both, switch over, and go on. Martin Fowler calls it a *strangler fig*, after a plant that grows around a tree until it stands by itself, and reports that the plan to rewrite everything at once has failed most of the time [16].
+For a large system, the same idea works in pieces. Put a border around one part, as with the PDF library, build the new part behind it, compare both, switch over, and go on. Martin Fowler calls it a *strangler fig*, after a plant that grows around a tree until it stands by itself, and reports that the plan to rewrite everything at once has failed most of the time [18].
 
 ## Publish your own code as open source
 
@@ -423,6 +425,8 @@ Sooner or later you have something that others could use. Before you open the re
 What you owe the world is less than many fear. The usual licenses promise no warranty and no support. Say in the README what people can expect: "I look at this once a month" is a fair sentence.
 
 The other direction is the better start. If you find a fault in a library, first look whether it is known. Then send what you would like to receive: version, a minimal example, what you expected, what happened. You have all of it for tabula: a letter of one page, line 2066, and the two numbers. A repair comes as a pull request with a test that was red before. Ask first if it is more than a few lines, because the maintainers will have to live with it after you have gone. And do not send them what an AI found and you did not check. They have an evening too.
+
+Eric Raymond compared two ways of building in 1997: the *cathedral*, on which a few work behind closed doors, and the *bazaar*, where everybody can look and join in at any time, as with Linux. One sentence from it has become famous: "Given enough eyeballs, all bugs are shallow" [19]. The word to look at is "enough". The code of most projects is read by one or two people, and a hole can then stay open for years, although everybody could have seen it.
 
 A security hole is different: report it privately, as the file `SECURITY.md` or the project's page says, and leave time for the repair.
 
@@ -533,9 +537,12 @@ PDFium sits behind a fence because we do not trust the files that it reads. Who 
 11. Andres Freund: "backdoor in upstream xz/liblzma leading to ssh server compromise", oss-security, 29 March 2024, <https://www.openwall.com/lists/oss-security/2024/03/29/4>
 12. GitHub, Choose a License, "No License", <https://choosealicense.com/no-permission/>
 13. Open Source Initiative, "The Open Source Definition", <https://opensource.org/osd>
-14. Michael Feathers: "Working Effectively with Legacy Code", 2004, quoted by Nicolas Carlo, "What is Legacy Code? Is it code without tests?", <https://understandlegacycode.com/blog/what-is-legacy-code-is-it-code-without-tests/>
-15. Michael Feathers: "Characterization Testing", 8 August 2016, <https://michaelfeathers.silvrback.com/characterization-testing>
-16. Martin Fowler: "StranglerFigApplication", 22 August 2024, <https://martinfowler.com/bliki/StranglerFigApplication.html>
+14. Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
+15. Wikipedia: "The Open Source Definition", <https://en.wikipedia.org/wiki/The_Open_Source_Definition>
+16. Michael Feathers: "Working Effectively with Legacy Code", 2004, quoted by Nicolas Carlo, "What is Legacy Code? Is it code without tests?", <https://understandlegacycode.com/blog/what-is-legacy-code-is-it-code-without-tests/>
+17. Michael Feathers: "Characterization Testing", 8 August 2016, <https://michaelfeathers.silvrback.com/characterization-testing>
+18. Martin Fowler: "StranglerFigApplication", 22 August 2024, <https://martinfowler.com/bliki/StranglerFigApplication.html>
+19. Eric S. Raymond: "The Cathedral and the Bazaar", first version 1997, <https://catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/index.html>
 
 Further reading: the README of go-pdfium, sections "WebAssembly" and "Support Policy", <https://github.com/klippa-app/go-pdfium>, and the license of MuPDF, <https://github.com/ArtifexSoftware/mupdf>.
 

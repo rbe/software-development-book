@@ -289,6 +289,8 @@ def merge_sort(values):
 
 Read the columns downwards. The first grows fourfold, the second a little more than twofold. The third grows like the second and is about nine times faster, because it is written in C and makes use of parts that are already in order.
 
+Two names belong to this section. Tony Hoare needed a sort in 1959 as a visiting student in Moscow, because Russian words had to be in order before a program could look them up on a magnetic tape. The answer was *Quicksort*: choose one value, put everything smaller to its left and everything larger to its right, and do the same with both sides [6]. It divides before the work, where merge sort joins after it. And Tim Peters wrote the sort that Python has used since 2002, a merge sort that first looks for stretches which are in order already. Peters called it, "modestly", *timsort*, and credited it with "supernatural performance" on data that is partly sorted [7]. Real lists often are.
+
 So here too, take the finished one. You write a merge sort to understand it. For your program, you want the sort that thousands of others have already tested for you.
 
 ## Greedy algorithms: take the best now
@@ -316,6 +318,8 @@ A **greedy algorithm** takes what looks best at each step and never takes a deci
 Four stamps. Two of 40 would have done it. The 50 looked best and spoiled the rest.
 
 With euro coins, the same algorithm always finds the fewest coins. Whether being greedy pays off depends on the task, and one example that works proves nothing. A greedy solution from an AI is short and looks convincing, so test it: write a slow program that tries out everything, and compare the two for many small inputs. Slow does not matter there.
+
+There are tasks for which being greedy is provably right. The most famous belongs to Edsger Dijkstra: find the shortest way through a net of roads of different lengths. Always go on from the place that is nearest to the start so far and is not finished yet. Since no road has a negative length, no detour can make this place nearer later, and so the decision never has to be taken back. Dijkstra thought it out in 1956 on the terrace of a café in Amsterdam, in twenty minutes and without pencil and paper, and later believed that this was the reason why it became so simple [8]. A route planner still builds on this idea.
 
 ## Dynamic programming: never compute twice
 
@@ -357,7 +361,7 @@ greedy: [50, 10, 10, 10]
 
 Each 80 cents more multiply the calls by 25, while the memory gets eight more entries. **Dynamic programming** solves a large task from the answers to smaller ones, and computes and stores each of them only once. The name is misleading, since nothing about it is particularly dynamic.
 
-It helps when the same small tasks return. In merge sort they do not, because every half is a different list, so remembering gains nothing there. If you want the memory without writing it yourself, Python has `functools.cache`, one line above a function [6]. It never forgets anything, so do not put it above a function that is called with ever new values in a program that keeps running.
+It helps when the same small tasks return. In merge sort they do not, because every half is a different list, so remembering gains nothing there. If you want the memory without writing it yourself, Python has `functools.cache`, one line above a function [9]. It never forgets anything, so do not put it above a function that is called with ever new values in a program that keeps running.
 
 ## Hard problems and heuristics: when nobody knows a fast way
 
@@ -372,9 +376,11 @@ The choir is giving a concert, and Gesine wants to bring flyers to eight places,
 | 15 | 1.3 trillion | 27 days |
 | 20 | 2.4 quintillion | about 140,000 years |
 
-No faster computer helps against that. There are cleverer ways than trying everything, and they get much further. But nobody knows an algorithm that finds the shortest trip for *every* map and whose steps do not explode in this way. The task has a name, the *traveling salesman problem* [7]. Timetables, packing a truck and cutting parts from a sheet of metal are often of the same kind.
+No faster computer helps against that. There are cleverer ways than trying everything, and they get much further. But nobody knows an algorithm that finds the shortest trip for *every* map and whose steps do not explode in this way. The task has a name, the *traveling salesman problem* [10]. Timetables, packing a truck and cutting parts from a sheet of metal are often of the same kind.
 
-Behind them is the most famous open question of computer science, *P versus NP*: if a solution is easy to check, is it also easy to find? Whoever answers it gets a million dollars from the Clay Mathematics Institute [8]. So far, nobody has. In practice, one thing counts: if your task is of this kind, neither you nor an AI will come up with the fast and always perfect solution this afternoon. Be suspicious if somebody claims to have it.
+Behind them is the most famous open question of computer science, *P versus NP*: if a solution is easy to check, is it also easy to find? Whoever answers it gets a million dollars from the Clay Mathematics Institute [11]. So far, nobody has. In practice, one thing counts: if your task is of this kind, neither you nor an AI will come up with the fast and always perfect solution this afternoon. Be suspicious if somebody claims to have it.
+
+How do you know that a task is of this kind? In 1971, Stephen Cook proved it for a first one from logic. A year later, Richard Karp led 21 well-known tasks back to one another, among them the question whether a round trip exists that touches each point of a net exactly once [12]. Whoever finds a fast way for one of these tasks has found it for all of them. They are called *NP-complete*, and the word is worth knowing, because it ends the search for a perfect solution and starts the one for a good solution.
 
 ### Good enough
 
@@ -418,7 +424,7 @@ The simplest score counts how often the words occur. That is what the function `
 
 ### TF-IDF: rare words count more
 
-In 1972, Karen Spärck Jones suggested giving a match on a rare word more weight than one on a frequent word, and showed with three collections of documents that searches got better [9]. A common form of this today is *TF-IDF*, short for "term frequency, inverse document frequency". It multiplies two numbers for each word:
+In 1972, Karen Spärck Jones suggested giving a match on a rare word more weight than one on a frequent word, and showed with three collections of documents that searches got better [13]. A common form of this today is *TF-IDF*, short for "term frequency, inverse document frequency". It multiplies two numbers for each word:
 
 - the share of the word in this note: how often it occurs, divided by the number of words
 - its rarity: the logarithm of the number of all notes divided by the number of notes with the word
@@ -501,7 +507,7 @@ def similar(word: str, known_words: list[str]) -> list[str]:
     return sorted(close)
 ```
 
-If the lengths differ by two, one change cannot be enough. This shortcut is exact, unlike a heuristic. Python also has a finished tool for the purpose, `difflib.get_close_matches` [10]. It uses another measure of similarity, and we want a rule that can be explained in one sentence.
+If the lengths differ by two, one change cannot be enough. This shortcut is exact, unlike a heuristic. Python also has a finished tool for the purpose, `difflib.get_close_matches` [14]. It uses another measure of similarity, and we want a rule that can be explained in one sentence.
 
 ### Into Aimee
 
@@ -664,10 +670,14 @@ So far, the price of an algorithm was time. The next one is paid in bytes. Chapt
 3. Python documentation, "Sorting Techniques", <https://docs.python.org/3/howto/sorting.html>
 4. Go documentation, package `slices`, <https://pkg.go.dev/slices>
 5. Rust documentation, standard library, primitive type `slice`, <https://doc.rust-lang.org/std/primitive.slice.html>
-6. Python documentation, "functools: Higher-order functions and operations on callable objects", <https://docs.python.org/3/library/functools.html>
-7. Cornell University, Computational Optimization Open Textbook, "Traveling salesman problem", <https://optimization.cbe.cornell.edu/index.php/Traveling_salesman_problem>
-8. Clay Mathematics Institute, "The Millennium Prize Problems", <https://www.claymath.org/millennium-problems>
-9. Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
-10. Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>
+6. Wikipedia: "Quicksort", section "History", <https://en.wikipedia.org/wiki/Quicksort>
+7. Tim Peters: "listsort.txt", description in the source code of Python, 2002, <https://svn.python.org/projects/python/trunk/Objects/listsort.txt>
+8. Edsger W. Dijkstra in an interview of 2001, printed as "An Interview With Edsger W. Dijkstra", Communications of the ACM, 2010, <https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra>
+9. Python documentation, "functools: Higher-order functions and operations on callable objects", <https://docs.python.org/3/library/functools.html>
+10. Cornell University, Computational Optimization Open Textbook, "Traveling salesman problem", <https://optimization.cbe.cornell.edu/index.php/Traveling_salesman_problem>
+11. Clay Mathematics Institute, "The Millennium Prize Problems", <https://www.claymath.org/millennium-problems>
+12. Wikipedia: "Karp's 21 NP-complete problems", on Richard M. Karp: "Reducibility Among Combinatorial Problems", 1972, and the theorem of Stephen Cook, 1971, <https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems>
+13. Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
+14. Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>
 
 Gesine, the choir, the library with its 40,000 titles, the drawer with the stamps and all notes are invented.

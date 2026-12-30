@@ -47,6 +47,8 @@ It has never run, because nobody ran it. Having a program written by another pro
 
 A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. To somebody who works alone, an AI is a second person who writes. The checking stays with you, and this chapter is about doing it well.
 
+There is a name for the opposite. In February 2025, Andrej Karpathy, who had worked on AI for many years, called it **vibe coding**: say what you want, accept everything without reading it, and paste each error message back in until it runs. Karpathy meant projects for a weekend that are thrown away afterwards. The word was soon used for all programming with AI, and Simon Willison objected: whoever checks, tests and can explain the code is developing software, no matter who typed it. Willison's rule is simple: do not commit code that you could not explain to somebody else [1]. For a party game, vibe coding is great fun. Aimee has your notes in it.
+
 By the end, Aimee imports three kinds of files: Markdown with a head of data, tables in CSV, and calendars.
 
 ## Specification: say exactly what you want
@@ -301,7 +303,7 @@ Then we wrote the loop ourselves. `encoding/csv` does the hard part, and it even
 
 ### Packages that do not exist
 
-Point 3 deserves a closer look, since two of our models had each invented a package. Researchers had 16 models write 576,000 programs in Python and JavaScript. Of all the packages that were recommended, 19.7 percent did not exist: about 5 percent with the commercial models, almost 22 with the open ones. In a second experiment, they repeated 500 of the requests that had led to an invented name, ten times each. 43 percent of the invented names came back all ten times [1].
+Point 3 deserves a closer look, since two of our models had each invented a package. Researchers had 16 models write 576,000 programs in Python and JavaScript. Of all the packages that were recommended, 19.7 percent did not exist: about 5 percent with the commercial models, almost 22 with the open ones. In a second experiment, they repeated 500 of the requests that had led to an invented name, ten times each. 43 percent of the invented names came back all ten times [2].
 
 The last number is the dangerous one. If a model keeps recommending the same invented name, somebody can register a package under this name and put into it what they like. Whoever then follows the advice installs it. The error message at the beginning of this chapter was the *good* outcome.
 
@@ -358,7 +360,7 @@ But no compiler found the real fault, and all three languages have it: two of th
 
 ### Do not silence the compiler
 
-There is a trap in repairing such messages. For the calendar we need a function `unescape`, because commas are written there as `\,` and line breaks as `\n` [2]. The logic of the answer was right at the first attempt, but the types were not:
+There is a trap in repairing such messages. For the calendar we need a function `unescape`, because commas are written there as `\,` and line breaks as `\n` [3]. The logic of the answer was right at the first attempt, but the types were not:
 
 ```console {os=all}
 $ go test ./importer
@@ -395,7 +397,7 @@ The calendar was the reason for all this, and we did ask for the whole importer 
 
 This paragraph repeats until the permitted length of the answer is used up. "But wait" occurs eleven times.
 
-So we took small steps again. One of them is `unfold`. Calendar files break long lines: the rest goes to the next line, which then begins with a space [2]. The function has to join them. The answer had 48 lines with two loops, and the compiler refused it, because it put the joined line into a variable and never used it. Before you repair 48 lines, ask what the thing would look like if you wrote it yourself:
+So we took small steps again. One of them is `unfold`. Calendar files break long lines: the rest goes to the next line, which then begins with a space [3]. The function has to join them. The answer had 48 lines with two loops, and the compiler refused it, because it put the joined line into a variable and never used it. Before you repair 48 lines, ask what the thing would look like if you wrote it yourself:
 
 ```go {file=importer/ics.go}
 func unfold(text string) []string {
@@ -416,7 +418,7 @@ This leads to a rule of thumb for what to give away:
 | a throwaway program, a first draft | something you want to learn |
 | a language in which you can still read the result | something whose mistakes you would not notice |
 
-Does it save time at all? That is harder to say than it feels. In early 2025, 16 experienced developers did 246 real tasks in projects they knew well, with and without AI by lot. With AI they took 19 percent *longer*. Afterwards, they believed that it had made them 20 percent faster [3]. A repetition with newer tools a year later suggested a gain, but the authors themselves call the data weak, partly because many developers no longer wanted to do tasks without AI [4]. So do not carry the 19 percent around as a law. Keep the gap between feeling and stopwatch in mind, and in the exercise, measure.
+Does it save time at all? That is harder to say than it feels. In early 2025, 16 experienced developers did 246 real tasks in projects they knew well, with and without AI by lot. With AI they took 19 percent *longer*. Afterwards, they believed that it had made them 20 percent faster [4]. A repetition with newer tools a year later suggested a gain, but the authors themselves call the data weak, partly because many developers no longer wanted to do tasks without AI [5]. So do not carry the 19 percent around as a law. Keep the gap between feeling and stopwatch in mind, and in the exercise, measure.
 
 ### The gap in our own specification
 
@@ -434,7 +436,7 @@ END:VALARM
 END:VEVENT
 ```
 
-Inside the event stands an alarm, which has a `DESCRIPTION` of its own [2]. The note that comes out does not say "Bring the X-ray." It says "Reminder". No model is to blame. Our specification knew nothing of alarms, so neither did the tests, and the code did exactly what we had asked for.
+Inside the event stands an alarm, which has a `DESCRIPTION` of its own [3]. The note that comes out does not say "Bring the X-ray." It says "Reminder". No model is to blame. Our specification knew nothing of alarms, so neither did the tests, and the code did exactly what we had asked for.
 
 This is the limit of the whole procedure. Tests compare code with your specification. Only real files, and the document in which the format is laid down, compare your specification with the world. The case is now in `ics_test.go`, and the loop remembers which part of an event it is in:
 
@@ -462,7 +464,7 @@ It also takes over what all three need: it refuses files that are too large or n
 
 ### A million lines at once: the case of Bun
 
-Does the procedure hold for something large? Bun, a program that runs JavaScript outside the browser, was written in Zig, a language in which you free memory by hand, as in C. In May 2026 it was moved to Rust, by one developer with an AI, in eleven days from the first line to the merge. This is what Jarred Sumner, who started Bun, reports [5].
+Does the procedure hold for something large? Bun, a program that runs JavaScript outside the browser, was written in Zig, a language in which you free memory by hand, as in C. In May 2026 it was moved to Rust, by one developer with an AI, in eleven days from the first line to the merge. This is what Jarred Sumner, who started Bun, reports [6].
 
 First, who is speaking? Bun belongs to Anthropic, the company that makes Claude, and the code was written with a Claude model. The report comes from the seller, so to speak. The draft of this chapter was written with a Claude model too.
 
@@ -476,7 +478,7 @@ At the peak, about 64 agents worked at the same time. Some wrote, and others had
 
 All tests were green, and still 19 known faults had come in, by the team's own count. One of them looks harmless. In Zig, the argument of `assert` is always calculated. In Rust, `debug_assert!(...)` disappears from the finished program, with everything in its brackets, and here an important call stood in them. The same words, another meaning: no compiler objects to that.
 
-Andrew Kelley, who created Zig, objected the next day [6]. The tests had not been enough to find the faults in the Zig code, so why should they be enough for a million lines that nobody had reviewed? Kelley also says that the features of the two languages had nothing to do with the matter. Kelley has an interest as well: Bun was a well-known user of Zig and gave money to its foundation, until the payments stopped. On the reviewing, the report says that Sumner checked how the agents did it and read a lot of the code as well. "A lot" is not all.
+Andrew Kelley, who created Zig, objected the next day [7]. The tests had not been enough to find the faults in the Zig code, so why should they be enough for a million lines that nobody had reviewed? Kelley also says that the features of the two languages had nothing to do with the matter. Kelley has an interest as well: Bun was a well-known user of Zig and gave money to its foundation, until the payments stopped. On the reviewing, the report says that Sumner checked how the agents did it and read a lot of the code as well. "A lot" is not all.
 
 You need not decide who is right. Take two things home: the tests came from before and from other heads, and that made the attempt possible at all. And whether a green test suite replaces a reader is a question that you answer anew for each program, by what happens if it is wrong.
 
@@ -590,7 +592,7 @@ Aimee knows about the book club now. The next meeting is in the kitchen at Vera'
 
 ### New terms
 
-specification, acceptance criterion, code generation. Short explanations are in the glossary (chapter @glossary).
+specification, acceptance criterion, code generation, vibe coding. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -598,11 +600,12 @@ The type `Note` was the one thing in this chapter that no model was asked about.
 
 ## Sources {-}
 
-1. Joseph Spracklen and others: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", 2024, version of March 2025, <https://arxiv.org/abs/2406.10279>
-2. Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
-3. METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>
-4. METR: "We are Changing our Developer Productivity Experiment Design", 24 February 2026, <https://metr.org/blog/2026-02-24-uplift-update/>
-5. Jarred Sumner: "Rewriting Bun in Rust", Bun Blog, 8 July 2026, <https://bun.com/blog/bun-in-rust>. The date of version 1.4.0 is from <https://registry.npmjs.org/bun>
-6. Andrew Kelley: "My Thoughts on the Bun Rust Rewrite", 9 July 2026, <https://andrewkelley.me/post/my-thoughts-bun-rust-rewrite.html>
+1. Simon Willison: "Not all AI-assisted programming is vibe coding (but vibe coding rocks)", 19 March 2025, with the text by Andrej Karpathy, <https://simonwillison.net/2025/Mar/19/vibe-coding/>
+2. Joseph Spracklen and others: "We Have a Package for You! A Comprehensive Analysis of Package Hallucinations by Code Generating LLMs", 2024, version of March 2025, <https://arxiv.org/abs/2406.10279>
+3. Bernard Desruisseaux (editor): RFC 5545, "Internet Calendaring and Scheduling Core Object Specification (iCalendar)", September 2009, sections 3.1, 3.3.11 and 3.6.6, <https://www.rfc-editor.org/rfc/rfc5545>
+4. METR: "Measuring the Impact of Early-2025 AI on Experienced Open-Source Developer Productivity", 10 July 2025, <https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/>
+5. METR: "We are Changing our Developer Productivity Experiment Design", 24 February 2026, <https://metr.org/blog/2026-02-24-uplift-update/>
+6. Jarred Sumner: "Rewriting Bun in Rust", Bun Blog, 8 July 2026, <https://bun.com/blog/bun-in-rust>. The date of version 1.4.0 is from <https://registry.npmjs.org/bun>
+7. Andrew Kelley: "My Thoughts on the Bun Rust Rewrite", 9 July 2026, <https://andrewkelley.me/post/my-thoughts-bun-rust-rewrite.html>
 
 The book club, its members and all notes are invented.

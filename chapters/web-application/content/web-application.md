@@ -82,6 +82,8 @@ body {
 
 `rem` is the font size that the reader has set in the browser, so everything grows with it. `max-width` keeps lines short on a wide screen, and on a phone the page is simply narrower. `#message` would mean the element with that `id`, `.text` all elements of the class `text`. If several rules fit, the more precise one wins, and among equals the later one. That is the "cascade".
 
+Håkon Wium Lie proposed such style sheets in October 1994, when the web had no way to give a page a look, and Bert Bos joined with a design of his own. What was new was the question of who decides: the author, the reader or the device. "Cascading" means that the wishes of all of them flow together [2]. That is why a reader who needs large letters can still have them on your page, if you use `rem` and not fixed pixels.
+
 Content and look are separated on purpose. All pages of Aimee share this one file, and a page without it is ugly but complete. Something hidden with CSS is still in the page. If a visitor must not see a note, the server must not send it.
 
 ## JavaScript: the behavior
@@ -119,6 +121,8 @@ function entry(hit) {
 
 If the query has a mistake, `mark` puts the cursor on it, with the position from your parser. Try `ladder and and`. This is something that only the frontend can do.
 
+Some oddities of the language have a simple reason. Brendan Eich wrote its first version for the browser Netscape in ten days in May 1995. The management demanded that it look like Java. Under the surface, Eich put functions as values, as you know them from Lisp, and objects that borrow from other objects [3]. The first version of a program often stays much longer than its author expects, and this one had to stay, because the pages that were written for it are still there.
+
 Now switch JavaScript off in the settings of your browser and search again. It still works: the form sends its request, and the server answers with a complete page. The script is a comfort on top. This order, first a page that works and then the comfort, is the cure for the old tablet in apartment 14, from the visitor's side. The server's side comes now.
 
 ## The server: routes, templates, answers
@@ -142,7 +146,7 @@ Now switch JavaScript off in the settings of your browser and search again. It s
     {{end}}
 ```
 
-`range` repeats the line for each hit. The package `html/template` knows that `.Source` stands in an address and `.Title` in running text, and converts each value for its place [2]. What this prevents, you will see in the section on foreign code.
+`range` repeats the line for each hit. The package `html/template` knows that `.Source` stands in an address and `.Title` in running text, and converts each value for its place [4]. What this prevents, you will see in the section on foreign code.
 
 So who runs what?
 
@@ -182,7 +186,7 @@ Two questions are often mixed up. **Authentication** asks who you are. **Authori
 
 ### The password
 
-The database must be able to check a password without knowing it, because databases get stolen. The cryptographic hash function from chapter @data-structures helps: from the hash there is no way back. But a thief can guess, and the usual hash functions are built for speed. On our machine, one SHA-256 took 0.0001 ms. *Argon2id* is slow on purpose and also fills memory, which makes many guesses at once expensive. With the smallest values that OWASP recommends [3], one guess took 27 ms, a quarter of a million times as long:
+The database must be able to check a password without knowing it, because databases get stolen. The cryptographic hash function from chapter @data-structures helps: from the hash there is no way back. But a thief can guess, and the usual hash functions are built for speed. On our machine, one SHA-256 took 0.0001 ms. *Argon2id* is slow on purpose and also fills memory, which makes many guesses at once expensive. With the smallest values that OWASP recommends [5], one guess took 27 ms, a quarter of a million times as long:
 
 ```go {file=web/password.go}
 func Hash(password string) string {
@@ -191,7 +195,7 @@ func Hash(password string) string {
 	key := argon2.IDKey([]byte(password), salt, rounds, memory, lanes, 32)
 ```
 
-The *salt* is a random value that is stored next to the hash. It makes two equal passwords look different, so a thief has to attack each one separately. The minimum of 15 characters follows NIST, the American institute for standards, which asks for that length where the password is the only proof, and forbids rules such as "at least one digit" [4]. NIST also wants a comparison with a list of known passwords. Aimee does not have that yet.
+The *salt* is a random value that is stored next to the hash. It makes two equal passwords look different, so a thief has to attack each one separately. The minimum of 15 characters follows NIST, the American institute for standards, which asks for that length where the password is the only proof, and forbids rules such as "at least one digit" [6]. NIST also wants a comparison with a list of known passwords. Aimee does not have that yet.
 
 ### The session
 
@@ -225,7 +229,7 @@ $ curl -s -b cookies.txt 'http://127.0.0.1:8080/search?q=beer'
 	}
 ```
 
-| Setting | Effect [5] |
+| Setting | Effect [7] |
 |---|---|
 | `HttpOnly` | JavaScript cannot read the cookie |
 | `Secure` | the browser sends it only over HTTPS |
@@ -237,13 +241,15 @@ The database stores a hash of the ticket. Here the fast SHA-256 is enough, since
 
 A program such as `ask.py` needs a ticket too. It takes it from the variable `AIMEE_SESSION`.
 
+Lou Montulli invented the cookie at Netscape in 1994, so that a website could remember a visitor between two clicks. That advertising companies would follow people with it from site to site was not the plan. "It was not intended to be so", Montulli says today [8]. Think of that when you build something that recognizes people: somebody else will find a second use for it.
+
 ## Login through another service: OAuth 2.0 and OpenID Connect
 
 You know the button "Log in with ...". Another service, the *identity provider*, checks the password and tells the application who has come. How can it do that without giving the password away?
 
-It began with another problem. A print shop wants to fetch your photos from another website. You could give it your password. Then it could also read your mail, for as long as it likes, and would keep the password somewhere. **OAuth 2.0**, a standard from 2012, gives the shop *limited* access in place of the password [6]: an *access token*, a ticket for certain things and a certain time.
+It began with another problem. A print shop wants to fetch your photos from another website. You could give it your password. Then it could also read your mail, for as long as it likes, and would keep the password somewhere. **OAuth 2.0**, a standard from 2012, gives the shop *limited* access in place of the password [9]: an *access token*, a ticket for certain things and a certain time.
 
-That is authorization. An access token says "the bearer may fetch photos" and not who the bearer is. **OpenID Connect** puts the login on top of it, a "simple identity layer" in the words of the standard [7]. It adds an *ID token*, a signed statement: "I, this provider, say that this person has logged in, for this application."
+That is authorization. An access token says "the bearer may fetch photos" and not who the bearer is. **OpenID Connect** puts the login on top of it, a "simple identity layer" in the words of the standard [10]. It adds an *ID token*, a signed statement: "I, this provider, say that this person has logged in, for this application."
 
 ### The way there and back
 
@@ -283,7 +289,7 @@ GET /authorize?client_id=aimee
     &state=4MTZPYR5UJEP5SAGWUAUALBSPE
 ```
 
-`scope` says what Aimee wants to know: with `openid`, only who it is. `redirect_uri` is the way back. The provider compares it character by character with the registered one [8]. Otherwise a stranger could have your code sent to an address of the stranger's own.
+`scope` says what Aimee wants to know: with `openid`, only who it is. `redirect_uri` is the way back. The provider compares it character by character with the registered one [11]. Otherwise a stranger could have your code sent to an address of the stranger's own.
 
 After the button, the browser comes back to that address with two parameters, `code` and `state` (steps 3 and 4). The code is no proof. It passed through the browser, where anybody can type anything. Aimee exchanges it, without the browser (step 5):
 
@@ -308,7 +314,7 @@ The client secret travels along in a header. In return comes the ID token (step 
 }
 ```
 
-`sub`, the *subject*, is the person's number at this provider. It is never given to anybody else [7]. So Aimee remembers `iss` and `sub` together, and no mail address, because an address can pass to another person.
+`sub`, the *subject*, is the person's number at this provider. It is never given to anybody else [10]. So Aimee remembers `iss` and `sub` together, and no mail address, because an address can pass to another person.
 
 ### Three secrets for the way
 
@@ -326,7 +332,7 @@ Before it sends the browser off, Aimee makes three random values and keeps them 
 | `nonce` | the ID token | a token that was issued for another login |
 | `code_verifier` | Aimee sends it in step 5 | a stolen code. The provider got its hash in step 2 and compares. This is called PKCE |
 
-They overlap, and today's recommendation is to use PKCE even where the application has a secret [8].
+They overlap, and today's recommendation is to use PKCE even where the application has a secret [11].
 
 ### Check the proof
 
@@ -364,7 +370,7 @@ The simple solution counts wrong passwords for each account and locks it after f
 
 Counting by network address has two faults. Attackers have many addresses, and a whole office often shares one. For Aimee, every request comes from `127.0.0.1` anyway, because a program in front does the TLS. That program can limit by address. The chapter ["The Web Proxy as a Doorkeeper"](https://github.com/rbe/security-book/blob/main/chapters/web-proxy/content/web-proxy.md) of the Security Book sets one up, and even puts the login in front of an application that has none.
 
-OWASP describes a third way, "device cookies" [9]. After a successful login, the browser gets a second cookie that lasts a year. It opens nothing. It only says "Noor has logged in here before":
+OWASP describes a third way, "device cookies" [12]. After a successful login, the browser gets a second cookie that lasts a year. It opens nothing. It only says "Noor has logged in here before":
 
 ```go {file=web/login.go}
 func (s *server) counterFor(r *http.Request, name string) string {
@@ -437,7 +443,7 @@ Should one place slip through, there is a second net. `guard` puts a header on e
 cross-origin request detected from Sec-Fetch-Site header
 ```
 
-Browsers say in the header `Sec-Fetch-Site` where a request comes from, and no page can change that. Go's library compares it, for every method except `GET`, `HEAD` and `OPTIONS` [10]. One line in `web.go` puts this check in front of all routes:
+Browsers say in the header `Sec-Fetch-Site` where a request comes from, and no page can change that. Go's library compares it, for every method except `GET`, `HEAD` and `OPTIONS` [13]. One line in `web.go` puts this check in front of all routes:
 
 ```go {file=web/web.go}
 	return s.guard(http.NewCrossOriginProtection().Handler(mux)), nil
@@ -467,17 +473,17 @@ This is also why <http://localhost:8080> is refused. The chapter ["Untrusted Inp
 
 ## Accessibility: usable without a mouse
 
-**Accessibility** means that people can use a page whatever they see with, hear with or type with. Some cannot hold a mouse. Some have the page read aloud by a *screen reader*. Others stand in the sun with a phone, or have a broken touchpad this week. The guidelines for it are called WCAG [11].
+**Accessibility** means that people can use a page whatever they see with, hear with or type with. Some cannot hold a mouse. Some have the page read aloud by a *screen reader*. Others stand in the sun with a phone, or have a broken touchpad this week. The guidelines for it are called WCAG [14].
 
-In February 2026, WebAIM examined the home pages of a million websites automatically and found faults in 95.9 percent of them [12]. The three most common ones are easy to avoid:
+In February 2026, WebAIM examined the home pages of a million websites automatically and found faults in 95.9 percent of them [15]. The three most common ones are easy to avoid:
 
-| Fault | Pages [12] | In Aimee |
+| Fault | Pages [15] | In Aimee |
 |---|---|---|
-| text with too little contrast | 83.9 % | at least 4.5 to 1, as WCAG asks [11] |
+| text with too little contrast | 83.9 % | at least 4.5 to 1, as WCAG asks [14] |
 | images without a description | 53.1 % | there are none |
 | fields without a label | 51 % | `<label for="q">` |
 
-Do the test that costs nothing: put the mouse away. Log in, search, open a hit and log out, only with Tab, Shift and Tab, Enter and the space bar. All of it must be reachable, in a sensible order, and you must always see where you are [11]. This rule draws the frame:
+Do the test that costs nothing: put the mouse away. Log in, search, open a hit and log out, only with Tab, Shift and Tab, Enter and the space bar. All of it must be reachable, in a sensible order, and you must always see where you are [14]. This rule draws the frame:
 
 ```css {file=web/static/style.css}
 :focus-visible {
@@ -587,16 +593,19 @@ Aimee now has pages, a login and three locks. The browser can use them, and so c
 ## Sources {-}
 
 1. MDN Web Docs, "Introduction to the DOM", <https://developer.mozilla.org/en-US/docs/Web/API/Document_Object_Model/Introduction>
-2. Go, package html/template, <https://pkg.go.dev/html/template>
-3. OWASP Cheat Sheet Series, "Password Storage Cheat Sheet", <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
-4. NIST Special Publication 800-63B-4, "Digital Identity Guidelines: Authentication and Authenticator Management", section "Passwords", <https://pages.nist.gov/800-63-4/sp800-63b/authenticators>
-5. MDN Web Docs, "Set-Cookie header", <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie>
-6. Dick Hardt (editor): RFC 6749, "The OAuth 2.0 Authorization Framework", October 2012, <https://www.rfc-editor.org/rfc/rfc6749>
-7. OpenID Foundation, "OpenID Connect Core 1.0", <https://openid.net/specs/openid-connect-core-1_0.html>
-8. RFC 9700, "Best Current Practice for OAuth 2.0 Security", January 2025, <https://www.rfc-editor.org/rfc/rfc9700.html>
-9. OWASP, Anton Dedov: "Slow Down Online Guessing Attacks with Device Cookies", <https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies>
-10. Go, package net/http, type `CrossOriginProtection`, <https://pkg.go.dev/net/http#CrossOriginProtection>
-11. W3C, "Web Content Accessibility Guidelines (WCAG) 2.2", <https://www.w3.org/TR/WCAG22/>
-12. WebAIM, "The WebAIM Million", report of 2026, <https://webaim.org/projects/million/>
+2. W3C: "A brief history of CSS until 2016", <https://www.w3.org/Style/CSS20/history.html>
+3. Allen Wirfs-Brock, Brendan Eich: "JavaScript: The First 20 Years", 2020, <https://zenodo.org/record/4960086>
+4. Go, package html/template, <https://pkg.go.dev/html/template>
+5. OWASP Cheat Sheet Series, "Password Storage Cheat Sheet", <https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html>
+6. NIST Special Publication 800-63B-4, "Digital Identity Guidelines: Authentication and Authenticator Management", section "Passwords", <https://pages.nist.gov/800-63-4/sp800-63b/authenticators>
+7. MDN Web Docs, "Set-Cookie header", <https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Set-Cookie>
+8. SecurityWeek: "Web Tracking Cookies Meant to Protect Privacy: Inventor", <https://www.securityweek.com/web-tracking-cookies-meant-protect-privacy-inventor/>
+9. Dick Hardt (editor): RFC 6749, "The OAuth 2.0 Authorization Framework", October 2012, <https://www.rfc-editor.org/rfc/rfc6749>
+10. OpenID Foundation, "OpenID Connect Core 1.0", <https://openid.net/specs/openid-connect-core-1_0.html>
+11. RFC 9700, "Best Current Practice for OAuth 2.0 Security", January 2025, <https://www.rfc-editor.org/rfc/rfc9700.html>
+12. OWASP, Anton Dedov: "Slow Down Online Guessing Attacks with Device Cookies", <https://community.owasp.org/Slow_Down_Online_Guessing_Attacks_with_Device_Cookies>
+13. Go, package net/http, type `CrossOriginProtection`, <https://pkg.go.dev/net/http#CrossOriginProtection>
+14. W3C, "Web Content Accessibility Guidelines (WCAG) 2.2", <https://www.w3.org/TR/WCAG22/>
+15. WebAIM, "The WebAIM Million", report of 2026, <https://webaim.org/projects/million/>
 
 Noor, the laundry room and apartment 14 are invented.

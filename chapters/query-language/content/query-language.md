@@ -100,6 +100,8 @@ Read the second rule aloud: "all" is a part, followed by any number of further p
 
 The first rule is a place we keep free for the exercise.
 
+Writing down a language in this way was an idea of John Backus, whom you will meet again with Fortran in chapter @history. Peter Naur improved the notation and used it for the report on the language Algol 60. It is therefore called *Backus-Naur form*, BNF for short [3]. Before that, a language was described in sentences, and two compilers could understand the same sentence in two ways.
+
 What stands in the grammar is a decision. `not` belongs only to the one part after it, so `not terrace winter` means "without terrace, but with winter".
 
 ## Lexer: from characters to tokens
@@ -115,7 +117,7 @@ $ mkdir cmd
 $ mkdir cmd/aimee-query
 ```
 
-The first command writes the file `go.mod`, with the name of the module and the version of Go. The name looks like a web address, because other people could fetch a published module from there. `example.org` is reserved for examples, so ours stays at home. The language goes into the package `query`, and `cmd` is the usual place for programs that can be started [3].
+The first command writes the file `go.mod`, with the name of the module and the version of Go. The name looks like a web address, because other people could fetch a published module from there. `example.org` is reserved for examples, so ours stays at home. The language goes into the package `query`, and `cmd` is the usual place for programs that can be started [4].
 
 Copy four files from the folder `query-language` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) to the same places here: `query/words.go`, `query/error.go`, `query/query_test.go` and `cmd/aimee-query/main.go`. `words.go` is a copy of `text.py` in Go, with small helpers. The rest you write yourself.
 
@@ -422,6 +424,8 @@ func Parse(text string) (Node, error) {
 
 If tokens are left over, the parser understood only the beginning. Silently dropping the rest would be the worst answer, because the user would get hits for a question nobody asked.
 
+First tokens, then a tree, then the work: compilers are divided in the same way, and it took years until this was clear. Alfred Aho and Jeffrey Ullman brought together what was known about it in a textbook in 1977, and methods for reading patterns and grammars quickly are partly their own [5]. Aho's work is also in `egrep`, the tool that searches files with regular expressions.
+
 ## Interpreter: evaluate the tree
 
 You have been running programs with an interpreter since chapter @first-program. Now you write one. To work out the result of a tree is its **evaluation**, and it happens from the bottom up: a word is there or not, `not` turns that around, `and` joins two answers. `query/match.go` first says what a query needs to know of a note:
@@ -622,7 +626,7 @@ An AI profits from this as well. When a model writes a wrong query, the message 
 
 Python, Go, Rust, C and Prolog look very different. Is there something that one of them can calculate and another cannot?
 
-The answer is older than all of them. In 1936, the mathematician Alan Turing wanted to know which questions can be decided by following fixed rules. For this he had to say exactly what "following rules" means. He looked at what a person does who calculates on paper, and boiled it down to a machine that exists only on paper itself [4]. A **Turing machine** has an endless tape with one symbol in each square, a place on the tape where it stands, a state, and a table of rules. A rule says: in this state, at this symbol, write that, go one square left or right or stay, and change to that state.
+The answer is older than all of them. In 1936, the mathematician Alan Turing wanted to know which questions can be decided by following fixed rules. For this he had to say exactly what "following rules" means. He looked at what a person does who calculates on paper, and boiled it down to a machine that exists only on paper itself [6]. A **Turing machine** has an endless tape with one symbol in each square, a place on the tape where it stands, a state, and a table of rules. A rule says: in this state, at this symbol, write that, go one square left or right or stay, and change to that state.
 
 You can build one in a few lines. This table adds 1 to a binary number:
 
@@ -660,11 +664,11 @@ $ python3 turing.py
 111 -> 1000
 ```
 
-`run` is an interpreter again, and its programs are tables. Turing described such a machine too: a single one that can do the work of every other, if it finds their rules on its tape [4]. That is the idea of a computer that can run any program.
+`run` is an interpreter again, and its programs are tables. Turing described such a machine too: a single one that can do the work of every other, if it finds their rules on its tape [6]. That is the idea of a computer that can run any program.
 
 A language that can calculate everything a Turing machine can is **Turing complete**. You have just seen the proof for Python: a language in which you can write `run` can imitate every such machine. You could write the same function in Go, Rust or C. Strictly speaking, this needs memory without limit, which no real computer has.
 
-Nobody has found a way of calculating that gets beyond this. That there is none is called the *Church-Turing thesis*, after Turing and Alonzo Church, who reached the same border at the same time by another road [5]. It is well supported, but it cannot be proved.
+Nobody has found a way of calculating that gets beyond this. That there is none is called the *Church-Turing thesis*, after Turing and Alonzo Church, who reached the same border at the same time by another road [7]. It is well supported, but it cannot be proved.
 
 So the answer to the question above is no. What one of these languages can calculate, the others can too. They differ in how much you must write, how fast it runs, and which mistakes they notice.
 
@@ -686,7 +690,7 @@ while number != 1:
 print("Reached 1 after", steps, "steps")
 ```
 
-With 27 it takes 111 steps. Does it stop for every whole number from 1 on? Every start up to 2^71^ has been tried, and it always did. That it always will, nobody has been able to prove [6].
+With 27 it takes 111 steps. Does it stop for every whole number from 1 on? Every start up to 2^71^ has been tried, and it always did. That it always will, nobody has been able to prove [8].
 
 Can a program answer such questions: take any program, and say whether it will ever stop? This is the **halting problem**. Suppose somebody sells you such a function, `halts`. Then write this:
 
@@ -718,7 +722,7 @@ Wrong. Now let `halts` return `True`, predict, and run it again. This time it sa
 
 A clever `halts` would look at the program closely, you may object. So go through it once more, without asking how `halts` works. If it answers "stops", `contrary` runs forever. If it answers "runs forever", `contrary` stops. Whatever is inside, one of the two answers must come, and it is wrong. So a `halts` that is right about every program cannot exist. An AI is a program too, and the proof holds for it as well.
 
-Turing's paper of 1936 proves this for a closely related question about his machines. The name "halting problem" came later, with Martin Davis in 1958 [7], and Christopher Strachey published the short form with a contrary program as a letter in 1965 [8].
+Turing's paper of 1936 proves this for a closely related question about his machines. The name "halting problem" came later, with Martin Davis in 1958 [9], and Christopher Strachey published the short form with a contrary program as a letter in 1965 [10].
 
 The proof says less than it may seem to:
 
@@ -872,11 +876,13 @@ You had to write a lexer and a parser before the tree was there. There is a fami
 
 1. Python documentation, "Regular Expression HOWTO", <https://docs.python.org/3/howto/regex.html>
 2. The Go Programming Language Specification, section "Notation", <https://go.dev/ref/spec>
-3. Go documentation, "Organizing a Go module", <https://go.dev/doc/modules/layout>
-4. Alan M. Turing: "On Computable Numbers, with an Application to the Entscheidungsproblem", 1936, sections 1, 6 and 8, <https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf>
-5. Liesbeth De Mol: "Turing Machines", Stanford Encyclopedia of Philosophy, <https://plato.stanford.edu/archives/sum2024/entries/turing-machine/>
-6. David Barina: "Improved verification limit for the convergence of the Collatz conjecture", The Journal of Supercomputing 81, article 810, 2025, <https://link.springer.com/article/10.1007/s11227-025-07337-0>
-7. Joel David Hamkins, Theodor Nenu: "Did Turing prove the undecidability of the halting problem?", 2024, <https://arxiv.org/abs/2407.00680>
-8. Christopher Strachey: "An impossible program", letter in The Computer Journal, 1965, page 313, <https://cs.tau.ac.il/~nachumd/term/The%20Computer%20Journal-1965-Strachey-313.pdf>
+3. Pete Jinks: "BNF/EBNF variants", with a section on the history, University of Manchester, <https://www.cs.man.ac.uk/~pjj/bnf/bnf.html>
+4. Go documentation, "Organizing a Go module", <https://go.dev/doc/modules/layout>
+5. Association for Computing Machinery: "ACM Turing Award Honors Innovators Who Shaped the Foundations of Programming Language Compilers and Algorithms", 2020, <https://awards.acm.org/about/2020-turing>
+6. Alan M. Turing: "On Computable Numbers, with an Application to the Entscheidungsproblem", 1936, sections 1, 6 and 8, <https://www.cs.virginia.edu/~robins/Turing_Paper_1936.pdf>
+7. Liesbeth De Mol: "Turing Machines", Stanford Encyclopedia of Philosophy, <https://plato.stanford.edu/archives/sum2024/entries/turing-machine/>
+8. David Barina: "Improved verification limit for the convergence of the Collatz conjecture", The Journal of Supercomputing 81, article 810, 2025, <https://link.springer.com/article/10.1007/s11227-025-07337-0>
+9. Joel David Hamkins, Theodor Nenu: "Did Turing prove the undecidability of the halting problem?", 2024, <https://arxiv.org/abs/2407.00680>
+10. Christopher Strachey: "An impossible program", letter in The Computer Journal, 1965, page 313, <https://cs.tau.ac.il/~nachumd/term/The%20Computer%20Journal-1965-Strachey-313.pdf>
 
 The friends, their visit and all notes are invented.

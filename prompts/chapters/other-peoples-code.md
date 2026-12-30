@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: every library is a promise that you have to keep yourself. With AI: it proposes a library in seconds, often an outdated one, and does not say what comes along.
 - **Languages:** Go leads, with a PDF library for Aimee. Python and Rust join for package management, Python also in the exercise. Old C is the legacy system.
 - **Aimee:** before: the state of chapter @distributed-systems (without its `trials/line.py` and `trials/jobs.py`) with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and one entry, `".pdf": PDF`, in the map `formats` of @design-patterns, without `text(...)`, because a PDF is bytes. `importer.Import` stays as it is. `choice/` and `legacy/` belong to the chapter and are not carried over.
+- **People:** Richard Stallman, Bruce Perens, Eric Raymond.
 - **Security Book:** `vulnerabilities`: CVE names, CVSS measures severity and not risk, in the section on versions; `common-attacks`: the detour through the supplier, in the same section.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. govulncheck used a database built from the repository golang/vulndb, because `vuln.go.dev` was not reachable. AI answers from Qwen3 4B. No macOS, no Windows.
 
@@ -82,6 +83,9 @@ framework, package manager (Paketverwaltung), semantic versioning (Semantische V
 - Andres Freund: "backdoor in upstream xz/liblzma leading to ssh server compromise", oss-security, 29 March 2024, <https://www.openwall.com/lists/oss-security/2024/03/29/4>
 - GitHub, Choose a License, "No License", <https://choosealicense.com/no-permission/>
 - Open Source Initiative, "The Open Source Definition", <https://opensource.org/osd>
+- Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
+- Wikipedia: "The Open Source Definition", <https://en.wikipedia.org/wiki/The_Open_Source_Definition>
 - Michael Feathers: "Working Effectively with Legacy Code", 2004, quoted by Nicolas Carlo, "What is Legacy Code? Is it code without tests?", <https://understandlegacycode.com/blog/what-is-legacy-code-is-it-code-without-tests/>
 - Michael Feathers: "Characterization Testing", 8 August 2016, <https://michaelfeathers.silvrback.com/characterization-testing>
 - Martin Fowler: "StranglerFigApplication", 22 August 2024, <https://martinfowler.com/bliki/StranglerFigApplication.html>
+- Eric S. Raymond: "The Cathedral and the Bazaar", first version 1997, <https://catb.org/~esr/writings/cathedral-bazaar/cathedral-bazaar/index.html>
