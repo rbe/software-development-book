@@ -68,11 +68,12 @@ Terms from all chapters, in English and German, are in `glossary`.
 
 ## State
 
-- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with two chapters that Ralf asked for later: `reading-code` and `teams`. Section 3 of the plan separates what is decided from what is proposed.
-- All 53 chapters and the glossary are written in English. The first 47 were read again by a second reader, an AI like the author of the draft, and the chapters on information, usability, history and proving programs right came later; Ralf has approved ["Your first program"](chapters/first-program/content/first-program.md) as the model and reads the others next. The German translation follows.
+- The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with eight chapters that Ralf asked for or chose later: `reading-code`, `teams`, `information`, `usability`, `history`, `reasoning`, `model-checking` and `machine-proofs`. Section 3 of the plan separates what is decided, proposed and open.
+- All 53 chapters and the glossary are written in English. The PDF has about 1,000 pages. ["Your first program"](chapters/first-program/content/first-program.md) is approved as the model for the others. A second reader, an AI like the author of the draft, read the first 47 chapters again. The quotes and facts of the first version were compared with the original sources, those of later chapters when they were written. Ralf is reading the book now. The German translation starts after that, with Ralf's corrections in it.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
-- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, that is a story from Ralf in "Your first program".
+- Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, they wait for three stories from Ralf: one in "Your first program" and two in the chapter on history.
+- Before the book is published, some points need a decision, among them the name Aimee, a license for the text, and making the two repositories public that the book links to. The list is at the end of section 3 of the plan.
 
 ## Build
 
@@ -142,7 +143,7 @@ chapters/memory/
 
 ### The German edition
 
-A chapter is translated after its English version is approved. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+The translation starts when Ralf has read the whole English book. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
 
 1. Write the text in `content/LABEL.de.md`. Headings name the English label: `## Wert und Verweis {#value-and-reference}`. Programs stay the same.
 2. Put the German words of the figures into `scripts/diagrams.de.txt`, one `English = German` per line.

@@ -9,15 +9,16 @@ its file in `chapters/` if there is one.
 | 1 | `prompts/plan.md` and `CONTENTS.md` |
 | 2 | folders, Makefile, container image, pandoc filter, tools for figures, glossary and translation |
 | 3 | for each chapter `prompts/chapters/LABEL.md`, then the chapter itself in English |
-| 4 | the German edition, after the whole English book |
+| 4 | the German edition, after Ralf has read the English book |
 | 5 | chapter @glossary, the glossary |
 | 6 | checked examples and sources, no open marks |
 | 7 | a book read from start to end in both languages, and a list of larger changes |
 
-State on 29 December 2026: step 2 is done, all chapters exist in English (step 3), and chapter
-@glossary has its English self-test (step 5). Section 3 of the plan says what is decided. Chapter
-@first-program is approved as the model. Ralf reads the others, and corrections and additions go into the
-English book first. Step 4, the German edition, begins when Ralf has read it.
+State on 31 December 2026: step 2 is done, all chapters exist in English (step 3), and chapter
+@glossary has its English self-test (step 5). Quotes and facts were compared with the originals on 29 December (part of
+step 6). Section 3 of the plan says what is decided and what is open. Ralf reads the book now, and corrections and
+additions go into the English book first. Step 4, the German edition, begins when Ralf has read it and has decided
+on the name Aimee.
 
 # Part A: for every step
 
@@ -33,7 +34,7 @@ prove that it works.
 
 ## Decisions
 Section 3 of `plan.md` lists them, those of Ralf first. Do not reopen Ralf's decisions. The others are
-proposals and easy to change. If one changes, change `plan.md`, `CONTENTS.md` and this file together.
+proposals and easy to change, and below them stands what is open. Write every new decision by Ralf there, with its date. If one changes, change `plan.md`, `CONTENTS.md` and this file together.
 A topic that is added later also goes into the entry of its chapter in `plan.md`, the table of required
 items, the prompt of the chapter and, for a new chapter, `README.md` and `aimee.md`.
 What a chapter writer needs of them is in the rules below.
@@ -46,8 +47,8 @@ mistake shows up while translating, correct the English chapter first.
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
 - Labels, file names, code and its comments are English in both editions, so that one set of programs
   is tested once. Texts that a program shows to its user are English too.
-- The whole book is written in English first (decided by Ralf). The translation starts after that,
-  with chapter @first-program. Until then the German edition shows the English text with a note.
+- The whole book is written in English first, and the translation starts after Ralf has read it (both decided by
+  Ralf). It begins with chapter @first-program. Until then the German edition shows the English text with a note.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -152,6 +153,7 @@ in every other format. Most of it happens by itself, if the text is written like
 **People**
 - Introduce a person where the idea is explained, in two or three sentences: who, when, which problem
   the idea solved. No biographies, no hero worship. The plan lists who stands where. Ralf
+  wants important people and their work mentioned throughout the book, and
   named Bertrand Meyer, Alan Kay, Kent Beck and Robert C. Martin ("Uncle Bob"), so these four must appear.
 - Attribute an idea only after opening the original. Say so where several people had it, or where
   somebody rediscovered it. Quote word for word with the source, or not at all.
@@ -191,6 +193,8 @@ in every other format. Most of it happens by itself, if the text is written like
 - Products, models, prices and menus change fast. Explain the principle in the text, and put what
   ages into the exercise with its date.
 - Show outputs of an AI as they came, shortened, with model and date. Show the mistakes too.
+- Name no cloud provider to rent from, and show steps that work with any of them. The rented AI service of the book is
+  Mistral, always beside a local model and behind the same interface. Both are decided by Ralf.
 - Every exercise in the cloud names its cost, sets a limit and ends with deleting everything.
 - An AI's result is accepted only after a check that does not depend on the same AI.
 - The AI's role grows. In part I it explains code and error messages, and the readers write
@@ -248,6 +252,7 @@ in a state that the next one can use.
   and outputs printed. The notes are in English, some in German and other languages, so that
   umlauts and accents occur naturally. Both editions use the same collection. The readers add their
   own notes when they like.
+- Others use the name Aimee too. Ralf decides after reading the book whether it stays; until then nothing is renamed.
 - Private notes stay on the reader's computer. Before a chapter sends anything to a service, it says
   what is sent and to whom, and the exercise uses the invented collection.
 - "Memory" always means the memory of the computer. The example is called Aimee.
@@ -256,6 +261,7 @@ in a state that the next one can use.
 The other book is "IT Security in Germany", in German "IT-Sicherheit für das eigene Netz", in
 `rbe/security-book`. It has an English and a German edition. It is only read from here, never changed.
 
+- Every chapter refers to it where an idea fits. Some of the later ones do not yet, see "Open" in section 3 of the plan.
 - Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
 - Not every reader has the other book. Explain the idea completely as far as the
@@ -295,6 +301,7 @@ do not draw diagrams yet.
    same rule.
 3. In the plan, a table: required item -> chapter.
 4. The decisions, one line each, those of Ralf apart from proposals.
+   Below them what is open.
 5. The tools (group, purpose, systems, license, chapter).
 
 Good: "Learning goal: The reader can cause a race between two activities, explain it and fix it. Figure:
@@ -638,7 +645,7 @@ Not like this: "References are an important and powerful concept that every deve
 
 # Step 4: the German edition
 
-Start when the whole English book is written. The German reader should not notice that the text was
+Start when Ralf has read the English book, the corrections are in, and the name Aimee is decided. The German reader should not notice that the text was
 translated.
 
 1. Read the whole English chapter first. Then write `content/LABEL.de.md` paragraph by paragraph: the same
