@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can read and write files so that nothing is lost when something fails, and so that the message helps the person who reads it.
 
-**Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections.
+**Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The steps for macOS and Windows are taken from the manuals and were not tried out. A real power failure was not tried out either: the programs were stopped without warning instead. State: December 2026.
 
@@ -89,7 +89,7 @@ $ ls collection
 questions.tsv
 ```
 
-Every note is a file. Its name begins with the date, so the names in alphabetical order are also in the order of time. The first line is the title, then come an empty line and the text. `.md` stands for Markdown, plain text with a few signs for headings and lists. `questions.tsv` is not a note. It will test the search in a later chapter.
+Every note is a file. Its name begins with the date, so the names in alphabetical order are also in the order of time. The first line is the title, then come an empty line and the text. `.md` stands for Markdown, plain text with a few signs for headings and lists. `questions.tsv` is not a note. It will test the search in chapter @first-tests.
 
 ### Paths in Python
 
@@ -113,7 +113,7 @@ A `Path` is only a name. It can lead to something that does not exist, and makin
 
 ## Reading and writing files
 
-You have used `open` since the first chapter. The second argument, the *mode*, decides what happens to a file that already exists [3]:
+You have used `open` since [the first chapter](#chapter-first-program). The second argument, the *mode*, decides what happens to a file that already exists [3]:
 
 | Mode | Meaning | File exists | File is missing |
 |---|---|---|---|
@@ -157,7 +157,7 @@ For a small file, there is a shorter way to read everything at once. It opens, r
 'Bins\n\nBin day is Thursday now. Paper every second week.\n'
 ```
 
-The opposite, `write_text`, is just as short, and it does the same as `"w"`: empty first, then write. The last section of this chapter shows what to take in its place.
+The opposite, `write_text`, is just as short, and it does the same as `"w"`: empty first, then write. [The last section of this chapter](#replace-a-file-safely) shows what to take in its place.
 
 ## Exceptions in Python
 
@@ -198,7 +198,7 @@ Price in euros: 240
 Price: 240
 ```
 
-The 30th of February from the last chapter is the same case. `date.fromisoformat("2026-02-30")` raises a `ValueError`, and with `except ValueError` you can ask for another date.
+The 30th of February from [the last chapter](#chapter-numbers-and-text) is the same case. `date.fromisoformat("2026-02-30")` raises a `ValueError`, and with `except ValueError` you can ask for another date.
 
 ### On the way up
 
@@ -289,7 +289,7 @@ Two failures, and the fourth file still got its turn. Notice where the `try` sta
 
 Look at the function `title` in Python once more. Nothing in it tells you that it can fail. You have to know. Go was made by people who did not like that. Its makers say that exceptions make the course of a program hard to follow, and that they tempt programmers to treat ordinary errors, such as a file that does not open, as something exceptional [6].
 
-In Go, a function that can fail returns two things: the result and an error. Here is the same task. The complete `title.go` is in the folder of this chapter in the repository, and so is `title.rs` for the next section:
+In Go, a function that can fail returns two things: the result and an error. Here is the same task. The complete `title.go` is in the folder of this chapter in the repository, and so is `title.rs` for [the next section](#result-in-rust):
 
 ```go {file=title.go}
 func title(path string) (string, error) {
@@ -425,7 +425,7 @@ The third way is `unwrap()`. It takes the text out and stops the whole program w
 | Pass it on | do nothing | `if err != nil { return ..., err }` | `?` |
 | If you forget it | the program stops, loudly | it goes on with an empty value | not built, or a warning |
 
-None of the three finds out for you what *should* happen. That is the next section.
+None of the three finds out for you what *should* happen. That is [the next section](#handle-an-error-or-pass-it-on).
 
 ## Handle an error or pass it on
 
@@ -532,7 +532,7 @@ def title_of(text):
 
 The folder should be `notes`, unless you name another one: `python3 aimee.py --notes collection find terrace`. Words that begin with `--` and change how a command works are called *options*.
 
-In `aimee.py`, the function `main` becomes `run(folder, command)`, and its `match` now looks at `command`. The case for `add` has to wait until the next section, so do not use it until then. The other cases change a little, because a note now has a name:
+In `aimee.py`, the function `main` becomes `run(folder, command)`, and its `match` now looks at `command`. The case for `add` has to wait until [the next section](#replace-a-file-safely), so do not use it until then. The other cases change a little, because a note now has a name:
 
 ```python {file=aimee.py}
         case ["list"]:
@@ -859,7 +859,7 @@ Pulling a real plug is bad for the computer. Python has a function that comes cl
                os._exit(1)
    ```
 
-3. Compare with what you wrote down in the first section, or predict now: how many lines are in `notes.txt` afterwards? Then run `python3 change.py blue green` and look.
+3. Compare with what you wrote down in [the first section](#half-a-file-when-writing-is-interrupted), or predict now: how many lines are in `notes.txt` afterwards? Then run `python3 change.py blue green` and look.
 
 ### Part B: a program that replaces safely (35 minutes)
 

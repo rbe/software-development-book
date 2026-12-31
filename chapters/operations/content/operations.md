@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in the section on traces was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. The famous failures are told from the reports named under "Sources", and only the calculations in them were repeated. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, macOS and Windows.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in [the section on traces](#logs-metrics-and-traces) was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. The famous failures are told from the reports named under "Sources", and only the calculations in them were repeated. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, macOS and Windows.
 
 ## Nobody told me: how you learn about an outage
 
@@ -228,7 +228,7 @@ func (s *Store) CopyTo(path string) error {
 	mv backups/new.db "backups/aimee-$today.db"
 ```
 
-Every night, the new copy is opened as if it were needed. If that fails, the script ends, no file gets the name of today, and after 26 hours the watcher rings. (What `forget` does comes in the next section.) Write a note called "Bramble" with the text "The neighbor of the vet told me in confidence", then fetch:
+Every night, the new copy is opened as if it were needed. If that fails, the script ends, no file gets the name of today, and after 26 hours the watcher rings. (What `forget` does comes in [the next section](#personal-data-in-backups-and-logs-a-plan-for-deleting).) Write a note called "Bramble" with the text "The neighbor of the vet told me in confidence", then fetch:
 
 ```console {os="Linux, macOS"}
 $ sh operations/fetch.sh night

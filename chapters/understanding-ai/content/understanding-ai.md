@@ -209,7 +209,7 @@ Test whether the model really uses the whole sentence. All three texts end in "b
 | We read the newspaper in bed by the | `light`, 38.4 % |
 | She parked the car by the | `side`, 19.7 % |
 
-Words far back change the prediction. The next section says how.
+Words far back change the prediction. [The next section](#training-and-fine-tuning) says how.
 
 Do not read these numbers as "37 percent sure". They say how the model would continue the text, and nothing about whether you were at a river. The last digit is not fixed either: when we repeated the sentence about the valve, "kitchen" once had 10.4 percent instead of 9.3.
 

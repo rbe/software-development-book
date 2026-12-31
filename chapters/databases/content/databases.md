@@ -193,7 +193,7 @@ A document has many words, and a word is in many documents. Such a relation, man
 
 This key has two columns: the pair occurs once. `ON DELETE CASCADE` says that the words of a document go when the document goes. The date may be `NULL`, because not every document has one.
 
-`words` contains nothing that is not in the text already. By the rule, it should not exist. It is a copy for speed, and the price is that both must always change together. We pay it in the section after next.
+`words` contains nothing that is not in the text already. By the rule, it should not exist. It is a copy for speed, and the price is that both must always change together. We pay it in [the section after next](#transactions-acid-all-or-nothing).
 
 Copy the rest from the repository into your `aimee`: the folders `store`, `trials`, `cmd`, `query`, `api` and `deploy`, and the files `go.mod`, `go.sum`, `Makefile`, `README.md` and `.gitignore`. You can delete the folder `folder`, whose work `store` takes over. The new lines in `go.mod` name the first foreign library of the service, `modernc.org/sqlite`. It is SQLite translated into Go, so you need no C compiler.
 
@@ -533,7 +533,7 @@ Why can `ToSQL` not be fooled, although it builds its SQL from pieces?
 
 ### Part C: a migration on trial (15 minutes)
 
-Add the line with `owner` from the last section as a third step in `store/schema.go`. Which message does `TestMigrationsKeepTheData` give? Repair the step so that all tests pass. Then remove it again and do not start the service in between, since a database never goes back to version 2.
+Add the line with `owner` from [the last section](#migrations-change-the-schema-later) as a third step in `store/schema.go`. Which message does `TestMigrationsKeepTheData` give? Repair the step so that all tests pass. Then remove it again and do not start the service in between, since a database never goes back to version 2.
 
 ### Part D: on your own (45 minutes)
 

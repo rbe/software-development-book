@@ -83,7 +83,7 @@ The request is sent here:
 	})
 ```
 
-What `system` and `response_format` are for comes in the next section. Now start Aimee with the address of the model:
+What `system` and `response_format` are for comes in [the next section](#system-prompt-and-structured-output). Now start Aimee with the address of the model:
 
 ```console {os="Linux, macOS"}
 $ make
@@ -120,7 +120,7 @@ $ export AIMEE_CHAT_KEY_FILE=mistral.key
 $ AIMEE_NOTES=collection AIMEE_EMBED=http://127.0.0.1:8060 bin/aimeed
 ```
 
-Aimee refuses to send a key over a connection without encryption, and it follows no redirection to another address. At status 402, you get the notes without an answer, as in the section on failures below.
+Aimee refuses to send a key over a connection without encryption, and it follows no redirection to another address. At status 402, you get the notes without an answer, as in [the section on failures](#when-the-service-is-down-or-gets-expensive) below.
 
 We could not call Mistral, so we let a stand-in compare each field of our request with Mistral's own client library [5]. One was wrong. Our limit was called `max_completion_tokens`, as OpenAI wants it today, and Mistral knows only `max_tokens`. `llama-server` takes both names, so no test at home had noticed. Whether the answers are any good, a stand-in cannot say. Measure first, as described below.
 
@@ -200,7 +200,7 @@ Now the model has rules, and still no idea where your valve is. In chapter @unde
 ![The question goes to the model, which writes a query, and the parser checks it. The search chooses at most five of my notes. The model writes a draft with quotes from them. A check asks whether the note was sent and whether the quote stands in it. If nothing holds, the answer is I don't know. If one holds, the answer appears with note and quote. The five notes appear in every case.](../images/answer-path.svg)
 *Figure: Yellow writes, green decides. The model never has the last word.*
 
-You built the search in the last chapter. `give` in `core/ask.go` takes the first five hits of `both`, words and meaning together. For the twenty questions, all the right notes were among them.
+You built the search in [the last chapter](#chapter-semantic-search). `give` in `core/ask.go` takes the first five hits of `both`, words and meaning together. For the twenty questions, all the right notes were among them.
 
 Why five, if thousands of tokens would fit? The prototype in chapter @scoping needed 49 seconds to read all forty notes. And every note about something else is a chance to answer from the wrong one. A long note is cut to 2,000 characters around the place that the search has found, so that five of them fit into the context.
 

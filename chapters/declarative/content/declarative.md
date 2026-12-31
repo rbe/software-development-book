@@ -60,7 +60,7 @@ The note about the heating and the one about the paint share the cellar *and* th
 
 Now read the program again and look for the sentence "two notes are related if they mention the same topic". It is not there. What you find are a map, a set and three nested loops, and you have to work out the sentence from them. That is the usual state of a program in steps: it says how, and the reader guesses what for.
 
-**Declarative programming** turns this around. The program describes the result, and other software finds the steps that lead there. The imperative style of the chapter before is the opposite end.
+**Declarative programming** turns this around. The program describes the result, and other software finds the steps that lead there. The imperative style of [the chapter before](#chapter-styles) is the opposite end.
 
 ![On the left, the description: two notes are related if they mention the same topic and are not the same note. SQLite or Prolog finds the steps. On the right, the five steps of the Python program. Both lead to the same seven pairs.](../images/what-and-how.svg)
 *Figure: The five steps on the right are your work. On the left, a program that others wrote chooses its own, and the dashed box does not say which.*
@@ -71,11 +71,11 @@ It pays off in two situations. If you work alone, the shortest program to look a
 
 ## A first query in SQL
 
-**SQL**, the "Structured Query Language", is the language of databases. A whole chapter in part II deals with it. Here you need one table and one question.
+**SQL**, the "Structured Query Language", is the language of databases. Chapter @databases in part II deals with it. Here you need one table and one question.
 
 We use SQLite, a database that is a single program and needs no server.
 
-**Linux:** On Ubuntu, one command installs it together with SWI-Prolog, which the next section needs:
+**Linux:** On Ubuntu, one command installs it together with SWI-Prolog, which [the next section](#logic-programming-facts-and-rules-in-prolog) needs:
 
 ```console {os=Linux}
 $ sudo apt install sqlite3 swi-prolog-nox
@@ -136,7 +136,7 @@ ORDER BY a.note, b.note;
 | `SELECT DISTINCT a.note, b.note` | Only the two names are shown, and equal rows only once. |
 | `ORDER BY a.note, b.note` | The rows are sorted by the first name, then by the second. |
 
-The table is used twice, as if there were two copies side by side. `JOIN` puts rows together, and the chapter about databases explains it properly.
+The table is used twice, as if there were two copies side by side. `JOIN` puts rows together, and chapter @databases explains it properly.
 
 Every line is a condition for the result. You can check each one without imagining a program that runs. Take one away, and a different result is described. What will happen without `DISTINCT` and without `ORDER BY`? Write it down, then try it:
 
@@ -171,7 +171,7 @@ $ sqlite3 :memory: ".read related.sql"
 
 SQL describes a result. Prolog describes a small world and lets you ask about it. Alain Colmerauer and Philippe Roussel completed the first version in Marseille in 1972. They wanted to talk to a machine in human language, and the work of Robert Kowalski showed how logic can run as a program [3]. More than fifty years later, people talk to machines in human language, by quite another way.
 
-We use SWI-Prolog. On Ubuntu, you installed it in the last section.
+We use SWI-Prolog. On Ubuntu, you installed it in [the last section](#a-first-query-in-sql).
 
 **macOS and Windows:** swi-prolog.org has an installer for each system [4]. On Windows, a double click on `related.pl` starts Prolog and loads the file [5]. If the command `swipl` is not found on macOS, start the installed app and load the file with `consult('/path/to/related.pl').`, with the real path in the quotes.
 
@@ -317,7 +317,7 @@ The order still counts there: of all rules that match, the last one decides [8].
 
 In 1979, Robert Kowalski put the idea into a formula that became the title of an article: "Algorithm = Logic + Control" [9]. The *logic* says what is true of the result. The *control* says how it is used to get there. According to him, control only affects how efficient the algorithm is, so you can improve it without touching the meaning.
 
-In your Python program, the two are mixed in every line. In SQL and Prolog, you write the logic, and most of the control comes with the software. Most of it, as the next section shows.
+In your Python program, the two are mixed in every line. In SQL and Prolog, you write the logic, and most of the control comes with the software. Most of it, as [the next section](#what-you-give-up) shows.
 
 ## What you give up
 

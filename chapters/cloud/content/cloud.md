@@ -73,7 +73,7 @@ def handle(event: dict) -> dict:
     return {"calls": calls}
 ```
 
-`rehearsal/functions.py` plays the provider here. It starts a fresh process for each call, and notes the time. You will start it in the next section. Then copy `count.py` to `function/` and ask twice:
+`rehearsal/functions.py` plays the provider here. It starts a fresh process for each call, and notes the time. You will start it in [the next section](#run-aimee-in-public). Then copy `count.py` to `function/` and ask twice:
 
 ```console {os="Linux, macOS"}
 $ curl -d '{}' http://127.0.0.1:9000/count
@@ -236,7 +236,7 @@ At home, whoever wants your disk must come into your kitchen. At a provider, the
 |---|---|---|
 | owner of the account, with a second factor | everything, used a few times a year | be in daily use, or belong to a program |
 | you, on an ordinary day | order and delete in one project | change the billing, or other projects |
-| the pipeline (next chapter) | deliver to one server | order or delete anything |
+| the pipeline ([next chapter](#chapter-delivery)) | deliver to one server | order or delete anything |
 | the account `aimee` on the server | run its containers | administer the server |
 | `aimeed` | read its notes, write its database | know a key of the provider |
 

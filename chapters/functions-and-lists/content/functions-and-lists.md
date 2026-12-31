@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can keep many values in lists and maps, and divide a program into functions with parameters and return values.
 
-**Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in the last section.
+**Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. macOS, Windows and PowerShell were not tried out. State: December 2026.
 
@@ -41,7 +41,7 @@ $ mv notes.txt my-notes.txt
 
 ## Lists: many values in order
 
-Start `python3` without a file name, as in the last chapter, and type:
+Start `python3` without a file name, as in [the last chapter](#chapter-building-blocks), and type:
 
 ```python
 >>> tasks = ["shelf", "tomatoes", "soup"]
@@ -74,7 +74,7 @@ This is the off-by-one error again, in the form in which you will meet it most o
 
 That is convenient, and it has a price. If a calculation gives -1 by mistake, Python does not complain. It simply hands you the last value.
 
-A piece of a list is written with a colon. `tasks[1:]` is everything from index 1 on, and `tasks[:2]` is everything before index 2. This also explains `sys.argv[1:]` from the last chapter: a list of words, without the first one, which is the name of the program.
+A piece of a list is written with a colon. `tasks[1:]` is everything from index 1 on, and `tasks[:2]` is everything before index 2. This also explains `sys.argv[1:]` from [the last chapter](#chapter-building-blocks): a list of words, without the first one, which is the name of the program.
 
 ### A list can change
 
@@ -268,7 +268,7 @@ How a map finds a key without searching through everything is explained in chapt
 
 ## Functions: parameters and return values
 
-You have been using functions since the first chapter: `print` and `input` are functions, and so is `len`. Now you write your own. In a list on the screen, long notes are a nuisance, so let us cut them off. Save this as `shorten.py`:
+You have been using functions since [the first chapter](#chapter-first-program): `print` and `input` are functions, and so is `len`. Now you write your own. In a list on the screen, long notes are a nuisance, so let us cut them off. Save this as `shorten.py`:
 
 ```python {file=shorten.py}
 def shorten(text, length):
@@ -442,7 +442,7 @@ Traceback (most recent call last):
 NameError: name 'text' is not defined. Did you mean: 'next'?
 ```
 
-`text` existed only during the calls. (The suggestion is a guess by similar spelling, and a wrong one.) Take the line out again, because you will need `shorten.py` in the next chapter.
+`text` existed only during the calls. (The suggestion is a guess by similar spelling, and a wrong one.) Take the line out again, because you will need `shorten.py` in chapter @ai-as-tutor.
 
 ### Looking out, but not reaching out
 
@@ -470,7 +470,7 @@ Now you can see at the call what goes in and what changes.
 
 > **Careful:** A list that you hand over is not copied. If the function calls `append` on its parameter, the list of the caller grows too. That fits the behavior of `append` you have seen, but it surprises everybody once. What is behind it is shown in chapter @memory. Until then: a function that gets a list builds a new one, as `split_words` does, or says in its name that it changes the old one.
 
-Names that Python brings along, such as `list` or `len`, can be covered up in the same way. After `list = ["shelf"]`, the name `list` no longer means what the next section needs. Call it `tasks`, or whatever is in it.
+Names that Python brings along, such as `list` or `len`, can be covered up in the same way. After `list = ["shelf"]`, the name `list` no longer means what [the next section](#recursion-a-function-that-calls-itself) needs. Call it `tasks`, or whatever is in it.
 
 ## Recursion: a function that calls itself
 
@@ -503,7 +503,7 @@ print(count_things(attic))
 
 `isinstance(item, list)` asks whether a value has a certain type, here whether the item is a list. If it is, the function calls itself. This is **recursion**. It gives 5.
 
-It works because of the last section: every call has its own variables. When `count_things` starts on the inner box, the outer call waits, with its own `things` and its own place in the loop.
+It works because of [the last section](#scope-where-a-name-is-valid): every call has its own variables. When `count_things` starts on the inner box, the outer call waits, with its own `things` and its own place in the loop.
 
 ![Three nested boxes. The smallest one holds spoons and reports 1. The middle one holds cups, plates and the smallest box and reports 1 + 1 + 1 = 3. The attic holds skis, the middle box and a tent and gets 1 + 3 + 1 = 5.](../images/boxes.svg)
 *Figure: Every box does the same work and reports one number to the box around it. The smallest one is the first to finish.*
@@ -592,7 +592,7 @@ if __name__ == "__main__":
 
 ## Checking input before you use it
 
-`main` decides which command to carry out. It is also the place where something from outside comes in: the words on the command line, which can be anything. The last chapter ended with the rule to decide what you accept and to refuse the rest. Here is what that looks like for a program with commands. The two old lines at the end go away, and this comes in front of the fixed phrase:
+`main` decides which command to carry out. It is also the place where something from outside comes in: the words on the command line, which can be anything. [The last chapter](#chapter-building-blocks) ended with the rule to decide what you accept and to refuse the rest. Here is what that looks like for a program with commands. The two old lines at the end go away, and this comes in front of the fixed phrase:
 
 ```python {file=aimee.py}
 def main():
@@ -645,7 +645,7 @@ The old way, `python3 aimee.py Buy milk`, now gives the same message. This is a 
 
 ### Repair or refuse
 
-One hole is still open from the last chapter. On Linux and macOS, the command line accepts a line break between quotes, and then one note becomes two lines in the file, which Aimee takes for two notes. Close it in `add_note`, with a new line for `note`:
+One hole is still open from [the last chapter](#chapter-building-blocks). On Linux and macOS, the command line accepts a line break between quotes, and then one note becomes two lines in the file, which Aimee takes for two notes. Close it in `add_note`, with a new line for `note`:
 
 ```python {file=aimee.py}
 def add_note(text):

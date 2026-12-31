@@ -1103,7 +1103,7 @@ Decided by Ralf:
     - chapters on information (@information), usability (@usability) and the history of programming (@history), wished for on 30 December 2026 with the list of people in Ralf's notebook
     - three chapters on proving programs right (@reasoning, @model-checking, @machine-proofs), chosen on 30 December 2026 as the "big version" of the fourth proposal from the notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
-27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
+27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here. Every reference is a link in both books, a rule by Ralf of 30 December 2026: chapters, sections, figures, sources, terms, programs. `prompts/book.md` says how to write them.
 
 Proposals, easy to change:
 

@@ -81,7 +81,7 @@ end
 -- The glossary of a single part: an unnumbered chapter with the terms that this part explains or uses.
 local function part_glossary(blocks, text, bold, chapters, parts, only)
   local out, letter, everyday = pandoc.Blocks{}, nil, read_everyday()
-  out:insert(pandoc.Header(1, words.glossary, pandoc.Attr('glossary', {'unnumbered'})))
+  out:insert(pandoc.Header(1, words.glossary, pandoc.Attr('chapter-glossary', {'unnumbered'})))
   out:insert(pandoc.Para(pandoc.Inlines(words.intro)))
   for _, b in ipairs(blocks) do
     if b.t == 'Header' then letter = b.level == 3 and b or nil end
@@ -139,15 +139,86 @@ local function untranslated(c)
   return words.untranslated and file and not file:match('%.de%.md$')
 end
 
+-- Links. Whatever refers to something can be followed, in every format:
+--   "chapter @memory", "figure @one-byte"    the chapter, the section or the figure
+--   "[the next section](#some-heading)"      a heading of the same chapter
+--   "[the last chapter](#chapter-memory)"    a chapter, in words of your own
+--   "[3]" and "[1, 4]"                       the entry in the sources of the chapter
+--   "part II", and "part B" of an exercise   the part of the book or of the exercise
+--   a term in bold or under "New terms"      its entry in the glossary
+--   `text.py`, and the mark beside a program  the file in the repository with all programs
+-- The PDF of a single part leaves out the links that lead to another part.
+local PROGRAMS = 'https://github.com/rbe/software-development-examples/'
+local NEW_TERMS = {['New terms'] = 'Short', ['Neue Begriffe'] = 'Kurze'}
+local SOURCES = {['Sources'] = true, ['Quellen'] = true}
+local ROMAN = {I = 1, II = 2, III = 3, IV = 4, V = 5}
+
+local function slug(text) return (text:lower():gsub('[^%w\128-\255]+', '-'):gsub('^%-', ''):gsub('%-$', '')) end
+
+-- Is there a program chapters/LABEL/code/NAME in the repository of the examples?
+local function is_program(label, name)
+  if not name:match('^[%w_][%w_./-]*$') or name:find('..', 1, true) or name:match('^bin/') or name:match('^target/') then return false end
+  local file = io.open('chapters/' .. label .. '/code/' .. name)
+  local found = file and file:read(0) ~= nil
+  if file then file:close() end
+  return found
+end
+local function program_url(label, name) return PROGRAMS .. 'blob/main/' .. label .. '/' .. name end
+
+-- Give every place an id: terms of the glossary, sources and the parts of the exercises.
+-- Returns for each chapter its headings, sources and exercise parts, and the entry of each term.
+local function add_ids(blocks, chapter_of, chapters)
+  local places, terms = {}, {}
+  for c = 1, #chapters do places[c] = {headings = {}, sources = 0, parts = {}} end
+  local in_sources = false
+  for i, b in ipairs(blocks) do
+    local c = chapter_of[i]
+    local place, label = places[c], chapters[c].label
+    local first = b.t == 'Para' and b.content[1]
+    if b.t == 'Header' then
+      in_sources = SOURCES[str(b)] or false
+      if b.level == 1 then b.identifier = 'chapter-' .. label
+      else
+        -- pandoc adds "-1" to the second heading with the same text; a chapter still finds its own
+        local plain = b.identifier:gsub('%-%d+$', '')
+        place.headings[b.identifier] = b.identifier
+        place.headings[plain] = place.headings[plain] or b.identifier
+        local letter = str(b):match('^Part ([A-H]):') or str(b):match('^Teil ([A-H]):')
+        if letter then place.parts[letter] = b.identifier end
+      end
+    elseif in_sources and b.t == 'OrderedList' then
+      for n, item in ipairs(b.content) do
+        local id = label .. '-source-' .. n
+        item[1].content:insert(1, pandoc.Span({}, pandoc.Attr(id)))
+        place.sources = n
+      end
+    elseif first and first.t == 'Strong' then
+      local letter = str(first):match('^Part ([A-H])%f[%W]') or str(first):match('^Teil ([A-H])%f[%W]')
+      if letter and not place.parts[letter] then
+        place.parts[letter] = label .. '-part-' .. letter:lower()
+        first.content = {pandoc.Span(first.content, pandoc.Attr(place.parts[letter], {'place'}))}
+      elseif label == 'glossary' and b.content[#b.content].t == 'Emph' then
+        local term, other = str(first), str(b):match('^[^(]*(%b()).') 
+        local id = 'term-' .. slug(term)
+        terms[term] = id
+        if other and not terms[other:sub(2, -2)] then terms[other:sub(2, -2)] = id end
+        first.content = {pandoc.Span(first.content, pandoc.Attr(id))}
+      end
+    end
+    blocks[i] = b
+  end
+  return places, terms
+end
+
 local function number(doc)
   lang = str(doc.meta.lang or 'en'):sub(1, 2)
   words = WORDS[lang]
   local chapters, parts = read_order()
-  local numbers, part_of, double, errors = {}, {}, {}, {}
+  local numbers, part_of, double, errors, ids = {}, {}, {}, {}, {}
   local c, s, f, chapter_of = 0, 0, 0, {}  -- chapter, section, figure
-  local function define(label, n)
+  local function define(label, n, id)
     if numbers[label] then double[label] = true end
-    numbers[label], part_of[label] = n, chapters[c].part
+    numbers[label], part_of[label], ids[label] = n, chapters[c].part, id
   end
 
   -- Collect all numbers and write them into headings and captions. LaTeX numbers headings itself.
@@ -155,23 +226,26 @@ local function number(doc)
     if b.t == 'Header' and b.level == 1 then
       c, s, f = c + 1, 0, 0
       if not chapters[c] then error('More chapters than lines in chapters/order.txt') end
-      define(chapters[c].label, tostring(c))
+      define(chapters[c].label, tostring(c), 'chapter-' .. chapters[c].label)
       if not latex then b.content = pandoc.Inlines(words.chapter .. ' ' .. c .. ': ') .. b.content end
     elseif b.t == 'Header' and b.level == 2 and not b.classes:includes('unnumbered') then
       s = s + 1
-      define(b.identifier, c .. '.' .. s)
+      define(b.identifier, c .. '.' .. s, b.identifier)
       if not latex then b.content = pandoc.Inlines(c .. '.' .. s .. ' ') .. b.content end
     elseif caption(b, doc.blocks[i - 1]) then
       f = f + 1
       doc.blocks[i - 1]:walk{Image = function(img)
         local name = img.src:match('([^/]+)%.svg$') or img.src
-        define(name:gsub('%.de$', ''), c .. '.' .. f)
+        name = name:gsub('%.de$', '')
+        define(name, c .. '.' .. f, 'figure-' .. name)
+        doc.blocks[i - 1].identifier = 'figure-' .. name
       end}
       b.content[1].content[1] = pandoc.Str(str(b):match('^%a+') .. ' ' .. c .. '.' .. f .. ':')
     end
     doc.blocks[i], chapter_of[i] = b, c
   end
   if c ~= #chapters then error('Fewer chapters than lines in chapters/order.txt') end
+  local places, terms = add_ids(doc.blocks, chapter_of, chapters)
 
   -- Replace the labels. Pandoc reads "@label" in the text as a citation.
   local function resolve(label)
@@ -183,6 +257,8 @@ local function number(doc)
     end
     return numbers[label] or '??'
   end
+  local chapters_by_label = {}
+  for _, chapter in ipairs(chapters) do chapters_by_label[chapter.label] = true end
   local function in_code(el)
     el.text = el.text:gsub('(%a+ )@([^%s%.,;:%)"]+)', function(word, label)
       local w = word:lower()
@@ -214,16 +290,186 @@ local function number(doc)
       if chapter.part == only and chapter.label ~= 'glossary' then doc.blocks[i] = pandoc.Blocks{b}:walk(filter)[1] end
     end
   end
-  local blocks = doc.blocks:walk{
-    Cite = function(cite)
-      local label = cite.citations[1].id
-      local n = resolve(label)
-      return cite.content:walk{Str = function(t)
-        local from, to = t.text:find('@' .. label, 1, true)
-        if from then return pandoc.Str(t.text:sub(1, from - 1) .. n .. t.text:sub(to + 1)) end
-      end}
-    end,
-    Code = in_code, CodeBlock = in_code}
+  -- The number for a label, with the text around it in the same word
+  local function numbered(cite, wrap)
+    local label = cite.citations[1].id
+    local n, out = resolve(label), pandoc.Inlines{}
+    for _, t in ipairs(cite.content) do
+      local from, to = str(t):find('@' .. label, 1, true)
+      if from then
+        if from > 1 then out:insert(pandoc.Str(str(t):sub(1, from - 1))) end
+        out:insert(wrap(n))
+        if to < #str(t) then out:insert(pandoc.Str(str(t):sub(to + 1))) end
+      else out:insert(t) end
+    end
+    return out
+  end
+  local plain = {Cite = function(cite) return numbered(cite, pandoc.Str) end, Code = in_code, CodeBlock = in_code}
+
+  local seen = {}  -- the programs already linked in this section
+  local function linked(c)
+    local here, label, place = chapters[c], chapters[c].label, places[c]
+    local function link(content, id, part)
+      if only and part and part ~= only and id ~= 'chapter-glossary' then return pandoc.Span(content, pandoc.Attr('', {'place'})) end
+      return pandoc.Link(content, '#' .. id)
+    end
+    local function source(n)
+      if tonumber(n) > place.sources then errors[#errors + 1] = label .. ': no source [' .. n .. ']' end
+      return link(n, label .. '-source-' .. n)
+    end
+    -- "[3]", "[1," and "4]" in a word become links
+    local open = false
+    local function cited(word)
+      local out, rest = pandoc.Inlines{}, word
+      local function text(s) if s ~= '' then out:insert(pandoc.Str(s)) end end
+      while rest ~= '' do
+        local before, n, after, tail
+        if open then
+          before, n, after, tail = rest:match('^()(%d+)([%],])(.*)$')
+          before = before and ''
+        end
+        if not n then
+          open = false
+          before, n, after, tail = rest:match('^(.-%[)(%d+)([%],])(.*)$')
+          if after == ',' and tail ~= '' then n = nil end
+        end
+        if not n then text(rest); break end
+        if after == ']' and before:sub(-1) == '[' then
+          text(before:sub(1, -2)); out:insert(link('[' .. n .. ']', label .. '-source-' .. n))
+          source(n)
+        else
+          text(before); out:insert(source(n)); text(after)
+        end
+        open, rest = after == ',', tail
+      end
+      return out
+    end
+    local function inlines(list)
+      local out, all = pandoc.Inlines{}, str(list)
+      open = false
+      -- The word before the last space, for "chapter 12" as one link
+      local function word() return #out > 1 and out[#out].t == 'Space' and out[#out - 1].t == 'Str' and out[#out - 1].text or '' end
+      local function with_word(n, id, part, pattern)
+        local before, name = word():match('^(.-)(%a+)$')
+        if before and before:match('^[%(%[]?$') and pattern[name:lower()] then
+          local space = out:remove(#out)
+          out:remove(#out)
+          if before ~= '' then out:insert(pandoc.Str(before)) end
+          out:insert(link(pandoc.Inlines{pandoc.Str(name), space, pandoc.Str(n)}, id, part))
+        else out:insert(link(n, id, part)) end
+      end
+      local letters = false  -- after "part A", as in "part A and B"
+      for _, el in ipairs(list) do
+        if el.t == 'Cite' then
+          local name = el.citations[1].id
+          for _, piece in ipairs(numbered(el, function(n) return pandoc.Span(n, pandoc.Attr('', {'number'})) end)) do
+            if piece.t == 'Span' and piece.classes[1] == 'number' then
+              if ids[name] then
+                with_word(str(piece), ids[name], part_of[name],
+                          {chapter = true, section = true, figure = true, kapitel = true, abschnitt = true, abbildung = true})
+              end
+            else out:insert(piece) end
+          end
+        elseif el.t == 'Code' then
+          local folder = chapters_by_label[el.text] and word():match('^%(?folder$') and
+                         (all:find('repository', 1, true) or all:find('examples', 1, true))
+          out:insert(folder and pandoc.Link(el, PROGRAMS .. 'tree/main/' .. el.text) or el)
+        elseif el.t == 'Str' then
+          local before = word():lower():match('^%(?(%a+)$')
+          local is_part = before == 'part' or before == 'parts' or before == 'teil'
+          local roman, tail = el.text:match('^([IV]+)(%p*.*)$')
+          local letter, rest = el.text:match('^([A-H])(%f[%W].*)$')
+          if is_part and roman and ROMAN[roman] and parts[ROMAN[roman]] and not tail:match('^%w') then
+            with_word(roman, 'part-' .. ROMAN[roman], ROMAN[roman], {part = true, teil = true})
+            if tail ~= '' then out:insert(pandoc.Str(tail)) end
+          elseif letter and place.parts[letter] and (is_part or letters) then
+            letters = true
+            with_word(letter, place.parts[letter], nil, {part = true, teil = true})
+            if rest ~= '' then out:insert(pandoc.Str(rest)) end
+          else
+            if el.text ~= 'and' and el.text ~= 'or' and el.text ~= 'to' then letters = false end
+            out:extend(cited(el.text))
+          end
+        else out:insert(el) end
+      end
+      return out
+    end
+    return {
+      traverse = 'topdown',
+      Inlines = inlines,
+      Header = function(h) return h:walk(plain), false end,
+      Image = function(i) return i:walk(plain), false end,
+      Link = function(l)
+        l = l:walk(plain)
+        local id = l.target:match('^#(.+)$')
+        if not id then return l, false end
+        local chapter = id:match('^chapter%-(.+)$')
+        if places[c].headings[id] then l.target = '#' .. places[c].headings[id]
+        elseif chapter and ids[chapter] == id then
+          if only and part_of[chapter] ~= only and chapter ~= 'glossary' then return pandoc.Span(l.content), false end
+        elseif not (id:match('^part%-%d$') or id:match('%-source%-%d+$') or id:match('^term%-') or id:match('%-part%-%l$')
+                    or id:match('^figure%-') or numbers[id]) then
+          errors[#errors + 1] = label .. ': no heading for the link #' .. id
+        end
+        return l, false
+      end,
+      -- Done already, and looking again would never end
+      Span = function(s) if s.classes:includes('place') then return s, false end end,
+      Strong = function(s)
+        -- "C:" in front of a check belongs to part C of the exercise, and a term leads to the glossary
+        local text = str(s)
+        local letter = text:match('^([A-H]):$')
+        if letter and place.parts[letter] then return pandoc.Strong{link(text, place.parts[letter])}, false end
+        local id = label ~= 'glossary' and (terms[text] or terms[text:lower()] or terms[text:gsub('s$', '')])
+        if id then return pandoc.Strong{pandoc.Link(s.content, '#' .. id)}, false end
+      end,
+      Code = function(code)
+        code = in_code(code)
+        if label ~= 'glossary' and not seen[code.text] and is_program(label, code.text) then
+          seen[code.text] = true
+          return pandoc.Link(code, program_url(label, code.text)), false
+        end
+        return code
+      end,
+      CodeBlock = function(b)
+        b = in_code(b)
+        if b.attributes.file then b.attributes.href = program_url(label, b.attributes.file) end
+        return b
+      end,
+    }
+  end
+
+  -- "loop, map. Short explanations are in the glossary": each term leads to its entry
+  local function link_terms(p, stop, label)
+    local out, term, at = pandoc.Inlines{}, pandoc.Inlines{}, nil
+    for i, el in ipairs(p.content) do
+      if el.t == 'Str' and el.text == stop then at = i; break end
+      local text, mark = nil, nil
+      if el.t == 'Str' then text, mark = el.text:match('^(.*)([,.])$') end
+      if mark and (mark == ',' or p.content[i + 2] and str(p.content[i + 2]) == stop) then
+        term:insert(pandoc.Str(text))
+        local id = terms[str(term)]
+        if not id then errors[#errors + 1] = label .. ': not in the glossary: ' .. str(term) end
+        out:extend{pandoc.Link(term, '#' .. (id or '')), pandoc.Str(mark)}
+        term = pandoc.Inlines{}
+      elseif #term == 0 and (el.t == 'Space' or el.t == 'SoftBreak') then out:insert(el)
+      else term:insert(el) end
+    end
+    for i = at or #p.content + 1, #p.content do out:insert(p.content[i]) end
+    return pandoc.Para(out)
+  end
+
+  local blocks, stop, in_sources = pandoc.Blocks{}, nil, false
+  for i, b in ipairs(doc.blocks) do
+    local c = chapter_of[i]
+    if b.t == 'Header' then
+      if b.level <= 2 then seen = {} end
+      stop, in_sources = NEW_TERMS[str(b)], SOURCES[str(b)]
+    elseif stop and b.t == 'Para' then
+      b, stop = link_terms(b, stop, chapters[c].label), nil
+    end
+    blocks[i] = pandoc.Blocks{b}:walk(in_sources and plain or linked(c))[1]
+  end
   if #errors > 0 then error('\n' .. table.concat(errors, '\n')) end
 
   -- Add the part headings, and keep only the wanted part
@@ -245,7 +491,7 @@ local function number(doc)
       part = chapters[n].part
       if latex then
         local title = parts[part]:gsub('^.-: ', '')
-        out:insert(pandoc.RawBlock('latex', ('\\setcounter{part}{%d}\\part{%s}'):format(part - 1, title)))
+        out:insert(pandoc.RawBlock('latex', ('\\setcounter{part}{%d}\\part{%s}\\label{part-%d}'):format(part - 1, title, part)))
       else
         out:insert(pandoc.Header(1, parts[part], pandoc.Attr('part-' .. part, {'part'})))
       end
@@ -325,7 +571,7 @@ end
 -- The mark itself: a name on a colored ground, and below it the file. LaTeX and HTML take the color
 -- from pdf.tex and book.css, Word and LibreOffice from here.
 local COLORS = {program = '334155', all = '2F6B3A', some = '8A5A00', linux = '8A5A00', macos = '64748B', windows = '1D4E89'}
-local function mark(name, file, kind, before_code)
+local function mark(name, file, kind, before_code, url)
   -- The margin has room for about 20 characters, so a long name goes on after a folder or a word
   local files = {}
   if file and #file > 20 then
@@ -337,43 +583,50 @@ local function mark(name, file, kind, before_code)
   end
   if latex then
     return pandoc.RawBlock('latex', ('\\sidemark{%s}{%s}{%s}{%s}'):format(
-      kind, before_code and '11pt' or '-1pt', name, (table.concat(files, '\\\\'):gsub('_', '\\_'))))
+      kind, before_code and '11pt' or '-1pt', name, table.concat(pandoc.List(files):map(function(text)
+        text = text:gsub('_', '\\_')
+        return url and ('\\href{%s}{%s}'):format(url, text) or text
+      end), '\\\\')))
   elseif odt then
     local function line(style, text) return '<text:p text:style-name="' .. style .. '">' .. text .. '</text:p>' end
     return pandoc.RawBlock('opendocument', '<text:p text:style-name="Side_20_Mark_20_Anchor"><draw:frame ' ..
       'draw:style-name="Side_20_Mark_20_Frame" text:anchor-type="paragraph" svg:width="0.95in" svg:x="-1in" svg:y="0.03in">' ..
       '<draw:text-box fo:min-height="0.1in">' .. line('Side_20_Mark_20_' .. kind, name) ..
-      table.concat(pandoc.List(files):map(function(text) return line('Side_20_Mark', text) end)) .. '</draw:text-box></draw:frame></text:p>')
+      table.concat(pandoc.List(files):map(function(text) return line('Side_20_Mark', url and '<text:a xlink:type="simple" xlink:href="' .. url .. '">' .. text .. '</text:a>' or text) end)) .. '</draw:text-box></draw:frame></text:p>')
   elseif docx then
     local function line(text, color, ground)
+      local link = url and not ground
+      local function field(what) return link and '<w:r>' .. what .. '</w:r>' or '' end
       return '<w:p><w:pPr><w:pStyle w:val="SideMark"/><w:framePr w:w="1200" w:hSpace="120" w:wrap="around" ' ..
-        'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="' .. (before_code and 30 or 130) .. '"/></w:pPr><w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
+        'w:vAnchor="text" w:hAnchor="page" w:x="150" w:y="' .. (before_code and 30 or 130) .. '"/></w:pPr>' ..
+        field('<w:fldChar w:fldCharType="begin"/>') .. field('<w:instrText xml:space="preserve"> HYPERLINK "' .. (url or '') .. '" </w:instrText>') ..
+        field('<w:fldChar w:fldCharType="separate"/>') .. '<w:r><w:rPr><w:color w:val="' .. color .. '"/>' ..
         (ground and '<w:shd w:val="clear" w:color="auto" w:fill="' .. ground .. '"/>' or '') ..
-        '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r></w:p>'
+        '</w:rPr><w:t xml:space="preserve"> ' .. text .. ' </w:t></w:r>' .. field('<w:fldChar w:fldCharType="end"/>') .. '</w:p>'
     end
     return pandoc.RawBlock('openxml', line(name, 'FFFFFF', COLORS[kind]) ..
       table.concat(pandoc.List(files):map(function(text) return line(text, COLORS[kind]) end)))
   end
   local text = pandoc.Inlines{pandoc.Strong{pandoc.Str(name)}}
-  for _, part in ipairs(files) do text:extend{pandoc.LineBreak(), pandoc.Str(part)} end
+  for _, part in ipairs(files) do text:extend{pandoc.LineBreak(), url and pandoc.Link(part, url) or pandoc.Str(part)} end
   return pandoc.Div({pandoc.Para(text)}, pandoc.Attr('', {'mark'}))
 end
 
-local function side(block, kind, name, file)
-  local m = mark(name, file, kind, block.t == 'CodeBlock')
+local function side(block, kind, name, file, url)
+  local m = mark(name, file, kind, block.t == 'CodeBlock', url)
   if html then return pandoc.Div({m, block}, pandoc.Attr('', {'side', kind})) end
   return {m, block}
 end
 
 local function code(b)
-  local os, file = b.attributes.os, b.attributes.file
-  b.attributes.os, b.attributes.file = nil, nil
+  local os, file, url = b.attributes.os, b.attributes.file, b.attributes.href
+  b.attributes.os, b.attributes.file, b.attributes.href = nil, nil, nil
   if os then
     local name, kind = systems(os)
     if not name then error('\nunknown system in {os="' .. os .. '"}') end
     return side(b, kind, name)
   elseif LANGUAGES[b.classes[1]] then
-    return side(b, 'program', LANGUAGES[b.classes[1]], file)
+    return side(b, 'program', LANGUAGES[b.classes[1]], file, url)
   end
 end
 

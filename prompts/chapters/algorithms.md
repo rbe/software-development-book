@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can estimate how the running time of a program grows with the data, and check the estimate by measuring.
-- **Prerequisites:** chapter @data-structures. For the last section, you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
+- **Prerequisites:** chapter @data-structures. For [the last section](#ranking-the-hits-and-finding-a-word-with-a-typo), you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
 - **Why it matters:** Alone: you notice before building what will be too slow with more data. With AI: a correct result can come from a way you cannot afford.
 - **Languages:** Python leads. Linear and binary search also in Go and Rust: the language changes the time of a step, the algorithm the number of steps.
 - **Aimee:** before: typed modules, `search` in `aimee.py` counts the words and lists by name. After: `ranking.py` with `rank(notes, index, words)`, `distance(first, second)` and `similar(word, known_words)`; `aimee.py` has `correct(index, words)` in place of `search`.

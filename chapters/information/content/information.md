@@ -52,7 +52,7 @@ the log: 4.56
 
 A text of nothing but `a` carries no news. Two letters that are equally frequent need one bit each, eight need three. The log needs 4.56 bits for each character, and the file spends 8. So more than two fifths of the file is air.
 
-That is the answer if you look at each character alone. But after `temperatur` you know what comes, without looking. In ordinary English, Shannon estimated, about half of the letters follow from what stands before them [1]. In our log it is much more. A program can use both kinds of predictability, and the next two sections take one each.
+That is the answer if you look at each character alone. But after `temperatur` you know what comes, without looking. In ordinary English, Shannon estimated, about half of the letters follow from what stands before them [1]. In our log it is much more. A program can use both kinds of predictability, and [the next section](#huffman-coding-short-codes-for-frequent-characters) and [the one after it](#say-it-once-repetition) take one each.
 
 ## Huffman coding: short codes for frequent characters
 

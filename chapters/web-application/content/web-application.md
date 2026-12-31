@@ -146,7 +146,7 @@ Now switch JavaScript off in the settings of your browser and search again. It s
     {{end}}
 ```
 
-`range` repeats the line for each hit. The package `html/template` knows that `.Source` stands in an address and `.Title` in running text, and converts each value for its place [4]. What this prevents, you will see in the section on foreign code.
+`range` repeats the line for each hit. The package `html/template` knows that `.Source` stands in an address and `.Title` in running text, and converts each value for its place [4]. What this prevents, you will see in [the section on foreign code](#xss-and-csrf-foreign-code-in-your-page).
 
 So who runs what?
 

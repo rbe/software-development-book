@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can describe the way from source code to processor instruction and build a program of several parts from scratch.
 
-**Prerequisites:** chapters @memory, @algorithms and @query-language, and your folder `aimee` as a Git repository with `collection` and `splitter` in it. You need Go, Rust, the C compiler and pytest, all of which you have used before. The section on build tools installs `make`.
+**Prerequisites:** chapters @memory, @algorithms and @query-language, and your folder `aimee` as a Git repository with `collection` and `splitter` in it. You need Go, Rust, the C compiler and pytest, all of which you have used before. [The section on build tools](#build-tools-for-python-go-rust-and-c) installs `make`.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC (x86-64) with gcc 15.2.0 (called `cc` there), clang 21.1.8, Go 1.26.8, Rust 1.93.1, Python 3.14.4, pytest 9.0.2, Node.js 22.22.1 and GNU Make 4.4.1. The Makefile also ran with GNU Make 3.81. The instructions for ARM were produced there but not run. macOS and Windows were not tried out. State: December 2026.
 
@@ -402,7 +402,7 @@ bin/split: splitter/split.rs
 	rustc --edition 2024 -O -o bin/split splitter/split.rs
 ```
 
-Read the second rule aloud: `bin/split` is made from `split.rs`, and if it is missing or older than that file, run these two commands. `-trimpath` is explained in the next section. `mkdir -p` makes the folder unless it is there.
+Read the second rule aloud: `bin/split` is made from `split.rs`, and if it is missing or older than that file, run these two commands. `-trimpath` is explained in [the next section](#reproducible-builds). `mkdir -p` makes the folder unless it is there.
 
 > **Careful:** Each command begins with a tab. Four spaces look the same and give `*** missing separator. Stop.` Many editors turn a tab into spaces unless you tell them not to.
 
@@ -419,7 +419,7 @@ clean:
 
 `test` needs `all`, so nobody can test an old program by accident. The packages are named one by one. `./...` would mean all of them, and that would include the loose `.go` files from earlier chapters in your folder, several of which have a `main`. `rm -rf bin` deletes the folder `bin` without asking, and what is in it can be made again.
 
-One part had no test yet, the splitter in Rust. Copy `test_splitter.py`, `README.md` and `.gitignore` from the folder `source-to-machine` of the repository [software-development-examples](https://github.com/rbe/software-development-examples). The test compares the words of `bin/split` with those of `text.py`, for all forty notes. Your `bin` still holds the program from the last chapter, so begin by clearing it away:
+One part had no test yet, the splitter in Rust. Copy `test_splitter.py`, `README.md` and `.gitignore` from the folder `source-to-machine` of the repository [software-development-examples](https://github.com/rbe/software-development-examples). The test compares the words of `bin/split` with those of `text.py`, for all forty notes. Your `bin` still holds the program from chapter @query-language, so begin by clearing it away:
 
 ```console {os="Linux, macOS"}
 $ make clean

@@ -74,7 +74,7 @@ print(re.findall(GROUP, "terrace and (river or (garden and tree))"))
 
 The second result breaks off at the first closing parenthesis. To get it right, you must count how many are open, and a regular expression in the strict sense cannot count without limit. Some tools add extensions for this, but the patterns become hard to read. Python's manual gives the same advice for HTML, where everything is nested: take a parser [1].
 
-So use regular expressions for flat things: a date, a line of a log, a number with a unit. As soon as something can contain another one of its kind, you need the tools of the next sections.
+So use regular expressions for flat things: a date, a line of a log, a number with a unit. As soon as something can contain another one of its kind, you need the tools of [the next sections](#grammar-write-down-the-rules).
 
 ## Grammar: write down the rules
 

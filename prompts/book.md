@@ -83,6 +83,27 @@ No file holds the number of a chapter, section or figure. The build counts them.
 
 The files in `prompts/`, the plan included, use the same labels.
 
+## Every reference is a link
+A rule by Ralf for all books (30 December 2026): whatever refers to something can be followed, in the PDF and
+in every other format. Most of it happens by itself, if the text is written like this:
+
+| In the text | Leads to |
+|---|---|
+| `chapter @memory`, `section @value-and-reference`, `figure @stack-and-heap` | the chapter, the section, the figure |
+| `[the next section](#ownership-rusts-answer)`, `[the section on loops](#...)` | a heading of the same chapter, named by its label |
+| `[the last chapter](#chapter-memory)` | another chapter, in words of your own |
+| `[3]`, `[1, 4]` | the entry in the sources of the chapter |
+| part II, part B of the exercise, `**B:**` in front of a check | the part of the book, the part of the exercise |
+| a term under "New terms", or in bold in the chapter that explains it | its entry in the glossary, which leads back to the chapter |
+| the mark beside a program, and the first mention of a file in each section | the file in the repository `software-development-examples` |
+| ``the folder `memory` of the repository`` | the folder of the chapter there |
+| `["Title"](https://github.com/rbe/security-book/...)` | the chapter of the Security Book |
+
+- Never write "the next section", "the last chapter", "the section on ..." or "a later chapter" as plain text.
+  `@label` is the better choice for another chapter, because it stays right when a chapter moves in between.
+- Every mention of a chapter of the Security Book and every document on the web has its address.
+- `make check` reports a reference that is only text, and one that leads nowhere.
+
 ## Rules for the whole book
 **Evidence**
 - Take syntax, versions, numbers and legal statements from the original sources named in
@@ -379,6 +400,10 @@ are relative to the chapter file.
   line and the content stays visible.
 - Labels become numbers, as described in Part A. Headings get "Chapter N:" or "Kapitel N:" and "N.M" in
   front.
+- References become links, as described in Part A under "Every reference is a link". The ids are `chapter-LABEL`,
+  the label of a heading, `figure-NAME`, `LABEL-source-3`, `term-NAME` and `part-2`. A heading and the table of contents
+  contain no links of their own. The build stops at a link without a target. The PDF of a single part has
+  no link where the target is in another part.
 - Each part gets a heading. With `-M part=2`, only this part remains, and the title of the part
   becomes the subtitle. Numbers stay those of the whole book.
 - A single part ends with an unnumbered glossary: a short introduction and only the terms that the
@@ -399,7 +424,7 @@ are relative to the chapter file.
 
 ## tools/pdf.tex
 Long command lines wrap, figures stay where they are in the text, captions are small,
-italic and without an automatic label.
+italic and without an automatic label. Links are dark blue.
 
 ## tools/svg.py
 A class `Drawing(width, height, title, description)` with `box`, `text`, `line` (arrow,
@@ -428,6 +453,9 @@ Stops with a list of everything that is out of order:
 - a chapter that does not start or end as the house style says, or a German section without its English label
 - a source that no text cites, a citation without a source, a gap in the numbers
 - an image that is missing, or that no text shows
+- an unknown `@label`, a link to a heading that does not exist, a part that the exercise does not have
+- "the next section", "the last chapter", "section 3" and the like without a link, "the last chapter" with a link to
+  a chapter that no longer is the last one, and a mention of the Security Book without a link in its paragraph
 - an outline in `prompts/chapters/LABEL.md` that names other sections than the chapter, or in another order
 - a learning goal, prerequisites or a source that `prompts/chapters/LABEL.md` does not have word for word
 - an up-to-date translation with other section labels, code or citations than the English chapter
@@ -624,7 +652,8 @@ translated.
 5. Translate the figures in `scripts/diagrams.de.txt`, link `name.de.svg`, and look at every figure, because
    German words are longer.
 6. Add the German explanations to `glossary.txt`.
-7. Keep citations, numbers and `[CHECK]` marks. Leave titles of sources in their language.
+7. Every link of the English chapter stays a link. A heading of a lower level that a link leads to needs its English
+   label too: `### Titel {#english-label}`. Keep citations, numbers and `[CHECK]` marks. Leave titles of sources in their language.
 8. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`, then `make check`.
 
 The fixed parts are called in German:

@@ -16,7 +16,7 @@ No single step was difficult. There were a dozen of them, she left out the tests
 
 Nobody asked Signe about the tests, because nobody else was there. A machine that delivers does ask, even at midnight, and it never thinks that it is only one word. An AI makes such a gate more urgent: its changes come faster than anybody can type a dozen commands, and they all look convincing. So all changes go through the same gate, whoever wrote them.
 
-This chapter builds that gate. It consists of small scripts, which you can start by hand, and of a service that starts them for you. We use Gitea, a Git server that runs on your own computer. The last part of the section on the pipeline says what changes with another service.
+This chapter builds that gate. It consists of small scripts, which you can start by hand, and of a service that starts them for you. We use Gitea, a Git server that runs on your own computer. The last part of [the section on the pipeline](#the-pipeline) says what changes with another service.
 
 ## Continuous integration: every change is tested
 
@@ -88,7 +88,7 @@ back)
 esac
 ```
 
-`load` reads an image, `release` makes it the live one, and `back` returns to the one from before. The file `releases` remembers what happened when. "What did we change just before it broke?" is the first question in every outage, and here is the answer. `switch` is explained in the section about the way back.
+`load` reads an image, `release` makes it the live one, and `back` returns to the one from before. The file `releases` remembers what happened when. "What did we change just before it broke?" is the first question in every outage, and here is the answer. `switch` is explained in [the section about the way back](#rollback-the-way-back).
 
 The first time, you put the files on the server yourself:
 
@@ -376,7 +376,7 @@ From this follows a rule: a delivered step only adds. Renaming a column means ad
 
 > **Careful:** An AI likes to write the migration and the feature that uses it in one go. It is one task, after all. Ask for two, and deliver the first one alone.
 
-`before.tar` on the server holds all notes, also those that somebody deletes after the delivery. The next chapter deals with such copies.
+`before.tar` on the server holds all notes, also those that somebody deletes after the delivery. [The next chapter](#chapter-operations) deals with such copies.
 
 ## Exercise: stopped, and taken back
 
@@ -431,7 +431,7 @@ Notes are to have a color. Plan the deliveries on paper before you write any cod
 - **C:** Ben's page shows "Latest notes" only while the setting says `all`, or names him.
 - **D:** After your first delivery, deliver any harmless change, then type `back`. It must work. If it does not, there was more than the column in your first delivery, or you delivered the change along with it.
 
-At the end, `podman compose -f pipeline/compose.yaml down -v` deletes the Git server and the runner. Keep the rehearsal for the next chapter. If you tried `parts/migration.patch` and do not want to keep the column, begin with a new practice server.
+At the end, `podman compose -f pipeline/compose.yaml down -v` deletes the Git server and the runner. Keep the rehearsal for [the next chapter](#chapter-operations). If you tried `parts/migration.patch` and do not want to keep the column, begin with a new practice server.
 
 ## Summary
 

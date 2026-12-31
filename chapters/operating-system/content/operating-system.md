@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can watch a running program and explain which files, rights and processes it uses.
 
-**Prerequisites:** chapter @source-to-machine, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust and Python. The section on system calls installs `strace`.
+**Prerequisites:** chapter @source-to-machine, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust and Python. [The section on system calls](#system-calls-asking-the-kernel) installs `strace`.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC with Linux 6.18, Go 1.26.8, Rust 1.93.1, Python 3.14.4, strace 6.19 and GNU Make 4.4.1. The service ran under systemd 259 in a container, not on a machine that was started normally. For macOS and Windows, `aimeed` was compiled but not run, and everything said about these systems and about WSL comes from the manuals. State: December 2026.
 
@@ -85,11 +85,11 @@ This is the end of `Look(folder)`. Before it, `os.ReadDir` lists the files. Look
 	}
 ```
 
-`select` waits for whichever comes first: the wish to stop, `ctx.Done()`, or the end of the pause, `time.After(every)`. The arrow `<-` belongs to Go's channels, which the next chapter explains. For now, read it as "wait for". `report` is a function that the caller hands over, so this package decides what has changed and `main` decides what to do about it.
+`select` waits for whichever comes first: the wish to stop, `ctx.Done()`, or the end of the pause, `time.After(every)`. The arrow `<-` belongs to Go's channels, which [the next chapter](#chapter-concurrency) explains. For now, read it as "wait for". `report` is a function that the caller hands over, so this package decides what has changed and `main` decides what to do about it.
 
 Asking at intervals like this is called *polling*. The kernel can also report changes by itself. On Linux that is called inotify, and it needs no pause, but it works differently on each system and misses changes that other computers make on a shared network folder [1]. Two seconds of delay are fine for notes, and the same code runs everywhere.
 
-Copy the folders `watch`, `cmd/aimeed` and `deploy`, the file `splitter/split.rs` and the new `Makefile` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and read `watch.go` and `main.go` once from top to bottom. (This `Makefile` builds the simple splitter `bin/split` again, because we need it for the section on the command line. The library from chapter @faster returns in the next chapter.) Then build, and start the service with your own folder of notes:
+Copy the folders `watch`, `cmd/aimeed` and `deploy`, the file `splitter/split.rs` and the new `Makefile` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and read `watch.go` and `main.go` once from top to bottom. (This `Makefile` builds the simple splitter `bin/split` again, because we need it for [the section on the command line](#the-command-line-small-tools-combined). The library from chapter @faster returns in [the next chapter](#chapter-concurrency).) Then build, and start the service with your own folder of notes:
 
 ```console {os="Linux, macOS"}
 $ make
@@ -189,7 +189,7 @@ $ ./title-rs locked.txt
 Skipped: locked.txt: Permission denied (os error 13)
 ```
 
-Three wordings of one refusal. Now look below them. `-f` follows all threads of a process, which are explained in the next chapter, and `-e trace=openat` shows only the call that opens files. `strace` writes to standard error, so `2>&1` sends that the same way as the normal output, and `grep` keeps the lines with `openat(` and `locked`:
+Three wordings of one refusal. Now look below them. `-f` follows all threads of a process, which are explained in [the next chapter](#chapter-concurrency), and `-e trace=openat` shows only the call that opens files. `strace` writes to standard error, so `2>&1` sends that the same way as the normal output, and `grep` keeps the lines with `openat(` and `locked`:
 
 ```console {os=Linux}
 $ strace -f -e trace=openat python3 title.py locked.txt 2>&1 | grep 'openat(.*locked'
@@ -493,7 +493,7 @@ How to reduce the points of attack of a whole computer is shown in the chapter [
 
 ## Exercise: take away what the service does not need
 
-You need the service from the last section, running, and the user `wim`.
+You need the service from [the last section](#services-programs-that-stay), running, and the user `wim`.
 
 ### Part A: what does it need? (15 minutes)
 

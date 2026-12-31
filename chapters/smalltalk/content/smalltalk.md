@@ -22,7 +22,7 @@ Smalltalk, the second guest of this book, was made in the 1970s at a research ce
 
 We use Pharo, a Smalltalk of today that is free. Version 14 came out on 26 October 2026 [2].
 
-**Linux:** Pharo consists of two archives, an image and a virtual machine. What these are, the next sections explain. Make a folder beside `aimee`. If `unzip` is missing, install it with `sudo apt install unzip`:
+**Linux:** Pharo consists of two archives, an image and a virtual machine. What these are, [the next sections](#everything-is-an-object-everything-is-a-message) explain. Make a folder beside `aimee`. If `unzip` is missing, install it with `sudo apt install unzip`:
 
 ```console {os=Linux}
 $ mkdir ~/pharo
@@ -575,7 +575,7 @@ message, late binding, reflection, virtual machine, Smalltalk image, live progra
 
 ### What comes next
 
-Ingalls wanted no operating system at all. You have one, and it has been looking after your programs since the first chapter: it starts them, gives them memory and decides which files they may open. Chapter @operating-system meets it in person, and Aimee gets a part that keeps running there.
+Ingalls wanted no operating system at all. You have one, and it has been looking after your programs since [the first chapter](#chapter-first-program): it starts them, gives them memory and decides which files they may open. Chapter @operating-system meets it in person, and Aimee gets a part that keeps running there.
 
 ## Sources {-}
 

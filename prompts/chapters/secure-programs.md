@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can draw up a threat model for your own program and show a test for every threat, and choose between hash, encryption and signature with reasons.
-- **Prerequisites:** chapters @web-application and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for the sections on cryptography.
+- **Prerequisites:** chapters @web-application and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
 - **Why it matters:** Alone: no security team looks it over again, and the hole does not show, because you are always logged in as yourself. With AI: generated code looks finished and can still have a hole.
 - **Languages:** Go leads, because the holes are in Aimee. Python encrypts a backup with the library `cryptography`, Rust signs a file with `ed25519-dalek`.
 - **Aimee:** before: the state of chapter @other-peoples-code, in which every user sees, deletes and brings back all notes. After: every note has an owner, and every method of `core.Notes` and `core.Aimee` takes `core.Owner` first. The folder of notes belongs to one user (`AIMEE_OWNER`). A link does not lead out of the folder. The database is private to its account. Known passwords are refused. Secrets come from files (`..._FILE`, package `secret`). A deleted note is forgotten at the logout. New: `docs/threats.md`, `SECURITY.md`, decision record 5. `aimee-sync` has no owners, because its folder belongs to one person.

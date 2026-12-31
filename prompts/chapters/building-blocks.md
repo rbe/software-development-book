@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can solve a small task with variables, conditions and loops, and you recognize these blocks in Python, Go and Rust.
-- **Prerequisites:** chapter @first-program. You need your folder `aimee` with the repaired `aimee.py` and the file `notes.txt`. Go and Rust are needed only in the last section and for one loop of the exercise.
+- **Prerequisites:** chapter @first-program. You need your folder `aimee` with the repaired `aimee.py` and the file `notes.txt`. Go and Rust are needed only in [the last section](#the-same-blocks-in-go-and-rust) and for one loop of the exercise.
 - **Why it matters:** Alone: every small task can be taken apart into these blocks. With AI: they are what you look for first in generated code: what it remembers, decides and repeats, and when it stops.
 - **Languages:** Python leads. Go and Rust show the core of the same small program, and what fixed types change.
 - **Aimee:** before: `aimee.py` asks for one note and accepts an empty one. After: `python3 aimee.py TEXT...`, or it asks; it refuses an empty note and says how many notes there are. Go and Rust only in `saving` and `bins`, small examples of their own.

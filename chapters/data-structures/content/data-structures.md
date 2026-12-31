@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can choose a fitting data structure for a task and justify the choice with a measurement.
 
-**Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on records and arrays.
+**Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on [records](#records-and-structs-fields-that-belong-together) and [arrays](#arrays-and-dynamic-lists).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores. Yours will differ, but the proportions should be similar. macOS and Windows were not tried out. State: December 2026.
 
@@ -26,7 +26,7 @@ def milliseconds(function, *inputs):
 
 You hand over the function without brackets, so it is not called yet. `*inputs` collects whatever it needs. `perf_counter` is a clock for short times. The computer does other things on the side, so one run says little. We take five and use the middle one.
 
-`slow.py` contains the `find` of the last chapters and measures it with 100, 1,000 and 10,000 notes. If 100 notes take about 6 milliseconds, what do you expect for the other two?
+`slow.py` contains the `find` from chapter @files-and-errors and measures it with 100, 1,000 and 10,000 notes. If 100 notes take about 6 milliseconds, what do you expect for the other two?
 
 ```console {os=all}
 $ python3 slow.py

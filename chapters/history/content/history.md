@@ -75,7 +75,7 @@ You could follow that without a course, and that was the intention. The real str
 
 A *picture* shows what a value looks like: two digits, then a decimal point that is only thought (`V`), then one more digit. Decimal numbers are calculated as decimals, without the rounding of chapter @numbers-and-text. For money that is exactly right, and it is one reason why COBOL programs are still running at banks and insurance companies.
 
-The third language belongs to the next section, but the task is the same:
+The third language belongs to [the next section](#waiting-is-worse-than-calculating), but the task is the same:
 
 ```basic {file=mean.bas}
 20 FOR I = 1 TO 5

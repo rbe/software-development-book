@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @scoping to @operations, and the sheet with your own idea from chapter @scoping. An agent of your choice is useful. Without one, you write the program yourself and plan twice the time for it.
 
-> **Tested with:** The program of this chapter was written on 29 December 2026 by an AI assistant working as an agent (Claude Opus 5.6). It also wrote the rules and the tests, reviewed the result and delivered it. No human checked its work while it was being built. It ran on Ubuntu 26.04 LTS with Go 1.26.8, Podman 5.7.0 and podman-compose 1.5.0, on the practice server from chapter @operations. The language in the last section was tried out as printed there. Not tried out: a real server, a real telephone and its calendar, macOS and Windows. And nobody has baked by it. The hours in the figure are a plan and were not measured.
+> **Tested with:** The program of this chapter was written on 29 December 2026 by an AI assistant working as an agent (Claude Opus 5.6). It also wrote the rules and the tests, reviewed the result and delivered it. No human checked its work while it was being built. It ran on Ubuntu 26.04 LTS with Go 1.26.8, Podman 5.7.0 and podman-compose 1.5.0, on the practice server from chapter @operations. The language in [the last section](#your-language-of-the-year) was tried out as printed there. Not tried out: a real server, a real telephone and its calendar, macOS and Windows. And nobody has baked by it. The hours in the figure are a plan and were not measured.
 
 ## Friday evening: cut the idea down
 

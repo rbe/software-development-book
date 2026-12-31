@@ -51,7 +51,7 @@ $ python3 imperative.py the terrace
 
 The café wins with four times "the", as you know from chapter @algorithms. Good enough for a comparison of styles.
 
-In **imperative programming**, a program is a series of steps that change variables. The name comes from the imperative in grammar, the form for commands: do this, then that. It is the style you have used since the first chapter, and it is close to how a processor works.
+In **imperative programming**, a program is a series of steps that change variables. The name comes from the imperative in grammar, the form for commands: do this, then that. It is the style you have used since [the first chapter](#chapter-first-program), and it is close to how a processor works.
 
 To read such a program, you play computer. You keep `hits`, `found`, `count` and `complete` in your head and update them line by line. With four variables that is easy.
 
@@ -103,7 +103,7 @@ def main():
     show(search(notes, split(" ".join(sys.argv[1:]))))
 ```
 
-In **procedural programming**, the steps are divided into functions with names, which call each other. An older word for such a function is *procedure*. It is still imperative: variables change inside, and the order counts. But `count` now lives only inside `count_wanted`, and it starts at zero with every call. The mistake from the last section has no place left where it could happen.
+In **procedural programming**, the steps are divided into functions with names, which call each other. An older word for such a function is *procedure*. It is still imperative: variables change inside, and the order counts. But `count` now lives only inside `count_wanted`, and it starts at zero with every call. The mistake from [the last section](#imperative-step-by-step) has no place left where it could happen.
 
 You have been doing this since chapter @functions-and-lists. Aimee is a procedural program, and so are most small tools, in C and Go above all.
 
@@ -287,7 +287,7 @@ def sanitize(text):
 
 `escape` comes from the module `html`. For the title `Bins <b>today</b>`, `is_word` returns `False`, `encode` gives `Bins &lt;b&gt;today&lt;/b&gt;`, and `sanitize` gives `Bins btodayb`. The last one is safe and ugly, and you see it at once, because nothing else is mixed in. Which protection belongs where is explained in the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
-The functional style has its price as well. Nested calls are read from the inside out, which takes practice. New values instead of changed ones cost memory and time. And one sort of work does not fit in at all, as the next section shows.
+The functional style has its price as well. Nested calls are read from the inside out, which takes practice. New values instead of changed ones cost memory and time. And one sort of work does not fit in at all, as [the next section](#state-side-effects-and-immutable-data) shows.
 
 ## State, side effects and immutable data
 
@@ -402,7 +402,7 @@ This version stays. In Aimee, `text.py`, `index.py` and `ranking.py` now only ca
 Python let us write all four programs, and its documentation says openly that it supports several styles [9]. Other languages have a stronger opinion.
 
 ![Two branches, imperative and declarative, with four styles: procedural, object-oriented, functional, and logic and queries. Below, a table shows for C, Go, Rust, Python, Smalltalk, Haskell, SQL and Prolog which styles each is built for and which are possible.](../images/styles.svg)
-*Figure: Hardly any language stands in one column only. The entries are our rough judgment, and an empty field means "only against the grain". The last column is the subject of the next chapter.*
+*Figure: Hardly any language stands in one column only. The entries are our rough judgment, and an empty field means "only against the grain". The last column is the subject of [the next chapter](#chapter-declarative).*
 
 Go suggests the plain way. Its FAQ answers the question whether it is an object-oriented language with "Yes and no" [4]. It has methods and interfaces but no classes that inherit. This is the core of the same search:
 
@@ -568,7 +568,7 @@ Ask an AI for the same program twice. First without a style, then with this sent
 Write it as pure functions without side effects. Only the main function may print.
 ```
 
-Judge both answers with the second table of the last section. Did it keep to the sentence? Search for every `print`, `append` and `+=`.
+Judge both answers with the second table of [the last section](#choose-a-style-for-a-task). Did it keep to the sentence? Search for every `print`, `append` and `+=`.
 
 <details>
 <summary>Hints for the solution</summary>

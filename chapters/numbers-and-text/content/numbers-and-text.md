@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can explain why 0.1 + 0.2 is not exactly 0.3 and why "Müller" turns into garbage, and you avoid both in your own programs.
 
-**Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py`. Go, Rust and a C compiler are needed only in the section on integers.
+**Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py`. Go, Rust and a C compiler are needed only in [the section on integers](#integers-and-overflow).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, Rust 1.93.1 and GCC 15.2.0, all from the packages of Ubuntu. The steps for macOS and Windows are taken from the manuals and were not tried out. State: December 2026.
 
@@ -538,7 +538,7 @@ def normalize(text):
     return unicodedata.normalize("NFC", text).casefold()
 ```
 
-The third difference is what sticks to a word. `string.punctuation` knew only ASCII, so the curly quotation mark at the end of note 6 stayed attached: `find ladder` works, `find back` gives nothing. You could add the curly ones to the list, then the French ones, then the Spanish question mark that stands on its head. You know from the last chapter where that leads. So turn it around, and say what may stand at the end of a word:
+The third difference is what sticks to a word. `string.punctuation` knew only ASCII, so the curly quotation mark at the end of note 6 stayed attached: `find ladder` works, `find back` gives nothing. You could add the curly ones to the list, then the French ones, then the Spanish question mark that stands on its head. You know from chapter @functions-and-lists where that leads. So turn it around, and say what may stand at the end of a word:
 
 ```python {file=text.py}
 def trim(part):

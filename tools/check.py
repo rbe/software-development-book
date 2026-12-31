@@ -12,6 +12,11 @@ START = {"en": ("Learning goal", "Prerequisites"), "de": ("Lernziel", "Vorausset
 ENDING = {"en": ["## Exercise", "## Summary", "### Review questions", "### New terms", "### What comes next", "## Sources {-}"],
           "de": ["## Übung", "## Zusammenfassung", "### Kontrollfragen", "### Neue Begriffe", "### Ausblick", "## Quellen {-}"]}
 OPTIONAL = 3
+# References in words. They must be links, [the next section](#its-heading) or [the last chapter](#chapter-label).
+PLAIN = {"en": r"\b(?:chapters?|sections?|figures?) \d+|\bthe (?:last|next|previous) (?:section|chapter)\b|\bthe section (?:on|about|after|before)\b"
+               r"|\b(?:a|the) (?:later|earlier) (?:section|chapter)\b",
+         "de": r"\b(?:Kapitel|Kapiteln|Abschnitt|Abbildung) \d+|\b(?:letzte|nächste|vorige)[nrms]? (?:Kapitel|Abschnitt)\b"
+               r"|\bAbschnitt (?:über|zu|nach|vor)\b|\bspätere[nrms]? (?:Kapitel|Abschnitt)\b"}
 
 problems = []
 
@@ -89,6 +94,35 @@ def check_marks(name, text):
             problems.append(f"{name}: the systems are missing, as in ```console {{os=\"Linux, macOS\"}}: {first}")
         elif not first.startswith("```console") and not re.fullmatch(r"```[a-z]+(?: \{file=[\w./-]+\})?", first):
             problems.append(f"{name}: a program names its file as in ```python {{file=aimee.py}}: {first}")
+
+
+def check_links(name, label, text, language, order, known):
+    """Nothing refers to another place in plain text: labels, links and exercise parts have a target,
+    and "the next section" or "the last chapter" is a link. tools/book.lua turns labels into links."""
+    body = split_sources(text, language)[0]
+    body = re.sub(r"^ *```.*?^ *```|`[^`\n]+`", "", body, flags=re.M | re.S)
+    names = headings(text)
+    own = {section_label(heading.lstrip("# ")) for heading in names}
+    for target in re.findall(r"(?<![\w@])@([a-z][a-z0-9-]*)", body):
+        if target not in known:
+            problems.append(f"{name}: unknown label @{target}")
+    for words, target in re.findall(r"\[([^\]]+)\]\(#([^)]+)\)", body):
+        chapter = target.removeprefix("chapter-")
+        if target not in own and not (target.startswith("chapter-") and chapter in order):
+            problems.append(f"{name}: no heading for the link [{words}](#{target})")
+        step = {"last chapter": -1, "chapter before": -1, "next chapter": 1}.get(words.lower().removeprefix("the "))
+        if step and order.index(chapter) != order.index(label) + step:
+            problems.append(f"{name}: [{words}] leads to {chapter}, which is not that chapter any more")
+    parts = set(re.findall(r"^(?:### |\*\*)(?:Part|Teil) ([A-H])\b", body, re.M))
+    for part in re.findall(r"\b(?:[Pp]art|Teil) ([A-H])\b", body):
+        if part not in parts:
+            problems.append(f"{name}: the exercise has no part {part}")
+    for paragraph in re.split(r"\n\s*\n", body):
+        if re.search(r"Security Book|Sicherheitsbuch", paragraph) and "/security-book" not in paragraph:
+            problems.append(f"{name}: the Security Book without a link: {paragraph.strip()[:70]}")
+    plain = re.sub(r"\[[^\]]*\]\([^)]*\)|^#+ .*", "", body, flags=re.M)
+    for found in re.findall(PLAIN[language], plain, re.I):
+        problems.append(f"{name}: only text, make it a link: {found}")
 
 
 def check_code(label, text):
@@ -223,10 +257,14 @@ compare("prompts/chapters/", set(labels) - {"glossary"}, {path.stem for path in 
 if not problems:
     import translation
 
+    known = set(labels) | {path.name.split(".")[0] for path in CHAPTERS.glob("*/images/*.svg")}
+    for name in labels:
+        known |= {section_label(section) for section in sections(read(CHAPTERS / name / "content" / f"{name}.md"), "en")}
     check_contents([line for line in lines if line.startswith("# ")], labels)
     for name in labels:
         chapter = read(CHAPTERS / name / "content" / f"{name}.md")
         check_images(name, chapter, "en")
+        check_links(name, name, chapter, "en", labels, known)
         if name == "glossary":
             continue
         check_shape(name, chapter, "en")
@@ -238,6 +276,7 @@ if not problems:
         if translated.exists():
             german = read(translated)
             check_images(name, german, "de")
+            check_links(f"{name} (de)", name, german, "de", labels, known)
             check_shape(f"{name} (de)", german, "de")
             check_sources(f"{name} (de)", german, "de")
             if translation.state(name)[0] == "current":  # one that is behind may differ

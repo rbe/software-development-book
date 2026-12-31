@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can keep many values in lists and maps, and divide a program into functions with parameters and return values.
-- **Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in the last section.
+- **Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust).
 - **Why it matters:** Alone: a function is a piece you can finish, test and then forget about. With AI: a function with a clear name, parameters and return value is the smallest piece you can order and check.
 - **Languages:** Python leads. Go and Rust show the same small function `count` and what fixed types change in lists, maps and functions.
 - **Aimee:** before: `python3 aimee.py TEXT...` stores one note and counts all. After: the commands `add TEXT...` (asks without text), `list`, `find WORD`, `words`, with the functions `read_notes()`, `add_note(text)`, `clean_word(word)`, `split_words(text)`, `find(notes, word)`, `count_words(notes)` and `main()`. One line of `notes.txt` is one note.

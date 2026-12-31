@@ -512,7 +512,7 @@ impl Label for Note {
 }
 ```
 
-`impl Label for Note` is the declaration, and `self` is the note itself. The function that uses it has a gap with a condition, as in the last section:
+`impl Label for Note` is the declaration, and `self` is the note itself. The function that uses it has a gap with a condition, as in [the last section](#generics-one-function-for-many-types):
 
 ```rust {file=label.rs}
 fn print_label<T: Label>(item: &T) {
