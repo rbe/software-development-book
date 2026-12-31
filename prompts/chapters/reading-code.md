@@ -7,6 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you live on other people's examples, and they are not always in your language. With AI: it writes in any language, and reading is your part of the work.
 - **Languages:** Python leads, because the reader can watch it cut a line into pieces. Go shows precedence and grammar. The same function in JavaScript, Python, Go, Rust, C, Haskell and Racket.
 - **Aimee:** unchanged.
+- **Security Book:** `setting-up-pf`: a list of rules can look alike and be read in another order; in "False friends".
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The languages that the reader does not install are only read.
 
 ## Opening scene

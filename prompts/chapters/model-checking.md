@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python, TLA+.
 - **Aimee:** unchanged. The models show a simpler exchange with an outbox.
 - **People:** Leslie Lamport, Yuan Yu, Edmund Clarke, Allen Emerson, Joseph Sifakis, Jean-Pierre Queille, Gary Peterson, Daniel Jackson, Chris Newcombe and colleagues.
-- **Security Book:** none.
+- **Security Book:** `owasp`: two clicks redeem one voucher, until looking and marking are one step; in "A lock".
 - **Box "Tested with":** Python 3.14.4, OpenJDK 21.0.13.1 and the TLA+ tools built from their source of 26 December 2026, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, the extension for Visual Studio Code.
 
 ## Opening scene

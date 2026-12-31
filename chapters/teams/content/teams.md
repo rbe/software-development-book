@@ -44,7 +44,7 @@ And the two need each other. A team that cannot change a program with confidence
 
 ## The bus factor: who knows what?
 
-How many people have to leave before a program is in serious trouble? This number is called the **bus factor** or truck factor, after the unfriendly picture of people being hit by one [3]. Leaving for another city is enough. For `pause`, it was one.
+How many people have to leave before a program is in serious trouble? This number is called the **bus factor** or truck factor, after the unfriendly picture of people being hit by one [3]. Leaving for another city is enough. For `pause`, it was one. For the small scripts on a server, it is often one as well. The chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book opens a script that a former service provider has left behind. It has run every night for years, and it holds a password that every account on the server can read.
 
 You do not have to guess. Git knows who has worked on which file. Copy the folder `teams` from the repository [software-development-examples](https://github.com/rbe/software-development-examples), go into it, and let `history.py` make the program of the kitchen with its history:
 

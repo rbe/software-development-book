@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Rust and Go only for the mark "deprecated".
 - **Aimee:** unchanged. The chapter uses `rounds`, a small program with a history by four people.
 - **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution); also Tom DeMarco and Tim Lister.
-- **Security Book:** none.
+- **Security Book:** `own-scripts`: a script of the predecessor that nobody has read; in "The bus factor".
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. The history of `rounds` is made by a script. Not tried out by hand: macOS, Windows.
 
 ## Opening scene

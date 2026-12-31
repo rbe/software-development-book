@@ -230,7 +230,7 @@ This is no toy. Three large works show what is possible, and each says clearly w
 
 **The permission check of AWS** is asked more than a billion times per second whether somebody may do something. In 2024, Amazon replaced it by a new one, written and proved in Dafny. It took about four years. The new one is three times faster, and each trick that makes it fast was proved before it went live [8]. Before that, they let the new one run beside the old one, with real questions. Seven times, the answers differed. None of this came from the proof or the tools. Each time, the *description* had a gap. It knew nothing of thousandths of a second, for example, and the old program did [8]. It is the hut in the mountains, for a billion questions per second.
 
-Did you notice what all three have in common? They are small pieces on which very much depends. That is where a proof belongs. In the picture of chapter @secure-programs, it is the place where a stranger's data come in, the check of permissions, and the encryption. Nobody proves a web page.
+Did you notice what all three have in common? They are small pieces on which very much depends. That is where a proof belongs. In the picture of chapter @secure-programs, it is the place where a stranger's data come in, the check of permissions, and the encryption. Nobody proves a web page. And even around a proved piece, the rest stays open: attackers rarely break the encryption, they go around it, for example to the computer where the text is still readable. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book lists such ways.
 
 | What you do | What it gives you | Good for |
 |---|---|---|

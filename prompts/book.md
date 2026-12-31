@@ -261,7 +261,7 @@ in a state that the next one can use.
 The other book is "IT Security in Germany", in German "IT-Sicherheit für das eigene Netz", in
 `rbe/security-book`. It has an English and a German edition. It is only read from here, never changed.
 
-- Every chapter refers to it where an idea fits. Some of the later ones do not yet, see "Open" in section 3 of the plan.
+- Every chapter refers to it where an idea fits. If nothing fits, the chapter has none, and its description says so.
 - Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
   attacked and restored. `plan.md` names the idea and the chapter for each chapter here.
 - Not every reader has the other book. Explain the idea completely as far as the

@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python, Rust for `debug_assert!`; one sentence on Go.
 - **Aimee:** unchanged.
 - **People:** Alan Turing, Robert Floyd, Tony Hoare, Edsger Dijkstra, Stijn de Gouw and Frank de Boer, Joshua Bloch, Jon Bentley.
-- **Security Book:** none.
+- **Security Book:** `running-pf`: after a change, prove what works now and what is still blocked; in "Say all that you want".
 - **Box "Tested with":** Python 3.14.4 and Rust 1.93.1 on Ubuntu 26.04 LTS. Not tried out by hand: macOS, Windows.
 
 ## Opening scene

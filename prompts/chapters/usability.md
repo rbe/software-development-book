@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** JavaScript in the browser, Python for the calculations.
 - **Aimee:** unchanged. The exercise watches people use the search page.
 - **People:** Donald Norman, Ivan Sutherland, Douglas Engelbart and Bill English, Larry Tesler, Jef Raskin, T. V. Raman, Card, Moran and Newell, Paul Fitts, Jakob Nielsen, Laura Faulkner.
-- **Security Book:** none.
+- **Security Book:** `urgent-mail`: a confirmation that names the amount is read, and it stops a fraud; in "Undo is better than".
 - **Box "Tested with":** Python 3.14.4 on Ubuntu 26.04 LTS, the pages in Chromium with a program that clicks. Nobody was watched for the chapter. Not tried out: macOS, Windows, other browsers.
 
 ## Opening scene
