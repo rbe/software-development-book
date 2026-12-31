@@ -1087,7 +1087,7 @@ Decided by Ralf:
 13. **People:** important minds such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" appear to explain core ideas.
 14. **Everything counts:** all topics are important, for working alone and with AI. There is no ranking and no shortcut through the book.
 15. **Completeness:** the book explains principles such as LSP and ISP one by one. All additions proposed on 28 December 2026 are in, among them the chapter @distributed-systems.
-16. **Two languages of the book:** the whole book is written in English first and then translated into German, chapter 1 included. The translation starts after Ralf has read the English book, and Ralf's corrections go in first (29 December 2026).
+16. **Two languages of the book:** the whole book is written in English first and then translated into German, chapter 1 included. The translation starts after Ralf has read the English book, and Ralf's corrections go in first (29 December 2026). The same order holds for every later update, in both books: first the English edition, then the translation, because the books are updated regularly (31 December 2026).
 17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, limits on login attempts, and answers instead of data are sections of their own, explained in full.
 18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
 19. **Table of contents:** approved by Ralf on 28 December 2026. Eight chapters came later at Ralf's wish, see point 25.
@@ -1139,6 +1139,7 @@ Proposals. The book follows them, and Ralf can still change them:
 Open:
 
 - **The name Aimee:** others use it too, above all [RakuenSoftware/aimee](https://github.com/RakuenSoftware/aimee), a memory for AI tools with the same command. Ralf decides after reading the book. Ask before the German translation starts. Until then the name stays everywhere. If it is kept, the book gets one sentence saying that the two have nothing to do with each other.
+- **Later updates:** whether Ralf reads each change of the English text before it is translated.
 - **Stories from Ralf:** one in @first-program, two in @history, each marked `[CHECK: story from Ralf ...]`.
 - **A license for the text of the book.** Only the programs have one, MIT.
 - **Private repositories:** `security-book` and `software-development-examples` are private. The book links to both, so they must be public before it is published.
