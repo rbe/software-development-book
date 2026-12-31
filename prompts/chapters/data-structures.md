@@ -35,7 +35,7 @@ Aunt Ottilie's garden diary, ten thousand pages, and the question when there was
 - Trees
   Folders and recursion.
   - A tree for searching
-    `search_tree.py`: insert, contains, walk in order. `assert` is explained here once. Balanced and degenerate (sorted input), measured, and one row beside list and hash table.
+    `search_tree.py`: insert, contains, walk in order. `assert` is explained here once. Balanced and degenerate (sorted input), measured, planting included, because sorted input makes that slow as well, and one row beside list and hash table.
 - Graphs
   A map of lists, the shortest way with a queue, and the memory of visited places.
 - Build an inverted index for the notes

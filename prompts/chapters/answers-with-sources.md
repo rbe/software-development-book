@@ -43,7 +43,7 @@ Henrike wants to lend the disk in the drawer and asks Aimee whether the photos a
   What remains without the model, a time limit of its own, tokens and a limit for each day.
   - Ten seconds were too few
   - What the page shows meanwhile
-    `/question/found` brings the notes at once, a small script shows them. Why Aimee does not stream: it checks the draft first.
+    `/question/found` brings the notes at once, a small script shows them. They come from `core.Fitting`, which also chooses for the model, so there is one rule. Only a query with a date can change the list later. Why Aimee does not stream: it checks the draft first.
   - What does it cost?
 - Exercise: fool Aimee with a note
 

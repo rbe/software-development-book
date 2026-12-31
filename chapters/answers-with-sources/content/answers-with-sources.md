@@ -36,9 +36,9 @@ After copying, `git diff --stat` and `git status --short -uall` show 12 changed 
 | File | What it does |
 |---|---|
 | `core/model.go` | new, 47 lines: what Aimee expects of a language model |
-| `core/ask.go` | new, 170 lines: chooses the notes, checks the draft, counts |
+| `core/ask.go` | new, 176 lines: chooses the notes, checks the draft, counts |
 | `chat/chat.go`, `chat/prompts.go` | new, 161 lines: how a model is asked, and with which words |
-| `web/question.go` | new, 66 lines: the page for questions |
+| `web/question.go` | new, 63 lines: the page for questions |
 
 Then start the language model in a terminal of its own, beside the two servers of chapter @semantic-search:
 
@@ -221,7 +221,7 @@ Now the model has rules, and still no idea where your valve is. In chapter @unde
 ![The question goes to the model, which writes a query, and the parser checks it. The search chooses at most five of my notes. The model writes a draft with quotes from them. A check asks whether the note was sent and whether the quote stands in it. If nothing holds, the answer is I don't know. If one holds, the answer appears with note and quote. The five notes appear in every case.](../images/answer-path.svg)
 *Figure: Yellow writes, green decides. The model never has the last word.*
 
-You built the search in [the last chapter](#chapter-semantic-search). `give` in `core/ask.go` takes the first five hits of `both`, words and meaning together. For the twenty questions, all the right notes were among them.
+You built the search in [the last chapter](#chapter-semantic-search). `Fitting` in `core/ask.go` takes the first five hits of `both`, words and meaning together, and `give` hands them to the model. For the twenty questions, all the right notes were among them.
 
 Why five, if thousands of tokens would fit? The prototype in chapter @scoping needed 49 seconds to read all forty notes. And every note about something else is a chance to answer from the wrong one. A long note is cut to 2,000 characters around the place that the search has found, so that five of them fit into the context.
 
@@ -466,21 +466,18 @@ But half of the result is there early. The search needs a fraction of a second, 
   waiting = false;
 ```
 
-`load` fetches a page of ours, and `show` puts its message and its notes into the page that you are looking at. `/question/found` does only the search:
+`load` fetches a page of ours, and `show` puts its message and its notes into the page that you are looking at. `/question/found` does only the search, with the same function that chooses the notes for the model:
 
 ```go {file=web/question.go}
-	hits, err := s.aimee.Search(core.Owner(user.ID), "both", text)
-	if err != nil {
-		hits, _ = s.aimee.Search(core.Owner(user.ID), "words", text)
-	}
+	hits, _ := s.aimee.Fitting(core.Owner(user.ID), text)
 	a := answer{Title: "Ask", User: user.Name, Question: text, Message: "The language model is reading ..."}
-	for _, hit := range hits[:min(len(hits), 5)] {
+	for _, hit := range hits {
 		a.Reply.Given = append(a.Reply.Given, core.Note{Name: hit.Source, Title: hit.Title})
 	}
 	show(w, http.StatusOK, "question.html", a)
 ```
 
-With a stand-in that takes three seconds for each of its two requests, five titles with their links stood on the page after 0.03 seconds, and the answer after 6. Often the right title is all you wanted. Without JavaScript, the form works as before, only silently. The price is a second search for each question.
+With a stand-in that takes three seconds for each of its two requests, five titles with their links stood on the page after 0.03 seconds, and the answer after 6. Often the right title is all you wanted. For a question with a date, the list can still change when the answer comes, because the notes that [the model's query](#the-model-writes-a-query) finds go first. Without JavaScript, the form works as before, only silently. The price is a second search for each question.
 
 Many chat programs do something else: the words appear one by one, while the model still writes. This is **streaming**, sending a result in pieces as soon as each one is ready. `llama-server` can do it, and Aimee does not ask for it, because a sentence that is already on the screen cannot be checked any more. Our draft is shown only when a source holds. So Aimee shows early what it knows for certain, which notes fit, and late what it had to check.
 

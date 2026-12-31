@@ -915,7 +915,7 @@ Finally: in the third case, what about the note on the car, the second one with 
 
 ### Part D: an error as a value (15 minutes)
 
-Copy the folder `price` from the folder `files-and-errors` of the repository, and go into it. In `price.go`, write `parsePrice`, the sister of `parse_price`: it returns the price and `nil`, or 0 and an error, for a text that is no number and for a price below 0. `strconv.Atoi` makes the number, and `strconv` belongs in the list of imports. Pack its error into yours with `%w`. You are finished when `go test price.go price_test.go` says `ok`. Then try `go run price.go 240 "35 euros" -5`.
+Copy `price.go` and `price_test.go` from the folder `files-and-errors` of the repository. In `price.go`, write `parsePrice`, the sister of `parse_price`: it returns the price and `nil`, or 0 and an error, for a text that is no number and for a price below 0. `strconv.Atoi` makes the number, and `strconv` belongs in the list of imports. Pack its error into yours with `%w`. You are finished when `go test price.go price_test.go` says `ok`. Then try `go run price.go 240 "35 euros" -5`.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -957,7 +957,7 @@ In the third case, the car still has the old address. Each *file* is replaced at
 
 **Part D.** One possible solution:
 
-```go {file=price/solution/price.go}
+```go {file=price_solution.go}
 	price, err := strconv.Atoi(text)
 	if err != nil {
 		return 0, fmt.Errorf("not a price: %w", err)

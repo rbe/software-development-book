@@ -20,7 +20,7 @@ Marit at the tram stop looks for the place with the terrace by the water. The no
 - Embeddings: text as a row of numbers
   Where the similarity comes from (Mikolov). Fetch the model, start the two servers, look at a vector.
   - Three programs
-    Commit, branch, copy, look. "What changed". A table of what runs where, with port and memory. `servers.py` starts the servers and stops them.
+    Commit, branch, copy, look. "What changed". A table of what runs where, with port and memory. `servers.py` starts the servers and stops them. Its ports come from the settings of Aimee, and its test sets them.
 - Similarity: near means alike
   The figure, cosine similarity, three languages, and the counter-example with "not" and "inside".
 - Cut documents into pieces

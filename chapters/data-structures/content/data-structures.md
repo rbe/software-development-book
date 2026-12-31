@@ -287,7 +287,7 @@ $ python3 buckets.py
 
 This works well as long as the buckets are short. Two things ensure that. A real hash table grows: when it gets full, it takes a larger array and sorts everything in again. And its hash function spreads the keys better than ours, for which "pears" and "spare" are the same, since adding up does not care about the order of the letters. The maps of Go and Rust also deal with collisions in another way: the second key goes to another free place in the same array [5][7].
 
-`lookup.py` asks a hundred times for a name that does not exist, once in a list and once in a hash table. (It also prints a third line, for [a tree](#a-tree-for-searching).)
+`lookup.py` asks a hundred times for a name that does not exist, once in a list and once in a hash table. (It also prints two lines for [a tree](#a-tree-for-searching). Planting the one with a million names takes about ten seconds.)
 
 | 100 questions, in milliseconds | 100 names | 10,000 names | 1,000,000 names |
 |---|---|---|---|
@@ -458,11 +458,13 @@ A tree whose branches are all about equally long is called *balanced*. The other
 $ python3 search_tree.py
 ['beans', 'dew', 'frost', 'hail', 'peas', 'rain', 'snow']
 frost: True fog: False
-sorted:   68.5057 ms
-shuffled: 0.0935 ms
+planting 10000 names ... 4.50 s
+sorted:   71.4198 ms
+planting 10000 names ... 0.02 s
+shuffled: 0.0989 ms
 ```
 
-The sorted one is about 700 times slower. Finished search trees therefore rearrange themselves while they grow. That takes more code than we want to show here, and it is a good reason to use a finished one. Rust's standard library has `BTreeMap` and recommends it when you want the keys sorted or need a range of them [8]. Python and Go have none in theirs.
+The sorted one is about 700 times slower. Planting suffers in the same way, 4.5 seconds against 0.02: in the sorted case, every new name walks past all the names that are already there. Finished search trees therefore rearrange themselves while they grow. That takes more code than we want to show here, and it is a good reason to use a finished one. Rust's standard library has `BTreeMap` and recommends it when you want the keys sorted or need a range of them [8]. Python and Go have none in theirs.
 
 With mixed input, this is the third row for the table of the hash table, from the same run of `lookup.py`:
 

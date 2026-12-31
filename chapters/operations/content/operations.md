@@ -48,7 +48,7 @@ $ git diff --stat
 $ git status --short -uall
 ```
 
-In our folder, 45 old files change and 30 new ones arrive. Most of the old ones change by a few lines, because one parameter, `ctx`, goes through all of them. **What changed**, in reading order:
+In our folder, 46 old files change and 30 new ones arrive. Most of the old ones change by a few lines, because one parameter, `ctx`, goes through all of them. **What changed**, in reading order:
 
 | File | What it does |
 |---|---|

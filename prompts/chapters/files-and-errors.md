@@ -60,7 +60,7 @@ A robot vacuum cleaner pulls the cable of a laptop without a battery, while a pr
 - Part A: `change.py` ends without warning at line 4, and the file is empty (10 minutes)
 - Part B: write `change_all.py`, which changes a text in all notes of a folder with `save` (35 minutes)
 - Part C: stop `save` at three places, predict and look (25 minutes)
-- Part D: `parsePrice` in Go, with a start file and a test in `code/price/`, solution in `code/price/solution/` (15 minutes)
+- Part D: `parsePrice` in Go, with a given test (15 minutes). `price.go` is the start, `price_solution.go` the solution
 
 ## Take care
 - This is the longest chapter of part I. What is added must replace something.
