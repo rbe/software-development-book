@@ -23,4 +23,4 @@ Nothing is worked out yet.
 
 Proposals that have no place in the book plan yet:
 
-- **Ralf's stories.** Three boxes `[CHECK: story from Ralf …]` wait for them: one in `@first-program`, two in `@history`.
+- **Ralf's stories.** Three boxes `[CHECK: story from Ralf …]` wait for them: one in `@first-program`, two in `@history`. The other open points are in section 3 of the [book plan](prompts/plan.md).

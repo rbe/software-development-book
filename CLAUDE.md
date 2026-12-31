@@ -4,7 +4,7 @@ For everybody who changes the book, people and AI alike. The full rules are in [
 
 - **Always update docs and prompts after implementing a new idea or a change** (rule by Ralf, 29 December 2026). It belongs to the same pull request. Go through this list:
   - `CONTENTS.md`: titles, sections, order
-  - `prompts/plan.md`: the entry of the chapter, people, required items, and in section 3 the decisions and later additions
+  - `prompts/plan.md`: the entry of the chapter, people, required items, tools, and in section 3 the decisions with their date, later additions and open points
   - `prompts/chapters/LABEL.md`: outline, figures, exercise, terms, sources
   - `prompts/aimee.md`: what the chapter does with the code of Aimee
   - `prompts/book.md`: rules that hold for every chapter

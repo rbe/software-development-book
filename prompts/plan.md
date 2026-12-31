@@ -1,12 +1,12 @@
 # Book plan: Art of Coding
 
-As of 29 December 2026. All chapters are written in English. The table of contents is approved, and Ralf's later wishes are in. The details of the single chapters are a **proposal**. [Section 3](#3-decisions) separates what Ralf decided from what is still easy to change. `[CHECK]` means that a version, license or property has not been checked against a source.
+As of 31 December 2026. All chapters are written in English. The table of contents is approved, and Ralf's later wishes are in. Ralf is reading the book, so the details of the single chapters can still change. [Section 3](#3-decisions) separates what Ralf decided from proposals and open points. `[CHECK]` means that a version, license or property has not been checked against a source.
 
 The table of contents with the sections of every chapter is in [`CONTENTS.md`](../CONTENTS.md). This plan says what each chapter must achieve.
 
 The way through the book: part I is for beginners and ends with a search that is useful without the cloud and without an AI service. Part II is for advanced readers and turns it into a service on the network. Part III is for experienced readers and brings it to other people quickly, with AI and the cloud.
 
-Chapters and sections stand here without numbers. `@memory` means the chapter in `chapters/memory/`. The three parts are already in `chapters/order.txt`. A chapter is added there once it is written; until then the order here holds. All chapters matter, whether you work alone or with AI. The line "Why" gives the reason for both. The line "Concepts" lists what a chapter names and explains, with the German term in brackets where it differs. Each concept stands with the chapter that explains it. "Security Book" means `IT Security in Germany` (`IT-Sicherheit für das eigene Netz`), which has an English and a German edition. The name in backticks is the chapter in [rbe/security-book](https://github.com/rbe/security-book).
+Chapters and sections stand here without numbers. `@memory` means the chapter in `chapters/memory/`. `chapters/order.txt` has the same order. A new chapter is added there once it is written. All chapters matter, whether you work alone or with AI. The line "Why" gives the reason for both. The line "Concepts" lists what a chapter names and explains, with the German term in brackets where it differs. Each concept stands with the chapter that explains it. "Security Book" means `IT Security in Germany` (`IT-Sicherheit für das eigene Netz`), which has an English and a German edition. The name in backticks is the chapter in [rbe/security-book](https://github.com/rbe/security-book).
 
 ### How Aimee grows
 
@@ -32,7 +32,7 @@ For chapter @solid. Each principle gets a name, one sentence, an example and a v
 
 ### Twelve patterns and their job in Aimee
 
-For chapter @design-patterns. A pattern appears only if it solves a problem here. The selection is a proposal.
+For chapter @design-patterns. A pattern appears only if it solves a problem here. The number is Ralf's decision, about a dozen, and the selection is a proposal.
 
 | Pattern | German | Problem it solves |
 |---|---|---|
@@ -63,7 +63,7 @@ The guests are no decoration. What they show sharpens the judgment in every othe
 
 ### The people behind the ideas
 
-Each person appears where their idea is explained, in a few sentences and without a biography. Ralf named Bertrand Meyer, Alan Kay, Kent Beck and Robert C. Martin; the others are proposals. Titles and years were looked up on 28 December 2026, mostly not in the original. Open the original before writing, above all before every quote.
+Each person appears where their idea is explained, in a few sentences and without a biography. Ralf named Bertrand Meyer, Alan Kay, Kent Beck and Robert C. Martin first. On 29 December 2026 Ralf wished that important people in informatics and their work are mentioned throughout the book, and asked for the ones that were missing. More were chosen on 30 December from the list in Ralf's notebook. That list is a lead and no source: open the original before writing, above all before every quote. Quotes, titles and years were compared with the originals on 29 December 2026, and the people added later when they were written. A mark `[CHECK]` in this table says what could not be confirmed; the chapters do not claim it.
 
 | Who | Idea | Source | Chapter |
 |---|---|---|---|
@@ -1080,16 +1080,16 @@ Decided by Ralf:
 13. **People:** important minds such as Bertrand Meyer, Alan Kay, Kent Beck and "Uncle Bob" appear to explain core ideas.
 14. **Everything counts:** all topics are important, for working alone and with AI. There is no ranking and no shortcut through the book.
 15. **Completeness:** the book explains principles such as LSP and ISP one by one. All additions proposed on 28 December 2026 are in, among them the chapter @distributed-systems.
-16. **Two languages of the book:** it is written in English and then translated into German.
+16. **Two languages of the book:** the whole book is written in English first and then translated into German, chapter 1 included. The translation starts after Ralf has read the English book, and Ralf's corrections go in first (29 December 2026).
 17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, limits on login attempts, and answers instead of data are sections of their own, explained in full.
 18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
-19. **Table of contents:** approved by Ralf on 28 December 2026.
-20. **The name of the example** is Aimee, short for "AI Memory Engine for Everyone", and the command is `aimee`. The text calls Aimee "it", because a program is not a person.
+19. **Table of contents:** approved by Ralf on 28 December 2026. Eight chapters came later at Ralf's wish, see point 25.
+20. **The name of the example** is Aimee, short for "AI Memory Engine for Everyone", and the command is `aimee`. The text calls Aimee "it", because a program is not a person. Whether the name stays is open, see the end of this section.
 21. **Marks at the side:** every program shows its language and file, every command its operating system.
 22. **Tables** have a border around every cell.
 23. **Code in pieces:** no page full of code. Two languages are separated by explanations.
 24. **Programs in a repository of their own:** all code of the book is in `rbe/software-development-examples`. It has the MIT license (decided by Ralf on 29 December 2026).
-25. **Later additions (29 December 2026),** all wished for by Ralf and written:
+25. **Later additions (29 and 30 December 2026),** all wished for or chosen by Ralf and written:
     - a chapter on reading and understanding the syntax of any language (@reading-code)
     - a chapter on writing software in teams, and on stable and maintainable programs (@teams)
     - null as the "billion dollar mistake", with Kotlin's nullable types and interfaces without null (@types)
@@ -1100,47 +1100,68 @@ Decided by Ralf:
     - "let it crash" in Elixir (@concurrency)
     - the creators of Python, Go and Rust (@first-program), Niklaus Wirth and Ada Lovelace (@building-blocks), Konrad Zuse (@numbers-and-text), John von Neumann (@source-to-machine), Tim Berners-Lee (@networking), Geoffrey Hinton (@understanding-ai), Margaret Hamilton and Apollo 11 (@operations)
     - the move of Bun from Zig to Rust with an AI (@coding-with-ai)
-    - chapters on information (@information), usability (@usability) and the history of programming (@history), wished for on 30 December 2026 with the list of people in Ralf's notebook
+    - chapters on information (@information), usability (@usability) and the history of programming (@history), chosen on 30 December 2026 from the proposals that followed from the list of people in Ralf's notebook
+    - people from that list in 18 chapters that existed already, see "The people behind the ideas"
     - three chapters on proving programs right (@reasoning, @model-checking, @machine-proofs), chosen on 30 December 2026 as the "big version" of the fourth proposal from the notebook
 26. **Docs and prompts follow every change (29 December 2026):** after a new idea or a change, README, contents, plan and prompts are updated in the same pull request. `CLAUDE.md` lists the files.
-27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here. Every reference is a link in both books, a rule by Ralf of 30 December 2026: chapters, sections, figures, sources, terms, programs. `prompts/book.md` says how to write them.
+27. **Both books look the same (29 December 2026):** the Security Book takes over the borders of the tables and the colored marks at the side from this book. So these stay as they are here.
 
-Proposals, easy to change:
+28. **Every reference is a link (30 December 2026),** in all books: chapters, sections, figures, sources, terms, programs. `prompts/book.md` says how to write them, and `make check` finds the ones that are only text.
+29. **The model:** chapter @first-program, revised after Ralf's remarks, is the model for all others (28 December 2026).
+30. **Cloud:** the chapters name no provider to rent from. They explain and show general steps that work with any of them (29 December 2026). A provider may appear as an example of a fact, with its source.
+31. **AI service:** beside the local models, Mistral is the rented one that the book shows, behind the same small interface (29 December 2026).
+32. **Titles of the Security Book** stand in English in the English edition (28 December 2026).
+33. **Facts and quotes** are compared with the original sources. This was done for the whole book on 29 December 2026 at Ralf's wish, and it holds for everything that is added.
+34. **Old modules on purpose:** `other-peoples-code` brings modules with known holes. A file in both repositories tells Dependabot to leave them alone, after a question by Ralf.
 
-28. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-29. **One leading language per chapter.** The others join where the comparison teaches something.
-30. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-31. **The example grows** from a script to a service on the network, then to the cloud and AI.
-32. **Translation:** the whole book is written in English first. The German edition, including the first chapter, starts when the English one is complete (decided by Ralf on 28 December 2026). Both editions share the code, the sources of the figures and the references. The German edition reads as if written in German, and addresses the reader as "du".
-33. **Title:** "Art of Coding", after the name of the project, in both editions.
-34. **Readers:** part I starts without previous knowledge. The parts build on each other.
-35. **Cloud and AI (decided by Ralf on 29 December 2026):** the cloud chapters name no provider. They explain and show general steps that work with any of them. Beside the local models, Mistral is the rented AI service that the book shows, behind the same small interface.
-36. **Length:** no page limit.
-37. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-38. **Further people** besides the four that Ralf named, see the overview above.
-39. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-40. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them on 30 December 2026, see decision 25.)
+Proposals. The book follows them, and Ralf can still change them:
+
+35. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+36. **One leading language per chapter.** The others join where the comparison teaches something.
+37. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+38. **The example grows** from a script to a service on the network, then to the cloud and AI.
+39. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+40. **Title:** "Art of Coding", after the name of the project, in both editions.
+41. **Readers:** part I starts without previous knowledge. The parts build on each other.
+42. **Length:** no page limit. The PDF has about 1,000 pages. The lengths in section 1 are the estimates from before the writing.
+43. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+44. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+45. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+46. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+
+Open:
+
+- **The name Aimee:** others use it too, above all [RakuenSoftware/aimee](https://github.com/RakuenSoftware/aimee), a memory for AI tools with the same command. Ralf decides after reading the book. Ask before the German translation starts. Until then the name stays everywhere. If it is kept, the book gets one sentence saying that the two have nothing to do with each other.
+- **Stories from Ralf:** one in @first-program, two in @history, each marked `[CHECK: story from Ralf ...]`.
+- **A license for the text of the book.** Only the programs have one, MIT.
+- **Private repositories:** `security-book` and `software-development-examples` are private. The book links to both, so they must be public before it is published.
+- **Links to the Security Book:** @reading-code, @information, @usability, @reasoning, @model-checking, @machine-proofs, @teams and @history, all written later, do not refer to it yet, although point 6 wants it for the chapters.
+- **AI as author:** @coding-with-ai says that its draft was written with a Claude model, and @one-weekend that an AI agent built its program. Ralf was asked whether the first sentence stays.
+- **Not tried out:** the programs run on Linux, and GitHub tests them on macOS and Windows too, except those of @reasoning, @model-checking and @machine-proofs, whose tests it has not started yet. The steps to install and use tools there, a rented server and the service of Mistral were not tried out. The boxes "Tested with" say so for each chapter.
 
 ## 4. Tools
 
-Versions, systems and licenses are checked when the chapter is written, and then added here.
+The versions are those of the tests, on Ubuntu 26.04 LTS in December 2026. "All" means Linux, macOS and Windows according to the makers. The licenses come from the packages of Ubuntu or from the repository of the maker. Only the tools that a reader installs stand here; each chapter names the rest in its box "Tested with".
 
 | Tool | Group | Purpose | Systems | License | Chapter |
 |---|---|---|---|---|---|
-| Python | language | scripts, analysis, AI | [CHECK] | [CHECK] | from @first-program |
-| Go | language | services on the network | [CHECK] | [CHECK] | from @first-program |
-| Rust with Cargo | language | components that must be fast and safe | [CHECK] | [CHECK] | from @first-program |
-| C compiler (gcc or clang) with AddressSanitizer | language | show and report memory errors | [CHECK] | [CHECK] | from @numbers-and-text |
-| SWI-Prolog | language | a short example of logic programming | [CHECK] | [CHECK] | @declarative |
-| Racket | guest language | code as data, and macros | [CHECK] | [CHECK] | @racket |
-| Pharo (version 14 since October 2026) | guest language | Smalltalk with image and virtual machine | [CHECK] | MIT, parts Apache 2.0 | @smalltalk |
-| GHC | guest language | compile and try out Haskell | [CHECK] | [CHECK] | @haskell |
-| strace | analysis | watch system calls | Linux; a substitute elsewhere [CHECK] | [CHECK] | @operating-system |
-| curl | analysis | make web requests by hand | [CHECK] | [CHECK] | @networking |
-| SQLite | data | a database without a server of its own | [CHECK] | [CHECK] | from @declarative |
-| Git | craft | manage versions | [CHECK] | [CHECK] | @versions |
-| pytest, go test, cargo test | craft | run tests | [CHECK] | [CHECK] | from @first-tests |
-| Podman | operations | build and start containers | [CHECK] | [CHECK] | @containers |
-| AI assistant and agent | AI | explain, create and change code | open | open | @ai-as-tutor, @coding-with-ai, @ai-agents |
-| Language model and embeddings | AI | search by meaning, answer questions | open | open | @semantic-search, @answers-with-sources |
-| A rented server or container service of any provider | operations | run in public | none named | depends on the provider | @cloud, @delivery, @operations |
+| Python 3.14.4 | language | scripts, analysis, AI | all | Python Software Foundation License | from @first-program |
+| Go 1.26.8 | language | services on the network | all | BSD, 3 clauses | from @first-program |
+| Rust with Cargo 1.93.1 | language | components that must be fast and safe | all | MIT or Apache 2.0 | from @first-program |
+| C compiler (gcc 15.2.0 or clang 21.1.8) with AddressSanitizer | language | show and report memory errors | all, on Windows easiest under WSL | gcc: GPL 3; clang: Apache 2.0 with LLVM exceptions | from @numbers-and-text |
+| SWI-Prolog 9.2.9 | language | a short example of logic programming | all | BSD, 2 clauses | @declarative |
+| Racket 8.18 | guest language | code as data, and macros | all | MIT or Apache 2.0, parts of the runtime under others | @racket |
+| Pharo 14.0 | guest language | Smalltalk with image and virtual machine | all | MIT, parts Apache 2.0 | @smalltalk |
+| GHC 9.10.3 | guest language | compile and try out Haskell | all | BSD, 3 clauses | @haskell |
+| strace 6.19 | analysis | watch system calls | Linux; Process Monitor on Windows | LGPL 2.1 or later | @operating-system |
+| curl 8.18.0 | analysis | make web requests by hand | all | curl license, similar to MIT | @networking |
+| SQLite 3.46.1 | data | a database without a server of its own | all | public domain | from @declarative |
+| Git 2.53.0 | craft | manage versions | all | GPL 2 | @versions |
+| pytest 9.0.2, go test, cargo test | craft | run tests | all | pytest: MIT; the others belong to their language | from @first-tests |
+| TLA+ tools (TLC), with Java | craft | check every order of steps in a model | all | MIT | @model-checking |
+| Dafny 4.11.0 | craft | proofs that a machine checks | all | MIT | @machine-proofs |
+| Podman 5.7.0 with podman-compose 1.5.0 | operations | build and start containers | all, on macOS and Windows through a Linux machine | Apache 2.0; podman-compose: GPL 2 | from @containers |
+| AI assistant and agent | AI | explain, create and change code | the reader's choice | depends on the maker | @ai-as-tutor, @coding-with-ai, @ai-agents |
+| llama.cpp 8681 with small open models | AI | search by meaning, answer questions, on the reader's own computer | all | MIT; each model has its own | from @understanding-ai |
+| Mistral | AI | the same, as a rented service | any | depends on the contract | @answers-with-sources |
+| A rented server of any provider | operations | run in public | Linux | depends on the provider | @cloud, @delivery, @operations |
