@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can find the places where people fail with your program, explain why, and repair them, and you have watched somebody use it.
-- **Prerequisites:** chapters @web-application, with its Aimee, and @information. You need Python and a browser, and three people who have half an hour for you.
+- **Prerequisites:** chapters @web-application, @login and @information. Part A and part B of the exercise use Aimee as it stands after chapter @login. You need Python and a browser, and three people who have half an hour for you.
 - **Why it matters:** Alone: you know where everything is and cannot judge your own program. With AI: it builds pages like a thousand others.
 - **Languages:** JavaScript in the browser, Python for the calculations.
 - **Aimee:** unchanged. The exercise watches people use the search page.
@@ -69,10 +69,10 @@ usability (Gebrauchstauglichkeit), signifier (Signifikator), feedback (Rückmeld
 - Computer History Museum: "Net@50: Did Engelbart's 'Mother of All Demos' Launch the Connected World?", <https://computerhistory.org/blog/net-50-did-engelbart-s-mother-of-all-demos-launch-the-connected-world/>
 - IEEE Spectrum: "Of Modes and Men", 1 August 2005, <https://spectrum.ieee.org/of-modes-and-men>
 - Larry Tesler: "A Personal History of Modeless Text Editing and Cut/Copy-Paste", interactions, July and August 2012, <https://interactions.acm.org/archive/view/july-august-2012/a-personal-history-of-modeless-text-editing-and-cut-copy-paste>
-- Jef Raskin: The Humane Interface, Addison-Wesley, 2000; after the summary in Wikipedia, <https://en.wikipedia.org/wiki/The_Humane_Interface>
+- Simson Garfinkel: "Undo me!", Salon, 1 June 2000, about Jef Raskin: The Humane Interface, Addison-Wesley, 2000, <https://www.salon.com/2000/06/01/undo/>
 - Aza Raskin: "Never Use a Warning When you Mean Undo", A List Apart, 2007, <https://alistapart.com/article/neveruseawarning>
 - Jakob Nielsen: "Website Response Times", 20 June 2010, <https://www.nngroup.com/articles/website-response-times/>
-- Stuart K. Card, Thomas P. Moran, Allen Newell: "The Keystroke-Level Model for User Performance Time with Interactive Systems", Communications of the ACM, July 1980; after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Keystroke-level_model>
+- Stuart K. Card, Thomas P. Moran, Allen Newell: "The Keystroke-Level Model for User Performance Time with Interactive Systems", Communications of the ACM, volume 23, number 7, July 1980, <https://iiif.library.cmu.edu/file/Newell_box00072_fld05094_doc0001/Newell_box00072_fld05094_doc0001.pdf>
 - David Kieras: "Using the Keystroke-Level Model to Estimate Execution Times", University of Michigan, 1993, <https://www.cs.umd.edu/~golbeck/INST631/KSM.pdf>
 - I. Scott MacKenzie: "Fitts' Law", 2018, with the original of 1954 and the forms of the formula, <https://www.yorku.ca/mack/hhci2018.html>
 - T. V. Raman: "Emacspeak: A Speech Interface", CHI 1996, <https://www.cs.cornell.edu/info/people/raman/publications/chi96-emacspeak/paper.html>

@@ -59,6 +59,7 @@ Nadia works in the cloakroom of a theater. Four tests were right, and the progra
 - Ralf chose the big version of "Proving programs right" on 30 December 2026: this chapter, @model-checking and @machine-proofs.
 - No symbols of logic. Every sentence stands in plain words.
 - The word invariant comes from @design. Here it is the invariant of a loop.
+- The chapter stands between @distributed-systems and @model-checking (since 31 December 2026): first a loop alone, then many programs at once. "What comes next" makes this bridge.
 - Do not say that everybody should prove everything. Ten lines that matter are enough.
 
 ## New terms
@@ -72,4 +73,4 @@ Hoare triple (Hoare-Tripel), weakest precondition (Schwächste Vorbedingung), lo
 - Stijn de Gouw, Frank de Boer: "Fixing the Sorting Algorithm for Android, Java and Python", <https://ir.cwi.nl/pub/23712/23712A.pdf>
 - Rust documentation, `debug_assert!`, <https://doc.rust-lang.org/std/macro.debug_assert.html>
 - Joshua Bloch: "Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken", Google Research Blog, 2 June 2006, <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>
-- Wikipedia: "Dutch national flag problem", after Edsger W. Dijkstra: A Discipline of Programming, Prentice-Hall, 1976, <https://en.wikipedia.org/wiki/Dutch_national_flag_problem>
+- NIST, Dictionary of Algorithms and Data Structures: "Dutch national flag", which names Edsger W. Dijkstra: A Discipline of Programming, 1976, <https://xlinux.nist.gov/dads/HTML/DutchNationalFlag.html>

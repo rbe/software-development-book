@@ -25,12 +25,12 @@ Racket stands in a long line. John McCarthy began to build Lisp at MIT in the fa
 | Language | Since | What it is known for |
 |---|---|---|
 | Lisp | 1958 | programs that are written as lists [1] |
-| Scheme | 1975 | a small Lisp by Gerald Jay Sussman and Guy L. Steele, in which functions remember where they were made [3] |
-| Common Lisp | work began in 1981 | the attempt to unite a family that had split into many dialects [5] |
-| Racket | 1995, under this name since 2010 | began as a project for teaching beginners, by Matthias Felleisen and others; now a language for making languages [6] |
-| Clojure | 2007 | a Lisp by Rich Hickey on the platform of Java, with data that does not change [7][8] |
+| Scheme | 1975 | a small Lisp by Gerald Jay Sussman and Guy L. Steele, in which functions remember where they were made [2] |
+| Common Lisp | work began in 1981 | the attempt to unite a family that had split into many dialects [3] |
+| Racket | 1995, under this name since 2010 | began as a project for teaching beginners, by Matthias Felleisen and others; now a language for making languages [4] |
+| Clojure | 2007 | a Lisp by Rich Hickey on the platform of Java, with data that does not change [5][6] |
 
-Until 2010, Racket was called PLT Scheme. The name was changed because the word "Scheme" in it had become misleading [9].
+Until 2010, Racket was called PLT Scheme. The name was changed because the word "Scheme" in it had become misleading [7].
 
 ### Install it
 
@@ -40,9 +40,9 @@ Until 2010, Racket was called PLT Scheme. The name was changed because the word 
 $ sudo apt install --no-install-recommends racket
 ```
 
-**macOS:** There is an installer on download.racket-lang.org, with a checksum for each file [10]. If the terminal does not find `racket` afterwards, use DrRacket, the editor that comes with it.
+**macOS:** There is an installer on download.racket-lang.org, with a checksum for each file [8]. The link leads to version 8.18, the one that Ubuntu has and that we tested. If the terminal does not find `racket` afterwards, use DrRacket, the editor that comes with it.
 
-**Windows:** The same page has an installer for Windows, also with DrRacket [10].
+**Windows:** The same page has an installer for Windows, also with DrRacket [8].
 
 Make a folder beside `aimee`, so that the two do not get mixed up. You are in `aimee`:
 
@@ -162,9 +162,56 @@ So `make-counter` returns a function. But `count` is a local variable of `make-c
 
 `count` is still there, and there are two of them. A **closure** is a function together with the variables that were around it when it was made. `mugs` carries its own `count` along, `plates` another one, and nobody else can reach them. As long as the function lives, its variables live too. Chapter @styles would call that encapsulation: a closure is close to an object with one private field and one method.
 
-Closures of this kind are a gift of Scheme to the family [5]. In December 1975, Sussman and Steele described Scheme, in which every `lambda` is closed in the surroundings where it stands [3]. They were trying to understand another theory, the "actors" of Carl Hewitt, and wrote a tiny Lisp for it. One loop of their language is not built in at all: it is translated into functions that call themselves. Scheme kept this taste for few and general parts. Its later reports say that features should not be piled on top of each other, and that a small number of rules is enough for a practical language [4].
+Closures of this kind are a gift of Scheme to the family [3]. In December 1975, Sussman and Steele described Scheme, in which every `lambda` is closed in the surroundings where it stands [2]. They were trying to understand another theory, the "actors" of Carl Hewitt, and wrote a tiny Lisp for it. One loop of their language is not built in at all: it is translated into functions that call themselves. Scheme kept this taste for few and general parts. Its later reports say that features should not be piled on top of each other, and that a small number of rules is enough for a practical language [9].
 
-Python, Go and Rust all have closures today. Go's manual even uses the word [11].
+Python, Go and Rust all have closures today. Go's manual even uses the word [10].
+
+### Recursion that does not run out
+
+A loop that is a function calling itself: would that not fill the call stack? In Python, it does, as you saw in chapter @functions-and-lists. `tail.py` counts down from a million by calling itself:
+
+```python {file=tail.py}
+def down(n):
+    if n == 0:
+        return "done"
+    return down(n - 1)
+
+
+print(down(1_000_000))
+```
+
+```console {os=all}
+$ python3 tail.py
+...
+RecursionError: maximum recursion depth exceeded
+```
+
+After a thousand calls or so, Python stops, before the stack from chapter @memory overflows. Now the same in Racket, in `tail.rkt`:
+
+```racket {file=tail.rkt}
+#lang racket
+(provide down total)
+
+(define (down n)
+  (if (= n 0)
+      "done"
+      (down (- n 1))))
+
+(define (total n)
+  (if (= n 0)
+      0
+      (+ n (total (- n 1)))))
+```
+
+```racket
+> (require "tail.rkt")
+> (down 1000000)
+"done"
+```
+
+Look at what is left to do when `(down (- n 1))` returns: nothing, its answer is the answer. A call in this place is a **tail call**. The frame of the caller is no longer needed, so the new call can take its place, and the stack does not grow. Every implementation of Scheme must work this way [11], and Racket does too. That is why it can do without a built-in loop.
+
+`total` in the same file ends with `(+ n (total (- n 1)))`. There, an addition is still waiting, so it is no tail call. For ten million numbers, the program with `down` used 136 MiB of memory on our machine and the one with `total` 334. Racket lets its stack grow, where Python sets a limit. In Python, Go and Rust you cannot rely on tail calls, so write a loop when the depth depends on the data. In return, a traceback in Python shows every call on the way, and a tail call leaves no trace.
 
 ## Code as data
 
@@ -201,7 +248,7 @@ BoolOp(op=And(), values=[Name(id='terrace', ctx=Load()), UnaryOp(op=Not(), opera
 
 The tree is there, but it looks like nothing you have ever typed, and to work with it you must learn a second vocabulary [13].
 
-McCarthy had not planned it that way. There was to be a more comfortable notation, close to Fortran, for writing programs. In a paper of 1960, McCarthy defined a function `eval` in Lisp itself, to show that it can evaluate any Lisp program: the universal machine from chapter @query-language again, only shorter [2]. Then Steve Russell noticed that this `eval` could serve as an interpreter, and wrote it for the real machine by hand. From then on there was a running language, and it understood lists. The comfortable notation was never finished, and those who came later preferred the lists [1].
+McCarthy had not planned it that way. There was to be a more comfortable notation, close to Fortran, for writing programs. In a paper of 1960, McCarthy defined a function `eval` in Lisp itself, to show that it can evaluate any Lisp program: the universal machine from chapter @query-language again, only shorter [14]. Then Steve Russell noticed that this `eval` could serve as an interpreter, and wrote it for the real machine by hand. From then on there was a running language, and it understood lists. The comfortable notation was never finished, and those who came later preferred the lists [1].
 
 ### Aimee's query language, once more
 
@@ -364,7 +411,7 @@ One danger remains. The template uses the name `found`. What if your own code ha
 #f
 ```
 
-The last expression is what you get if you put the pieces in by hand. There, your `found` is hidden by the one from the template, and the answer is wrong. The macro gives the right answer, because Racket keeps the two names apart, although they are spelled the same [14]. Such macros are called *hygienic*.
+The last expression is what you get if you put the pieces in by hand. There, your `found` is hidden by the one from the template, and the answer is wrong. The macro gives the right answer, because Racket keeps the two names apart, although they are spelled the same [15]. Such macros are called *hygienic*.
 
 ### The same idea in another syntax
 
@@ -398,7 +445,7 @@ sum = 30
 
 **Windows:** The second command is `.\show.exe` there.
 
-The rule for macros has a small language of its own, with `$` and `:expr`, because Rust's code is no list. Rust's manual names Scheme as the source of its hygienic macros [15].
+The rule for macros has a small language of its own, with `$` and `:expr`, because Rust's code is no list. Rust's manual names Scheme as the source of its hygienic macros [16].
 
 Python and Go have no macros. In Python, the makers of the language added what you just built: `f"{1 + 2 = }"` gives `1 + 2 = 3`. If you want such a thing in Python, you have to convince them. In Lisp, you write five lines.
 
@@ -412,17 +459,17 @@ Much of what was strange about Lisp has become ordinary. McCarthy's list of the 
 
 | Idea | In Lisp | Where you use it today |
 |---|---|---|
-| Conditional expression: an `if` that has a value | McCarthy needed it for chess moves and thought it was new [1][2] | `a if c else b` in Python, `if` in Rust; Go has only the statement |
-| Recursion as an ordinary tool | functions defined by conditions and themselves [2] | everywhere, see chapter @functions-and-lists |
+| Conditional expression: an `if` that has a value | McCarthy needed it for chess moves and thought it was new [1][14] | `a if c else b` in Python, `if` in Rust; Go has only the statement |
+| Recursion as an ordinary tool | functions defined by conditions and themselves [14] | everywhere, see chapter @functions-and-lists |
 | Functions as values | written with `lambda`, a sign from the mathematician Alonzo Church [1] | `key=len` in Python, and all of chapter @styles |
-| Garbage collection | the machine finds what is no longer used when memory runs out [2] | Python, Go; Rust went another way, see chapter @memory |
-| Closures | Scheme, 1975 [3][5] | Python, Go, Rust |
-| Hygienic macros | from the Scheme family [4] | Rust [15] |
+| Garbage collection | the machine finds what is no longer used when memory runs out [14] | Python, Go; Rust went another way, see chapter @memory |
+| Closures | Scheme, 1975 [2][3] | Python, Go, Rust |
+| Hygienic macros | from the Scheme family [9] | Rust [16] |
 | Programs as data | "the representation of LISP programs as LISP data" [1] | trees such as Python's `ast`, only less directly |
 
 This does not mean that every later language copied from Lisp. Some ideas took long ways round or were found again. But Lisp had most of them together by 1960.
 
-The last row was taken over least, because it needs the parentheses. The Racket team built its whole project on it: "Racket is a programming language for creating new programming languages", they write [6]. The line `#lang racket` at the top of your files is meant literally. Another language could stand there, even one of your own.
+The last row was taken over least, because it needs the parentheses. The Racket team built its whole project on it: "Racket is a programming language for creating new programming languages", they write [4]. The line `#lang racket` at the top of your files is meant literally. Another language could stand there, even one of your own.
 
 > **Remember:** When you type the same pattern for the third time, let a function take it over. Where no function can, you have found a border of your language.
 
@@ -462,7 +509,7 @@ In the REPL, after `(require "query.rkt")`, define a function `(save name tree)`
 
 ### Part D: on your own (20 minutes)
 
-`(and (and terrace river) (not winter))` has more parentheses than anybody needs. Change `matches?` so that `and` takes any number of parts: `(and terrace river (not winter))`. The pattern `(list 'and parts ...)` collects them all in a list, and `andmap` asks whether a function says yes for each entry. What should `(and)` alone answer? There is no solution here.
+`(and (and terrace river) (not winter))` has more parentheses than anybody needs. Change `matches?` so that `and` takes any number of parts: `(and terrace river (not winter))`. The pattern `(list 'and parts ...)` collects them all in a list, and `andmap` asks whether a function says yes for each entry. What should `(and)` alone answer? There is no solution here, but [the checks](#how-to-check-your-solution) help.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -508,13 +555,14 @@ It costs one quote and one word more, and a reader has nothing new to learn. For
 - The expansion and your paper agree, apart from spaces and line breaks.
 - A second query works too. `(define-query in-june (and (since 2026-06) (before 2026-07)))`, applied to the notes that `outside` leaves over, finds only the café on the roof.
 - Counter-check: leave out the quote before `tree` in the macro. Racket must complain that `terrace` is unknown.
+- Part D: `(and (and terrace (not winter)) (since 2026-05))` and `(and terrace (not winter) (since 2026-05))` find the same two notes, and `saved.rkt` still works. For `(and)`, take one part after the other away from a query. Each step may only add notes, so the last one must not find fewer than the step before.
 
 Saved queries are the idea to take back to Aimee: a name for a frequent question. Such a query must be stored as data and never run as code.
 
 ## Summary
 
 - An S-expression is a single thing or a list of S-expressions. The parentheses are the syntax tree, typed by hand.
-- In a REPL you try out a program in conversation. A closure is a function that keeps the variables around it.
+- In a REPL you try out a program in conversation. A closure is a function that keeps the variables around it. A tail call needs no new place on the stack.
 - In a homoiconic language, programs are ordinary data. `read` turns text into data, `eval` runs it, and foreign text must never get that far.
 - A macro turns code into code before the program runs. Look at the expansion, above all for code that appears twice.
 - Conditional expressions, garbage collection, functions as values and closures were at home in the Lisp family early on.
@@ -542,7 +590,7 @@ December, the back room again. Your neighbor asks whether it was only parenthese
 
 ### New terms
 
-S-expression, REPL, closure, homoiconicity, macro. Short explanations are in the glossary (chapter @glossary).
+S-expression, REPL, closure, tail call, homoiconicity, macro. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -551,19 +599,20 @@ Between your text and the processor there are more translations than a macro. Ch
 ## Sources {-}
 
 1. John McCarthy: "History of Lisp", 1979, sections "Introduction", "LISP prehistory" and "The implementation of LISP", <https://www-formal.stanford.edu/jmc/history/lisp/lisp.html>
-2. John McCarthy: "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM, April 1960, reprint of 1995, <https://informatik.uni-bremen.de/agbkb/lehre/pi3/folien/McCarthy-60.pdf>
-3. Gerald Jay Sussman, Guy Lewis Steele Jr.: "SCHEME: An Interpreter for Extended Lambda Calculus", MIT, AI Memo 349, December 1975, <https://research.scheme.org/lambda-papers/lambda-papers-scheme-report.html>
-4. "Revised(5) Report on the Algorithmic Language Scheme", section "Introduction", <https://people.csail.mit.edu/jaffer/r5rs/Introduction.html>
-5. Common Lisp HyperSpec, section 1.1.2 "History", <https://cs.colostate.edu/meps/HyperSpec/Body/sec_1-1-2.html>
-6. Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi, Eli Barzilay, Jay McCarthy, Sam Tobin-Hochstadt: "The Racket Manifesto", SNAPL 2015, <https://users.cs.northwestern.edu/~robby/pubs/papers/manifesto.pdf>
-7. Rich Hickey: "A History of Clojure", abstract, 2020, <https://hopl4.sigplan.org/details/hopl-4-papers/9/A-History-of-Clojure>
-8. Clojure, "Rationale", <https://clojure.org/rationale>
-9. Racket, "PLT Scheme is a Racket", <https://www.racket-lang.org/new-name.html>
-10. Racket, download page of version 9.0, <https://download.racket-lang.org/releases/9.0>
-11. The Go Programming Language Specification, section "Function literals", <https://go.dev/ref/spec>
+2. Gerald Jay Sussman, Guy Lewis Steele Jr.: "SCHEME: An Interpreter for Extended Lambda Calculus", MIT, AI Memo 349, December 1975, <https://research.scheme.org/lambda-papers/lambda-papers-scheme-report.html>
+3. Common Lisp HyperSpec, section 1.1.2 "History", <https://cs.colostate.edu/meps/HyperSpec/Body/sec_1-1-2.html>
+4. Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi, Eli Barzilay, Jay McCarthy, Sam Tobin-Hochstadt: "The Racket Manifesto", SNAPL 2015, <https://users.cs.northwestern.edu/~robby/pubs/papers/manifesto.pdf>
+5. Rich Hickey: "A History of Clojure", abstract, 2020, <https://hopl4.sigplan.org/details/hopl-4-papers/9/A-History-of-Clojure>
+6. Clojure, "Rationale", <https://clojure.org/rationale>
+7. Racket, "PLT Scheme is a Racket", <https://www.racket-lang.org/new-name.html>
+8. Racket, download page of version 8.18, <https://download.racket-lang.org/releases/8.18/>
+9. "Revised(5) Report on the Algorithmic Language Scheme", section "Introduction", <https://people.csail.mit.edu/jaffer/r5rs/Introduction.html>
+10. The Go Programming Language Specification, section "Function literals", <https://go.dev/ref/spec>
+11. "Revised(5) Report on the Algorithmic Language Scheme", section 3.5 "Proper tail recursion", <https://groups.csail.mit.edu/mac/ftpdir/scheme-reports/r5rs-html.old/r5rs_22.html>
 12. "Don't say 'Homoiconic'", 2018, <https://www.expressionsofchange.org/dont-say-homoiconic/>
 13. Python documentation, "ast: Abstract syntax trees", <https://docs.python.org/3/library/ast.html>
-14. The Racket Guide, section "Pattern-Based Macros", <https://docs.racket-lang.org/guide/pattern-macros.html>
-15. The Rust Reference, chapters "Influences" and "Macros By Example", <https://doc.rust-lang.org/reference/influences.html>
+14. John McCarthy: "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM, April 1960, reprint of 1995, <https://informatik.uni-bremen.de/agbkb/lehre/pi3/folien/McCarthy-60.pdf>
+15. The Racket Guide, section "Pattern-Based Macros", <https://docs.racket-lang.org/guide/pattern-macros.html>
+16. The Rust Reference, chapters "Influences" and "Macros By Example", <https://doc.rust-lang.org/reference/influences.html>
 
 The round in the bicycle workshop, its helmet and all notes are invented.

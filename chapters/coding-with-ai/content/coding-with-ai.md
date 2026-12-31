@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @ai-as-tutor, @first-tests, @versions and @clean-code, and your folder `aimee` with the Go module from chapter @query-language. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. All code by an AI is real and comes from small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0): Qwen3.5 4B, and in one named place Granite 4.1 8B, both from the registry Docker Hub. Each request was sent once, and the first answer counts. The machine had four processor cores and no graphics card. No rented AI service was tried out, and neither were macOS and Windows.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. All code by an AI is real. Most of it comes from small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0): Qwen3.5 4B, and in one named place Granite 4.1 8B, both from the registry Docker Hub. The machine had four processor cores and no graphics card. One request also went to a large rented model, `claude-sonnet-5-6` of Anthropic, on 31 December 2026. Each request was sent once, and the first answer counts. Other rented services, macOS and Windows were not tried out.
 
 ## Four minutes, 134 lines: who checks them?
 
@@ -45,7 +45,7 @@ $ go build .
 
 It has never run, because nobody ran it. Having a program written by another program is called **code generation**. That is much older than AI: a compiler generates machine code, by fixed rules, and with the same input it always does the same. A language model generates what usually stands in such a place. The result can be right, and it looks the same when it is wrong.
 
-A large rented model would make fewer mistakes here, and you would wait seconds. It would not take the last step off you, because somebody has to say what is accepted. To somebody who works alone, an AI is a second person who writes. The checking stays with you, and this chapter is about doing it well.
+A large rented model makes fewer mistakes, and you wait seconds. [We tried that too](#the-same-request-a-stronger-model), and one of our tests stayed red all the same. The machine can write for you, but it cannot accept the result for you, and this chapter is about doing that well.
 
 There is a name for the opposite. In February 2025, Andrej Karpathy, who had worked on AI for many years, called it **vibe coding**: say what you want, accept everything without reading it, and paste each error message back in until it runs. Karpathy meant projects for a weekend that are thrown away afterwards. The word was soon used for all programming with AI, and Simon Willison objected: whoever checks, tests and can explain the code is developing software, no matter who typed it. Willison's rule is simple: do not commit code that you could not explain to somebody else [1]. For a party game, vibe coding is great fun. Aimee has your notes in it.
 
@@ -275,17 +275,7 @@ date,title,text
 
 The answer had 195 lines. It read the text line by line and split each line with a function of its own, `parseCSVFields`. You can stop at this point. Go through the list again: a field with a line break cannot be read line by line, whatever the rest looks like. And Go has a package for this format, `encoding/csv`, which the same model had recommended for calendars, of all things.
 
-If you read on out of curiosity, you find the end of that function:
-
-```go {file=answers/csv.txt}
-	if inQuotes {
-		fields = append(fields, current.String())
-	}
-	
-	return fields
-```
-
-The last field of a line is kept only if a quote is still open. So the heading `date,title,text` has no column `text`, and the function refuses every normal table with `missing required columns`. That would have been quick to repair. The repair would have been a mistake, because the wrong direction would have stayed.
+If you read on out of curiosity, you find that it also forgets the last column of every line, and so refuses every normal table. That would have been quick to repair. The repair would have been a mistake, because the wrong direction would have stayed.
 
 This was partly our own fault. The specification did not say what we knew. We added a rule, "Read the rows with the package encoding/csv", and threw the first answer away. The second one used the package, and it looked for the names of the columns in *every* row. Our typical file ended with `line 1: invalid date format 'date'`: it had taken the heading for a note.
 
@@ -462,11 +452,41 @@ func Import(name string, data []byte) ([]Note, error) {
 
 It also takes over what all three need: it refuses files that are too large or not in UTF-8, and it puts the name of the file in front of every error. It opens no file and writes none, so it is easy to test, and a web page can use it later just as well as a command.
 
+### The same request, a stronger model
+
+Would all this have been unnecessary with a better model? We sent `requests/ics.txt`, the eight rules for the whole importer, once more and unchanged, this time to `claude-sonnet-5-6`, a large rented model of Anthropic. (The draft of this chapter was written with a Claude model too. Take this as one measurement, not as a recommendation.) It had one answer, without a compiler and without a second try.
+
+After 16 seconds, 99 lines were there. They compile, `go vet` has nothing to say, and there is no "But wait". And look at this piece:
+
+```go {file=answers/ics-sonnet.txt}
+		case name == "BEGIN":
+			nested++
+		case name == "END":
+			if nested > 0 {
+				nested--
+			}
+		case nested == 0:
+			props[name] = value
+		}
+```
+
+It counts how deep it is inside the event, and takes only what belongs to the event itself. This is the alarm, about which our request says nothing. The model had thought of what we had forgotten. Then we put the file in the place of our `ics.go`, moved `unescape_test.go` aside, because it tests a function that is now gone, and ran our tests for calendars:
+
+```console {os=all}
+$ go test ./importer
+--- FAIL: TestICSRefuses (0.00s)
+    ics_test.go:55: no day: got [{"" "Bins" ""}], <nil>, want only an error
+```
+
+All other cases are green. An event without a day has become a note without a date. Is that wrong? Read the request again. Rule 6 says of the date: "It must be a real day, otherwise return an error." The type `Note`, a few lines above, says: `"" if there is none`. Both sentences are ours, and for this event they contradict each other. The model chose one of them. That is allowed, but neither a comment nor a word beside the code says that there was a choice.
+
+So the better model has not ended the checking. It has moved it. With the small one, we asked "does it compile?" and "does it do what we said?". With the large one, a harder question is left: *did we say what we want?* No compiler asks it. This time a test did, because it was written by somebody who had an opinion on the matter. The repair belongs in the request: "An event without DTSTART is an error."
+
 ### A million lines at once: the case of Bun
 
 Does the procedure hold for something large? Bun, a program that runs JavaScript outside the browser, was written in Zig, a language in which you free memory by hand, as in C. In May 2026 it was moved to Rust, by one developer with an AI, in eleven days from the first line to the merge. This is what Jarred Sumner, who started Bun, reports [6].
 
-First, who is speaking? Bun belongs to Anthropic, the company that makes Claude, and the code was written with a Claude model. The report comes from the seller, so to speak. The draft of this chapter was written with a Claude model too.
+First, who is speaking? Bun belongs to Anthropic, the company that makes Claude, and the code was written with a Claude model. The report comes from the seller, so to speak.
 
 The reason was a long list of crashes and leaks, many of them memory used after it was freed, or never freed. Safe Rust refuses most of the first kind when compiling, as you saw in chapter @memory. The team had 535,496 lines of Zig. Look at what came before the first translated line:
 
@@ -564,6 +584,7 @@ The small letters are forgotten. A function `cleanRunes`, which nobody asked for
 - If two rounds bring no progress, ask for less. Commit every accepted part.
 - Review the direction first. Look up every foreign package yourself.
 - The compiler checks types, tests check results, a review checks sense. None of them notices a gap in the specification. Real files do.
+- A stronger model moves the checking from "does it compile?" to "did we say what we want?". Where a request contradicts itself, it chooses, and may not mention it.
 - What is quicker to write than to describe, write yourself.
 - A large translation needs rules, a trial and tests that existed before. Even then, faults come in with all tests green.
 
@@ -577,6 +598,7 @@ Aimee knows about the book club now. The next meeting is in the kitchen at Vera'
 4. An AI recommends a package, and the installation works. Why is that no proof of anything?
 5. The Rust answer compiles and returns `20260514-05-14`. Why does Rust not object?
 6. All tests are green, and still "Reminder" was in the note. Where was the fault?
+7. The large model turned an event without a day into a note without a date. Why was that not simply its mistake?
 
 <details>
 <summary>Answers</summary>
@@ -587,6 +609,7 @@ Aimee knows about the book club now. The next meeting is in the kitchen at Vera'
 4. Anybody can publish a package, also under a name that models like to invent. You want to know who is behind it.
 5. The types are right: a number was read and a text returned. What the text should say stands only in the specification.
 6. In the specification. It did not mention alarms, so neither the code nor the tests did.
+7. The request said both: a date must be a real day, and it is empty if there is none. What can be held against the model is that it did not point out the contradiction.
 
 </details>
 

@@ -29,7 +29,7 @@ Oskar has five copies of the raffle program and ten minutes left. The section on
   A merge without a conflict and the figure. Then two changes of the same line, and a solution that neither side had.
   - When both sides changed the same line
 - Undo a change
-  `restore`, `--amend`, `revert`, `reflog`, by how far the mistake has come.
+  `restore`, `stash` for unfinished work, `--amend`, `revert`, `reflog`, by how far the mistake has come.
   - Not committed yet
   - The last commit, not shared yet
   - A commit that others may have, or an older one
@@ -38,7 +38,14 @@ Oskar has five copies of the raffle program and ten minutes left. The section on
   Oskar's history from `history.py`. First by hand, then with `git bisect run`.
 - Pull requests and code review
   What the services add to Git. Oskar's commit through the eyes of a reviewer. Review alone, and of the work of an AI.
+  - Practice without a service
+    A bare copy as the remote, a second clone, a refused push.
+  - Both have worked: merge or rebase
+    `fetch`, `rebase origin/main`, a new number, and the rule never to rebase what others may have.
+  - The pull request
   - Review without a second person
+  - A new state that somebody else wrote
+    The habit for part II: commit, branch, copy, `git status --short` and `git diff --stat`.
 - What stays out of the repository
   A table with reasons, a clone as the proof, a key that stays in the history.
   - A key that was in Git is burnt
@@ -59,21 +66,25 @@ Oskar has five copies of the raffle program and ten minutes left. The section on
 - `__pycache__` in a repository stops `git bisect reset`, so `raffle` begins with a `.gitignore`.
 - Case 4 of the exercise merges without a conflict, the tests stay green, and the program is broken.
 - No nested `.git` in the repository of the book.
+- `git diff --stat` does not list new files. Show `git status --short` beside it.
+- `festival` comes from `history.py`, so `cd3fd45` is the same for everybody. The ids of the two commits after it are not.
 
 ## New terms
-version control system (Versionsverwaltung), repository (Repository), commit (Commit), branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request (Pull Request), code review (Codedurchsicht)
+version control system (Versionsverwaltung), repository (Repository), commit (Commit), branch (Zweig), merge (Zusammenführung), conflict (Konflikt), remote (Entferntes Repository), rebase (Rebase), pull request (Pull Request), code review (Codedurchsicht)
 
 ## Sources
 - Scott Chacon, Ben Straub: Pro Git, section "A Short History of Git", <https://git-scm.com/book/en/v2/Getting-Started-A-Short-History-of-Git>
 - Scott Chacon, Ben Straub: Pro Git, section "Installing Git", <https://git-scm.com/book/en/v2/Getting-Started-Installing-Git>
 - Git documentation, "gitignore", <https://git-scm.com/docs/gitignore>
 - Scott Chacon, Ben Straub: Pro Git, section "What is Git?", <https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F>
-- Wikipedia: "Merkle tree", <https://en.wikipedia.org/wiki/Merkle_tree>
+- Ralph C. Merkle: "Method of providing digital signatures", patent US 4309569, filed on 5 September 1979, <https://patents.google.com/patent/US4309569>
 - Git documentation, "BreakingChanges", section "Git 3.0", <https://git-scm.com/docs/BreakingChanges>
 - Scott Chacon, Ben Straub: Pro Git, section "Signing Your Work", <https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work>
 - Scott Chacon, Ben Straub: Pro Git, section "Branches in a Nutshell", <https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell>
+- Git documentation, "git-stash", <https://git-scm.com/docs/git-stash>
 - Git documentation, "git-reflog", <https://git-scm.com/docs/git-reflog>
 - Git documentation, "git-bisect", <https://git-scm.com/docs/git-bisect>
+- Scott Chacon, Ben Straub: Pro Git, section "Rebasing", <https://git-scm.com/book/en/v2/Git-Branching-Rebasing>
 - GitHub documentation, "About pull requests", <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>
 - Google Engineering Practices, "What to look for in a code review", <https://google.github.io/eng-practices/review/reviewer/looking-for.html>
 - Google Engineering Practices, "Small CLs", <https://google.github.io/eng-practices/review/developer/small-cls.html>

@@ -33,8 +33,8 @@ At a family table, an uncle advises against studying computer science, because A
   Garmisch, Moore, part II as an answer, Unix and C.
 - 1979: a computer of one's own
   Kildall and the BIOS, Bricklin and the spreadsheet.
-- 1983 to 2006: sharing and renting
-  Free software, web, cloud in short, with links to their chapters. The pendulum.
+- 1983 to 2015: sharing and renting
+  Free software, web, cloud in short, with links to their chapters. One paragraph for 2007 to 2015: iPhone, GitHub, DevOps, Docker. The pendulum.
 - 2022: the scarce thing is no longer the text
   AI: what is familiar, and what is different from a compiler. Box for a story from Ralf.
 - Five questions for the next revolution
@@ -56,25 +56,32 @@ At a family table, an uncle advises against studying computer science, because A
 - Two boxes `[CHECK: story from Ralf ...]` wait for Ralf's own memories. Never fill them with something invented.
 - No biographies. A person comes in with a problem and its answer.
 - The old programs were really run. Their output with a wrong card belongs to these compilers; do not call it the behavior of the language.
+- The look back at all of part II stands at the end of the summary, because the chapter closes the part.
+- @styles, @types, @first-tests and @declarative are chapters of part I.
 - No prediction about the future of AI.
 
 ## New terms
 punched card (Lochkarte), batch processing (Stapelverarbeitung), time sharing (Time-Sharing), software crisis (Softwarekrise), spreadsheet (Tabellenkalkulation), mainframe (Großrechner)
 
 ## Sources
-- Wikipedia: "The Last One (software)", with the explanation of the name after InfoWorld, 25 May 1981, <https://en.wikipedia.org/wiki/The_Last_One_(software)>
+- David Tebbutt: "The Last One", Personal Computer World, February 1981, <https://tebbo.com/archive/pw8102.htm>
 - IEEE Spectrum: "The Women Behind ENIAC", on the research and the book by Kathy Kleiman, 2022, <https://spectrum.ieee.org/the-women-behind-eniac>
 - American Physical Society, APS News: "December 1945: The ENIAC Computer Runs Its First, Top-Secret Program", December 2022, <https://aps.org/publications/apsnews/202212/history.cfm>
 - Columbia University Computing History: "The ENIAC", with a memory of Franz Alt, <https://columbia.edu/cu/computinghistory/eniac.html>
 - John Backus: "The History of FORTRAN I, II, and III", 1978, <https://softwarepreservation.computerhistory.org/FORTRAN/paper/p25-backus.pdf>
 - IEEE Spectrum: "Jean Sammet: An Accidental Computer Programmer", <https://spectrum.ieee.org/jean-sammet-accidental-computer-programmer>
-- Wikipedia: "Computer programming in the punched card era", <https://en.wikipedia.org/wiki/Computer_programming_in_the_punched_card_era>
 - "The Compatible Time Sharing System (1961-1973), Fiftieth Anniversary Commemorative Overview", IEEE Computer Society, 2011, <https://people.csail.mit.edu/saltzer/Multics/CTSS-Documents/CTSS_50th_anniversary_web_03.pdf>
 - Dartmouth College: "BASIC Begins at Dartmouth", <https://www.dartmouth.edu/basicfifty/basic.html>
+- Columbia University Computing History, page on punched cards, <https://columbia.edu/cu/computinghistory/cards.html>
 - Brian Randell: "Fifty Years of Software Engineering, or The View from Garmisch", 2018, <https://arxiv.org/abs/1805.02742>
 - Computer History Museum: "1965: 'Moore's Law' Predicts the Future of Integrated Circuits", <https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/>
 - Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
 - Computer History Museum: "Fifty Years of the Personal Computer Operating System", 2024, <https://computerhistory.org/blog/fifty-years-of-the-personal-computer-oper>
-- Wikipedia: "VisiCalc", <https://en.wikipedia.org/wiki/VisiCalc>
+- Dan Bricklin: "A Problem That Changed The World", talk at TEDxBeaconStreet, transcript, <https://singjupost.com/a-problem-that-changed-the-world-dan-bricklin-at-tedxbeaconstreet-transcript/>
+- Charles Babbage Institute: Oral history 402, Dan Bricklin and Bob Frankston, 7 May 2004, <https://conservancy.umn.edu/server/api/core/bitstreams/2ddf0603-bff4-47fa-aa10-ee3bfcf9a10c/content>
 - Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
 - AWS News Blog: "Eight Years (And Counting) of Cloud Computing", 2014, <https://aws.amazon.com/blogs/aws/eight-years-and-counting-of-cloud-computing>
+- Apple: "Apple Reinvents the Phone with iPhone", 9 January 2007, <https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html>
+- Chris Wanstrath: "We Launched", GitHub Blog, 10 April 2008, <https://blog.github.com/news-insights/the-library/we-launched/>
+- John Willis: "The Convergence of DevOps", 30 March 2012, <https://itrevolution.com/articles/the-convergence-of-devops/>
+- Docker: "Docker: Nine Years YOUNG", 2022, <https://www.docker.com/blog/docker-nine-years-young/>

@@ -7,7 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you work with somebody who will have forgotten everything in half a year. With AI: it starts every task without having been there, and it writes faster than anybody can understand.
 - **Languages:** Python leads. Rust and Go only for the mark "deprecated".
 - **Aimee:** unchanged. The chapter uses `rounds`, a small program with a history by four people.
-- **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution); also Tom DeMarco and Tim Lister.
+- **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution); also Tom DeMarco and Tim Lister, Kent Beck and Ron Jeffries (user stories), Ken Schwaber and Jeff Sutherland (Scrum), David J. Anderson (Kanban).
 - **Security Book:** `own-scripts`: a script of the predecessor that nobody has read; in "The bus factor".
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. The history of `rounds` is made by a script. Not tried out by hand: macOS, Windows.
 
@@ -23,6 +23,8 @@ Levin has moved away, and nobody knows why the pause is seven seconds. Adaeze ch
   `history.py` makes the repository `rounds`, `knows.py` asks it. The numbers of the study, and what the list cannot say. Four ways to raise the number.
 - Agreements: decide once, then let a machine check
   One page in the repository, the definition of done. `agreed.py` checks the prefix `maybe_` of the chapters @files-and-errors and @types with the syntax tree. Its gaps.
+  - Which wish comes first?
+    Issues, a user story of the kitchen, a board. Scrum and Kanban in a table: where from, how, what each solves and costs. The limit of two is reached by the branches `meters` and `minutes`, which collide in the next section.
 - Small changes, merged often
   Two green branches, one red merge: kilometers and meters. Test the result of the merge, merge often, cut the work.
 - Change what others use
@@ -60,18 +62,25 @@ Levin has moved away, and nobody knows why the pause is seven seconds. Adaeze ch
 - Ralf asked for this chapter on 29 December 2026: how to write software in teams, and how to write stable and maintainable programs.
 - The chapter collects what others explain. It points to them and does not explain it again.
 - `knows.py` counts commits. It must never look like a way to compare people.
+- The board fits the history in `history.py`: 13 and 14 are the open branches. Change both together.
+- Scrum and Kanban stand side by side with their price. Neither is recommended for everybody.
 - The names, dates and e-mail addresses in `history.py` are fixed, so that every reader gets the same history.
 - `warnings.deprecated` needs Python 3.13.
 - The numbers of the survey by DORA show that things occur together, and no cause.
 
 ## New terms
-maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
+maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), user story, Scrum, Kanban, semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
 
 ## Sources
 - Titus Winters, Tom Manshreck, Hyrum Wright (editors): "Software Engineering at Google", O'Reilly 2020, chapter 1, "What Is Software Engineering?", <https://abseil.io/resources/swe-book/html/ch01.html>
 - Meir M. Lehman: "Programs, Life Cycles, and Laws of Software Evolution", Proceedings of the IEEE 68, September 1980, pages 1060 to 1076, <https://gwern.net/doc/cs/1980-lehman.pdf>
 - Brian Fitzpatrick: "How to Work Well on Teams", chapter 2 of the book in [1], <https://abseil.io/resources/swe-book/html/ch02.html>
 - Guilherme Avelino, Leonardo Passos, Andre Hora, Marco Tulio Valente: "A Novel Approach for Estimating Truck Factors", 22 April 2016, <https://arxiv.org/abs/1604.06766>
+- Martin Fowler: "UserStory", 22 April 2013, <https://www.martinfowler.com/bliki/UserStory.html>
+- Ron Jeffries: "Essential XP: Card, Conversation, Confirmation", 30 August 2001, <https://ronjeffries.com/xprog/articles/expcardconversationconfirmation>
+- Ken Schwaber, Jeff Sutherland: "The Scrum Guide", November 2020, <https://scrumguides.org/scrum-guide>
+- Toyota UK Magazine: "Kanban - Toyota Production System guide", <https://mag.toyota.co.uk/kanban-toyota-production-system/>
+- David J. Anderson: "A Brief History of Kanban for Knowledge Work", 21 July 2014, <https://djaa.com/?p=9477>
 - Martin Fowler: "Semantic Conflict", 4 August 2011, <https://martinfowler.com/bliki/SemanticConflict.html>
 - DORA: "Trunk-based development", <https://dora.dev/capabilities/trunk-based-development/>
 - "Hyrum's Law", <https://www.hyrumslaw.com/>
@@ -83,7 +92,7 @@ maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor),
 - Google Engineering Practices, "The Standard of Code Review", <https://google.github.io/eng-practices/review/reviewer/standard.html>
 - Martin Fowler: "Code Ownership", 12 May 2006, <https://martinfowler.com/bliki/CodeOwnership.html>
 - Birgitta Böckeler, Nina Siessegger: "On Pair Programming", 15 January 2020, <https://martinfowler.com/articles/on-pair-programming.html>
-- Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", 1987, after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams>
+- Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", first edition 1987, preface and contents of the third edition of 2013, <https://ptgmedia.pearsoncmg.com/images/9780321934116/samplepages/0321934113.pdf>
 - Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
 - Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
 - DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>

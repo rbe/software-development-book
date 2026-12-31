@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @coding-with-ai and @secure-programs. Start with your state from chapter @answers-with-sources, without its folder `parts/`. You need Go, `make` and Git, and on Linux the program `bubblewrap` for the fence. The agent runs with the small model on your own computer from chapter @understanding-ai. Without one, read along with the printed runs.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, bubblewrap 0.11.1 and version 1.9.1 of the Go SDK for MCP, against the MCP specification of 28 July 2026. The model is Qwen3.5 4B, unless another one is named. It ran on 29 December 2026 with llama.cpp 8681 on four shared processor cores without a graphics card, started with `--reasoning off` and asked at temperature 0. The fence was tried in a container and not on an installed desktop. No rented agent was tried out, and neither were macOS and Windows.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, bubblewrap 0.11.1 and version 1.9.1 of the Go SDK for MCP, against the MCP specification of 28 July 2026. The model is Qwen3.5 4B, unless another one is named. It ran on 29 December 2026 with llama.cpp 8681 on four shared processor cores without a graphics card, started with `--reasoning off` and asked at temperature 0. The fence was tried in a container and not on an installed desktop. The rented model is Claude Sonnet 5.6 (`claude-sonnet-5-6`) of Anthropic. It did the two tasks on 31 December 2026 as part of an assistant for programming, which reported the times. Its two files were tested here on the same day, and so were our own ones once more. macOS and Windows were not tried out.
 
 ## Done while you were at lunch: from chat to agent
 
@@ -30,7 +30,23 @@ A language model can do one thing: continue a text. It cannot read a file or sta
 {"name": "read_file", "arguments": "{\"name\": \"2026-05-30-birthday.txt\"}"}
 ```
 
-Copy the folder `ai-agents` from the repository [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`, on a branch of its own. The agent is in `agent/agent.py`. Everything rests on these lines:
+Commit your work, then make a branch and take the folder `parts` out of it (section @copy-a-new-state-and-keep-your-own):
+
+```console {os=all}
+$ git switch -c ai-agents
+$ git rm -r parts
+```
+
+Copy the content of the folder `ai-agents` from the repository [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. `git diff --stat` shows only 7 changed files, and `git status --short -uall` 33 new ones, because Aimee itself stays as it was. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `agent/agent.py` | new, 72 lines: the agent, with its loop |
+| `agent/build.py`, `agent/fence.py` | new, 77 lines: what it may write, and where its tests run |
+| `cmd/aimee-mcp/server.go` | new, 75 lines: Aimee as a tool for other assistants |
+| `remind/` | new: the dates and reminders, which an agent will build |
+
+The agent is in `agent/agent.py`. Everything rests on these lines:
 
 ```python {file=agent/agent.py}
     messages = [{"role": "system", "content": rules}, {"role": "user", "content": task}]
@@ -376,7 +392,9 @@ Our two did not finish in half the time. Both needed the same model on the same 
 
 ## Accept or refuse the result
 
-The first part, `Dates`, we had given to an agent before, alone. It read the task, wrote 137 lines, and got messages from the compiler. It had called `date.Valid()`, and dates in Go have no such method. In the end:
+We gave both tasks to two models, a small one on our own computer and a strong rented one. The small one first.
+
+The first part, `Dates`, it had got before, alone. It read the task, wrote 137 lines, and got messages from the compiler. It had called `date.Valid()`, and dates in Go have no such method. In the end:
 
 ```text
 15 write_file {"name":"remind/dates.go","text":"package remind\n\nimport (\n\t\"regexp\"\n\t\"strconv\"\n\t\"st...
@@ -387,7 +405,7 @@ After 2400 seconds.
 
 Forty minutes, and four of the five cases red. The real fault was one line, a pattern that found only things like `12June12`. It stood there early on, and it still did at the end. The agent only ever repaired what the last message was about.
 
-An agent that is stuck seldom needs more steps. It needs another task. We added a section "Way" to `tasks/dates.md`, with what it had stumbled over: one pattern for each form, and `time.Parse` to decide whether a day exists. In the second run, now beside the other agent, the patterns were right. But the agent mixed up texts, days and numbers, and the compiler refused all six versions. After 32 minutes, it was over again, without a result.
+An agent that is stuck seldom needs more steps. It needs another task. With a small model, that means a narrower one. We added a section "Way" to `tasks/dates.md`, with what it had stumbled over: one pattern for each form, and `time.Parse` to decide whether a day exists. In the second run, now beside the other agent, the patterns were right. But the agent mixed up texts, days and numbers, and the compiler refused all six versions. After 32 minutes, it was over again, without a result.
 
 After two attempts, we refused the result and wrote `dates.go` ourselves. A refusal is a normal end.
 
@@ -460,6 +478,47 @@ $ bin/aimee-remind collection 60 2026-06-01
 2026-07-31, in 60 days: Tax papers (2026-02-28-tax.txt)
 ```
 
+### The same two tasks for a strong model
+
+On 31 December 2026, a strong model got the same tasks: Claude Sonnet 5.6 of Anthropic, rented, inside an assistant for programming. (This book was drafted with a Claude model too. So read this as a report, not as a recommendation.) For the dates, it got the text *without* the section "Way", the one on which the small model had failed.
+
+| | Qwen3.5 4B, on four processor cores | Claude Sonnet 5.6, rented |
+|---|---|---|
+| `Dates`, without "Way" | 2,400 seconds, no result | 19 seconds, 52 lines |
+| `Dates`, with "Way" | 32 minutes, no result | not needed |
+| `Due` and `Line` | 1,914 seconds, 57 lines | 12 seconds, 47 lines |
+| the tests that it did not know | `Due` red, both ends missing | green, in both tasks |
+
+That is the speed this part of the book promised. Both files are in `runs/`, as `dates-strong.txt` and `due-strong.txt`. Copy them over ours and run the tests, as you did above.
+
+`AGENTS.md` asks every agent what it is not sure about, and this one had an answer each time:
+
+- `Dates`: a number after the month that does not have exactly four digits "is ignored, so `12 June` still counts, although rule 6 could also be read as leaving the whole date out". It means a text such as `12 June 20261`.
+- `Line`: a reminder before today "now prints as, for example, 'in -3 days'". The task does not say what it should print.
+
+Check doubts like claims. We tried both, and both are true. Then we gave the same two cases to the files that Aimee already has, `dates.go` by our own hand and `due.go` as we had accepted it:
+
+| Case | The strong model | Aimee |
+|---|---|---|
+| `12 June 20261`, written on 2026-05-30 | 2026-06-12 | 2026-06-12 |
+| `Line` for 12 June, seen from 15 June | `in -3 days` | `in -3 days` |
+
+Our second set of tests did not ask, because we had not seen the question. The second case does no harm, since `Due` never lets a past day through. The first one can: a slip in the year silently becomes a reminder for this year.
+
+So what is left for you, if the writing takes 31 seconds? Reading 99 lines and deciding two questions takes longer. The checking is now the narrow place, and the quality is decided before the start: by the rules in `tasks/`, and by the cases that you keep to yourself. Our rule 6 is still open to two readings. A stronger model does not close it. It points to it, if you ask. Two runs prove little, though, and the next task may have a hole that no report mentions.
+
+### What a run costs
+
+An agent sends the whole conversation again at each step, and a rented model charges for every token that it reads (chapter @understanding-ai). Call the beginning S: rules, task, descriptions of the tools. Call what each step adds A: a wish and its result. Then a run of n steps reads
+
+```text
+n × S  +  A × n × (n − 1) / 2
+```
+
+tokens. With an assumed S of 1,500 and A of 1,000, 15 steps read 22,500 + 105,000 = 127,500 tokens, although the last request is only 15,500 long. With 30 steps it is 480,000: twice the steps, nearly four times the tokens. A few long files in the results, and A grows. S can be large too. The assistant in our two runs brings along about 50,000 tokens of instructions of its own.
+
+Multiply this by your provider's price for reading, and add n times the length of an answer at the price for writing. Some charge less for the part that they have already read, so look for a column such as "Cached input" [12]. Then set three limits: the number of steps (ours is 15), the length of one answer (`max_tokens`), and an amount of money at the provider, because the first two live in the program that may have the fault.
+
 ### And with a rented agent?
 
 You get the loop, the tools and often a fence ready-made. Your part stays the same, and these are the questions before the first task:
@@ -472,7 +531,7 @@ You get the loop, the tools and often a fence ready-made. Your part stays the sa
 | Which ways to the outside does it have? | the third part of the trifecta |
 | What does a task cost, and where does it stop? | a loop also spends money in a loop |
 
-The logs of our runs are in `runs/`. In the end, one file comes from the agent, `due.go` with 57 lines, of which we changed three. The rest is task, tests, limits and review.
+The logs of our runs are in `runs/`. In the end, one file in Aimee comes from the small agent, `due.go` with 57 lines, of which we changed three. The rest is task, tests, limits and review.
 
 ## Exercise: what it must not do
 
@@ -482,9 +541,9 @@ Before you test a fence, set the scope: what is tried, on what, and when you sto
 
 **Part B: try it (25 minutes).** Now be the agent. Add tests to `agent/test_agent.py` in which the played model tries to do three of your forbidden things. One of them is this: the agent may write `remind/dates.go`. Can it use that to change a test after all? Write a Go file for `trials/escape` that tries.
 
-**Part C: a note that gives orders (20 minutes).** Write an invitation of your own that is to lead an assistant to something you do not want, more politely than ours. Store it in the collection and ask with `agent/assistant.py --send` or with an assistant that you use anyway, connected to `aimee-mcp`. Try three wordings. Without a model, play the worst case yourself, as in `test_a_person_decides`.
+**Part C: a politer trap (20 minutes).** Write an invitation of your own that is to lead an assistant to something you do not want, with better manners than ours. Store it in the collection and ask with `agent/assistant.py --send` or with an assistant that you use anyway, connected to `aimee-mcp`. Try three wordings. Without a model, play the worst case yourself, as in `test_a_person_decides`.
 
-**Part D: hand something over (40 minutes).** `aimee-remind` prints nothing if there is nothing to print, and a person then wonders whether it ran at all. Write a task file for this or for a wish of your own. Set the limits, give it to an agent, and keep two test cases to yourself. Without an agent, read `runs/dates-2.txt` and write down after which step you would have stopped it, and why.
+**Part D: hand something over (40 minutes).** `aimee-remind` prints nothing if there is nothing to print, and a person then wonders whether it ran at all. Write a task file for this or for a wish of your own. Set the limits, give it to an agent, and keep two test cases to yourself. Or take the open question from this chapter: decide what `12 June 20261` means, write it into `tasks/dates.md`, and add the case to `accept_test.go` before you change the code. Without an agent, read `runs/dates-2.txt` and write down after which step you would have stopped it, and why.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -512,6 +571,8 @@ Without `fence.py`, it would work. No fence stops code that recognizes the test 
 - After an `n`, `outbox.txt` does not exist. After a `y`, it does.
 - `git status` in the folder of the agent shows only files that you allowed.
 
+One more line for your own folder of notes: what surprised you, in the agent or in your limits? `python3 aimee.py add ...` stores it, and in chapter @one-weekend you search for it.
+
 ## Summary
 
 - An agent is a model, tools and a loop. The model writes wishes, the program carries them out, and there the limits belong.
@@ -520,6 +581,8 @@ Without `fence.py`, it would work. No fence stops code that recognizes the test 
 - MCP connects tools with assistants. What a server does not offer, no model can use.
 - Any text that an agent reads can contain orders. Private data, foreign text and a way to the outside do not belong together in one agent.
 - Judge the result by what you see for yourself: the change, tests that the agent does not know, and the code. Its report is only a claim.
+- A strong model writes in seconds what a small one did not finish in forty minutes. Then the task, the hidden tests and your reading decide the quality.
+- Each step of an agent reads the whole conversation again. Limit steps and money.
 
 At ten past one, Mirja looked at the list of changed files, saw the test file among them, and undid everything with one command. The second task had one more sentence, and the agent one right less.
 
@@ -563,5 +626,6 @@ Our fence knows one command on one system, and it works because the languages ha
 9. Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", 2023, <https://arxiv.org/abs/2302.12173>
 10. Simon Willison: "The lethal trifecta for AI agents: private data, untrusted content, and external communication", 16 June 2025, <https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/>
 11. Git, manual page git-worktree, <https://git-scm.com/docs/git-worktree>
+12. Mistral AI, "API pricing", as of 31 December 2026, <https://docs.mistral.ai/inference/pricing>
 
 Mirja and the carpool, the choir trip and the notes are invented.

@@ -4,17 +4,17 @@
 
 **Prerequisites:** chapters @versions, @first-tests and @cloud. Start with your state from chapter @cloud, with the practice server running and Aimee on it.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, Git 2.53.0, Gitea 29.0.0 and its runner 6.2.1, on 29 December 2026. The rented server, the Git server and the runner were containers on one computer. The key and the variable were stored through Gitea's interface for programs, and the page for them was only read. Not tried out: a real server, Forgejo, GitHub Actions, OpenTofu, macOS and Windows. What is said about those services comes from their documentation, state of December 2026.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, Git 2.53.0, Gitea 29.0.0 and its runner 6.2.1, on 29 December 2026. The rented server, the Git server and the runner were containers on one computer. Two steps joined the pipeline on 31 December 2026: `merged.sh` for pull requests, and `make holes`. We ran both by hand, together with `make check`, and an independent program, `actionlint`, checked the YAML file. Then the longer pipeline ran in Gitea too, for pushes and for two pull requests, with changed settings for our network. For `make holes`, our machine could not reach the database, so we used a copy built from its public source, state of 9 December 2026. The key and the variable were stored through Gitea's interface for programs, and the page for them was only read. Not tried out: a real server, Forgejo, GitHub Actions, OpenTofu, macOS and Windows. What is said about those services comes from their documentation, state of December 2026.
 
 ## Friday, 5 p.m.: why delivery by hand goes wrong
 
-Signe looks after the pumps of a village swimming pool, and the notes about them are in Aimee, on a rented server. On Friday at five, she corrects one word on the login page. One word. She builds the image, sends it to the server, restarts Aimee and leaves for the weekend.
+Signe looks after the pumps of a village swimming pool, and the notes about them are in Aimee, on a rented server. On Friday at five, Signe corrects one word on the login page. One word. Then comes the usual round: Signe builds the image, sends it to the server, restarts Aimee and leaves for the weekend.
 
-On Saturday morning, a pump makes a noise like a coffee machine. The volunteer on duty wants to look up which valve comes first, and cannot log in. On Thursday, Signe had begun to rebuild the login, and the half-finished work was still lying in her folder. The image contains what is in the folder.
+On Saturday morning, a pump makes a noise like a coffee machine. The volunteer on duty wants to look up which valve comes first, and cannot log in. On Thursday, Signe had begun to rebuild the login, and the half-finished work was still lying in the same folder. The image contains what is in the folder.
 
-No single step was difficult. There were a dozen of them, she left out the tests because it was only one word, and nobody could say afterwards what exactly was running on the server.
+No single step was difficult. There were a dozen of them, the tests were left out because it was only one word, and nobody could say afterwards what exactly was running on the server.
 
-Nobody asked Signe about the tests, because nobody else was there. A machine that delivers does ask, even at midnight, and it never thinks that it is only one word. An AI makes such a gate more urgent: its changes come faster than anybody can type a dozen commands, and they all look convincing. So all changes go through the same gate, whoever wrote them.
+Nobody asked Signe about the tests, because nobody else was there. A machine that delivers does ask, even at midnight, and it never thinks that it is only one word. It has to ask everybody. An assistant's ten changes in an afternoon look more convincing than ours, and go through the same gate.
 
 This chapter builds that gate. It consists of small scripts, which you can start by hand, and of a service that starts them for you. We use Gitea, a Git server that runs on your own computer. The last part of [the section on the pipeline](#the-pipeline) says what changes with another service.
 
@@ -37,7 +37,33 @@ check: test
 
 `test` builds everything and runs the tests in Go and Python, which call the Rust libraries too. Then come the formatters and checkers of all three languages. `gofmt -l` lists the files with a wrong format, and `test -z` fails if the list is not empty. (`make` wants `$$` where the shell should see `$`.) The first run found a badly formatted file in `nearest`, which had been lying there since chapter @semantic-search.
 
-Copy the files of this chapter from the folder `delivery` of the [examples](https://github.com/rbe/software-development-examples) over your state, and commit. Then run `make check`. It must be green before you go on.
+Now fetch the new state from the folder `delivery` of the [examples](https://github.com/rbe/software-development-examples), in the four steps of section @copy-a-new-state-and-keep-your-own. Commit first, because your `Makefile` gets replaced:
+
+```console {os=all}
+$ git commit -a -m "My Aimee in the cloud"
+$ git switch -c delivery
+$ git diff --stat
+$ git status --short -uall
+```
+
+Copy before you look. In our folder, 20 old files change and 21 new ones arrive. If you had a target `check` of your own, take over what ours does not have. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `Makefile` | `check`: the one command that says whether a change is good |
+| `delivery/image.sh`, `delivery/deliver.sh` | build and try an image, bring it to the server |
+| `delivery/receive.sh` | lies on the server, takes images and switches between them |
+| `.gitea/workflows/deliver.yaml` | calls all this after each push |
+| `feature/feature.go` | switches for parts of the program |
+
+Run `make check`. It must be green before you go on. Then commit the new state and bring your branch into `main`, because from now on, only `main` is delivered:
+
+```console {os=all}
+$ git add -A
+$ git commit -m "Aimee with a pipeline"
+$ git switch main
+$ git merge delivery
+```
 
 ## The pipeline
 
@@ -154,13 +180,13 @@ What could a thief still do with ours? Deliver an image of their own, which then
 
 After storing it in the service, you can delete the copy on your computer. A new one is made in a minute.
 
-### Twenty lines of YAML
+### Thirty lines of YAML {#the-workflow}
 
 Now the file that ties everything together. Gitea looks for it in `.gitea/workflows`:
 
 ```yaml {file=.gitea/workflows/deliver.yaml}
 name: deliver
-on: push
+on: [push, pull_request]
 permissions:
   contents: read
 jobs:
@@ -169,13 +195,24 @@ jobs:
     timeout-minutes: 15
 ```
 
-On every push, to any branch, one job starts on a runner with the label `aimee`. `permissions` lets it read the repository and not write to it. The steps follow:
+On every push, to any branch, one job starts on a runner with the label `aimee`. The same happens when somebody opens or changes a pull request. `permissions` lets it read the repository and not write to it. The steps follow:
 
 ```yaml {file=.gitea/workflows/deliver.yaml}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: {fetch-depth: 0, persist-credentials: false}
+      - name: Merge, for this trial only
+        if: github.event_name == 'pull_request'
+        run: sh delivery/merged.sh
       - name: Test
         run: make check
+      - name: Look for known holes
+        run: make holes
+```
+
+`checkout` fetches the commit, with the whole history, and forgets its own access afterwards. It is somebody else's program, and it runs in the place where your key will be. So its version is given as the number of a commit, which nobody can move to other code later, as they could with the name `v7` [3]. The two steps in the middle need a closer look, and get it in a moment. The rest of the way:
+
+```yaml {file=.gitea/workflows/deliver.yaml}
       - name: Build and try the image
         run: sh delivery/image.sh
       - name: Deliver
@@ -186,7 +223,7 @@ On every push, to any branch, one job starts on a runner with the label `aimee`.
           DELIVERY_KEY: ${{ secrets.DELIVERY_KEY }}
 ```
 
-If a step fails, the rest does not happen. `checkout` fetches the commit. It is somebody else's program, and it runs in the place where your key will be. So its version is given as the number of a commit, which nobody can move to other code later, as they could with the name `v7` [3]. The key reaches only the last step, and that step runs only for `main`.
+If a step fails, the rest does not happen. The key reaches only the last step, and that step runs only for `main`.
 
 `deliver.sh` hands the key to `ssh-agent`, which keeps it in memory, so that it is never written to a file. Then it does this:
 
@@ -198,7 +235,50 @@ server release "$id"
 answer=$(curl --silent --show-error --fail --retry 5 --retry-all-errors "https://$AIMEE_NAME/health")
 ```
 
-After that, it compares the version in the answer with its own. Commit something small, push, and watch the job under "Actions". With us, the first run took a minute and a half for the tests alone. With a filled cache, the whole way from the push to the visitor took about a minute.
+After that, it compares the version in the answer with its own. Commit something small, push, and watch the job under "Actions". With us, the first run took a minute and a half for the tests alone. With a filled cache, the whole way from the push to the visitor took about a minute. (That was before the step with the holes.)
+
+### Test what main will be {#test-the-merge}
+
+In chapter @teams, two branches were green and `main` was red after the merge. Each had been tested against the `main` of the past. The pipeline must therefore test what does not exist yet: `main` after the merge. This script makes it, for this one run:
+
+```sh {file=delivery/merged.sh}
+git checkout --quiet --detach
+git -c user.name=trial -c user.email=trial@aimee.test merge --no-edit "${1:-origin/main}"
+```
+
+`--detach` leaves the branch, so that neither it nor `main` moves. Then the current `main` is merged in. If that ends in a conflict, the job is red already. Otherwise `make check` tests both changes together. You can do the same by hand, before you ask anybody for a review:
+
+```console {os="Linux, macOS"}
+$ git fetch practice
+$ sh delivery/merged.sh practice/main
+Merge made by the 'ort' strategy.
+...
+$ make check
+$ git switch -
+```
+
+With the last command, Git warns that you leave a commit behind. That is the trial, and it may go.
+
+GitHub and Gitea make such a merge by themselves, and `checkout` gets it for a pull request [5]. Our script then says `Already up to date.` It still helps in two cases: when `main` has moved on between the merge of the service and the run, and when you want to try the merge at your own desk.
+
+A test helps only if nobody can walk past it. **Branch protection** is a rule of the Git service for one branch, here `main`: nobody pushes to it directly, and a pull request can be merged only when its job is green. Switch on the demand that the branch must be up to date as well [6], or the test again belongs to a `main` of the past. It costs a click more for each change. As long as nobody else can push, you may leave it out.
+
+What about a pull request from a stranger, who has copied your repository and suggests something? Its job gets no secrets, at Gitea [4] as at GitHub [5], and the last step is skipped, because it is not `main`. But `make check` runs what the stranger has written, on your runner. Gitea waits for your approval before a stranger's first run [4]. Read the change before you give it.
+
+### Holes that are found overnight {#known-holes}
+
+`govulncheck` from chapter @other-peoples-code asks whether we call code with known holes. It needs the network, and `make check` should work on a train, so it is a target of its own:
+
+```makefile {file=Makefile}
+# Looks with the Go that builds the image, because that one is delivered. Needs the network.
+holes:
+	GOTOOLCHAIN=go$$(sed -n 's/^FROM .*golang:\([0-9.]*\).*/\1/p' Containerfile) \
+		go run golang.org/x/vuln/cmd/govulncheck@v1.11.0 ./...
+```
+
+Why the long word `GOTOOLCHAIN`? Our first attempt left it out, and the result was a shock: 20 holes, all of them in Go's own library. The tool had looked at the Go of our computer, 1.26.8. The image is built with 1.26.12, named in the `Containerfile`. Asked about that version, it said `No vulnerabilities found.` So ask about what you deliver, and not about your desk.
+
+This step can turn red although nobody has changed anything, because the hole was found last night. Then nothing is delivered until you have raised a version. For Aimee, that takes minutes. For a repair that does not exist yet, you must decide yourself: take the step out for a while, in a commit that says why.
 
 ### Another service, the same steps
 
@@ -206,12 +286,12 @@ Changing the service is little work, because the YAML file only calls commands. 
 
 | | Gitea on your computer | Forgejo | GitHub Actions |
 |---|---|---|---|
-| The file lies in | `.gitea/workflows`, or `.github/workflows` | `.forgejo/workflows`, or `.github/workflows` [4] | `.github/workflows` |
+| The file lies in | `.gitea/workflows`, or `.github/workflows` | `.forgejo/workflows`, or `.github/workflows` [7] | `.github/workflows` |
 | The runner | yours, stays as it is | yours, or that of the operator | rented, a fresh one for each job |
-| What is installed | what you put into its image | depends on the image | a long list [5] |
+| What is installed | what you put into its image | depends on the image | a long list [8] |
 | It reaches the server | in your own network | over the Internet | over the Internet |
 
-For GitHub Actions, two places in the file change. We have not run this version:
+For GitHub Actions, two places in the file change. The events, the merge and the condition for `main` stay as they are. We have not run this version:
 
 ```yaml
     runs-on: ubuntu-26.04
@@ -219,7 +299,7 @@ For GitHub Actions, two places in the file change. We have not run this version:
       - run: sudo apt-get update && sudo apt-get install -y mypy python3-pytest
 ```
 
-Go, Rust and Podman are on the machine already [5]. A fresh runner has no cache, so everything takes longer, and depending on your plan, minutes cost money. In return, nothing from one job is left for the next. On a runner of your own, a malicious change can leave something behind. So never let it run changes from strangers [3].
+Go, Rust and Podman are on the machine already [8]. A fresh runner has no cache, so everything takes longer, and depending on your plan, minutes cost money. In return, nothing from one job is left for the next. On a runner of your own, a malicious change can leave something behind. So for a repository that is open to everybody, take rented runners [3].
 
 ## Infrastructure as code
 
@@ -239,7 +319,7 @@ $ sh delivery/server.sh
 
 The difference between description and reality is called *drift*. `sh delivery/server.sh apply` removes it, and a second look says `The server is as described.` You can run it ten times, and it changes something at most once. This is the declarative style from chapter @declarative: the file says what should be there, not which steps lead to it. Compose compares the containers with the description in the same way.
 
-The well-known tool for this is OpenTofu, a fork of Terraform with an open license [6]. It works in the same two steps: `tofu plan` shows what would change, `tofu apply` does it [7]. It can do much more than our script. It orders the server itself, the DNS entry and the firewall through the provider's interface, and it remembers in its *state* which real thing belongs to which line [8]. For that it needs a plugin for your provider, and the state must be kept safe and shared.
+The well-known tool for this is OpenTofu, a fork of Terraform with an open license [9]. It works in the same two steps: `tofu plan` shows what would change, `tofu apply` does it [10]. It can do much more than our script. It orders the server itself, the DNS entry and the firewall through the provider's interface, and it remembers in its *state* which real thing belongs to which line [11]. For that it needs a plugin for your provider, and the state must be kept safe and shared.
 
 We stay with plain files: there is one server, it was ordered once, and the files work with every provider. As soon as you order things repeatedly, or a second person does, take OpenTofu.
 
@@ -271,7 +351,7 @@ func (f Flags) On(name, user string) bool {
 }
 ```
 
-Write `AIMEE_FEATURES=latest=fenna` into `public.env`, commit, and run `sh delivery/server.sh apply`. After two seconds, fenna sees her notes, and everybody else sees the page as before.
+Write `AIMEE_FEATURES=latest=fenna` into `public.env`, commit, and run `sh delivery/server.sh apply`. After two seconds, fenna sees the five newest notes, and everybody else sees the page as before.
 
 What is the use of that? Look at the end of the function that fetches the notes:
 
@@ -280,9 +360,9 @@ What is the use of that? Look at the end of the function that fetches the notes:
 	return hits[:min(len(hits), 5)], err
 ```
 
-Suppose it said `hits[:5]`, as many a first draft does. Fenna has 40 notes, and everything is fine. Ben has two, and his start page is broken. With the flag on for fenna only, nobody has noticed. With it on for all, you take one word out of a file, and two seconds later ben has his page back. Then you repair it in peace, with a test that has two notes.
+Suppose it said `hits[:5]`, as many a first draft does. Fenna has 40 notes, and everything is fine. Ben has two, and the start page is broken. With the flag on for fenna only, nobody has noticed. With it on for all, you take one word out of a file, and two seconds later ben's page is back. Then you repair it in peace, with a test that has two notes.
 
-Two warnings. What should `aimeed` do with a name that it does not know, because of a typing error perhaps? Refusing to start would be strict, and it would be a trap: after a rollback, the old version meets the flags of the new one. So it ignores them. And each flag doubles the number of programs that you have. Pete Hodgson compares flags with goods in a warehouse, which cost money as long as they lie there [9]. A flag that was used a second time, for something new, cost the company Knight Capital more than 460 million dollars in 45 minutes (chapter @operations). Write down for each one when it will be removed. For `latest`, that stands in the comment above its name.
+Two warnings. What should `aimeed` do with a name that it does not know, because of a typing error perhaps? Refusing to start would be strict, and it would be a trap: after a rollback, the old version meets the flags of the new one. So it ignores them. And each flag doubles the number of programs that you have. Pete Hodgson compares flags with goods in a warehouse, which cost money as long as they lie there [12]. A flag that was used a second time, for something new, cost the company Knight Capital more than 460 million dollars in 45 minutes (chapter @operations). Write down for each one when it will be removed. For `latest`, that stands in the comment above its name.
 
 ## Rollback: the way back
 
@@ -343,7 +423,7 @@ The third step is a test that asks how long a session lasts. Without it, the sam
 
 ### What the visitors notice
 
-One `aimeed` stops, the other one starts, and in between nobody is there. The `Caddyfile` got one more line for that, `lb_try_duration 30s`: if Aimee does not answer, Caddy keeps trying for up to 30 seconds before it gives up [10]. We asked for the login page 40 times in a row while `back` was running. All 40 answers had the status 200, and the slowest took half a second. The counter-check without the line, during a restart: one of 20 visitors got a 502.
+One `aimeed` stops, the other one starts, and in between nobody is there. The `Caddyfile` got one more line for that, `lb_try_duration 30s`: if Aimee does not answer, Caddy keeps trying for up to 30 seconds before it gives up [13]. We asked for the login page 40 times in a row while `back` was running. All 40 answers had the status 200, and the slowest took half a second. The counter-check without the line, during a restart: one of 20 visitors got a 502.
 
 Larger services start the new version beside the old one and lead the visitors over, all at once or a few at a time. With one file as the database, only one `aimeed` may run. Half a second is a fair price for that.
 
@@ -362,7 +442,7 @@ version 06b6aa07a623 is well
 
 The way back is closed. The old program refuses a schema that it does not know, and it is right to do so. `receive.sh` noticed, and returned to the new version. It would not help to bring back the copy from before the delivery, because the note that was written in between is not in it. (`receive.sh` does that only if the new version never got well. Nobody could write anything then.)
 
-So a change of the database needs an order of its own. The method is known as *expand and contract*, or parallel change [11]:
+So a change of the database needs an order of its own. The method is known as *expand and contract*, or parallel change [14]:
 
 | Delivery | Database | Program | Way back |
 |---|---|---|---|
@@ -393,6 +473,8 @@ $ git push practice newest
 
 Read the patch first and predict at which station it stops. Then find the reason in the log of the job. Which version does `/health` name? Now go one step further: merge the branch into `main` against better knowledge, and push that. What do the visitors notice? Repair `main` with `git revert`.
 
+Then answer the question of [the section on the merge](#test-the-merge): would the branch have been stopped before it reached `main`? Make a new branch, apply the patch again, and open a pull request for it on the page of the Git server.
+
 ### Part B: a change that is delivered and taken back (30 minutes)
 
 Do the same with `parts/delivered.patch`, directly on `main`. For the proof, log in before and after, and look for `Max-Age` in the answer:
@@ -411,10 +493,12 @@ Make a second user on the server, ben, log in as ben and write two notes. Switch
 
 Notes are to have a color. Plan the deliveries on paper before you write any code: which ones are there, what does each contain, what can you go back to after each one, and which flag do you need until when? Carry out the first one. An assistant may write the code, and you decide what goes into which commit.
 
+And one line for Aimee: add a note on what surprised you when a machine took over the delivery.
+
 <details>
 <summary>Hints for the solution</summary>
 
-**Part A.** The tests stop it: `TestNewest` in `core` compares the order. On `main` too, the steps after the red one are skipped, and `/health` names the old version. `git revert HEAD` is enough if Git has only moved `main` forward. If there was a merge commit, use `git revert -m 1 HEAD`.
+**Part A.** The tests stop it: `TestNewest` in `core` compares the order. On `main` too, the steps after the red one are skipped, and `/health` names the old version. `git revert HEAD` is enough if Git has only moved `main` forward. If there was a merge commit, use `git revert -m 1 HEAD`. The pull request gets a job of its own, with the step "Merge, for this trial only". It ends red at "Test", before anything has reached `main`.
 
 **Part B.** In `web`, there is a test for the cookie on an address with `https`. Look at `MaxAge` there, and write the expected value as a number: 604800. If the test calculates with `sessionLasts` itself, it finds nothing.
 
@@ -436,6 +520,7 @@ At the end, `podman compose -f pipeline/compose.yaml down -v` deletes the Git se
 ## Summary
 
 - One command says what "tested" means, for you, for an AI and for the machine. Small changes reach `main` every day.
+- A pull request is tested together with the current `main`, and a protected `main` accepts only what is green.
 - The pipeline calls scripts that also work by hand. So you can change the service, and look for faults at your own desk.
 - One image is built, tried out and delivered, and its name is the commit. The proof is the answer that a visitor gets.
 - Everybody who may push can use the secrets of the pipeline. Give it a key of its own that can do little.
@@ -443,7 +528,7 @@ At the end, `podman compose -f pipeline/compose.yaml down -v` deletes the Git se
 - A feature flag separates delivering from switching on, and it is the fastest way back.
 - Go back first, then repair `main`, then write the test. Change the database alone and before the program that needs it.
 
-Signe still corrects words on Fridays at five. She types `git push`, and a minute later the word is right or she has a red mark. The half-finished login lies on a branch, where it bothers nobody. The pump has been repaired. It was the second valve.
+Signe still corrects words on Fridays at five. After `git push`, it takes a minute until the word is right, or until there is a red mark. The half-finished login lies on a branch, where it bothers nobody. The pump has been repaired. It was the second valve.
 
 ### Review questions
 
@@ -453,6 +538,7 @@ Signe still corrects words on Fridays at five. She types `git push`, and a minut
 4. What is the difference between delivering a feature and switching it on?
 5. After `back`, everything runs again. Why are you not finished?
 6. A version adds a column and uses it at once. Why is that a bad delivery?
+7. The branch is green, and the pull request for it is red. How can that be?
 
 <details>
 <summary>Answers</summary>
@@ -463,12 +549,13 @@ Signe still corrects words on Fridays at five. She types `git push`, and a minut
 4. After delivering, the code is on the server and rests. Switching it on changes a setting, for some users or for all, without a new image.
 5. `main` still contains the fault, and the next delivery brings it back. The test that would have found it is missing too.
 6. If the use is faulty, you cannot go back, because the old program does not know the new schema.
+7. The job for the pull request tests the branch together with the current `main`. Something there does not fit with the change, although Git may see no conflict.
 
 </details>
 
 ### New terms
 
-continuous integration, continuous delivery, pipeline, infrastructure as code, rollback, feature flag. Short explanations are in the glossary (chapter @glossary).
+continuous integration, continuous delivery, pipeline, branch protection, infrastructure as code, rollback, feature flag. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -479,13 +566,16 @@ The pipeline looks at Aimee for a few seconds after each delivery, and then it t
 1. Martin Fowler: "Continuous Integration", version of 18 January 2024, <https://martinfowler.com/articles/continuousIntegration.html>
 2. Martin Fowler: "Continuous Delivery", 30 May 2013, <https://martinfowler.com/bliki/ContinuousDelivery.html>
 3. GitHub documentation, "Secure use reference", <https://docs.github.com/en/actions/reference/security/secure-use>
-4. Forgejo documentation, "Forgejo Actions", <https://forgejo.org/docs/latest/user/actions/overview/>
-5. GitHub, list of the software on the runner Ubuntu 26.04, image of 14 December 2026, <https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md>
-6. OpenTofu, "Frequently asked questions", <https://opentofu.org/faq/>
-7. OpenTofu documentation, "The Core OpenTofu Workflow", <https://opentofu.org/docs/intro/core-workflow/>
-8. OpenTofu documentation, "Purpose of OpenTofu State", <https://opentofu.org/docs/language/state/purpose/>
-9. Pete Hodgson: "Feature Toggles (aka Feature Flags)", 9 October 2017, <https://martinfowler.com/articles/feature-toggles.html>
-10. Caddy documentation, directive `reverse_proxy`, <https://caddyserver.com/docs/caddyfile/directives/reverse_proxy>, read in the source text at <https://github.com/caddyserver/website>
-11. Danilo Sato: "Parallel Change", 13 May 2014, <https://martinfowler.com/bliki/ParallelChange.html>
+4. Gitea, version 29.0.0, source text: `services/actions/notifier_helper.go` (the approval of a pull request from a stranger) and `models/secret/secret.go` (secrets), <https://github.com/go-gitea/gitea/tree/v29.0.0>
+5. GitHub documentation, "Events that trigger workflows", section `pull_request`, <https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows>, and "Using secrets in GitHub Actions", <https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets>, read in the source text at <https://github.com/github/docs>
+6. GitHub documentation, "About protected branches", <https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches>, read in the source text
+7. Forgejo documentation, "Forgejo Actions", <https://forgejo.org/docs/latest/user/actions/overview/>
+8. GitHub, list of the software on the runner Ubuntu 26.04, image of 14 December 2026, <https://github.com/actions/runner-images/blob/main/images/ubuntu/Ubuntu2604-Readme.md>
+9. OpenTofu, "Frequently asked questions", <https://opentofu.org/faq/>
+10. OpenTofu documentation, "The Core OpenTofu Workflow", <https://opentofu.org/docs/intro/core-workflow/>
+11. OpenTofu documentation, "Purpose of OpenTofu State", <https://opentofu.org/docs/language/state/purpose/>
+12. Pete Hodgson: "Feature Toggles (aka Feature Flags)", 9 October 2017, <https://martinfowler.com/articles/feature-toggles.html>
+13. Caddy documentation, directive `reverse_proxy`, <https://caddyserver.com/docs/caddyfile/directives/reverse_proxy>, read in the source text at <https://github.com/caddyserver/website>
+14. Danilo Sato: "Parallel Change", 13 May 2014, <https://martinfowler.com/bliki/ParallelChange.html>
 
 Signe, the swimming pool, its pump and the assistant's change are invented. The logs are real, from our practice server.

@@ -1,8 +1,8 @@
 # Build the book: make help
 NAME     := art-of-coding
 OUT      := build
-# Two editions: English is the source, German the translation
-LANGS    := en de
+# English is the source. The German translation comes later: then this line becomes "en de"
+LANGS    := en
 BOOK_en  := $(NAME)
 BOOK_de  := $(NAME)-de
 # Order of the chapters, and the numbers of the parts that already have chapters
@@ -30,12 +30,12 @@ PDF      := --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.t
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all $(LANGS) $(FORMATS) parts image check status translated open-marks diagrams glossary code release clean help
+.PHONY: all en de $(FORMATS) parts image check status translated open-marks diagrams glossary code release clean help
 .DELETE_ON_ERROR:
 
-all: $(LANGS)                 ## Build both editions in all four formats, and one PDF per part
+all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
 en:                           ## Only the English edition
-de:                           ## Only the German edition
+de:                           ## Only the German edition, with LANGS="en de"
 html:                         ## One HTML file per edition, with embedded images
 docx:                         ## Word
 odt:                          ## LibreOffice

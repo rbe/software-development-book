@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @data-structures, @query-language and @concurrency, and your state from chapter @networking. You need Go, `sqlite3` from chapter @declarative and, for two short comparisons, Python and Rust with Cargo.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1 (the command `sqlite3`), Go 1.26.8 with modernc.org/sqlite 1.64.0, Python 3.14.4 and Rust 1.93.1 with rusqlite 0.44.0. The times come from one machine with four CPUs. A real power failure, the service under systemd, macOS and Windows were not tried out. PostgreSQL and MongoDB are described from their documentation or in general words. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1 (the command `sqlite3`), Go 1.26.8 with modernc.org/sqlite 1.64.0, Python 3.14.4 and Rust 1.93.1 with rusqlite 0.44.0. The queries of the loop with an ORM were counted with SQLAlchemy 2.1.10. The times come from one machine with four CPUs. A real power failure, the service under systemd, macOS and Windows were not tried out. PostgreSQL and MongoDB are described from their documentation or in general words. State: 31 December 2026.
 
 ## Why not simply a file?
 
@@ -25,11 +25,11 @@ A **relational database** takes over these jobs. It keeps data in tables, and ot
 
 The old way had good arguments too. Charles Bachman, who had built one of the first database systems, called the programmer a *navigator* who steers from record to record, in a Turing Award lecture of 1973 [2]. This is fast if you know the way. The two camps argued for years. The tables won, because questions come up that nobody has built a way for, and because computers became fast enough to look for the way themselves.
 
-Your data will outlive every program you write for it. A bad model lives just as long, and if you work alone, you are the one who lives with it. An AI that writes the program also proposes the tables, and it has never met your data. You have to judge them before they are full.
+A program is quickly replaced, these days even in an afternoon. Its data stays, and so does a bad model of it. The AI that proposed the tables had never met your data and will not be there when they turn out wrong. You will, so judge them before they are full.
 
 We use SQLite. It is a library that keeps a whole database in one file. Its makers say that it competes with `fopen`, the function that opens a file in C, and not with database servers [3]. A server such as PostgreSQL is the better choice if many programs on several computers write at the same time. The SQL in this chapter works there with small changes.
 
-Both have a history that explains their character. Richard Hipp began SQLite in 2000 while working on software for ships of the American navy. It should run without anybody having to install and look after a database system [4]. PostgreSQL goes back to a research project that Michael Stonebraker led in Berkeley from 1986, and it learned SQL only in 1994 [5].
+Both have a history that explains their character. Richard Hipp began SQLite in 2000 while working on software for a warship. Its data lay on a database server, and whenever that was down, the program showed an error and its makers got the blame. Hipp wondered why a server was needed at all, when the data could be read straight from the disk [4]. PostgreSQL goes back to a research project that Michael Stonebraker led in Berkeley from 1986, and it learned SQL only in 1994 [5].
 
 A file is still right for a photo, a letter, or settings that you edit by hand. Your notes stay readable files too, as you will see.
 
@@ -195,7 +195,54 @@ This key has two columns: the pair occurs once. `ON DELETE CASCADE` says that th
 
 `words` contains nothing that is not in the text already. By the rule, it should not exist. It is a copy for speed, and the price is that both must always change together. We pay it in [the section after next](#transactions-acid-all-or-nothing).
 
-Copy the rest from the repository into your `aimee`: the folders `store`, `trials`, `cmd`, `query`, `api` and `deploy`, and the files `go.mod`, `go.sum`, `Makefile`, `README.md` and `.gitignore`. You can delete the folder `folder`, whose work `store` takes over. The new lines in `go.mod` name the first foreign library of the service, `modernc.org/sqlite`. It is SQLite translated into Go, so you need no C compiler.
+### Your turn: a query becomes SQL (20 minutes)
+
+Before you copy our version, write a piece of it yourself. A search arrives as a tree from chapter @query-language, and the database wants a condition. Copy `query/sql_test.go` from the folder `databases` of the repository into your folder `query`, and write `query/sql.go` with one function:
+
+```go
+func ToSQL(node Node) (string, []any)
+```
+
+It returns the text of the condition and the list of the values that belong into it:
+
+| Node | Condition | Values |
+|---|---|---|
+| `Word` | `id IN (SELECT document_id FROM words WHERE word = ?)` | the word |
+| `Since` | `(date IS NOT NULL AND date >= ?)` | the date |
+| `Before` | `(date IS NOT NULL AND date < ?)` | the date |
+| `Not` | `NOT ` and the condition of the node inside | those of the node inside |
+| `And` | `(`, left condition, ` AND `, right condition, `)` | first the left ones, then the right ones |
+| `Or` | the same with ` OR ` | the same |
+
+Each `?` is a place for a value, which travels beside the command. [The section on SQL injection](#sql-injection-never-paste-values-into-a-command) says why, and what `IS NOT NULL` is good for, you will see [after that](#from-your-query-language-to-sql). Go through the tree with a `switch` over the type, as `Match` does. You are done when this is green:
+
+```console {os=all}
+$ go test ./query -run ToSQL
+```
+
+### Copy the rest
+
+Commit your own work, so that you can always return to it. The two new files have to be added by name, or `git commit -a` leaves them out. Then make a branch, and delete the folder `folder`, whose work `store` takes over:
+
+```console {os=all}
+$ git add query/sql.go query/sql_test.go
+$ git commit -a -m "Conditions in SQL"
+$ git switch -c databases
+$ git rm -r folder
+```
+
+Now copy from the folder `databases` of the repository: the folders `store`, `trials`, `cmd`, `api` and `deploy`, and the files `go.mod`, `go.sum`, `Makefile`, `README.md` and `.gitignore`. Leave out `query`: apart from the two files that you have already, nothing there is new. Put your target `check` back into the `Makefile`. `git diff --stat` lists the old files that differ. New files are not in that list, `git status` names them.
+
+**What changed.** Read these files first, in this order:
+
+| File | What it does |
+|---|---|
+| `store/schema.go` | the tables, and the steps that change them (61 lines, new) |
+| `store/store.go` | opens the database, stores and deletes documents (142 lines, new) |
+| `store/search.go` | asks the database and calculates the scores (108 lines, new) |
+| `cmd/aimeed/main.go` | fills the database at the start, in place of the index in memory |
+
+The new lines in `go.mod` name the first foreign library of the service, `modernc.org/sqlite`. It is SQLite translated into Go, so you need no C compiler.
 
 ```console {os="Linux, macOS"}
 $ make bin/aimeed
@@ -243,9 +290,9 @@ DROP INDEX words_by_document;
 | | Plan | Time |
 |---|---|---|
 | with the index | `SEARCH words USING ... INDEX words_by_document` | below 0.1 ms |
-| without | `SCAN words` | 10 to 20 ms |
+| without | `SCAN words USING ... sqlite_autoindex_words_1` | 10 to 20 ms |
 
-`SCAN` reads all 340,000 rows. The answer is the same in both cases, 174. If you replace 2,000 documents, it is read 2,000 times.
+`SCAN` reads all 340,000 rows. The answer is the same in both cases, for us 174. If you replace 2,000 documents, it is read 2,000 times.
 
 Then why not an index on every column? Each one takes space, here 5 of 21 megabytes, and must be updated with every change. Make one when a query you really use shows a `SCAN` over a large table. Put it back now:
 
@@ -280,7 +327,35 @@ What a transaction promises has four parts. In 1983, Theo Härder and Andreas Re
 | **I**solation | others do not see it half done | a list printed in the middle shows the old state |
 | **D**urability | what is confirmed stays, even if the power fails | after "saved", you may go home |
 
-Two of them have a catch. Consistency covers only the rules that you wrote into the schema. If you book the wrong family, the database agrees politely. Durability needs a disk that really writes when it is told to, as with `fsync` in chapter @files-and-errors.
+Three of them have a catch. Consistency covers only the rules that you wrote into the schema. If you book the wrong family, the database agrees politely. Durability needs a disk that really writes when it is told to, as with `fsync` in chapter @files-and-errors. And isolation has degrees.
+
+### Two at the same time: isolation
+
+The school also sells violin strings, and ten are left. Ludmila sells three. At the same moment, Pavel in the next room sells two. Both programs read the number, subtract, and write the result. `trials/lost.py` does it with two connections:
+
+```python {file=trials/lost.py}
+def careless(ludmila, pavel):
+    one = ludmila.execute("SELECT number FROM stock").fetchone()[0]
+    two = pavel.execute("SELECT number FROM stock").fetchone()[0]
+    ludmila.execute("UPDATE stock SET number = ?", (one - 3,))
+    pavel.execute("UPDATE stock SET number = ?", (two - 2,))
+```
+
+`transaction` does the same between `BEGIN` and `COMMIT`. `onestep` does not read at all and says `SET number = number - ?`. Five strings should be left. Predict all three:
+
+```console {os=all}
+$ python3 trials/lost.py careless
+Strings left: 8
+$ python3 trials/lost.py transaction
+Refused: database is locked
+Strings left: 7
+$ python3 trials/lost.py onestep
+Strings left: 5
+```
+
+The first run loses an update: Pavel's 8 replaces Ludmila's 7. It is the race from chapter @concurrency, with a table in place of a variable. In the second, SQLite notices that Pavel has read a number that is no longer true. It refuses to write, with a message that could be clearer, and Pavel's program has to start again at its `BEGIN`. In the third, the database subtracts, and nothing can come in between.
+
+The **isolation level** says how much a transaction may notice of others that run at the same time. With *read committed*, every single command sees only confirmed data, but between two commands others may have changed it. This is what PostgreSQL does unless you ask for more [10], and it would not have refused Pavel. *Serializable* promises a result as if the transactions had run one after another. Its price is that a transaction can be refused and must be repeated. SQLite knows only this strict level, and gets it by letting one connection write at a time [11]. Aimee asks for that right at the beginning of a transaction (`_txlock` in `Open`), so it waits at the door and is not refused halfway.
 
 ### A document and its words
 
@@ -313,7 +388,7 @@ Everything after that goes through `tx`. The `defer` takes care of every early `
 	return tx.Commit()
 ```
 
-Only the last line makes it real. A search that runs at the same moment sees the old version, with all its words. The lock of the package `index` is no longer needed. In the mode that `Open` switches on, called WAL for "write-ahead log", readers and a writer do not wait for each other, but there is only one writer at a time [10]. The others wait up to five seconds for their turn.
+Only the last line makes it real. A search that runs at the same moment sees the old version, with all its words. The lock of the package `index` is no longer needed. In the mode that `Open` switches on, called WAL for "write-ahead log", readers and a writer do not wait for each other, but there is only one writer at a time [12]. The others wait up to five seconds for their turn.
 
 ## SQL injection: never paste values into a command
 
@@ -351,7 +426,7 @@ $ sqlite3 copy.db "SELECT count(*) FROM documents WHERE text = ''"
 
 The program only wanted to search, and all forty texts are gone. This is **SQL injection**: input that was meant as a value is read as a part of the command.
 
-Do not try to filter apostrophes. Jana's birthday needs one. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [11]:
+Do not try to filter apostrophes. Jana's birthday needs one. The cure is to send command and value separately. In a **prepared statement**, the database first reads the command, with a placeholder `?` for each value. After that its meaning is fixed, and whatever arrives for the `?` is only a value. In Go, you hand the values over as further arguments, and the library does the rest [13]:
 
 ```go {file=store/store.go}
 	_, err := s.db.Exec("DELETE FROM documents WHERE name = ?", name)
@@ -393,7 +468,7 @@ A placeholder stands for a value and never for the name of a table or a column. 
 
 ## From your query language to SQL
 
-Aimee's search has a language of its own, and `query.Parse` turns it into a tree. Now the tree becomes a condition in SQL. `ToSQL` in `query/sql.go` returns two things, the text of the condition and the values for its placeholders:
+Aimee's search has a language of its own, and `query.Parse` turns it into a tree. You have written the function that makes a condition in SQL out of the tree. This is ours, to compare:
 
 ```go {file=query/sql.go}
 func ToSQL(node Node) (string, []any) {
@@ -411,7 +486,7 @@ func ToSQL(node Node) (string, []any) {
 		return both(n.Left, "AND", n.Right)
 ```
 
-`Or` follows in the same way. `both` translates the two sides, joins the texts and joins the lists of values in the same order. It is the walk that `Match` takes, only that this one ends in a sentence and not in an answer. For `terrace not since:2026-05`, the result is:
+`Or` follows in the same way. `both`, a small function of its own, translates the two sides, joins the texts and joins the lists of values in the same order. It is the walk that `Match` takes, only that this one ends in a sentence and not in an answer. For `terrace not since:2026-05`, the result is:
 
 ```text
 (id IN (SELECT document_id FROM words WHERE word = ?)
@@ -440,6 +515,28 @@ You do not see such a mistake in the collection, since all forty notes have a da
 `agree` compares the names, their order and the scores. Take `date IS NOT NULL AND` out of the case `Since` and run `go test ./store`. Within a few trees the test shows a query on which the two disagree. Put them back. So the package `index` stays, although the service no longer uses it.
 
 `Search` in `store/search.go` puts the condition behind `SELECT id, name, title, text FROM documents WHERE`, and Go calculates the scores from the counts in `words`, with the formula from chapter @algorithms.
+
+### When a library writes the SQL
+
+`ToSQL` spares the users of Aimee some SQL. An **object-relational mapper**, ORM for short, spares it the programmer: every table becomes a class, every row an object, and a foreign key a list of objects. With SQLAlchemy, a library for Python, Ludmila's families and the number of their loans look like this:
+
+```python
+for family in session.scalars(select(Family)):
+    print(family.name, len(family.loans))
+```
+
+No values are pasted, and there is less to type. The price is in the second line. How many queries do three families cost? We counted four: one for the families, and another one for each family, because the library fetches `family.loans` only when the loop touches it [14]. A list of N things costs N+1 queries, and that is called the **N+1 problem**.
+
+You can build it without a library too. `trials/queries.py` lists all documents with the number of their words, first with a query for each document and then with one join. It counts with `set_trace_callback`, which hands over every command that SQLite gets:
+
+```console {os=all}
+$ python3 trials/queries.py big.db
+one_by_one, queries: 2001, 38 ms
+at_once, queries: 1, 39 ms
+same list: True
+```
+
+The times are equal, and that is the trap. For SQLite, a query is a function call [15]. A database server is asked over the network, and if one way there and back takes half a millisecond, 2,001 of them take a second. The page that was quick on your computer is slow for everybody else. `EXPLAIN QUERY PLAN` does not warn you either, since each of the small queries uses its index. So count the queries. The cure is one query with a join, or a word to the library that it should fetch the loans along with the families. With `selectinload(Family.loans)`, SQLAlchemy needed two.
 
 ## Migrations: change the schema later
 
@@ -475,7 +572,7 @@ $ sqlite3 wrong.db "SELECT count(*) FROM documents"
 Error: in prepare, no such table: documents
 ```
 
-The new data was still in `fresh.db-wal`, a second file that belongs to the database while it is in use. The copy lacks it, and nobody would have noticed before the day it was needed. SQLite makes a correct copy itself, even while others write [12]:
+The new data was still in `fresh.db-wal`, a second file that belongs to the database while it is in use. The copy lacks it, and nobody would have noticed before the day it was needed. SQLite makes a correct copy itself, even while others write [16]:
 
 ```console {os=all}
 $ sqlite3 fresh.db ".backup good.db"
@@ -489,7 +586,7 @@ This matters more than before. Your files can fill the database again at any tim
 
 ## NoSQL: when a table does not fit
 
-Under the name **NoSQL database**, people collect databases that do without the relational model. The name became popular through a meeting in San Francisco in 2009 and says little about what they have in common [13]. There are four usual kinds:
+Under the name **NoSQL database**, people collect databases that do without the relational model. The name became popular through a meeting in San Francisco in 2009 and says little about what they have in common [17]. There are four usual kinds:
 
 | Kind | Stores | Fits |
 |---|---|---|
@@ -498,7 +595,7 @@ Under the name **NoSQL database**, people collect databases that do without the 
 | wide-column | rows with changing columns, spread over many machines | very many measurements and events |
 | graph | nodes and edges | networks, "friends of friends" |
 
-The documentation of MongoDB, a document database, gives the opposite advice to normalization: "data that's accessed together should be stored together" [14]. A loan would then carry the family inside it. One read brings everything, without a join. The phone number is in several places again, and keeping them equal is the job of your program. The database does not force a schema on you either. There is still one, but it is now spread over all the programs that read the data.
+The documentation of MongoDB, a document database, gives the opposite advice to normalization: "data that's accessed together should be stored together" [18]. A loan would then carry the family inside it. One read brings everything, without a join. The phone number is in several places again, and keeping them equal is the job of your program. The database does not force a schema on you either. There is still one, but it is now spread over all the programs that read the data.
 
 So ask what you want to do. If you do not know yet which questions will come, tables are the safe start, because any column can be joined and searched later. Data in the shape of JSON is no reason to leave: SQLite and PostgreSQL both store it in a column. Choose another kind when you can name the query or the amount of data that tables cannot handle.
 
@@ -519,7 +616,7 @@ $ sqlite3 school.db "SELECT * FROM loans WHERE family_id = 2"
 
 **Windows:** In PowerShell, set the variable first with `$env:BREAK = "yes"`.
 
-Then do it to Aimee. Copy five notes of the collection into a new folder `practice` and start `aimeed` with it and with `AIMEE_DB=practice.db`. Stop it. Put `os.Exit(1)` in front of the line with `tx.Prepare` in `store/store.go`, and `"os"` into the imports. Change a word in one of the five notes, build, and start again. What do `documents` and `words` say about this note?
+Then do it to Aimee. Copy five notes of the collection into a new folder `five` and start `aimeed` with it and with `AIMEE_DB=five.db`. Stop it. Put `os.Exit(1)` in front of the line with `tx.Prepare` in `store/store.go`, and `"os"` into the imports. Change a word in one of the five notes, build, and start again. What do `documents` and `words` say about this note? You can delete `five` afterwards.
 
 ### Part B: an injection that must fail (15 minutes)
 
@@ -566,6 +663,8 @@ Design the data model for something you own: books, tools, records, recipes. At 
 - `NULL` means unknown. A comparison with it is never true, and neither is its opposite.
 - An index makes a search fast and every change a little slower. `EXPLAIN QUERY PLAN` shows whether it is used.
 - A transaction takes effect as a whole or not at all, stays within the rules of the schema, is not seen half done, and lasts once it is confirmed.
+- Whoever reads, calculates and writes back can lose somebody else's change. Let the database calculate, or be ready to repeat a refused transaction.
+- An ORM writes the SQL for you. Count the queries that it sends.
 - Values travel through placeholders and are never pasted into a command.
 - A schema changes in small numbered steps, tested on old data, after a copy that somebody has opened.
 
@@ -578,6 +677,7 @@ Ludmila now changes a phone number once. The baker has asked whether he should s
 3. An assistant proposes a column `phone` in `loans`, "to save a join". What do you answer?
 4. Which of the four letters of ACID helps when two people book the last cello at the same moment, and what else is needed?
 5. Your query on a table with 300,000 rows is slow, and the plan says `SCAN`. What do you do, and what does it cost?
+6. A page with 50 orders takes three seconds on the server and is quick on your computer. Every plan shows an index. What do you count?
 
 <details>
 <summary>Answers</summary>
@@ -587,32 +687,37 @@ Ludmila now changes a phone number once. The baker has asked whether he should s
 3. The number describes the family. In `loans` it would be a copy that goes out of date, as in the old sheet. A join over a primary key is cheap.
 4. Isolation: neither sees a half-done booking. But the rule "one place only" has to be in the schema, here as a `UNIQUE` index. Then the second booking is refused, and consistency holds.
 5. Make an index on the column in the condition and look at the plan again. It costs space and some time for each change.
+6. The queries. Probably there is one for the list and one for each order, and each makes a trip to the database server. A join or a second query for all 50 orders replaces them.
 
 </details>
 
 ### New terms
 
-relational database, primary key, foreign key, schema, join, normalization, database index, transaction, ACID, SQL injection, prepared statement, migration, NoSQL database. Short explanations are in the glossary (chapter @glossary).
+relational database, primary key, foreign key, schema, join, normalization, database index, transaction, ACID, isolation level, SQL injection, prepared statement, object-relational mapper, N+1 problem, migration, NoSQL database. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
-The notes now survive a restart, and other programs can ask for them in JSON. What Aimee lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In chapter @web-application, Aimee gets a page with a search field, and with it the first users who are not you. Then it has to ask who is there.
+The notes now survive a restart, and other programs can ask for them in JSON. What Aimee lacks is a face. Nobody in your family will type `curl` to find out when the bins are collected. In chapter @web-application, Aimee gets a page with a search field.
 
 ## Sources {-}
 
 1. E. F. Codd: "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, volume 13, number 6, June 1970, <https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf>
 2. Charles W. Bachman: "The Programmer as Navigator", Turing Award lecture 1973, Communications of the ACM, November 1973, <https://www.arabou.edu.kw/faculties/computer/Documents/ReadingList/ITC/a1973-bachman.pdf>
 3. SQLite, "Appropriate Uses For SQLite", <https://www.sqlite.org/whentouse.html>
-4. Wikipedia: "SQLite", section "History", <https://en.wikipedia.org/wiki/SQLite>
+4. CoRecursive, episode 66: "The Untold Story of SQLite", an interview with Richard Hipp, 2021, <https://corecursive.com/066-SQLite-with-richard-hipp/>
 5. PostgreSQL documentation, "A Brief History of PostgreSQL", <https://www.postgresql.org/docs/current/history.html>
 6. SQLite, "Quirks, Caveats, and Gotchas In SQLite", <https://www.sqlite.org/quirks.html>
 7. SQLite, "Query Planning", <https://www.sqlite.org/queryplanner.html>
 8. Jim Gray: "The Transaction Concept: Virtues and Limitations", 1981, <https://www.cs.purdue.edu/homes/bb/cs542-06Spr-bb/TCVL-Gray-81.pdf>
 9. Theo Haerder and Andreas Reuter: "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, volume 15, number 4, December 1983, <https://cs-people.bu.edu/mathan/reading-groups/papers-classics/recovery.pdf>
-10. SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
-11. Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>
-12. SQLite, "How To Corrupt An SQLite Database File", section "Backup or restore while a transaction is active", <https://www.sqlite.org/howtocorrupt.html>
-13. Martin Fowler: "NosqlDefinition", <https://www.martinfowler.com/bliki/NosqlDefinition.html>
-14. MongoDB Manual 8.0, "Data Modeling", <https://mongodb.com/docs/v8.0/data-modeling>
+10. PostgreSQL documentation, "Transaction Isolation", <https://www.postgresql.org/docs/current/transaction-iso.html>
+11. SQLite, "Isolation In SQLite", <https://sqlite.org/isolation.html>
+12. SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
+13. Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>
+14. SQLAlchemy 2.1 documentation, "Relationship Loading Techniques", <https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html>
+15. SQLite, "Many Small Queries Are Efficient In SQLite", <https://www.sqlite.org/np1queryprob.html>
+16. SQLite, "How To Corrupt An SQLite Database File", section "Backup or restore while a transaction is active", <https://www.sqlite.org/howtocorrupt.html>
+17. Martin Fowler: "NosqlDefinition", <https://www.martinfowler.com/bliki/NosqlDefinition.html>
+18. MongoDB Manual 8.0, "Data Modeling", <https://mongodb.com/docs/v8.0/data-modeling>
 
-Ludmila, the music school, its families, the bakery and the reports in `big` are invented.
+Ludmila, Pavel, the music school, its families, the bakery and the reports in `big` are invented.

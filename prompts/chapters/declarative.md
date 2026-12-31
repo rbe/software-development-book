@@ -7,7 +7,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Why it matters:** Alone: you describe the result and save yourself the way there. With AI: a request is also a description of a result, only without fixed rules for how it is understood.
 - **Languages:** SQL and Prolog lead with the same task, related notes. Python does it step by step beside them.
 - **Aimee:** unchanged. A side experiment with facts written by hand from the collection: `related.py`, `related.sql`, `related.pl`.
-- **Security Book:** `setting-up-pf`: a rule set describes what shall hold, and the order counts there too. In "Who finds the way?".
+- **Security Book:** `setting-up-pf`: a rule set describes what shall hold, and the order counts there too. One sentence in "Logic and control".
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4. macOS and Windows were not tried.
 
 ## Opening scene
@@ -24,10 +24,9 @@ Hedda sends two helpers to the hardware store: one with directions, one with a s
   - Rules
   - Unification: making two sides equal
 - Who finds the way?
-  Query plan of SQLite, backtracking in Prolog, pf, Kowalski's "logic" and "control".
+  Query plan of SQLite, backtracking in Prolog, Kowalski's "logic" and "control". One sentence with a link on the rule set of pf, without the words that chapter @networking explains.
   - SQLite makes a plan
   - Prolog searches, and turns back
-  - A firewall reads what shall hold
   - Logic and control
 - What you give up
   Cost (`slow.sql`), order (`A \= B` first), endless search (`connected.pl`) and `table`, silent `false`, when to prescribe, requests to an AI.
@@ -66,6 +65,6 @@ declarative programming (Deklarative Programmierung), query (Abfrage), logic pro
 - SWI-Prolog manual, section 2.1, "Getting started quickly", <https://www.swi-prolog.org/man/quickstart.html>
 - SQLite documentation, "Query Planning", <https://www.sqlite.org/queryplanner.html>
 - SQLite documentation, "EXPLAIN QUERY PLAN", <https://www.sqlite.org/eqp.html>
-- OpenBSD manual pages, `pf.conf(5)`, <https://man.openbsd.org/pf.conf>
 - Robert Kowalski: "Algorithm = Logic + Control", Communications of the ACM 22(7), 1979, pages 424 to 436, <https://www.doc.ic.ac.uk/~rak/papers/algorithm%20=%20logic%20+%20control.pdf>
+- OpenBSD manual pages, `pf.conf(5)`, <https://man.openbsd.org/pf.conf>
 - SWI-Prolog manual, section 7, "Tabled execution (SLG resolution)", <https://www.swi-prolog.org/pldoc/man?section=tabling>

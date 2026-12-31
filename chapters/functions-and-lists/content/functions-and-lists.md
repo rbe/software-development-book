@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can keep many values in lists and maps, and divide a program into functions with parameters and return values.
 
-**Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust).
+**Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust), and Go in part D of the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. macOS, Windows and PowerShell were not tried out. State: December 2026.
 
@@ -125,7 +125,7 @@ for number, note in enumerate(notes, start=1):
     print(number, note)
 ```
 
-`enumerate` delivers two things per round, a number and a value, and the loop puts them into two variables. Without `start=1` it would begin with 0, as an index does [1]. People find a note number 0 strange, so the screen counts from 1.
+`enumerate` delivers a pair per round, a number and a value, and the loop puts the two into two variables. Python calls such a fixed group of values a **tuple** and writes it in round brackets, as in `(1, "Buy milk")`. Without `start=1` it would begin with 0, as an index does [1]. People find a note number 0 strange, so the screen counts from 1.
 
 ```console {os=all}
 $ python3 show.py
@@ -186,6 +186,34 @@ In a string, `in` finds a part. In a list, it finds only a complete value. So th
 ```
 
 `split` cuts at the spaces. The capital letter and the full stop are still attached, and we will get rid of them as soon as we have a good place for that work.
+
+### A list from a list, in one line
+
+Start with an empty list, go through another one, append what fits: you will write this loop so often that Python has a short form. At the prompt, with three notes:
+
+```python
+>>> notes = ["Buy milk", "Lent the drill to Nora", "The drill bits are gone"]
+>>> hits = []
+>>> for note in notes:
+...     if "drill" in note:
+...         hits.append(note)
+...
+>>> hits
+['Lent the drill to Nora', 'The drill bits are gone']
+```
+
+The same in one line:
+
+```python
+>>> [note for note in notes if "drill" in note]
+['Lent the drill to Nora', 'The drill bits are gone']
+>>> [len(note) for note in notes]
+[8, 22, 23]
+```
+
+A **list comprehension** builds a new list from the values of another one [1]. Read it from the middle: for each note in `notes`, if the condition is true, put what stands in front into the new list. The condition may be missing, as in the second example. Without the square brackets, as in `sum(len(note) for note in notes)`, it is a *generator expression*, which hands over one value after the other and never builds the list.
+
+The price: there is room for one expression and nothing else, no `print` to see what happens, no second step. As soon as you have to read the line twice, write the loop. This chapter goes on with loops, because you can follow them with the pencil.
 
 ## Maps: find a value by its key
 
@@ -268,7 +296,7 @@ How a map finds a key without searching through everything is explained in chapt
 
 ## Functions: parameters and return values
 
-You have been using functions since [the first chapter](#chapter-first-program): `print` and `input` are functions, and so is `len`. Now you write your own. In a list on the screen, long notes are a nuisance, so let us cut them off. Save this as `shorten.py`:
+You have been using functions since [the first chapter](#chapter-first-program): `print` and `input` are functions, and so is `len`. A function that belongs to a value and is called with a dot behind it, such as `note.strip()` or `tasks.append("bins")`, is a **method**. Now you write your own functions. In a list on the screen, long notes are a nuisance, so let us cut them off. Save this as `shorten.py`:
 
 ```python {file=shorten.py}
 def shorten(text, length):
@@ -379,7 +407,7 @@ Notes so far: 21
 
 Counting has become `len(read_notes())`: read them all, and say how many there are. You can understand the last two lines without knowing how the notes are stored. If they move from a text file into a folder one day, and they will, only the two functions change.
 
-That is the main reason for functions. You also save lines, but that matters less. If you work alone, a function is a piece you can finish, test and then forget about. With an AI, it is the smallest piece you can order: "write a function that gets this and returns that" is a request whose result you can check in a minute. "Write me a program for my notes" is not.
+That is the main reason for functions. You also save lines, but that matters less. A function is a piece you can finish, test and then forget about. It is also the smallest piece you can order from an AI: "write a function that gets this and returns that" is a request whose result you can check in a minute. "Write me a program for my notes" is not.
 
 ### Functions that use functions
 
@@ -558,13 +586,36 @@ How do you find something whose name you do not know? The table of contents of t
 
 `width=16` hands over an argument by its name, so the reader of the line knows what the 16 is for. `encoding="utf-8"` was the same thing.
 
-So `shorten` was work for nothing? Almost. The result is not the same: this function cuts only between words. If the first word is too long already, only the three dots are left. Neither behavior is wrong. You have to know which one you get, and that takes two minutes with the manual [7] and the prompt.
+So `shorten` was work for nothing? Almost. The result is not the same: `textwrap.shorten` cuts only between words. If the first word is too long already, only the three dots are left. Neither behavior is wrong. You have to know which one you get, and that takes two minutes with the manual [7] and the prompt.
 
 The two minutes are also the check on the AI. A function name that sounds right does not have to exist:
 
 ```python
 >>> textwrap.truncate("The soup needs less salt.", 16)
 AttributeError: module 'textwrap' has no attribute 'truncate'
+```
+
+Your own functions can take arguments by name too, as `textwrap.shorten` does with `width`, and they can make an argument optional. With `def shorten(text, length=16):`, the call `shorten(note)` cuts at 16, and `shorten(note, length=30)` at 30. The 16 is a *default*. Python works it out once, when it reads the definition, and not at each call. For a number that makes no difference. A list as a default is a trap:
+
+```python
+>>> def collect(note, hits=[]):
+...     hits.append(note)
+...     return hits
+...
+>>> collect("Buy milk")
+['Buy milk']
+>>> collect("Sell skis")
+['Buy milk', 'Sell skis']
+```
+
+Both calls got the same list, and it remembers. Write `hits=None` instead, and make the new list inside the function [3]:
+
+```python
+def collect(note, hits=None):
+    if hits is None:      # nobody handed over a list
+        hits = []
+    hits.append(note)
+    return hits
 ```
 
 One more tool you will need in the exercise. `Counter` is a map made for counting, and it can say what occurs most often [8]:
@@ -575,7 +626,7 @@ One more tool you will need in the exercise. `Counter` is a map made for countin
 [('tea', 3), ('water', 2)]
 ```
 
-`from ... import ...` fetches a single name, which you then use without the dot. The result is a list of pairs, and a `for` with two variables goes through it as with `items()`.
+`from ... import ...` fetches a single name, which you then use without the dot. The result is a list of tuples, and a `for` with two variables goes through it as with `items()`.
 
 ### Your own files can be imported too
 
@@ -701,13 +752,14 @@ Now Rust:
 fn count(names: &[&str]) -> HashMap<String, i32> {
     let mut counts = HashMap::new();
     for name in names {
-        *counts.entry(name.to_string()).or_insert(0) += 1;
+        let number = counts.entry(name.to_string()).or_insert(0);
+        *number += 1;
     }
     counts
 }
 ```
 
-The first line has the same content: a list of strings goes in, a map from strings to whole numbers comes out. The long line in the loop reads: find the entry for this name, insert 0 if there is none, and add 1 to it [11]. The last line has no semicolon, and that makes it the return value. What the `&` and the `*` mean is part of chapter @memory.
+The first line has the same content: a list of strings goes in, a map from strings to whole numbers comes out. The first line in the loop finds the entry for this name and inserts 0 if there is none [11]. It hands back the place of the number in the map, and `*number += 1` adds 1 to what lies there. The last line has no semicolon, and that makes it the return value. What the `&` and the `*` mean is part of chapter @memory.
 
 When reading a map, Rust goes a third way:
 
@@ -749,7 +801,7 @@ The row about the order is a trap for tests. A Go program that loops through a m
 
 ## Exercise: find the drill
 
-You write the two missing commands. Before you start, make sure that `notes.txt` holds the twenty notes from the repository, so that your numbers match. Copy it again if you have added notes.
+You write the two missing commands, and one of the functions a second time in Go. Before you start, make sure that `notes.txt` holds the twenty notes from the repository, so that your numbers match. Copy it again if you have added notes.
 
 ### Part A: predict four outputs (10 minutes)
 
@@ -801,6 +853,30 @@ For the next two, press Enter on an empty line to end the indented part. Python 
 1. Write a function `count_words(notes)` that returns a map from each word to the number of times it occurs in all notes. Do it with a map of your own, not with `Counter`.
 2. Add a `case` for `words` that prints the ten most frequent words, each with its number in front. `Counter` may help you here.
 3. Before you run it: which word will win?
+
+### Part D: the counting function in Go (20 minutes)
+
+Copy the folder `count` from the folder `functions-and-lists` of the repository. In `count.go`, the function `countWords` is there, but its loops are missing. Beside it lies `count_test.go`, a program that calls your function and compares the result. How to write one is a subject of chapter @first-tests. Here you only need its answer:
+
+```console {os=all}
+$ cd count
+$ go test count.go count_test.go
+--- FAIL: TestCountWords (0.00s)
+    count_test.go:12: 
+        got  map[]
+        want map[and:1 milk:1 no:1 tea:3]
+...
+```
+
+Write the two loops, and run the test until it says `ok`. You know nearly everything from `drinks.go`. Three pieces are new:
+
+| Python | Go |
+|---|---|
+| `text.split()` | `strings.Fields(text)` |
+| `word = clean_word(part)` | `word := cleanWord(part)`, which is already in the file |
+| `if word != "":` | `if word != "" {`, and a `}` at the end |
+
+Do not look into the folder `solution` before your test passes.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -858,6 +934,21 @@ def count_words(notes):
 
 `Counter` could have done the counting as well. It takes a list and counts what is in it. Now you know what it does inside.
 
+**Part D.** The same two loops as in Python. The `_` throws the index away:
+
+```go {file=count/solution/count.go}
+	for _, note := range notes {
+		for _, part := range strings.Fields(note) {
+			word := cleanWord(part)
+			if word != "" {
+				counts[word]++
+			}
+		}
+	}
+```
+
+If the compiler says `declared and not used`, you have made a variable and never read it. Go does not build such a program.
+
 </details>
 
 ### How to check your solution
@@ -876,11 +967,12 @@ Found: 1
 
 - Counter-check: `find banana` must say `Found: 0`, and `find the drill` without quotes must show the list of commands. A search that always finds something is as useless as one that never does.
 - `words` begins with `26 the` and `6 in`. Do not believe these numbers either. Search for `in` in `notes.txt` with your editor. It finds 12 places, for example in "windowsill", unless you tell it to look for whole words only. Then 6 are left. It is the problem of "art" and "Start" once more.
+- In part D, the test says `ok`. Counter-check: take out the `if`, and it must complain about an empty word, because of the `?!` in its second note.
 - Bring back your own notes with `mv my-notes.txt notes.txt`, and look for something in them. Count the hits by eye.
 
 ## Summary
 
-- A list keeps many values in order. The index starts at 0, so the last one is `len - 1`.
+- A list keeps many values in order. The index starts at 0, so the last one is `len - 1`. A list comprehension makes a new list from an old one in one line.
 - A map finds a value by its key. Decide what happens when the key is missing.
 - A function gets values through parameters and hands back a value with `return`. Printing is something else.
 - Names inside a function are valid only there. That is why you can write a function without knowing the rest of the program.
@@ -913,7 +1005,7 @@ The drill is with Nora, the bits are in the red tin after all, under the cake fo
 
 ### New terms
 
-list, index, map, key, function, parameter, return value, scope, recursion, standard library. Short explanations are in the glossary (chapter @glossary).
+list, index, tuple, list comprehension, map, key, function, method, parameter, return value, scope, recursion, standard library. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -923,7 +1015,7 @@ Your most frequent word is probably "the", which says little about your life. Mo
 
 1. Python tutorial, "Data Structures", <https://docs.python.org/3/tutorial/datastructures.html>
 2. Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
-3. Python documentation, "Programming FAQ", "What are the rules for local and global variables in Python?", <https://docs.python.org/3/faq/programming.html>
+3. Python documentation, "Programming FAQ", "What are the rules for local and global variables in Python?" and "Why are default values shared between objects?", <https://docs.python.org/3/faq/programming.html>
 4. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 5. Python documentation, "string: Common string operations", <https://docs.python.org/3/library/string.html>
 6. Python documentation, "The Python Standard Library", <https://docs.python.org/3/library/index.html>

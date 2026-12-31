@@ -17,7 +17,7 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
 - Works on my machine: what a build does
   What a build is. It must stand in a file and not in somebody's memory.
 - Compiler, interpreter, bytecode, JIT
-  One function through several languages. Bytecode with `dis`, a virtual machine with a stack in Python as proof, what it buys and costs. JIT with Node, and `--jitless` as the counter-check. The chapter on Smalltalk builds on this.
+  One function through several languages. Bytecode with `dis`, a **virtual machine** (term of this chapter) with a stack in Python as proof, what it buys and costs. JIT with Node, and `--jitless` as the counter-check. @smalltalk builds on this.
   - Bytecode, and a machine made of software
   - JIT: translate what is worth it
 - Machine instructions and registers
@@ -32,8 +32,9 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
   - What is there while the program runs
   - Code from other people
 - Build tools for Python, Go, Rust and C
-  Table of the tools. A Makefile for Aimee, step by step. macOS and Windows. Messages read from the inside out. What make does not see.
+  Table of the tools. A Makefile for Aimee, step by step. macOS and Windows. Messages read from the inside out. What make does not see. How a new state of Aimee is copied without losing the reader's own work: commit, branch, copy, `git diff --stat`. The later chapters point here.
   - A Makefile for Aimee
+- Copy a new state and keep your own
   - What make does not see
 - Reproducible builds
   Time and folder as hidden inputs. Aimee built in two folders.
@@ -48,7 +49,7 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
 - Part A: read the instructions of a small function with an `if`, with and without optimization (15 minutes)
 - Part B: a piece too few and a piece too many when linking (10 minutes)
 - Part C: a source file disappears, and make does not notice (10 minutes)
-- Part D: build and test a fresh clone; a target `check`, without a solution (15 minutes)
+- Part D: merge the branch, build and test a fresh clone; a target `check`, without a solution, which the reader keeps in the next chapters (15 minutes)
 
 ## Take care
 - Name the Go packages one by one. `./...` includes the loose `.go` files in the folder of the reader, which do not compile together.
@@ -56,16 +57,18 @@ Thea from the repair café clones Aimee, and the query program is missing. "It w
 - A source file that is deleted does not make a target old.
 - The `Makefile` must work with GNU Make 3.81.
 - `careless.c` has undefined behavior, so its number varies.
-- "Virtual machine" is explained here in passing. The chapter on Smalltalk has the term in its list.
+- Python passes on source code, not bytecode: the bytecode fits only one version. Table and text say the same.
+- The draft report on the EDVAC carries only von Neumann's name. Say that others had a share.
 
 ## New terms
-machine instruction (Maschinenbefehl), assembly language (Assembler), stored program (Speicherprogrammierung), register (Register), bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
+machine instruction (Maschinenbefehl), assembly language (Assembler), stored program (Speicherprogrammierung), register (Register), bytecode (Zwischencode), virtual machine (Virtuelle Maschine), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
 
 ## Sources
 - Python documentation, "Glossary", entries "bytecode" and "virtual machine", <https://docs.python.org/3/glossary.html>
 - Ross McIlroy: "Firing up the Ignition interpreter", V8, 23 August 2016, <https://v8.dev/blog/ignition-interpreter>
 - Python documentation, "What's new in Python 3.14", section "Binary releases for the experimental just-in-time compiler", <https://docs.python.org/3/whatsnew/3.14.html>
-- IEEE Computer Society, Computer Pioneers, "John Louis von Neumann", <https://history.computer.org/pioneers/von-neumann.html>; on the report and the dispute, Wikipedia, "First Draft of a Report on the EDVAC", <https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC>
+- John von Neumann: "First Draft of a Report on the EDVAC", 30 June 1945, edited by Michael D. Godfrey, <https://ia801606.us.archive.org/10/items/vnedvac/vnedvac.pdf>
+- Michael D. Godfrey, David F. Hendry: "The Computer as von Neumann Planned It", IEEE Annals of the History of Computing, volume 15, number 1, 1993, <https://ia800609.us.archive.org/24/items/vonneumann_computer/vonneumann_computer.pdf>
 - Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
 - GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
 - Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>

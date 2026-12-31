@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapters @design-patterns and @debugging. Start with your state from chapter @distributed-systems, with the repaired `lexer.go` from chapter @debugging in it. You need Go, Delve and gcc, and Python for the exercise.
 - **Why it matters:** Alone: every library is a promise that you have to keep yourself. With AI: it proposes a library in seconds, often an outdated one, and does not say what comes along.
 - **Languages:** Go leads, with a PDF library for Aimee. Python and Rust join for package management, Python also in the exercise. Old C is the legacy system.
-- **Aimee:** before: the state of chapter @distributed-systems (without its `trials/line.py` and `trials/jobs.py`) with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and one entry, `".pdf": PDF`, in the map `formats` of @design-patterns, without `text(...)`, because a PDF is bytes. `importer.Import` stays as it is. `choice/` and `legacy/` belong to the chapter and are not carried over.
+- **Aimee:** before: the state of chapter @distributed-systems (without its `trials/`, except `practice.go` and `provider`) with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and one entry, `".pdf": PDF`, in the map `formats` of @design-patterns, without `text(...)`, because a PDF is bytes. `importer.Import` stays as it is. `choice/` and `legacy/` belong to the chapter and are not carried over.
 - **People:** Richard Stallman, Bruce Perens, Eric Raymond.
 - **Security Book:** `vulnerabilities`: CVE names, CVSS measures severity and not risk, in the section on versions; `common-attacks`: the detour through the supplier, in the same section.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. govulncheck used a database built from the repository golang/vulndb, because `vuln.go.dev` was not reachable. AI answers from Qwen3 4B. No macOS, no Windows.
@@ -26,7 +26,7 @@ Renske gets the minutes of the observatory club as a PDF, and Aimee refuses them
   - Three candidates
     tabula, go-fitz (AGPL, C), go-pdfium (MIT, C++ in WebAssembly). Own files decide first.
   - Put it behind an adapter
-    One package knows the library. No disk, 256 MiB, one minute. A test that wants to break out, with its counter-check.
+    Branch, copy, `git diff --stat`, a table "What changed". One package knows the library. No disk, 256 MiB, one minute. A test that wants to break out, with its counter-check.
 - Package managers of the three languages
   A table for pip, go and cargo. Who chooses which version, and who runs foreign code while installing.
   - What came along?
@@ -42,6 +42,7 @@ Renske gets the minutes of the observatory club as a PDF, and Aimee refuses them
 - Legacy code: change it safely
   Michael Feathers.
   - Record what it does
+    A characterization test; `compare.py` of @clean-code was one.
   - Tidy up, then change
     The version of an AI turned the condition around. The odd lines about November were a requirement. Strangler fig in two sentences.
 - Publish your own code as open source
@@ -84,7 +85,7 @@ framework, package manager (Paketverwaltung), semantic versioning (Semantische V
 - GitHub, Choose a License, "No License", <https://choosealicense.com/no-permission/>
 - Open Source Initiative, "The Open Source Definition", <https://opensource.org/osd>
 - Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
-- Wikipedia: "The Open Source Definition", <https://en.wikipedia.org/wiki/The_Open_Source_Definition>
+- Open Source Initiative: "History of the Open Source Initiative", <https://opensource.org/about/history-of-the-open-source-initiative>
 - Michael Feathers: "Working Effectively with Legacy Code", 2004, quoted by Nicolas Carlo, "What is Legacy Code? Is it code without tests?", <https://understandlegacycode.com/blog/what-is-legacy-code-is-it-code-without-tests/>
 - Michael Feathers: "Characterization Testing", 8 August 2016, <https://michaelfeathers.silvrback.com/characterization-testing>
 - Martin Fowler: "StranglerFigApplication", 22 August 2024, <https://martinfowler.com/bliki/StranglerFigApplication.html>

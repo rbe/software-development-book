@@ -364,6 +364,8 @@ Success: for four weeks, nobody asks "Who drives?" in the chat.
 - Counter-check: cover one part that is marked "build". If the question still gets an answer, this part was too much.
 - The test from Part D could have ended the idea. If no result could have done that, it was no test.
 
+Then put one more note into your own folder of notes, with `python3 aimee.py add ...`: what has surprised you while striking out? In chapter @one-weekend you build the idea, and Aimee looks up what you wrote.
+
 ## Summary
 
 - Begin with a person, a situation and a question. A wish becomes a requirement when somebody can check it.

@@ -25,7 +25,7 @@ A **program** is a list of instructions that a computer carries out. Ours will n
 
 This little program will grow through the whole book. By the end of part I it finds your notes again, later it serves several people, and in part III it answers questions about them. It is called **Aimee**, the "AI Memory Engine for Everyone". Right now there is no AI in it, no engine, and "everyone" is you. The name is ahead of the program, which happens in this trade.
 
-You will write it three times, in Python, Go and Rust. If you work alone, you need nobody to set up your computer or to tell you whether something works, because you can start it and look. If you work with an AI, it matters just as much: what an AI suggests is only a suggestion until you have run it.
+You will write it three times, in Python, Go and Rust, and start it each time. Whoever can do that needs nobody to set up the computer or to say whether something works. And whatever an AI suggests to you is only a suggestion until you have run it.
 
 ## Set up your workshop: editor, command line, three languages
 
@@ -82,24 +82,9 @@ $ xcode-select --install
 
 Rust brings company because it needs a *linker*, a tool that joins the parts of a finished program into one file. On macOS it comes with Apple's developer tools, on Windows with Visual Studio. On Ubuntu, it was installed along with `rustc`.
 
-### Check first, then run
+> **Careful:** An installer is somebody else's program, and it often runs with full rights over your computer. Take it only from the addresses above, never from a forum or an AI's answer, and that holds twice for Rust's instructions on macOS, which download a program and run it in one line. How to check the file itself comes [further down](#check-a-download-first), and how such a check works with real keys is shown in the chapter ["Keys and Certificates in Operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book.
 
-An installer is somebody else's program, and it often runs with full rights over your computer. So check it before the first start. Two checks sound alike and answer different questions:
-
-- A *checksum* is a long number calculated from the content of a file. If one letter in the file changes, the number changes too. Compare it with the number on the download page, and you know that the file arrived complete. You do not know who made it: whoever can swap the file on the page can swap the number beside it as well.
-- A *signature* tells you who published the file and that nobody has changed it since. Only the publisher can make it, with a secret key.
-
-You rarely have to do this by hand. Ubuntu's package manager checks a signature that covers all packages, and refuses packages without one unless you insist [5]. On macOS, the installer of Python is signed, and the system checks that when you open it [2]. For a file with a checksum on its download page, as with Go, one command calculates the number:
-
-| System | Command |
-|---|---|
-| Linux | `sha256sum FILE` |
-| macOS | `shasum -a 256 FILE` |
-| Windows, in PowerShell [6] | `Get-FileHash FILE` |
-
-Rust's instructions for macOS use a shortcut that you will meet often: one line that downloads a program and runs it at once. That is convenient, and it takes away the moment in which you could have looked. At the least, make sure that you copied the line from rust-lang.org itself and not from a forum or an AI's answer.
-
-How such a check works with real keys, and how you find out whether the key itself is genuine, is shown in the chapter ["Keys and Certificates in Operation"](https://github.com/rbe/security-book/blob/main/chapters/keys-and-certificates/content/keys-and-certificates.md) of the Security Book.
+### Is everything there?
 
 Close the terminal, open a new one, go back into the folder with `cd aimee`, and ask each language for its version. If you install Go and Rust later, ask only Python for now:
 
@@ -214,6 +199,21 @@ This is especially true of code written by an AI, which usually comes with plent
 ## The same program in Go and Rust
 
 If you have not installed Go and Rust yet, now is the time. The program stays the same: ask, read, append, confirm. You will meet these four steps again in both languages, in the same order. You do not have to understand every character.
+
+### Check a download first
+
+Two checks sound alike and answer different questions:
+
+- A *checksum* is a long number calculated from the content of a file. If one letter in the file changes, the number changes too. If it equals the number on the download page, the file arrived complete. You do not know who made it: whoever can swap the file on the page can swap the number beside it as well.
+- A *signature* tells you who published the file and that nobody has changed it since. Only the publisher can make it, with a secret key.
+
+You rarely have to do this by hand. Ubuntu's package manager checks a signature that covers all packages, and refuses packages without one unless you insist [5]. On macOS, the installer of Python is signed, and the system checks that when you open it [2]. The download page of Go shows a checksum for each file, and one command calculates yours:
+
+| System | Command |
+|---|---|
+| Linux | `sha256sum FILE` |
+| macOS | `shasum -a 256 FILE` |
+| Windows, in PowerShell [6] | `Get-FileHash FILE` |
 
 ### Go, piece by piece
 

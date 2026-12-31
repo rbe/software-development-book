@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @distributed-systems, with its two laptops, and @reasoning, for the word invariant. You need Python. For the second half, you need Java 11 or newer and one file of the TLA+ tools.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, OpenJDK 21.0.13.1 and the TLA+ tools, built from their source of 26 December 2026. The output of TLC is shortened. macOS, Windows and the extension for Visual Studio Code were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, in its version of 31 December 2026. The output of TLC is shortened. macOS, Windows and the extension for Visual Studio Code were not tried out. State: December 2026.
 
 ## A thousand green tests, one lost note
 
@@ -76,7 +76,7 @@ Kaja can write as long as there are texts left. If something is in the outbox, t
 
 This is Ulf's design, complete, on less than a page. It has no loops that wait, no error handling and no format for the messages. All the more clearly you see what it claims.
 
-And what should always be true? You know the word for it from chapter @reasoning: an invariant. This time not of a loop, but of the whole system:
+And what should always be true? You know the word for it from chapter @reasoning: an invariant. In a loop, one kind of round had to keep it. Here every step has to keep it, whoever takes it and whenever:
 
 ```python {file=exchange.py}
 def nothing_lost(state):
@@ -190,13 +190,13 @@ The checker makes an assumption here that you should say aloud: whatever remains
 
 ## TLA+: a language for designs
 
-Our checker is good enough to learn with, and for small designs of your own. Two things are missing: a clear way to talk about "in the end", and a language made for models. **TLA+** has both. Lamport developed it in the 1990s, and in 1999, Yuan Yu wrote TLC for it, a checker like ours, only grown up [2]. The language is mathematics more than programming: sets, "and", "or", "there is", "for all".
+Our checker is good enough to learn with, and for small designs of your own. Two things are missing: a clear way to talk about "in the end", and a language made for models. **TLA+** has both. It comes from Lamport. Yuan Yu wrote TLC for it, a checker like ours, only grown up, "despite my warning him that it would be impossible", as Lamport remembers. They described it in 1999 [2]. The language is mathematics more than programming: sets, "and", "or", "there is", "for all".
 
 Its tools are a single file, `tla2tools.jar`, from the page of releases at <https://github.com/tlaplus/tlaplus/releases>. Put it into the folder `model-checking`. They need Java 11 or newer [3]. There is an extension for Visual Studio Code as well. We stay at the command line:
 
 ```console {os=all}
 $ java -version
-openjdk version "21.0.13.1" 2026-11-17
+openjdk version "25.0.5.1" 2026-11-17
 ```
 
 ### The exchange once more
@@ -318,7 +318,7 @@ State 8: <Send line 20, col 9 to line 22, col 60 of module Exchange>
 Back to state 5: <Receive(2) line 25, col 9 to line 28, col 47 of module Exchange>
 ```
 
-This counterexample has no end, it goes in a circle: send, lose, send, lose, forever. No message is on the line without a break, so weak fairness demands nothing. Strong fairness says what we silently assumed: *whoever tries again and again gets through at some point.* With `SF`, the same command finds no error.
+This counterexample has no end, it goes in a circle: send, lose, send, lose, forever. (The order in the circle varies from run to run.) No message is on the line without a break, so weak fairness demands nothing. Strong fairness says what we silently assumed: *whoever tries again and again gets through at some point.* With `SF`, the same command finds no error.
 
 That is worth more than it looks. You now know exactly what the design needs of the network. If a line loses *some* messages, all is well. If a firewall blocks *every* receipt, the train will send until its battery is empty, and that is a case for a limit and a message to Kaja.
 
@@ -349,11 +349,11 @@ State 3: <Look("waiter") line 9, col 12 to line 12, col 28 of module Lock>
 /\ busy = FALSE
 ```
 
-You know this picture: check, then act, and in between comes somebody else. What counts is how the steps are cut. Had I written looking and entering as *one* step, the model would be free of errors, and it would describe a door that does not exist. A real lock is a device that makes exactly this one step out of two. A database can do it too. In the chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book, two clicks redeem the same voucher, until a single `UPDATE` both looks whether it is unused and marks it as used.
+You know this picture: check, then act, and in between comes somebody else. What counts is how the steps are cut. Had we written looking and entering as *one* step, the model would be free of errors, and it would describe a door that does not exist. A real lock is a device that makes exactly this one step out of two. A database can do it too. In the chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book, two clicks redeem the same voucher, until a single `UPDATE` both looks whether it is unused and marks it as used.
 
 > **Remember:** A step in the model must be something that nobody can interrupt in reality. If you cut the steps too coarse, the checker finds nothing, and the mistake stays in the program.
 
-In 1981, Gary Peterson published a way to do it for two workers without any device, with three variables [4]: raise your flag, let the other one go first, and then wait until the other's flag is down or it is your turn. `Peterson.tla` describes it in four steps. It has 20 states, and TLC confirms both kinds of sentences, that never two are inside and that whoever waits gets in. Part C of the exercise takes it apart. Do not build it into a program, though. Modern processors reorder reading and writing for speed, and then it fails [4]. This belongs to the picture again: the model has a memory that everybody sees at once.
+In 1981, Gary Peterson published a way to do it for two workers without any device, with three variables: raise your flag, let the other one go first, and then wait until the other's flag is down or it is your turn. `Peterson.tla` describes it in four steps. It has 20 states, and TLC confirms both kinds of sentences, that never two are inside and that whoever waits gets in. Part C of the exercise takes it apart. Do not build it into a program, though. Many processors keep what they write in a buffer for a moment, for speed. Then each worker can read the other's old flag, and both go in [4]. This belongs to the picture again: the model has a memory that everybody sees at once.
 
 ## The price: when the states explode
 
@@ -473,9 +473,9 @@ A checker finds faults in a design. In the finished program, others wait. The fa
 ## Sources {-}
 
 1. Leslie Lamport: "Proving the Correctness of Multiprocess Programs", IEEE Transactions on Software Engineering, March 1977, <https://www.microsoft.com/en-us/research/publication/proving-correctness-multiprocess-programs/>
-2. Wikipedia: "TLA+", with its history, <https://en.wikipedia.org/wiki/TLA%2B>
+2. Yuan Yu, Panagiotis Manolios, Leslie Lamport: "Model Checking TLA+ Specifications", CHARME '99, with a comment by Lamport, <https://www.microsoft.com/en-us/research/publication/model-checking-tla-specifications/>
 3. The TLA+ tools, <https://github.com/tlaplus/tlaplus>
-4. Wikipedia: "Peterson's algorithm", after G. L. Peterson: "Myths About the Mutual Exclusion Problem", Information Processing Letters, 1981, <https://en.wikipedia.org/wiki/Peterson%27s_algorithm>
+4. Sun Microsystems: "Multithreaded Programming Guide", on Peterson's algorithm and store buffers, <https://docs.oracle.com/cd/E19455-01/806-5257/guide-16/index.html>
 5. Edmund M. Clarke, E. Allen Emerson, Joseph Sifakis: "Model Checking: Algorithmic Verification and Debugging", Communications of the ACM, November 2009, <https://www.inf.ed.ac.uk/teaching/courses/coc/p74-clarke.pdf>
 6. Daniel Jackson: "Analyzable Models for Software Design", talk at the University of York, 4 February 2004, <https://people.csail.mit.edu/dnj/talks/york04/york-04.ppt.pdf>
 7. Chris Newcombe and others: "How Amazon Web Services Uses Formal Methods", Communications of the ACM, April 2015; excerpts, <https://lamport.azurewebsites.net/tla/amazon-excerpt.html>

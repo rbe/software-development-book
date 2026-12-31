@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can read and write files so that nothing is lost when something fails, and so that the message helps the person who reads it.
 
-**Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust).
+**Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust), and Go in part D of the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The steps for macOS and Windows are taken from the manuals and were not tried out. A real power failure was not tried out either: the programs were stopped without warning instead. State: December 2026.
 
@@ -55,9 +55,9 @@ The bike lock code is in the green folder.
 
 Half of the notes are gone, and the four that remain look perfectly healthy. If you did not know that there were eight, you would not miss anything. Bring the old state back with `cp copy.txt notes.txt`.
 
-And this was the gentle version. Python noticed the Ctrl and C and still had time to put things in order. When the power goes, nobody puts anything in order. You will try that in the exercise. Write down now what you expect to find in the file.
+And this was the gentle version. Python noticed the Ctrl and C and still had time to put things in order. A power failure gives nobody time, and you will try that in the exercise. Write down now what you expect to find in the file.
 
-The program is correct. Leave it alone, and it does what it should. So a test run on your desk will not show you this kind of fault. If you work alone, nobody else has a copy to help you out. If an AI writes the program, you usually get the smooth path, on which every file exists and every disk has room. The question "And what if it stops here?" has to come from you.
+The program is correct. Leave it alone, and it does what it should. So a test run on your desk will not show you this kind of fault. Nobody else has a copy to help you out either. And whoever writes the program, an AI above all, tends to write the smooth path, on which every file exists and every disk has room. The question "And what if it stops here?" has to come from you.
 
 This chapter puts that question to every line that touches a file. At the end, Aimee keeps each note in a file of its own, copes with a damaged one, and never leaves half a note behind.
 
@@ -93,7 +93,7 @@ Every note is a file. Its name begins with the date, so the names in alphabetica
 
 ### Paths in Python
 
-You could put paths together with `+`, as strings, and sooner or later forget a `/`. The standard library has a type of its own for them [1]:
+The standard library has a type of its own for paths [1]:
 
 ```python
 >>> from pathlib import Path
@@ -109,7 +109,7 @@ PosixPath('/home/you/aimee/collection/2026-08-30-bins.txt')
 
 The `/` between a `Path` and a string joins them. `resolve` shows the absolute path. It is the first thing to print when a program insists that a file is not there and you can see it. (On Windows, the answer begins with `WindowsPath`.)
 
-A `Path` is only a name. It can lead to something that does not exist, and making one creates nothing. Small and capital letters are another matter on which systems disagree: for Linux, `Bins.txt` and `bins.txt` are two files, for Windows they are normally one [2]. So never let two files differ only in that, and write a name as it is stored.
+A `Path` is only a name, and making one creates nothing. Systems disagree about small and capital letters: for Linux, `Bins.txt` and `bins.txt` are two files, for Windows they are normally one [2]. So never let two files differ only in that, and write a name as it is stored.
 
 ## Reading and writing files
 
@@ -146,7 +146,7 @@ The second half of the disaster is easier to miss. Predict what the third line s
 'Milk\n'
 ```
 
-`write` reported five characters, and the file was empty. Going to the disk for every word would be slow, so Python collects the text in memory first, in a *buffer*, and writes it when there is enough of it or when the file is closed. You do not walk to the shop for each item on the shopping list either.
+`write` reported five characters, and the file was empty. Going to the disk for every word would be slow, so Python collects the text in memory first, in a *buffer*, and writes it when there is enough of it or when the file is closed.
 
 This is why the files in this book are opened with `with`. It closes the file at the end of its block, also when the block ends with an error [4]. In the kitchen experiment, Ctrl and C raised such an error, `with` closed the file, and the four lines in the buffer were saved. A power failure closes nothing.
 
@@ -271,7 +271,7 @@ for path in sys.argv[1:]:
         print(f"Skipped: {path}: {error}", file=sys.stderr)
 ```
 
-Several kinds stand in brackets. `as error` gives the exception a name, and in a string it shows its message. What `sys.stderr` means comes in section @handle-an-error-or-pass-it-on. Predict how many of these four files give a title. The second one is the guest list in the old encoding:
+Several kinds stand in brackets. `as error` gives the exception a name, and in a string it shows its message. What `sys.stderr` means comes in section @aimee-reads-a-folder. Predict how many of these four files give a title. The second one is the guest list in the old encoding:
 
 ```console {os=all}
 $ python3 title.py collection/2026-08-30-bins.txt guests.txt nope.txt collection/2026-02-28-tax.txt
@@ -285,9 +285,36 @@ Two failures, and the fourth file still got its turn. Notice where the `try` sta
 
 > **Remember:** Catch only what you expect, by name, and put as few lines as possible between `try` and `except`. Everything else should be loud.
 
+### Raise one yourself
+
+Your own functions can report in the same way. `parse_price` wants a price in whole euros. `int` refuses `35 euros`, but it has nothing against -5, so the function has to say it:
+
+```python {file=price.py}
+class PriceError(ValueError):
+    pass
+
+
+def parse_price(text):
+    # Raises ValueError if the text is not a price in whole euros.
+    price = int(text)
+    if price < 0:
+        raise PriceError(f"a price cannot be {price}")
+    return price
+```
+
+```python
+>>> from price import parse_price
+>>> parse_price("-5")
+price.PriceError: a price cannot be -5
+```
+
+`raise` leaves the function at this line, and the exception travels up like any other [6]. The first two lines make a kind of our own: `class` gives it a name, the brackets name its family, and `pass` says that there is nothing to add. (What else a class can do is shown in chapter @styles.) So `except ValueError` catches both failures, and `except PriceError` only this one. If no caller needs the difference, `raise ValueError("...")` is enough.
+
+When do you raise, and when do you return `None`? Raise if the caller cannot go on without the answer. Return `None` if "there is none" is an ordinary answer, such as the newest note in an empty folder. A forgotten exception stops the program at once, whereas a forgotten `None` travels on until some innocent line trips over it.
+
 ## Errors as values in Go
 
-Look at the function `title` in Python once more. Nothing in it tells you that it can fail. You have to know. Go was made by people who did not like that. Its makers say that exceptions make the course of a program hard to follow, and that they tempt programmers to treat ordinary errors, such as a file that does not open, as something exceptional [6].
+Look at the function `title` in Python once more. Nothing in it tells you that it can fail. You have to know. Go was made by people who did not like that. Its makers say that exceptions make the course of a program hard to follow, and that they tempt programmers to treat ordinary errors, such as a file that does not open, as something exceptional [7].
 
 In Go, a function that can fail returns two things: the result and an error. Here is the same task. The complete `title.go` is in the folder of this chapter in the repository, and so is `title.rs` for [the next section](#result-in-rust):
 
@@ -305,7 +332,7 @@ func title(path string) (string, error) {
 }
 ```
 
-The first line already says it: `(string, error)`. An **error value** is an ordinary value that describes what went wrong. `nil` means that there is none. You can store it, compare it, or hand it on with `return`, and it never jumps anywhere by itself. Rob Pike, one of the makers of Go, summed it up in the title of an article in 2015: "Errors are values" [7].
+The first line already says it: `(string, error)`. An **error value** is an ordinary value that describes what went wrong. `nil` means that there is none. You can store it, compare it, or hand it on with `return`, and it never jumps anywhere by itself. Rob Pike, one of the makers of Go, summed it up in the title of an article in 2015: "Errors are values" [8].
 
 `os.ReadFile` reads bytes and does not care about encodings, so the function checks that itself. With `fmt.Errorf` it makes an error of its own. `strings.Cut` cuts at the first line break. It returns three things, and we need one.
 
@@ -334,18 +361,18 @@ Tax papers
 
 The price is plain to see: three extra lines for every step that can fail. In return, you can follow every way through the function with your finger.
 
-When an error travels through several functions, each one can add what it was doing: `fmt.Errorf("reading the notes: %w", err)`. The `%w` packs the old error into the new one, so that a caller can still ask with `errors.Is(err, fs.ErrNotExist)` whether a missing file was behind it [8].
+When an error travels through several functions, each one can add what it was doing: `fmt.Errorf("reading the notes: %w", err)`. The `%w` packs the old error into the new one, so that a caller can still ask with `errors.Is(err, fs.ErrNotExist)` whether a missing file was behind it [9].
 
 ### What Go lets you overlook
 
-If you receive the error in `err` and never look at it, the program is not built: `declared and not used: err`. That sounds strict, but the way around it is one character long. Write an underscore, and leave out the check:
+If you receive the error in `err` and never look at it, the program is not built: `declared and not used: err`. The way around it is one character long. Write an underscore, and leave out the check:
 
 ```go
 		line, _ := title(path)
 		fmt.Println(line)
 ```
 
-For `nope.txt`, this prints an empty line, and that is all. The error was there, in the hand of the caller, who threw it away. A function whose results you do not take at all, such as `os.Remove("old.txt")` alone on its line, gives no complaint either. In Go code, whoever wrote it, look for `_` in front of `:=` or `=`, and ask each time what is being thrown away.
+For `nope.txt`, this prints an empty line, and that is all. A function whose results you do not take at all, such as `os.Remove("old.txt")` alone on its line, gives no complaint either. In Go code, whoever wrote it, look for `_` in front of `:=` or `=`, and ask each time what is being thrown away.
 
 ## Result in Rust
 
@@ -361,7 +388,7 @@ fn title(path: &str) -> Result<String, io::Error> {
 
 A **result type** is a type whose value is *either* a result *or* an error, never both and never neither. In Rust it is called `Result`. A success is wrapped in `Ok`, an error in `Err`. You know the idea from `Some` and `None`, only that `Err` can say why there is nothing.
 
-The `?` in the second line is short for the three lines in Go. If the step failed, the function returns the error at once. If not, the `?` unwraps the text, and the work goes on [9]. This is error propagation again. In Python it is invisible, in Go it takes three lines, and in Rust it is one character that you can see and search for.
+The `?` in the second line is short for the three lines in Go. If the step failed, the function returns the error at once. If not, the `?` unwraps the text, and the work goes on [10]. This is error propagation again. In Python it is invisible, in Go it takes three lines, and in Rust it is one character that you can see and search for.
 
 `lines().next()` is the first line, or `None` in an empty file. `unwrap_or("")` puts in an empty text for that case.
 
@@ -414,9 +441,9 @@ warning: unused `Result` that must be used
 ...
 ```
 
-This time it is only a warning, and the program is built. But it does say so. With `let _ =` in front, you can declare that you mean it.
+This time it is only a warning, and the program is built. With `let _ =` in front, you declare that you mean it.
 
-The third way is `unwrap()`. It takes the text out and stops the whole program with a panic if there is none. In a short experiment that is fine. The Rust book advises a `Result` wherever a failure is to be expected [10], and a missing file is to be expected. Read `unwrap` in finished code as "I am sure", and ask for the reason.
+The third way is `unwrap()`. It takes the text out and stops the whole program with a panic if there is none. In a short experiment that is fine. The Rust book advises a `Result` wherever a failure is to be expected [11], as with a missing file. Read `unwrap` in finished code as "I am sure", and ask for the reason.
 
 | | Python | Go | Rust |
 |---|---|---|---|
@@ -438,22 +465,17 @@ Before the question of who takes care of an error, there is another one: is it a
 | What helps | handle it: ask again, skip, explain | repair the program |
 | What the user should see | a sentence | the traceback, for the person who repairs it |
 
-The program with `readlin` treated a mistake of the second kind like one of the first. This is no rare slip. Researchers looked at 198 failures that users of five large systems for storing and processing data had reported. Of the catastrophic ones, 92 percent went back to an error that the software had noticed correctly and then handled wrongly. In a quarter of the catastrophes, the program had simply ignored the error, or had written it into a log and gone on [11].
+The program with `readlin` treated a mistake of the second kind like one of the first. Researchers looked at 198 failures that users of five large systems for storing and processing data had reported. Of the catastrophic ones, 92 percent went back to an error that the software had noticed correctly and then handled wrongly. In a quarter of the catastrophes, the program had simply ignored the error, or had written it into a log and gone on [12].
 
-For expected failures, one question decides: **does this function know what to do?** If yes, it handles the error. If not, it passes it on to its caller, who knows more. Somewhere at the top is `main`. It knows that a person sits in front of the screen, and it is the last one who can say something sensible.
+For expected failures, one question decides: **does this function know what to do?** If yes, it handles the error. If not, it passes it on to its caller, who knows more. At the top is `main`, the last one who can say something sensible to the person at the screen.
 
 ### Let the name say that it can fail
 
-The caller can only decide if they know that there is something to decide. In Go and Rust, the first line of the function tells them. In Python nothing does, so tell them yourself: in a comment, and where it matters, in the name. This is the price from the savings program again, in two versions:
+The caller can only decide if they know that there is something to decide. In Go and Rust, the first line of the function tells them. In Python nothing does, so tell them yourself: in a comment, as in `parse_price`, and where it matters, in the name. `maybe_price` stands beside it:
 
 ```python {file=price.py}
-def parse_price(text):
-    # Raises ValueError if the text is not a whole number.
-    return int(text)
-
-
 def maybe_price(text):
-    # The price, or None if the text is not a whole number.
+    # The price, or None if the text is not a price.
     try:
         return parse_price(text)
     except ValueError:
@@ -479,21 +501,23 @@ Not a price: 35 euros
 
 What would change if the check were `if not price`? The price 0 would be refused, because `0` counts as "no" too. Ask for `None` by name.
 
-Other languages have made such names a habit of the whole community:
+Three such prefixes are common:
 
 | Prefix | What it tells the caller | Where you meet it |
 |---|---|---|
-| `maybe` | the result may be missing | an agreement in your own code |
-| `try` | it may fail, and you are told by the return value | `TryParse` in C#, the sister of `Parse`, which throws an exception [12]; `try_from` in Rust, which returns a `Result` [13] |
+| `maybe` | the result may be missing | an agreement in your own Python code |
+| `try` | it may fail, and you are told by the return value | `try_from` in Rust, which returns a `Result` [13] |
 | `must` | if it fails, the program stops | `regexp.MustCompile` in Go, the sister of `Compile`, which returns an error [14] |
 
-Two languages go further and let the compiler do the reminding. In Java, a method has to list certain exceptions after the word `throws`, and the caller must handle them or list them too [15]. In Swift, `throws` stands in the first line of the function, and every call needs the word `try` in front [16].
+Nothing stops a caller who ignores a name. So choose one meaning for each prefix and use it everywhere. In Go and Rust you rarely need `maybe`, because the type already says it. Chapter @types returns to it, and chapter @teams lets a program check that everybody keeps the agreement.
 
-A name is weaker than that. Nothing stops a caller who ignores it, and it lies as soon as the function changes and the name does not. So choose one meaning for each prefix, write it down, and use it everywhere. In Go and Rust you rarely need it, because there the type already says so. Chapter @types returns to `maybe` for values that are missing, and chapter @teams lets a program check that everybody keeps the agreement.
+### When in doubt, no
 
-### Aimee reads a folder
+Skipping one file, as `title.py` does, is harmless, as long as the reader learns of it. Now suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block goes on as if the answer had been yes, a failure has opened the door. The OWASP Top 10, a list of the most serious risks for web applications, has had an entry for this since 2025, "Mishandling of Exceptional Conditions" [15]. The rule against it is short: if you cannot check, refuse. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through the whole list.
 
-Here is the new module `notes.py`. What should it do with a note that cannot be read? Stopping would be wrong, because one damaged file would block the other thirty-nine. Skipping in silence would be worse, because a search that leaves something out and does not say so is lying. So it goes on *and* reports:
+## Aimee reads a folder: an option, two outputs, an exit code {#aimee-reads-a-folder}
+
+Now all of this goes into Aimee. The new module is `notes.py`. What should it do with a note that cannot be read? Stopping would be wrong, because one damaged file would block the other thirty-nine. Skipping in silence would be worse, because a search that leaves something out and does not say so is lying. So it goes on *and* reports:
 
 ```python {file=notes.py}
 def read_folder(folder):
@@ -511,7 +535,7 @@ def read_folder(folder):
 
 `iterdir` delivers a `Path` for everything in the folder, in no particular order, hence the `sorted`. The two endings decide what counts as a note. The function returns two values, and the caller takes them with `notes, problems = read_folder(folder)`. It does not print anything. A module cannot know whether anybody is looking at a screen.
 
-What if the folder itself is missing? Then `iterdir` raises a `FileNotFoundError` outside the `try`, and it goes on to the caller. That is intended. There is a second way to list files, and an AI may well offer it to you, because it is shorter. Try it with a misspelled folder:
+What if the folder itself is missing? Then `iterdir` raises a `FileNotFoundError` outside the `try`, and it goes on to the caller. That is intended. The shorter way to list files, which an AI may well offer you, hides the failure. Try it with a misspelled folder:
 
 ```python
 >>> from pathlib import Path
@@ -613,7 +637,7 @@ $ python3 aimee.py --notes colection find terrace
 I cannot find the folder colection. Make it with mkdir, or name another one with --notes.
 ```
 
-The message says what Aimee wanted, with the name it used, and what you can do. With the name in front of you, the missing `l` is found in a second. Compare it with "An error has occurred", which you have met elsewhere. Aimee does not create the folder by itself either. A typing error would then turn into an empty folder, and the notes in it would be hard to find later.
+The message says what Aimee wanted, with the name it used, and what you can do. With the name in front of you, the missing `l` is found in a second. Aimee does not create the folder by itself, because then a typing error would turn into an empty folder.
 
 Now the damaged note. Make a second copy of the collection for experiments, and put the old guest list into it:
 
@@ -636,9 +660,9 @@ $ python3 aimee.py --notes practice find terrace > hits.txt
 Skipped: guests.txt: 'utf-8' codec can't decode byte 0xeb in position 2: invalid continuation byte
 ```
 
-The hits are in `hits.txt`, and the warning still reaches you. If it had gone into the file too, some other program would sooner or later take it for a note.
+The hits are in `hits.txt`, and the warning still reaches you.
 
-Besides the text, every program leaves behind a number, the *exit code*. 0 means that all went well, and anything else means that it did not. `sys.exit` with a text writes the text to standard error and sets the code to 1. An exception that nobody catches does the same with its traceback [17]. You can ask for the code of the last command:
+Besides the text, every program leaves behind a number, the *exit code*. 0 means that all went well, and anything else means that it did not. `sys.exit` with a text writes the text to standard error and sets the code to 1. An exception that nobody catches does the same with its traceback [16]. You can ask for the code of the last command:
 
 ```console {os="Linux, macOS"}
 $ python3 aimee.py --notes collection find banana
@@ -653,11 +677,19 @@ $ echo $?
 
 **Windows:** In PowerShell, the number is in `$LASTEXITCODE`.
 
-People read the sentence. Programs that start other programs read the number. An AI that runs your program for you relies on it as well, and so will the automatic tests later in this book. A program that prints "failed" and ends with 0 has told them that all is well.
+People read the sentence. Other programs read the number, and so do an AI that runs your program and the automatic tests later in this book. A program that prints "failed" and ends with 0 has told them that all is well.
 
-### When in doubt, no
+**Is everything in its place?** `notes.py` holds `read_folder` and `title_of`. In `aimee.py` follow one another `read_notes`, the old `add_note`, the old `date_of`, `find`, `count_words`, `run` and `main`. Then this must come out:
 
-Skipping one note is harmless, as long as the reader learns of it. That is not true everywhere. Suppose a program asks another one whether a person may open a file, and gets no answer. If the `except` block then goes on as if the answer had been yes, a failure has opened the door. The list of the ten most serious risks for web applications, the OWASP Top 10, has had a separate entry for such cases since 2025, "Mishandling of Exceptional Conditions" [18]. The rule against it is short: if you cannot check, refuse. The chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book goes through all ten.
+```console {os=all}
+$ python3 aimee.py --notes collection words
+99 the
+25 in
+14 is
+...
+```
+
+If not, compare your files with the finished ones in the folder [`files-and-errors`](https://github.com/rbe/software-development-examples/tree/main/files-and-errors) of the repository. They have the new `add` of [the next section](#replace-a-file-safely) already.
 
 ## Replace a file safely
 
@@ -666,7 +698,7 @@ Back to the kitchen. The program destroyed the old version before the new one wa
 ![Two sequences over time. Overwriting: dentist.txt is old, then empty, then half written, then new. Replacing: dentist.txt.tmp is half written, then complete, while dentist.txt stays old. At the switch, dentist.txt becomes new, and the temporary file is gone.](../images/safe-replace.svg)
 *Figure: Pull the plug at any point. In the upper row, two of the four states are damaged. In the lower one, `dentist.txt` is complete in every state, the old version or the new one.*
 
-All of it depends on the switch in the lower row. An **atomic operation** is one that happens completely or not at all. Nobody can see it half done, and nothing can interrupt it in the middle. Renaming a file is such an operation on Linux and macOS: if the new name is already taken, the file behind it is replaced in one step, and at no moment is the name without a file [19]. The contents are not moved at all. Only the entry in the folder, which says what belongs to this name, is changed.
+All of it depends on the switch in the lower row. An **atomic operation** is one that happens completely or not at all. Nobody can see it half done, and nothing can interrupt it in the middle. Renaming a file is such an operation on Linux and macOS: if the new name is already taken, the file behind it is replaced in one step, and at no moment is the name without a file [17]. The contents are not moved at all. Only the entry in the folder, which says what belongs to this name, is changed.
 
 This goes into `notes.py`, with `import os` at the top:
 
@@ -692,22 +724,21 @@ Every line has a reason:
 | `with_name(...)` | the second file lies in the same folder. A rename from one disk to another is not possible in one step |
 | `.tmp` at the end | Aimee reads only `.txt` and `.md`, so a leftover is never taken for a note |
 | `flush()` | empties Python's buffer. Now the operating system has the text |
-| `os.fsync(...)` | asks the operating system to bring the text to the disk now. It has a buffer of its own [20] |
+| `os.fsync(...)` | asks the operating system to bring the text to the disk now. It has a buffer of its own [18] |
 | `os.replace(...)` | the switch |
 
-`finally` is new. Its block runs in any case, after a success, after an error, and also when `return` leaves the function [21]. It does not catch the exception, which goes on to the caller afterwards. So `save` cleans up and passes on. It does not know whether to ask again or to give up. `unlink` deletes a file, and `missing_ok=True` says that it is all right if there is none.
+`finally` is new. Its block runs in any case, after a success, after an error, and also when `return` leaves the function [6]. It does not catch the exception, which goes on to the caller afterwards. So `save` cleans up and passes on. It does not know whether to ask again or to give up. `unlink` deletes a file, and `missing_ok=True` says that it is all right if there is none.
 
-If the disk is full, `write` or `flush` fails, the half-written file is deleted, the old note stays untouched, and `main` says `That did not work: ...`. After a power failure, a `.tmp` file may be left over, because nobody was there to run `finally`. It does no harm, and the next `save` for this note overwrites it.
+If the disk is full, `write` or `flush` fails, the half-written file is deleted, the old note stays untouched, and `main` says `That did not work: ...`. After a power failure, a `.tmp` file may be left over. It does no harm, and the next `save` for this note overwrites it.
 
 ### What it costs, and what it does not do
 
 - It needs room for both versions, and `fsync` waits for the disk. For a note, you will not notice. For a million small files, you would.
 - The new file is a new file. Special permissions of the old one are lost, and if the name was only a link to another file, the link is replaced and not the file behind it.
-- On Windows, the promise is weaker. Python's manual calls the replacement atomic and names the standard for Unix systems as the reason [22], and Go's manual says outright that renaming is not atomic outside of Unix [23]. The order is still right there: the new text is complete before the old one goes.
-- On macOS, `fsync` hands the data to the disk, but the disk may keep it in a buffer of its own for a while [24]. Databases use a stricter command there.
+- On Windows and macOS, the promise is weaker. Python's manual calls the replacement atomic with a reference to the Unix standard [19], and Go's says that renaming is not atomic outside of Unix [20]. On macOS, the disk may keep the data in a buffer of its own after `fsync` [21]. The order is still right there: the new text is complete before the old one goes.
 - It protects against half a file. It does not protect you from a complete file with the wrong content.
 
-The last point is often confused with safety in general. If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably. If the folder is synchronized with other devices, they all have it a moment later, and a deleted note is deleted everywhere. A synchronized folder is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The Day the Photos Are Gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.
+If you replace "blue" with "green" in the wrong notes, `save` will store the nonsense very reliably, and a synchronized folder will hand it to all your devices. That is one version in several places. A *backup* is an older version in another place, which your program cannot reach. The chapter ["The Day the Photos Are Gone"](https://github.com/rbe/security-book/blob/main/chapters/photos-gone/content/photos-gone.md) of the Security Book shows how to set one up.
 
 ### A file name from foreign text
 
@@ -784,7 +815,7 @@ The case for `add` has one line whose place matters:
             print("Notes so far:", count + 1)
 ```
 
-If Aimee noticed the missing folder only while saving, you would have typed your note for nothing. Check what can fail early before you ask a person to work.
+If Aimee noticed the missing folder only while saving, you would have typed your note for nothing.
 
 ```console {os=all}
 $ python3 aimee.py --notes practice add Jana likes tulips.
@@ -807,7 +838,7 @@ if notes or problems:
     sys.exit("The folder notes is not empty. Nothing was moved.")
 ```
 
-`mkdir` makes the folder, and `exist_ok=True` accepts that it is already there. An empty map and an empty list count as false, like an empty string. Why this check? If the move is interrupted and you start it again, the first notes would be there twice. This way you delete the folder and start from the beginning. The rest does the work:
+`mkdir` makes the folder, and `exist_ok=True` accepts that it is already there. An empty map and an empty list count as false, like an empty string. Without this check, a second start after an interruption would store the first notes twice. The rest does the work:
 
 ```python {file=move.py}
 with open("notes.txt", encoding="utf-8") as file:
@@ -819,7 +850,7 @@ with open("notes.txt", encoding="utf-8") as file:
             print(path.name)
 ```
 
-The program never writes to `notes.txt`. Whatever goes wrong, the original is still there. Above these pieces stand the imports: `sys`, `Path`, and `new_path`, `read_folder` and `save` from `notes`.
+The program never writes to `notes.txt`, so the original is still there whatever goes wrong. Above these pieces stand the imports: `sys`, `Path`, and `new_path`, `read_folder` and `save` from `notes`.
 
 Bring your own notes back with `mv my-notes.txt notes.txt`, and run it. Here you see the eight notes of the book:
 
@@ -847,7 +878,7 @@ Compare the last number with the number of notes in the old file, and look for a
 
 You will interrupt programs at the worst moment, on purpose, and show what is left. You need `change.py` with `copy.txt` from the beginning of the chapter, the finished `notes.py`, and a fresh copy of the collection. To get one, delete the folder `practice` in your file manager, or with `rm -r practice`, which asks no questions and has no trash can. Then type `cp -r collection practice`.
 
-Pulling a real plug is bad for the computer. Python has a function that comes close: `os._exit(1)` ends the program at once. No `finally`, no `with`, no buffer gets another chance [22].
+Pulling a real plug is bad for the computer. Python has a function that comes close: `os._exit(1)` ends the program at once. No `finally`, no `with`, no buffer gets another chance [19].
 
 ### Part A: the empty file (10 minutes)
 
@@ -882,10 +913,14 @@ Make a fresh copy of `practice`. Then put the line `os._exit(1)` into `save`, fi
 
 Finally: in the third case, what about the note on the car, the second one with "Mill Street"? What do you have to do to finish the work?
 
+### Part D: an error as a value (15 minutes)
+
+Copy the folder `price` from the folder `files-and-errors` of the repository, and go into it. In `price.go`, write `parsePrice`, the sister of `parse_price`: it returns the price and `nil`, or 0 and an error, for a text that is no number and for a price below 0. `strconv.Atoi` makes the number, and `strconv` belongs in the list of imports. Pack its error into yours with `%w`. You are finished when `go test price.go price_test.go` says `ok`. Then try `go run price.go 240 "35 euros" -5`.
+
 <details>
 <summary>Hints for the solution</summary>
 
-**Part A.** None. The file has 0 bytes. `"w"` emptied it, the four lines were still in the buffer, and nobody was left to write them. After Ctrl and C, half of the notes were still there. After a real failure, not even that.
+**Part A.** None. The file has 0 bytes. `"w"` emptied it, the four lines were still in the buffer, and nobody was left to write them.
 
 **Part B.** One possible solution begins with the checks:
 
@@ -908,7 +943,7 @@ for name, text in notes.items():
         print("Changed:", name)
 ```
 
-This solution refuses to start if a note cannot be read. A search may skip a note and say so. For a change, "all notes are corrected except one" is a state that you will have forgotten by next week. Skipping with a clear message is defensible too. Skipping in silence is not. A missing folder still ends in a traceback here. If that bothers you, you know where the `except` belongs.
+This solution refuses to start if a note cannot be read. A search may skip a note and say so. For a change, "all notes are corrected except one" is a state that you will have forgotten by next week. Skipping with a clear message is defensible too. Skipping in silence is not.
 
 **Part C.**
 
@@ -918,7 +953,20 @@ This solution refuses to start if a note cannot be read. A search may skip a not
 | after `os.fsync(...)` | old, complete | there, complete and new |
 | after `os.replace(...)` | new, complete | gone |
 
-In the third case, the car still has the old address. Each *file* is replaced atomically, the folder as a whole is not. Take the `os._exit(1)` out and run the same command again: the dentist is done already, so only the car is left. A program that you can simply repeat after a failure is worth a lot. Here it works as long as the new text does not contain the old one. From "tin" to "red tin", a second run would make "red red tin". How to change several things together or not at all is a strength of databases, and a topic in part II.
+In the third case, the car still has the old address. Each *file* is replaced atomically, the folder as a whole is not. Take the `os._exit(1)` out and run the same command again: the dentist is done already, so only the car is left. A program that you can simply repeat after a failure is worth a lot. (From "tin" to "red tin" it would fail: a second run makes "red red tin".) How to change several things together or not at all is a strength of databases, and a topic in part II.
+
+**Part D.** One possible solution:
+
+```go {file=price/solution/price.go}
+	price, err := strconv.Atoi(text)
+	if err != nil {
+		return 0, fmt.Errorf("not a price: %w", err)
+	}
+	if price < 0 {
+		return 0, fmt.Errorf("not a price: %d is less than 0", price)
+	}
+	return price, nil
+```
 
 </details>
 
@@ -927,6 +975,7 @@ In the third case, the car still has the old address. Each *file* is replaced at
 - After part A, `notes.txt` is empty, and `cp copy.txt notes.txt` brings it back. Delete both when you are finished. Your own notes are in `notes`.
 - In part C, the note about the dentist is complete at every place, the old or the new one. You have looked, and did not just believe it.
 - Counter-check: replace the line with `save(...)` in `change_all.py` by `(folder / name).write_text(text.replace(old, new), encoding="utf-8")`. Then `save` is no longer used, and an `os._exit(1)` in it changes nothing. Where would the plug have to be pulled now to lose the note? You cannot put a line there, because the dangerous moment is inside `write_text`.
+- In part D, the test must complain again when you return `nil` in place of one of the two errors.
 - Remove every `os._exit(1)` from `notes.py`. Then `python3 aimee.py --notes practice add Test` must work, and afterwards no `.tmp` file may be left in `practice`.
 
 ## Summary
@@ -934,7 +983,7 @@ In the third case, the car still has the old address. Each *file* is replaced at
 - A relative path starts in the folder where you started the program. `resolve` shows where it really leads.
 - `"w"` empties a file at once, and what `write` gets is only in a buffer at first.
 - Python raises exceptions, which travel up until somebody catches them. Go returns an error beside the result, and Rust packs one of the two into a `Result`.
-- Catch expected failures by name. Let your own mistakes be loud.
+- Catch expected failures by name, and raise one yourself when the caller cannot go on. Let your own mistakes be loud.
 - Handle an error where somebody knows what to do, and pass it on everywhere else. Whoever skips something says so.
 - A message names what was tried, with which name, and what helps. The exit code tells other programs.
 - To replace a file, write a complete second one beside it, force it to the disk, and switch with one atomic step.
@@ -979,24 +1028,21 @@ An exception is a polite failure. It has a name, it says where it happened, and 
 3. Python documentation, "Built-in Functions", function `open`, <https://docs.python.org/3/library/functions.html#open>
 4. Python tutorial, "Input and Output", <https://docs.python.org/3/tutorial/inputoutput.html>
 5. Python documentation, "Built-in Exceptions", <https://docs.python.org/3/library/exceptions.html>
-6. Go documentation, "Frequently Asked Questions", "Why does Go not have exceptions?", <https://go.dev/doc/faq#exceptions>
-7. Rob Pike: "Errors are values", The Go Blog, 12 January 2015, <https://go.dev/blog/errors-are-values>
-8. Damien Neil, Jonathan Amsterdam: "Working with Errors in Go 1.13", The Go Blog, 2019, <https://go.dev/blog/go1.13-errors>
-9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Recoverable Errors with Result", <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html>
-10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "To panic! or Not to panic!", <https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html>
-11. Ding Yuan and others: "Simple Testing Can Prevent Most Critical Failures", OSDI 2014, <https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan>
-12. Microsoft, .NET documentation, "Exceptions and Performance", section "Try-Parse Pattern", <https://learn.microsoft.com/dotnet/standard/design-guidelines/exceptions-and-performance>
+6. Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
+7. Go documentation, "Frequently Asked Questions", "Why does Go not have exceptions?", <https://go.dev/doc/faq#exceptions>
+8. Rob Pike: "Errors are values", The Go Blog, 12 January 2015, <https://go.dev/blog/errors-are-values>
+9. Damien Neil, Jonathan Amsterdam: "Working with Errors in Go 1.13", The Go Blog, 2019, <https://go.dev/blog/go1.13-errors>
+10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Recoverable Errors with Result", <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html>
+11. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "To panic! or Not to panic!", <https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html>
+12. Ding Yuan and others: "Simple Testing Can Prevent Most Critical Failures", OSDI 2014, <https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan>
 13. Rust, standard library, trait `TryFrom`, <https://doc.rust-lang.org/std/convert/trait.TryFrom.html>
 14. Go documentation, package `regexp`, function `MustCompile`, <https://pkg.go.dev/regexp#MustCompile>
-15. The Java Language Specification, Java SE 25, section 11.2, "Compile-Time Checking of Exceptions", <https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html>
-16. The Swift Programming Language, "Error Handling", <https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/>
-17. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
-18. OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
-19. Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>
-20. Linux manual page fsync(2), <https://man7.org/linux/man-pages/man2/fsync.2.html>
-21. Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
-22. Python documentation, "os: Miscellaneous operating system interfaces", <https://docs.python.org/3/library/os.html>
-23. Go documentation, package `os`, function `Rename`, <https://pkg.go.dev/os#Rename>
-24. Apple, manual page fsync(2) of macOS, <https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fsync.2>
+15. OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
+16. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
+17. Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>
+18. Linux manual page fsync(2), <https://man7.org/linux/man-pages/man2/fsync.2.html>
+19. Python documentation, "os: Miscellaneous operating system interfaces", <https://docs.python.org/3/library/os.html>
+20. Go documentation, package `os`, function `Rename`, <https://pkg.go.dev/os#Rename>
+21. Apple, manual page fsync(2) of macOS, <https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fsync.2>
 
 The kitchen, the vacuum cleaner, Jana and all notes are invented.

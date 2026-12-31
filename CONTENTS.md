@@ -100,6 +100,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Errors as values in Go
 - Result in Rust
 - Handle an error or pass it on
+- Aimee reads a folder: an option, two outputs, an exit code
 - Replace a file safely
 
 ### Memory: where the data lives
@@ -265,6 +266,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Linking: many files, one program
 - Libraries and dependencies
 - Build tools for Python, Go, Rust and C
+- Copy a new state and keep your own
 - Reproducible builds
 
 ### Performance: faster, but measured
@@ -326,10 +328,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Pure functions as the rule
 - Side effects are visible in the type
 - Lazy evaluation: only when needed
-- Type inference at full strength
 - Pattern matching and currying
-- Type classes and traits
-- Monads without mystery
 - Property-based tests: let the machine find the counterexample
 - The price of purity
 
@@ -368,16 +367,24 @@ Each chapter opens with the scene that its first section names. After the sectio
 `web-application`, German: Eine Webanwendung von vorn bis hinten
 
 - Two programs, one page: browser and server
+- Your first page, by hand
 - HTML: the content
 - CSS: the look
 - JavaScript: the behavior
 - The server: routes, templates, answers
 - Forms, and why you never trust them
+- The same-origin policy and CORS: who may read your answers
+- Accessibility: usable without a mouse
+
+### Login and its attacks
+
+`login`, German: Anmeldung und ihre Angriffe
+
+- A boat for somebody who cannot swim: who is there?
 - Login, sessions and cookies
 - Login through another service: OAuth 2.0 and OpenID Connect
 - Limit the attempts to log in
 - XSS and CSRF: foreign code in your page
-- Accessibility: usable without a mouse
 
 ### Usability: programs people understand
 
@@ -435,20 +442,6 @@ Each chapter opens with the scene that its first section names. After the sectio
 - State machines
 - Where to cut Aimee
 
-### Reasoning about programs: why it is right
-
-`reasoning`, German: Über Programme nachdenken: warum es stimmt
-
-- The coat that is not there: what four good tests say
-- Before and after: what a program promises
-- Backwards through an assignment
-- What is true in every round: the loop invariant
-- The proof on paper: a binary search
-- Why does it end?
-- The same for sorting
-- Let the program watch the proof
-- What a proof on paper does not say
-
 ### SOLID: five principles and their price
 
 `solid`, German: SOLID: fünf Prinzipien und ihr Preis
@@ -503,6 +496,20 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Message queues
 - Logical clocks: no common time
 - When one machine is enough
+
+### Reasoning about programs: why it is right
+
+`reasoning`, German: Über Programme nachdenken: warum es stimmt
+
+- The coat that is not there: what four good tests say
+- Before and after: what a program promises
+- Backwards through an assignment
+- What is true in every round: the loop invariant
+- The proof on paper: a binary search
+- Why does it end?
+- The same for sorting
+- Let the program watch the proof
+- What a proof on paper does not say
 
 ### Model checking: try every order
 
@@ -596,7 +603,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - 1961: waiting is worse than calculating
 - 1968: the software crisis
 - 1979: a computer of one's own
-- 1983 to 2006: sharing and renting
+- 1983 to 2015: sharing and renting
 - 2022: the scarce thing is no longer the text
 - Five questions for the next revolution
 
@@ -690,6 +697,7 @@ Each chapter opens with the scene that its first section names. After the sectio
 - Somebody else's computer: what the cloud is
 - Servers, managed services, serverless
 - Run Aimee in public
+- Reach it without making it public
 - A managed database
 - Accounts and permissions: who may do what
 - Scaling

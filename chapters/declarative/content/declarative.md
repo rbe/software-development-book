@@ -67,7 +67,7 @@ Now read the program again and look for the sentence "two notes are related if t
 
 You have already used small pieces of this style. `sorted(names)` says "in order" and keeps the way to itself. A type hint describes what may go in. `filter` from the functional style names a condition, but the walk through the list is still your decision. Two languages go further and are built on the idea: SQL and Prolog.
 
-It pays off in two situations. If you work alone, the shortest program to look after is the one whose steps you never had to write. If you work with an AI, you do nothing else all day: a request describes a result and leaves the way to somebody else. This chapter uses languages in which such a description has exactly one meaning. A request in English does not have this advantage, and we will come back to that.
+The gain is easy to name: steps that nobody had to write need no care later. You describe results all day anyway if an AI works for you, because a request leaves the way to somebody else. This chapter uses languages in which such a description has exactly one meaning. A request in English does not have this advantage, and we will come back to that.
 
 ## A first query in SQL
 
@@ -307,17 +307,13 @@ Prolog has a simpler method and always the same one. It takes the facts and rule
 
 Follow the first branch with your finger. `mentions(heating, Topic)` fits the first fact, so `Topic` is `valve`. `mentions(B, valve)` fits `heating` first. `heating \= heating` fails, so Prolog goes back and takes the next note with a valve, `main_valve`. That one is different: the first answer.
 
-### A firewall reads what shall hold
-
-Descriptions of this kind run in many places. A *firewall* decides which connections may enter a network. On OpenBSD, you tell it so in a file with rules such as "block everything" and "let in connections to port 22 from this network". Nobody writes down how each packet is to be examined. The rules say what shall hold, and the program `pf` sees to it.
-
-The order still counts there: of all rules that match, the last one decides [8]. Swap two lines, and the same sentences describe another network. The chapter ["Setting Up pf on OpenBSD"](https://github.com/rbe/security-book/blob/main/chapters/setting-up-pf/content/setting-up-pf.md) of the Security Book builds such a rule set.
-
 ### Logic and control
 
-In 1979, Robert Kowalski put the idea into a formula that became the title of an article: "Algorithm = Logic + Control" [9]. The *logic* says what is true of the result. The *control* says how it is used to get there. According to him, control only affects how efficient the algorithm is, so you can improve it without touching the meaning.
+In 1979, Robert Kowalski put the idea into a formula that became the title of an article: "Algorithm = Logic + Control" [8]. The *logic* says what is true of the result. The *control* says how it is used to get there. According to him, control only affects how efficient the algorithm is, so you can improve it without touching the meaning.
 
 In your Python program, the two are mixed in every line. In SQL and Prolog, you write the logic, and most of the control comes with the software. Most of it, as [the next section](#what-you-give-up) shows.
+
+Rules that only say what shall hold also protect computers: the chapter ["Setting Up pf on OpenBSD"](https://github.com/rbe/security-book/blob/main/chapters/setting-up-pf/content/setting-up-pf.md) of the Security Book writes such a file, and there the last rule that fits decides [9].
 
 ## What you give up
 
@@ -612,8 +608,8 @@ Three languages gave the same seven pairs, and you compared them by eye. At seve
 5. SWI-Prolog manual, section 2.1, "Getting started quickly", <https://www.swi-prolog.org/man/quickstart.html>
 6. SQLite documentation, "Query Planning", <https://www.sqlite.org/queryplanner.html>
 7. SQLite documentation, "EXPLAIN QUERY PLAN", <https://www.sqlite.org/eqp.html>
-8. OpenBSD manual pages, `pf.conf(5)`, <https://man.openbsd.org/pf.conf>
-9. Robert Kowalski: "Algorithm = Logic + Control", Communications of the ACM 22(7), 1979, pages 424 to 436, <https://www.doc.ic.ac.uk/~rak/papers/algorithm%20=%20logic%20+%20control.pdf>
+8. Robert Kowalski: "Algorithm = Logic + Control", Communications of the ACM 22(7), 1979, pages 424 to 436, <https://www.doc.ic.ac.uk/~rak/papers/algorithm%20=%20logic%20+%20control.pdf>
+9. OpenBSD manual pages, `pf.conf(5)`, <https://man.openbsd.org/pf.conf>
 10. SWI-Prolog manual, section 7, "Tabled execution (SLG resolution)", <https://www.swi-prolog.org/pldoc/man?section=tabling>
 
 Hedda, the helpers, the hardware store and all notes are invented.

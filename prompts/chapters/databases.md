@@ -26,17 +26,21 @@ Ludmila runs the office of a music school that lends instruments. She calls abou
   `JOIN` for who has what, `LEFT JOIN` for what is free.
 - Normalization: every fact once
   - The data model of Aimee
-  Three faults of the old sheet with one cause. `documents` and `words`, the figure, the new service.
+  - Your turn: a query becomes SQL
+  - Copy the rest
+  Three faults of the old sheet with one cause. `documents` and `words`, the figure. The reader writes `ToSQL` from a table of rules and with a given test, then commits, makes a branch, copies and reads what changed.
 - Indexes: find rows quickly
   Plan and time with and without `words_by_document`, and what an index costs.
 - Transactions (ACID): all or nothing
+  - Two at the same time: isolation
   - A document and its words
-  The swap of a violin, the four letters, `write` in `store.go`, one writer at a time.
+  The swap of a violin, the four letters. `trials/lost.py`: an update that gets lost, one that is refused, one in a single step; read committed and serializable. `write` in `store.go`, one writer at a time.
 - SQL injection: never paste values into a command
   `careless.go`, up to forty deleted texts. Placeholders in Go, Python and Rust, and what they cannot stand for.
 - From your query language to SQL
   - The trap with the unknown date
-  `ToSQL`, and a thousand random queries against the index in memory.
+  - When a library writes the SQL
+  `ToSQL`, and a thousand random queries against the index in memory. ORM and the N+1 problem: count the queries (`trials/queries.py`), since the plan and the time with SQLite show nothing.
 - Migrations: change the schema later
   - Copy first
   The column `origin`, `user_version`, a proposal that works only on an empty table, the wrong and the right copy.
@@ -55,6 +59,8 @@ Ludmila runs the office of a music school that lends instruments. She calls abou
 - Part D: an own data model, alone (45 minutes)
 
 ## Take care
+- With SQLite, N+1 queries are as fast as one. Say so, and say why a server is different.
+- The folder for part A is called `five`, because @debugging uses `practice`.
 - SQLite checks foreign keys only with `PRAGMA foreign_keys = ON`, in every connection, also in the command `sqlite3`.
 - `NOT (date >= ?)` drops documents without a date. `Match` keeps them.
 - While the service runs, new data is in the file `-wal`. A copy with `cp` lacks it.
@@ -64,20 +70,24 @@ Ludmila runs the office of a music school that lends instruments. She calls abou
 - `trials/careless.go` is faulty on purpose. Try it on a copy only.
 
 ## New terms
-relational database (Relationale Datenbank), primary key (Primärschlüssel), foreign key (Fremdschlüssel), schema, join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, SQL injection (SQL-Injection), prepared statement (Vorbereitete Anweisung), migration, NoSQL database (Nichtrelationale Datenbank)
+relational database (Relationale Datenbank), primary key (Primärschlüssel), foreign key (Fremdschlüssel), schema, join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, isolation level (Isolationsstufe), SQL injection (SQL-Injection), prepared statement (Vorbereitete Anweisung), object-relational mapper (Objektrelationaler Mapper), N+1 problem (N+1-Problem), migration, NoSQL database (Nichtrelationale Datenbank)
 
 ## Sources
 - E. F. Codd: "A Relational Model of Data for Large Shared Data Banks", Communications of the ACM, volume 13, number 6, June 1970, <https://web.eecs.umich.edu/~michjc/eecs584/Papers/codd_1970.pdf>
 - Charles W. Bachman: "The Programmer as Navigator", Turing Award lecture 1973, Communications of the ACM, November 1973, <https://www.arabou.edu.kw/faculties/computer/Documents/ReadingList/ITC/a1973-bachman.pdf>
 - SQLite, "Appropriate Uses For SQLite", <https://www.sqlite.org/whentouse.html>
-- Wikipedia: "SQLite", section "History", <https://en.wikipedia.org/wiki/SQLite>
+- CoRecursive, episode 66: "The Untold Story of SQLite", an interview with Richard Hipp, 2021, <https://corecursive.com/066-SQLite-with-richard-hipp/>
 - PostgreSQL documentation, "A Brief History of PostgreSQL", <https://www.postgresql.org/docs/current/history.html>
 - SQLite, "Quirks, Caveats, and Gotchas In SQLite", <https://www.sqlite.org/quirks.html>
 - SQLite, "Query Planning", <https://www.sqlite.org/queryplanner.html>
 - Jim Gray: "The Transaction Concept: Virtues and Limitations", 1981, <https://www.cs.purdue.edu/homes/bb/cs542-06Spr-bb/TCVL-Gray-81.pdf>
 - Theo Haerder and Andreas Reuter: "Principles of Transaction-Oriented Database Recovery", ACM Computing Surveys, volume 15, number 4, December 1983, <https://cs-people.bu.edu/mathan/reading-groups/papers-classics/recovery.pdf>
+- PostgreSQL documentation, "Transaction Isolation", <https://www.postgresql.org/docs/current/transaction-iso.html>
+- SQLite, "Isolation In SQLite", <https://sqlite.org/isolation.html>
 - SQLite, "Write-Ahead Logging", <https://www.sqlite.org/wal.html>
 - Go documentation, "Avoiding SQL injection risk", <https://go.dev/doc/database/sql-injection>
+- SQLAlchemy 2.1 documentation, "Relationship Loading Techniques", <https://docs.sqlalchemy.org/en/21/orm/queryguide/relationships.html>
+- SQLite, "Many Small Queries Are Efficient In SQLite", <https://www.sqlite.org/np1queryprob.html>
 - SQLite, "How To Corrupt An SQLite Database File", section "Backup or restore while a transaction is active", <https://www.sqlite.org/howtocorrupt.html>
 - Martin Fowler: "NosqlDefinition", <https://www.martinfowler.com/bliki/NosqlDefinition.html>
 - MongoDB Manual 8.0, "Data Modeling", <https://mongodb.com/docs/v8.0/data-modeling>

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles, @query-language, @design and @solid. You need Go, Python, Rust and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. The new pages were tested by programs that send the same requests as a browser, so the changed line in `search.js` was not run. macOS, Windows and part D of the exercise were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. The new pages were tested by programs that send the same requests as a browser, so the changed line in `search.js` was not run. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. macOS and Windows were not tried out.
 
 ## Solved before: what a pattern is, and what it is not
 
@@ -16,11 +16,11 @@ Femi's answer arrives a minute later: "A decorator. Fine, go ahead."
 
 Oda had found something that others had found before, and they gave it a name. A **design pattern** is a proven solution for a problem of design that keeps returning. Its description has four parts: the name, the problem, the arrangement that solves it, and what it costs. It contains no finished code, and there is nothing to install. You write it anew each time, to fit your program.
 
-The idea comes from buildings. In 1977 the architect Christopher Alexander and several colleagues published "A Pattern Language", a book with 253 patterns for towns, houses and rooms [1]. Alexander wanted the people who live in a house to be able to design it. Ten years later Kent Beck and Ward Cunningham carried this over to software. They wrote five patterns for the windows of Smalltalk programs, with names such as "Few Panes Per Window", and gave them to specialists who knew their own subject but not Smalltalk's way of building windows. After a day, the group had designed quite reasonable ones [2].
+The idea comes from buildings. In 1977 the architect Christopher Alexander and several colleagues published "A Pattern Language", a book with more than 250 patterns for towns, houses and rooms [1]. Alexander wanted the people who live in a house to be able to design it. Ten years later Kent Beck and Ward Cunningham carried this over to software. They wrote five patterns for the windows of Smalltalk programs, with names such as "Few Panes Per Window", and gave them to specialists who knew their own subject but not Smalltalk's way of building windows. After a day, the group had designed quite reasonable ones [2].
 
 The best-known catalog appeared in 1994: "Design Patterns" by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, with 23 patterns in three groups: for creating objects, for connecting them, and for their behavior [3]. A year before, they had described what they were after: "Design patterns identify, name, and abstract common themes in object-oriented design" [4]. Among the uses they listed, a common vocabulary came up early. That is what happened between Oda and Femi.
 
-Without an Oda to talk to, a name is still an address: under "decorator" you find the experience of thousands of others, including the regrets. In a request to an AI, one word replaces the whole paragraph. And when the AI has built you an abstract factory, you recognize it and can ask what for.
+Without an Oda to talk to, a name is still an address: under "decorator" you find the experience of thousands of others, including the regrets. And whoever knows the names recognizes an abstract factory when an AI has built one, and can ask what for.
 
 And Alexander? In 1996 the architect spoke at a conference on object-oriented programming, polite and skeptical. The format was neat, and useful for communication. But a pattern language was supposed to make whole things that are good for people, and of that Alexander had not seen much in software [5]. The doubt is healthy: a program made of patterns is not good because of it.
 
@@ -47,13 +47,55 @@ Eleven of them are in the catalog, the factory even in two forms. Dependency inj
 
 "Was there" means that you wrote it in earlier chapters without knowing a name. Patterns are found in programs first, and only then written into books.
 
-Now get the new state. Make a branch in your folder and copy the content of the folder `design-patterns` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. Nothing has moved:
+### Write one before you know its name
+
+One of the twelve you can build now, before its section gives it away. In your `importer/importer.go`, the three cases of the `switch` do not look alike. A calendar and a table give many notes, `Markdown` gives one, and so its case needs six lines where the others need one. Commit your work and make a branch. Then replace the six lines by a single one that has the same form as the others:
+
+```go
+	case ".md":
+		notes, err = one(Markdown)(text)
+```
+
+`one` does not exist yet. It takes a function that returns one note, and gives back a function that returns many. Write it at the end of the file (15 minutes):
+
+```go {file=importer/importer.go}
+func one(read func(string) (Note, error)) func(string) ([]Note, error) {
+```
+
+1. The new function calls `read` with its text.
+2. If `read` reports an error, it passes this on and returns no notes.
+3. A note without a title is an error too: `no title and no text`.
+4. Otherwise it returns a list with this one note.
+
+The test exists already, because the behavior is to stay the same. First comes `undefined: one`, and at the end `ok`:
 
 ```console {os=all}
 $ git switch -c patterns
+$ go test ./importer
 ```
 
-Then `make` and `make test`, and when everything is green, `git add -A` and `git commit -m "Patterns"`.
+For the counter-check, leave out the third rule: `TestImportRefuses` complains about `empty.md`. Commit your function. [The section on the adapter](#adapter-make-it-fit) shows ours, and what this is called.
+
+### Get the new state
+
+Commit and branch are done, so copy the content of the folder `design-patterns` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. Nothing has moved. Then look, as in section @copy-a-new-state-and-keep-your-own:
+
+```console {os=all}
+$ git diff --stat
+$ git status --short
+```
+
+`git diff importer/importer.go` has your `one` in it. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `importer/importer.go` | the `switch` is gone, a map of formats has taken its place |
+| `search/ways.go` | new, 55 lines: two ways to search, and a stopwatch around them |
+| `query/visit.go` | new, 32 lines: the form that every question to the tree fills in |
+| `web/undo.go` | new, 83 lines: delete a note and bring it back |
+| `cmd/aimeed/main.go` | puts ways, stopwatch and clock together |
+
+Then `make` and `make test`, and when everything is green, commit.
 
 ## Creating: factory and dependency injection
 
@@ -134,7 +176,7 @@ Somebody has to do the bringing. In Aimee it is `run` in `cmd/aimeed`, the only 
 
 **The problem.** A format returns many notes, because a calendar has many entries. But `Markdown` returns one, `(Note, error)`, because a Markdown file is one note. They do not fit.
 
-An **adapter** stands between two parts and translates the calls of one into the form of the other. Neither of them has to change:
+An **adapter** stands between two parts and translates the calls of one into the form of the other. Neither of them has to change. You have written one already. This is ours:
 
 ```go {file=importer/importer.go}
 // one fits a function that returns one note to a place that expects many.
@@ -586,6 +628,18 @@ You can argue about some of the names. The form is often the same, and the inten
 
 **Part C.** The compiler names `matcher` and `translator`, and is silent about `Wanted`. For the visitor speaks that this gap would be hard to notice: the notes are found and only stand in the wrong place. For the `switch` speaks that it is shorter and says at a glance what matters: words, and nothing after a `not`.
 
+**Part D.** `claude-haiku-5-5` needed 74 lines with patterns and 19 without. It named three, here shortened:
+
+```text
+- Strategy: the way items are grouped and sorted is a replaceable object [...]
+- Builder-style list object: `ShoppingList` collects items [...]
+- Template-free printing: the printer only formats output [...]
+```
+
+The first is a strategy, built correctly, for a single way to sort. The other two are no patterns at all, only names that sound like some. Then the answer puts our first question to itself: "the program is short, so a single function would do." It wrote the 74 lines all the same, because we had asked for patterns.
+
+We ran both programs. They print the same list, and yet each answer shows a wrong output: "Milk" above "Eggs". The programs sort by name, so the eggs come first. The model had not run them, it had written down what usually comes out.
+
 </details>
 
 ### How to check your solution
@@ -593,7 +647,7 @@ You can argue about some of the names. The form is often the same, and the inten
 - Part A: for each name, you can say what the caller would have to do without the pattern.
 - Part B: `make test` is green, and `grep -c collector query/wanted.go` prints 0. Counter-check: leave out the case `Or`, and `go test ./search` fails, because the word "ladder" in "ladder or old" no longer counts.
 - Part C: your two sentences name a change that is likely, and the direction in which the language will grow.
-- Part D: both programs print the same list. For each pattern that you keep, question 1 has an answer without the name of the pattern.
+- Part D: both programs print the same list, when *you* run them. For each pattern that you keep, question 1 has an answer without the name of the pattern.
 
 ## Summary
 
@@ -636,9 +690,9 @@ All twelve patterns answered questions of one size: a few functions, a border be
 
 ## Sources {-}
 
-1. Wikipedia, "A Pattern Language", on the book by Christopher Alexander, Sara Ishikawa and Murray Silverstein, 1977, <https://en.wikipedia.org/wiki/A_Pattern_Language>
+1. Christopher Alexander, Sara Ishikawa and Murray Silverstein: "A Pattern Language", Oxford University Press, 1977, page of the book, <https://www.patternlanguage.com/bookstore/pattern-language.html>
 2. Kent Beck and Ward Cunningham: "Using Pattern Languages for Object-Oriented Programs", Technical Report CR-87-43, 17 September 1987, <https://c2.com/doc/oopsla87.html>
-3. Wikipedia, "Design Patterns", with the list of the 23 patterns in the book by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, Addison-Wesley, October 1994, <https://en.wikipedia.org/wiki/Design_Patterns>
+3. Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides: "Design Patterns: Elements of Reusable Object-Oriented Software", Addison-Wesley, 31 October 1994, page of the publisher with description and contents, <https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-software-9780201633610>
 4. Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides: "Design Patterns: Abstraction and Reuse of Object-Oriented Design", ECOOP '93, abstract, <https://link.springer.com/content/pdf/10.1007%2F3-540-47910-4_21.pdf>
 5. Christopher Alexander: "The Origins of Pattern Theory, the Future of the Theory, and the Generation of a Living World", talk at OOPSLA, San Jose, October 1996, <https://www.patternlanguage.com/archive/ieee.html>
 6. Martin Fowler: "Inversion of Control Containers and the Dependency Injection pattern", January 2004, <https://martinfowler.com/articles/injection.html>

@@ -100,7 +100,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Ivan Sutherland | Drawing directly on the screen | Sketchpad, dissertation, January 1963 | @usability |
 | Douglas Engelbart and Bill English | The mouse, and a computer for thinking together | Demonstration in San Francisco, 9 December 1968 | @usability |
 | Larry Tesler | No modes, copy and paste | A Personal History of Modeless Text Editing and Cut/Copy-Paste, 2012 | @usability |
-| Jef Raskin | Undo instead of a warning | The Humane Interface, 2000, read only in summary | @usability |
+| Jef Raskin | Undo instead of a warning | The Humane Interface, 2000, read only in a review by Simson Garfinkel | @usability |
 | T. V. Raman | Speak the content, not the screen | Emacspeak: A Speech Interface, CHI 1996 | @usability |
 | Paul Fitts | Large and near targets are hit faster | 1954; today's form by MacKenzie | @usability |
 | Jakob Nielsen | Three limits for answers, tests with few people | Articles of 2000 and 2010; objection by Laura Faulkner, 2003 | @usability |
@@ -114,7 +114,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Dan Bricklin and Bob Frankston | The spreadsheet | VisiCalc, 1979 | @history |
 | Richard Stallman | Free software | Announcement of GNU, 27 September 1983 | @history |
 | Edsger Dijkstra | The shortest path | Designed 1956, published 1959 | @algorithms |
-| Tony Hoare | Quicksort | 1959, published 1961 | @algorithms |
+| Tony Hoare | Quicksort | Hoare's own account in an interview of 2006; it names no year | @algorithms |
 | Stephen Cook and Richard Karp | NP-complete problems | 1971 and 1972 | @algorithms |
 | Tim Peters | Timsort | 2002 | @algorithms |
 | Edsger Dijkstra | Structured programming instead of goto | Go To Statement Considered Harmful, March 1968 | @styles |
@@ -128,7 +128,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Vint Cerf and Robert Kahn | TCP and IP: a simple middle, clever ends | Design of 1974 | @networking |
 | Håkon Wium Lie and Bert Bos | Style sheets that flow together | Proposal, October 1994 | @web-application |
 | Brendan Eich | JavaScript | Ten days in May 1995 | @web-application |
-| Lou Montulli | The cookie | 1994 | @web-application |
+| Lou Montulli | The cookie | 1994 | @login |
 | Charles Bachman | The programmer as navigator | Turing Award lecture, 1973 | @databases |
 | Jim Gray | The transaction | The Transaction Concept, 1981 | @databases |
 | Michael Stonebraker | POSTGRES | From 1986 | @databases |
@@ -139,6 +139,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Robert Metcalfe and David Boggs | Wait at random after a collision | Ethernet, 1976 | @distributed-systems |
 | Leslie Lamport, Robert Shostak and Marshall Pease | Byzantine faults | The Byzantine Generals Problem, 1982 | @distributed-systems |
 | Miguel Castro and Barbara Liskov | Byzantine faults in real systems | 1999 | @distributed-systems |
+| Diego Ongaro and John Ousterhout | Consensus that can be understood | Raft, 2014 | @distributed-systems |
 | Jeffrey Dean and Sanjay Ghemawat | Work for many machines | MapReduce, 2004 | @distributed-systems |
 | Richard Stallman | Free software and copyleft | GNU, 1983 | @other-peoples-code |
 | Bruce Perens | The definition of open source | Debian guidelines 1997, definition 1998 | @other-peoples-code |
@@ -149,10 +150,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Alan Turing | The imitation game | Computing Machinery and Intelligence, 1950 | @understanding-ai |
 | Joseph Weizenbaum | A program that seems to understand | ELIZA, 1966 | @understanding-ai |
 | Andrej Karpathy | Vibe coding | February 2025; objection by Simon Willison | @coding-with-ai |
-| Doug Cutting | Word search for everybody | Lucene, 1999 | @semantic-search |
+| Doug Cutting | Word search for everybody | Lucene, written 1997 and 1998, free since 2000 | @semantic-search |
 | Barry Boehm | The greatest risk decides | A Spiral Model, May 1988 | @scoping |
 | The seventeen authors of the Agile Manifesto | Working software, and change | February 2001 | @scoping |
 | Tom DeMarco and Tim Lister | Quiet, and people before technology | Peopleware, 1987 | @teams |
+| Ken Schwaber and Jeff Sutherland | Rounds of fixed length | Scrum, first shown in 1995; The Scrum Guide, 2020 | @teams |
+| David J. Anderson | A limit on what is in work | A Brief History of Kanban for Knowledge Work, 2014 | @teams |
 | Ralph Merkle | The hash tree | Patent of 1979 | @versions |
 | Alan Turing | Checking a large routine | Talk in Cambridge, 1949 | @reasoning |
 | Robert Floyd | A sentence at every arrow of a program, and why it ends | Assigning Meanings to Programs, 1967 | @reasoning |
@@ -227,13 +230,13 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/functions-and-lists/content/functions-and-lists.md
 - Learning goal: The reader can keep many values in lists and maps, and divide a program into functions with parameters and return values.
 - Why: Alone: With functions you solve a task once and use it again. With AI: a function with a clear name, parameters and return value is the smallest piece you can order from an AI and check.
-- Must cover: lists and maps as tools, how they work inside comes in chapter @data-structures; positions are counted from 0; every recursion needs an end; import from the standard library; accept only expected input
-- Concepts: list (Liste), index (Position), map, key (Schlüssel), function (Funktion), parameter, return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
+- Must cover: lists and maps as tools, how they work inside comes in chapter @data-structures; positions are counted from 0; every recursion needs an end; import from the standard library; default values and their trap; accept only expected input
+- Concepts: list (Liste), index (Position), tuple (Tupel), list comprehension (List Comprehension), map, key (Schlüssel), function (Funktion), method (Methode), parameter, return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
 - Prerequisites: chapter @building-blocks
 - Languages: Python leads; Go and Rust show what fixed types change in lists and functions
 - Aimee: `aimee` lists all notes, finds those with a certain word and counts how often each word occurs
 - Security Book: "Untrusted Input and Cookies" (`untrusted-input`), accept only what you expect
-- Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map
+- Exercise: Write the search as a function, with one case that succeeds and one that must fail; then count words with a map, in Python and in Go
 - Figures: function-call.svg shows where a call jumps to and what it brings back, because the text only stands line below line
 - Length: 18 pages
 
@@ -270,8 +273,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/numbers-and-text/content/numbers-and-text.md
 - Learning goal: The reader can explain why 0.1 + 0.2 is not exactly 0.3 and why "Müller" turns into garbage, and avoids both.
 - Why: Alone: These faults show up only with real data, and then you search alone. With AI: generated code works with the sample data and fails at the first umlaut.
-- Must cover: overflow in C, Go and Rust compared; characters that look alike and are different
-- Concepts: bit, byte, integer (Ganzzahl), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode, UTF-8
+- Must cover: bit operators and flags; overflow in C, Go and Rust compared; characters that look alike and are different
+- Concepts: bit, byte, flag, integer (Ganzzahl), two's complement (Zweierkomplement), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode, UTF-8
 - People: Konrad Zuse (Binary floating-point numbers in a program-controlled machine)
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; C, Go and Rust for overflow
@@ -285,13 +288,13 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/files-and-errors/content/files-and-errors.md
 - Learning goal: The reader can read and write files so that nothing is lost when something fails and the message helps.
 - Why: Alone: Nobody else will rescue the lost file. With AI: an AI tends to write the smooth path first, so you have to ask about the failures.
-- Must cover: expected failures and programming mistakes are different things; pass on or handle; names that say that a function can fail (`maybe`, `try`, `must`); replace safely instead of overwriting
+- Must cover: expected failures and programming mistakes are different things; pass on or handle; raise an exception of one's own; names that say that a function can fail (`maybe`, `try`, `must`); replace safely instead of overwriting
 - Concepts: path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (Ergebnistyp), error propagation (Fehlerweitergabe), atomic operation (Atomarer Vorgang)
 - Prerequisites: chapter @numbers-and-text
 - Languages: Python leads; Go and Rust return errors as values, and Rust does not let you overlook them
 - Aimee: `aimee` reads a whole folder of notes and documents
 - Security Book: "The Day the Photos Are Gone" (`photos-gone`), syncing is not a backup; "Web Applications and OWASP" (`owasp`), A10, mishandling exceptional conditions
-- Exercise: Interrupt the writing halfway and show that the old version is still there
+- Exercise: Interrupt the writing halfway and show that the old version is still there; return an error in Go
 - Figures: safe-replace.svg shows the order of steps when replacing a file, because only one moment is dangerous
 - Length: 14 pages
 
@@ -306,7 +309,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: C shows the problem and Rust the solution right beside it; Python and Go for comparison
 - Aimee: The splitter that cuts notes into words crashes in C at a long word and is rewritten in Rust
 - Security Book: "Understanding Common Attacks" (`common-attacks`), the buffer overflow as an attack
-- Exercise: For each error, draw the memory first, then run the C program with a checking tool, then read the message of the Rust compiler
+- Exercise: For each error, draw the memory first, then run the C program with a checking tool, then read the message of the Rust compiler; start files for Rust and C
 - Figures: stack-and-heap.svg shows memory before and after the release, because the source code does not show its state
 - Length: 20 pages
 
@@ -315,14 +318,14 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can choose a fitting data structure for a task and justify the choice with a measurement.
 - Why: Alone: The right structure saves more work than any later improvement. With AI: you can prescribe the structure instead of taking the first one offered.
 - Must cover: each structure with what it is good at and what it costs; what lists and maps from chapter @functions-and-lists do inside; walking through a tree with recursion; access beyond the end in all languages; why the hash function of a hash table is no cryptographic one
-- Concepts: record (Datensatz), struct, array (Feld), linked list (Verkettete Liste), stack (Stapel), queue (Warteschlange), hash table (Hashtabelle), set (Menge), tree (Baum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp), cryptographic hash function (Kryptografische Hashfunktion)
+- Concepts: record (Datensatz), struct, array (Feld), linked list (Verkettete Liste), stack (Stapel), queue (Warteschlange), priority queue (Prioritätswarteschlange), hash table (Hashtabelle), set (Menge), tree (Baum), search tree (Suchbaum), graph, inverted index (Umgekehrter Index), abstract data type (Abstrakter Datentyp), cryptographic hash function (Kryptografische Hashfunktion)
 - People: Barbara Liskov (Abstract data types)
 - Prerequisites: chapter @memory
 - Languages: Python leads; Go and Rust for hash tables and access out of bounds
 - Aimee: An index says for every word which notes contain it
 - Security Book: "Understanding and Using Cryptography" (`cryptography`), the hash function as a fingerprint, and why the one in a hash table will not do for that
-- Exercise: Search with and without the index; estimate first, then measure at three sizes
-- Figures: index.svg shows the way from the word to the notes, because it explains why the number of notes hardly matters
+- Exercise: Search with and without the index; estimate first, then measure at three sizes; write a set in Go for a given test
+- Figures: balanced-tree.svg shows the same words in a balanced and in a degenerate search tree, because sorted input turns the tree into a list; index.svg shows the way from the word to the notes, because it explains why the number of notes hardly matters
 - Length: 20 pages
 
 ### Types: find mistakes before the program runs (Typen: Fehler finden, bevor das Programm läuft)
@@ -351,7 +354,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: Python leads; the same way in Go and Rust shows what the language changes and what it does not
 - Aimee: `aimee` puts the best hits first and finds a word despite a typo
 - Security Book: "One Password for Everything" (`one-password`), why a longer password makes guessing unaffordable
-- Exercise: Find a slow program, estimate, speed it up and measure the gain
+- Exercise: Find a slow program, estimate, speed it up and measure the gain; write the fast version again in Go for a given test
 - Figures: growth.svg shows four growth curves, because small amounts of data hide the difference
 - Length: 18 pages
 
@@ -403,8 +406,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/first-tests/content/first-tests.md
 - Learning goal: The reader can write tests that turn red at a real fault, and show it.
 - Why: Alone: Tests are the second opinion when no other person is there. With AI: they check the result without you having to trust every line.
-- Must cover: expectation first; why pure functions are easy to test; when mocks deceive
-- Concepts: unit test (Unittest), integration test (Integrationstest), assertion (Zusicherung), edge case (Grenzfall), regression, counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock), mutation testing (Mutationstest)
+- Must cover: expectation first; why pure functions are easy to test; when mocks deceive; code coverage says what was run, not what was checked
+- Concepts: unit test (Unittest), integration test (Integrationstest), assertion (Zusicherung), edge case (Grenzfall), regression, counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock), code coverage (Testabdeckung), mutation testing (Mutationstest)
 - People: Edsger Dijkstra (Tests show the presence of faults, never their absence)
 - Prerequisites: chapter @algorithms
 - Languages: Python leads; the same test in Go and Rust
@@ -418,8 +421,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/versions/content/versions.md
 - Learning goal: The reader can work with Git, undo a mistake and find the change that introduced it.
 - Why: Alone: You can try anything and always get back. With AI: small commits make every change by an AI visible and reversible.
-- Must cover: what never belongs in a repository
-- Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), pull request, code review (Codedurchsicht), version control system (Versionsverwaltung)
+- Must cover: what never belongs in a repository; a remote without a service; stash; rebase and its rule; the habit for every new state in part II: commit, branch, copy, read the difference
+- Concepts: repository, commit, branch (Zweig), merge (Zusammenführung), conflict (Konflikt), remote (Entferntes Repository), rebase, pull request, code review (Codedurchsicht), version control system (Versionsverwaltung)
 - People: Ralph Merkle (The hash tree)
 - Prerequisites: chapter @first-tests
 - Languages: none leads; Git treats all languages alike
@@ -450,8 +453,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/racket/content/racket.md
 - Learning goal: The reader can read a small Racket program, extend the language with a macro and say what other languages took from Lisp.
 - Why: Alone: You learn to let the language take over the typing. With AI: code that creates code is an old idea, and you already know its traps.
-- Must cover: short guest chapter; McCarthy from 1958, Scheme by Steele and Sussman 1975, Racket called PLT Scheme until 2010, Common Lisp and Clojure as relatives; garbage collection, conditionals, recursion and functions as values came from here
-- Concepts: S-expression (S-Ausdruck), homoiconicity (Homoikonizität), macro (Makro), closure, REPL
+- Must cover: short guest chapter; McCarthy from 1958, Scheme by Steele and Sussman 1975, Racket called PLT Scheme until 2010, Common Lisp and Clojure as relatives; garbage collection, conditionals, recursion and functions as values came from here; tail calls with a real run
+- Concepts: S-expression (S-Ausdruck), homoiconicity (Homoikonizität), macro (Makro), closure, tail call (Endaufruf), REPL
 - People: John McCarthy (Lisp: programs as data); Guy L. Steele and Gerald Jay Sussman (Scheme: a small core from which everything else can be built)
 - Prerequisites: chapters @styles, @query-language
 - Languages: Racket leads; Rust shows macros in a language with another syntax, Python and Go do without
@@ -465,8 +468,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/source-to-machine/content/source-to-machine.md
 - Learning goal: The reader can describe the way from source code to processor instruction and build a program of several parts from scratch.
 - Why: Alone: If you know what happens during a build, your program also runs on the next machine. With AI: you understand the messages of compiler and build tool yourself when the AI gets stuck on them.
-- Must cover: Go and Rust are compiled, Python turns into bytecode and is interpreted, JIT is the third way
-- Concepts: stored program (Speicherprogrammierung), machine instruction (Maschinenbefehl), assembly language (Assembler), register, bytecode (Zwischencode), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
+- Must cover: Go and Rust are compiled, Python turns into bytecode and is interpreted, JIT is the third way; how a new state of Aimee is copied without losing one's own
+- Concepts: stored program (Speicherprogrammierung), machine instruction (Maschinenbefehl), assembly language (Assembler), register, bytecode (Zwischencode), virtual machine (Virtuelle Maschine), just-in-time compilation (JIT-Übersetzung), runtime (Laufzeitumgebung), library (Bibliothek), dependency (Abhängigkeit), build system (Bauwerkzeug), linker (Binder), reproducible build (Reproduzierbarer Bau)
 - People: John von Neumann (The stored program); Grace Hopper (The machine writes the machine code itself)
 - Prerequisites: chapters @memory, @algorithms, @query-language
 - Languages: Go leads; C shows compiling and linking as single steps, Rust and Python show their build tools
@@ -480,13 +483,13 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/faster/content/faster.md
 - Learning goal: The reader can find the slowest place in a program by measuring, improve it and prove the gain.
 - Why: Alone: Nobody tells you that you are working on the wrong place, except the measurement. With AI: an AI makes code faster on request, and only the comparison shows whether that is true.
-- Must cover: running time and its spread; what `unsafe` means in Rust; when to stop
+- Must cover: running time and its spread; what `unsafe` means in Rust; how far one line of Python comes; when to stop
 - Concepts: profiler, benchmark (Vergleichsmessung), CPU cache (Prozessorcache), locality (Lokalität), foreign function interface (Fremdschnittstelle), Amdahl's law (Amdahlsches Gesetz)
 - Prerequisites: chapters @memory, @algorithms, @source-to-machine
 - Languages: Rust leads; Python calls Rust, the profilers of Go and Python for comparison
-- Aimee: Python uses the splitter written in Rust, and the gain is measured
+- Aimee: Python uses the splitter written in Rust, and the gain is measured; the simple program `bin/split` stays until @concurrency
 - Security Book: "Assessing Risks" (`risks`), weigh benefit against effort
-- Exercise: Predict which function takes the most time, look with the profiler, improve one and measure several times
+- Exercise: Predict which function takes the most time, look with the profiler, give one a memory in Python and measure several times, then decide which version was enough
 - Figures: profile.svg shows running time by function as bars, because the guess rarely fits the measurement
 - Length: 14 pages
 
@@ -495,7 +498,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can develop a small program test-first in Pharo and explain how an image differs from source files.
 - Why: Alone: Seeing at once what a change does is the fastest feedback you can have alone. With AI: the test written first is the clearest request you can give an AI.
 - Must cover: guest chapter with more room than the others; objects that only exchange messages; the virtual machine; the image instead of single source files; test-driven development in small steps; Pharo to install, Squeak and Cuis as relatives; how Git and image come together
-- Concepts: message (Nachricht), virtual machine (Virtuelle Maschine), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), late binding (Späte Bindung), reflection (Reflexion), test-driven development (Testgetriebene Entwicklung)
+- Concepts: message (Nachricht), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), late binding (Späte Bindung), reflection (Reflexion), test-driven development (Testgetriebene Entwicklung)
 - People: Alan Kay (Objects that know each other only through messages); Kent Beck (Test-driven development, which Beck rediscovered and made known)
 - Prerequisites: chapters @styles, @first-tests, @versions, @source-to-machine
 - Languages: Smalltalk leads; Go, Rust and Python as the counter-image with files and compiler or interpreter
@@ -510,9 +513,9 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can watch a running program and explain which files, rights and processes it uses.
 - Why: Alone: You run the service yourself and must be able to watch it. With AI: rights limit what a generated program can do.
 - Must cover: combining small tools on the command line
-- Concepts: kernel (Betriebssystemkern), process (Prozess), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte), signal, file permissions (Dateirechte), shell, pipe
+- Concepts: kernel (Betriebssystemkern), process (Prozess), virtual memory (Virtueller Speicher), file descriptor (Dateideskriptor), system call (Systemaufruf), environment variable (Umgebungsvariable), service (Dienst), least privilege (Minimale Rechte), signal, file permissions (Dateirechte), shell, pipe
 - People: Ken Thompson and Dennis Ritchie (Unix, a kernel that can be moved); Linus Torvalds (Linux)
-- Prerequisites: chapter @source-to-machine
+- Prerequisites: chapters @source-to-machine, @faster
 - Languages: Go leads; Python and Rust when comparing the system calls
 - Aimee: A small service in Go notices new notes by itself
 - Security Book: "Hardening Servers" (`hardening-servers`), attack surface and least privilege; "Confining Services and Containers" (`confining-services`), give a service only what it needs
@@ -525,11 +528,11 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Learning goal: The reader can cause a race between two activities, explain it and fix it.
 - Why: Alone: These faults come rarely, and never while you are looking. With AI: you notice a race neither by reading nor in a simple test.
 - Must cover: three models compared; "let it crash" in Elixir, in short; why Rust rejects the data race at compile time; immutable data as the simplest protection
-- Concepts: concurrency (Nebenläufigkeit), parallelism (Parallelität), thread, goroutine, shared memory (Gemeinsamer Speicher), message passing (Nachrichtenaustausch), channel (Kanal), race condition (Wettlauf), data race (Datenwettlauf), lock (Sperre), deadlock (Verklemmung), asynchronous programming (Asynchrone Programmierung)
+- Concepts: concurrency (Nebenläufigkeit), parallelism (Parallelität), thread, scheduler (Scheduler), context switch (Kontextwechsel), goroutine, shared memory (Gemeinsamer Speicher), message passing (Nachrichtenaustausch), channel (Kanal), race condition (Wettlauf), data race (Datenwettlauf), lock (Sperre), deadlock (Verklemmung), asynchronous programming (Asynchrone Programmierung)
 - People: Tony Hoare (Activities that work together through messages); Edsger Dijkstra (The semaphore); Per Brinch Hansen, with Tony Hoare (The monitor)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; C shows the data race, Rust prevents it, Python shows asynchronous code
-- Aimee: Many documents are read at the same time
+- Aimee: Many documents are read at the same time; the simple splitter goes, the library stays
 - Security Book: "Web Applications and OWASP" (`owasp`), A06, insecure design: two clicks at the same time
 - Exercise: Let two activities change the same index until an entry gets lost; then fix it and repeat the experiment
 - Figures: race.svg shows two activities on a timeline, because the fault lies only in the order
@@ -539,7 +542,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/haskell/content/haskell.md
 - Learning goal: The reader can read a short Haskell program and explain what is gained when functions have no side effects.
 - Why: Alone: Pure functions can be understood, tested and reused one by one. With AI: what has no side effects can be generated without danger and checked more easily.
-- Must cover: short guest chapter; pure functions as the rule; lazy evaluation; type inference at full strength; a monad without mystery
+- Must cover: short guest chapter; pure functions as the rule; `IO` in the type; lazy evaluation; type inference and type classes in one passage; the monad with `Maybe` only; property-based tests
 - Concepts: referential transparency (Referenzielle Transparenz), lazy evaluation (Bedarfsauswertung), pattern matching (Musterabgleich), currying, type class (Typklasse), monad (Monade), property-based testing (Eigenschaftsbasierter Test)
 - People: John Hughes (Why pure functions and lazy evaluation divide programs better); Koen Claessen and John Hughes (Property-based tests)
 - Prerequisites: chapters @types, @styles, @first-tests, @concurrency
@@ -554,8 +557,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/networking/content/networking.md
 - Learning goal: The reader can make a web request by hand, explain every line of the answer and change an interface without breaking others.
 - Why: Alone: When something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too: they answer slowly, wrongly or not at all.
-- Must cover: TCP in brief; TLS as an overview; time limits
-- Concepts: protocol (Protokoll), port, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität), client, server, DNS
+- Must cover: TCP in brief; IPv4 and IPv6; UDP and HTTP/3 in a few sentences; TLS as an overview; time limits
+- Concepts: protocol (Protokoll), IP address (IP-Adresse), port, TCP, UDP, TLS, HTTP, API (Programmierschnittstelle), REST, serialization (Serialisierung), JSON, statelessness (Zustandslosigkeit), timeout (Zeitgrenze), API versioning (API-Versionierung), backward compatibility (Abwärtskompatibilität), client, server, DNS
 - People: Tim Berners-Lee (The web and HTTP); Vint Cerf and Robert Kahn (TCP and IP: a simple middle, clever ends)
 - Prerequisites: chapter @operating-system
 - Languages: Go leads; Python asks, Rust reads the same answer
@@ -569,8 +572,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/databases/content/databases.md
 - Learning goal: The reader can design a small data model, query it in SQL and explain what a transaction guarantees.
 - Why: Alone: Data outlives every program, and so does a bad model. With AI: you must understand a generated change to the schema before it meets real data.
-- Must cover: never paste values into a command
-- Concepts: relational database (Relationale Datenbank), schema, primary key (Primärschlüssel), foreign key (Fremdschlüssel), join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, prepared statement (Vorbereitete Anweisung), migration, NoSQL database (Nichtrelationale Datenbank)
+- Must cover: never paste values into a command; an update that gets lost, and isolation; what an ORM costs (N+1 queries); the reader writes `ToSQL` before copying the rest
+- Concepts: relational database (Relationale Datenbank), schema, primary key (Primärschlüssel), foreign key (Fremdschlüssel), join (Verbund), normalization (Normalisierung), database index (Datenbankindex), transaction (Transaktion), ACID, isolation level (Isolationsstufe), SQL injection (SQL-Injection), prepared statement (Vorbereitete Anweisung), object-relational mapper (Objektrelationaler Mapper), N+1 problem (N+1-Problem), migration, NoSQL database (Nichtrelationale Datenbank)
 - People: Edgar F. Codd (The relational model); Charles Bachman (The programmer as navigator); Jim Gray (The transaction); Michael Stonebraker (POSTGRES); Richard Hipp (SQLite)
 - Prerequisites: chapters @data-structures, @query-language, @concurrency
 - Languages: Go leads, together with SQL; the same query in Python and Rust
@@ -584,16 +587,31 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/web-application/content/web-application.md
 - Learning goal: The reader can build a small web application and say for every line whether it runs in the browser or on the server.
 - Why: Alone: One person can build everything today, from page to database, if they keep the overview. With AI: an interface is generated quickly, but you cannot see whether the server checks anything.
-- Must cover: HTML, CSS and JavaScript as an overview; secure cookies; what another service learns and vouches for when it does the login; slow down guessing without locking out the owner
-- Concepts: frontend, backend, DOM, session (Sitzung), cookie, authentication (Authentifizierung), authorization (Autorisierung), accessibility (Barrierefreiheit), OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung), cross-site scripting (Cross-Site-Scripting), cross-site request forgery (Cross-Site-Request-Forgery)
-- People: Håkon Wium Lie and Bert Bos (Style sheets that flow together); Brendan Eich (JavaScript); Lou Montulli (The cookie)
+- Must cover: a first page built by hand, with a check after each step; HTML, CSS and JavaScript as an overview; the real CORS error, what the same-origin policy protects, and why the star is dangerous for Aimee
+- Concepts: frontend, backend, HTML, template (Vorlage), DOM, CSS, JavaScript, same-origin policy, CORS, accessibility (Barrierefreiheit)
+- People: Håkon Wium Lie and Bert Bos (Style sheets that flow together); Brendan Eich (JavaScript)
 - Prerequisites: chapters @networking, @databases
 - Languages: Go leads, with JavaScript in the browser; Python and Rust do not appear
-- Aimee: Aimee gets a search page with a login that also understands the query language
+- Aimee: Aimee gets a search page that also understands the query language, a page for each note and one for a new note; without login, for this computer only
+- Security Book: "Untrusted Input and Cookies" (`untrusted-input`), what a visitor sends is only a claim
+- Exercise: Get past the checks in the browser; open Aimee to another origin and close it again, with a test; use the page without a mouse
+- Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
+- Length: 16 pages
+
+### Login and its attacks (Anmeldung und ihre Angriffe)
+- File: chapters/login/content/login.md
+- Learning goal: The reader can explain what a login proves and what a session is, send a login through another service and check its proof, and show that four common attacks on their own Aimee fail.
+- Why: Alone: with the second user, your program needs a door. With AI: a login that lets everybody in looks like one that works.
+- Must cover: secure cookies; the login through another service first as a whole, then in detail; what this service learns and vouches for; slow down guessing without locking out the owner
+- Concepts: authentication (Authentifizierung), authorization (Autorisierung), session (Sitzung), cookie, OAuth 2.0, OpenID Connect, rate limiting (Anfragebegrenzung), cross-site scripting (Cross-Site-Scripting), cross-site request forgery (Cross-Site-Request-Forgery)
+- People: Lou Montulli (The cookie)
+- Prerequisites: chapters @data-structures, @networking, @web-application
+- Languages: Go leads; Python and Rust do not appear
+- Aimee: Aimee gets a login, by password or through another service; everybody who is logged in sees all notes
 - Security Book: "Untrusted Input and Cookies" (`untrusted-input`), XSS, CSRF and cookies; "One Password for Everything" (`one-password`), passkeys; "The Web Proxy as a Doorkeeper" (`web-proxy`), put the login in front, limit requests
 - Exercise: Save a note with a script in it and show that the browser only displays it; without a login there is no answer; after too many wrong passwords, the next attempt has to wait
-- Figures: browser-and-server.svg shows which part runs where, because the source code does not tell
-- Length: 24 pages
+- Figures: login-flow.svg shows who talks to whom in a login through another service, because the order is what makes it safe
+- Length: 16 pages
 
 ### Usability: programs people understand (Usability: Programme, die man versteht)
 - File: chapters/usability/content/usability.md
@@ -602,7 +620,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Must cover: whose fault a wrong click is; undo instead of a question; limits for answers; a model that counts steps, and its error; a test with three people; why "five users are enough" is no promise
 - Concepts: usability (Gebrauchstauglichkeit), signifier (Signifikator), feedback (Rückmeldung), mental model (mentales Modell), direct manipulation (direkte Manipulation), mode (Modus), Fitts's law (Fitts' Gesetz), error message (Fehlermeldung), usability test (Usability-Test)
 - People: Donald Norman (The error is in the design); Ivan Sutherland (Drawing on the screen); Douglas Engelbart and Bill English (The mouse, and a system for thinking together); Larry Tesler (No modes); Jef Raskin (Undo instead of a warning); T. V. Raman (Speak the content, not the screen); Stuart Card, Thomas Moran and Allen Newell (Count keystrokes); Paul Fitts (Large and near); Jakob Nielsen (Limits for answers, tests with few people), with the objection by Laura Faulkner
-- Prerequisites: chapters @web-application, @information
+- Prerequisites: chapters @web-application, @login, @information
 - Languages: JavaScript in the browser, Python for the calculations
 - Aimee: unchanged; the exercise watches people use the search page
 - Security Book: "The Mail That Is in a Hurry" (`urgent-mail`), a confirmation that names the amount is read, and it stops a fraud
@@ -629,7 +647,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/coding-with-ai/content/coding-with-ai.md
 - Learning goal: The reader can have an AI write a function and prove themselves that it is right.
 - Why: Alone: You get more done than one person otherwise could. With AI: a precise request and an acceptance check replace hoping.
-- Must cover: request with goal, material and acceptance; how much the compilers of Go and Rust already reject; a million lines at once: the case of Bun, with the objection
+- Must cover: request with goal, material and acceptance; how much the compilers of Go and Rust already reject; a million lines at once: the case of Bun, with the objection; the same request to a stronger model, and what is left to check
 - Concepts: specification (Spezifikation), acceptance criterion (Abnahmekriterium), code generation (Codeerzeugung), vibe coding (Vibe Coding)
 - People: Andrej Karpathy (Vibe coding)
 - Prerequisites: chapters @ai-as-tutor, @first-tests, @versions, @clean-code
@@ -647,12 +665,72 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Must cover: coupling and cohesion before any pattern; precondition, postcondition and invariant
 - Concepts: module (Modul), abstraction (Abstraktion), information hiding (Geheimnisprinzip), coupling (Kopplung), cohesion (Kohäsion), separation of concerns (Trennung der Belange), law of Demeter (Gesetz von Demeter), command-query separation (Trennung von Frage und Befehl), design by contract (Entwurf durch Vertrag), precondition (Vorbedingung), postcondition (Nachbedingung), invariant (Invariante), state machine (Zustandsautomat)
 - People: David Parnas (Information hiding); Edsger Dijkstra (Separation of concerns); Bertrand Meyer (Design by contract, command-query separation)
-- Prerequisites: chapters @types, @styles, @web-application, @clean-code
+- Prerequisites: chapters @types, @styles, @login, @clean-code
 - Languages: Go leads; modules and visibility in Python and Rust for comparison, states as a sum type in Rust
 - Aimee: Reading, searching and displaying are separated; a document passes through fixed states from "new" to "searchable"
 - Security Book: "Web Applications and OWASP" (`owasp`), A06, insecure design
-- Exercise: Predict which files a change will touch, build it in and compare; then try a forbidden change of state that must fail
+- Exercise: In the text, write `CleanTitle` before copying the new state. Predict which files a change will touch, build it in and compare; then try a forbidden change of state that must fail
 - Figures: borders.svg shows the parts of Aimee and their dependencies, because unwanted arrows stand out there
+- Length: 18 pages
+
+### SOLID: five principles and their price (SOLID: fünf Prinzipien und ihr Preis)
+- File: chapters/solid/content/solid.md
+- Learning goal: The reader can explain each of the five principles, recognize a violation and say when the repair is not worth it.
+- Why: Alone: The five questions replace the colleague who frowns during the review. With AI: with them you can say exactly what is wrong with a generated design, and recognize an overdone one too.
+- Must cover: each principle with its own example, violation and objection, see the table above
+- Concepts: SOLID principles (SOLID-Prinzipien), single responsibility principle (Eine Zuständigkeit), open-closed principle (Offen-geschlossen-Prinzip), Liskov substitution principle (Liskovsches Substitutionsprinzip), interface segregation principle (Trennung der Schnittstellen), dependency inversion principle (Umkehr der Abhängigkeit), subtype polymorphism (Subtyp-Polymorphie), parametric polymorphism (Parametrische Polymorphie), ad hoc polymorphism (Ad-hoc-Polymorphie), composition (Komposition)
+- People: Robert C. Martin ("Uncle Bob") (The SOLID principles); Bertrand Meyer (Open-closed principle); Barbara Liskov (Substitution principle)
+- Prerequisites: chapters @types, @styles, @design
+- Languages: Go leads, which does without inheritance; inheritance in Python and traits in Rust for comparison
+- Aimee: The storage of the notes can be exchanged, and the search page sees only what it needs
+- Security Book: "Hardening Servers" (`hardening-servers`), least privilege: a narrow interface is the same thing in code
+- Exercise: In the text, write `Matches` of the store in memory before copying the rest, judged by the contract test. Match five short programs to the violated principle, repair two and justify for one why it may stay
+- Figures: solid-storage.svg shows the core, its interface and two storages behind it, because the inverted direction of the dependency is hard to see in text
+- Length: 16 pages
+
+### Design patterns: solutions with names (Entwurfsmuster: Lösungen mit Namen)
+- File: chapters/design-patterns/content/design-patterns.md
+- Learning goal: The reader can recognize and name common design patterns in code and decide whether one helps here or only gets in the way.
+- Why: Alone: A name saves you from inventing a solution again. With AI: a name tells the AI in one word what otherwise takes a paragraph, and you recognize a pattern nobody needs.
+- Must cover: twelve patterns, each with a problem that Aimee really has, see the table above; how each lowers coupling
+- Concepts: design pattern (Entwurfsmuster), factory (Fabrik), adapter, facade (Fassade), decorator (Dekorierer), proxy (Stellvertreter), composite (Kompositum), strategy (Strategie), observer (Beobachter), iterator, visitor (Besucher), command (Kommando), dependency injection (Abhängigkeitsinjektion), anti-pattern (Antimuster)
+- People: Kent Beck and Ward Cunningham (Patterns come to software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (The best-known catalog of patterns)
+- Prerequisites: chapters @styles, @query-language, @design, @solid
+- Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
+- Aimee: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
+- Security Book: "The Web Proxy as a Doorkeeper" (`web-proxy`), the proxy pattern, built large
+- Exercise: In the text, write the adapter `one` before it has a name. Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
+- Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
+- Length: 16 pages
+
+### Software architecture: arranging the whole (Softwarearchitektur: das Ganze ordnen)
+- File: chapters/architecture/content/architecture.md
+- Learning goal: The reader can name common architectural patterns, choose one for a project and record the decision with its drawbacks.
+- Why: Alone: There is nobody to share the burden of an expensive decision later. With AI: an AI builds any architecture; which one fits, and why, you record yourself.
+- Must cover: requirements you cannot see; ports and adapters as dependency inversion on a large scale; one part answers a question instead of handing over the data; a random identifier for each purpose, so that stolen data sets cannot simply be joined
+- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung), pseudonym, privacy by design (Datenschutz durch Technikgestaltung)
+- People: Robert C. Martin ("Uncle Bob") (Dependency inversion on a large scale); Eric Evans (Domain-driven design)
+- Prerequisites: chapters @design-patterns, @networking, @databases
+- Languages: none leads; the drawing comes before the code, examples from the service in Go
+- Aimee: Aimee gets an architecture with reasons: one service whose core knows neither database nor web interface
+- Security Book: "Understanding and Planning Firewalls" (`planning-firewalls`), zones: separate what deserves different trust; "A Shop That Does Not Know Its Customers" (`online-shop`), answers instead of data, an identifier for every purpose
+- Exercise: In the text, build the core alone and write its `Add` before copying the rest. Replace the database by a list in memory and show that the core stays unchanged; record the decision on half a page
+- Figures: architecture-patterns.svg puts the same Aimee side by side in three architectures, because the difference lies only in the arrangement
+- Length: 20 pages
+
+### Distributed systems: when a part is missing (Verteilte Systeme: wenn ein Teil fehlt)
+- File: chapters/distributed-systems/content/distributed-systems.md
+- Learning goal: The reader can predict what a distributed system does during an outage, and build it so that a repetition does no harm.
+- Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
+- Must cover: what the CAP theorem does not say; how a majority decides (Raft by name); cache invalidation as the other hard thing
+- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), consensus (Konsens), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
+- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation); Robert Metcalfe and David Boggs (Wait at random after a collision); Leslie Lamport, Robert Shostak and Marshall Pease (Byzantine faults); Miguel Castro and Barbara Liskov (Byzantine faults in real systems); Jeffrey Dean and Sanjay Ghemawat (Work for many machines); Diego Ongaro and John Ousterhout (Raft)
+- Prerequisites: chapters @concurrency, @networking, @databases, @architecture
+- Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
+- Aimee: Two devices sync their notes, even if one was without a network for a while
+- Security Book: "The Day the Photos Are Gone" (`photos-gone`), a sync also spreads the deletion
+- Exercise: Separate both devices, change the same note on both and predict what stands there after connecting; then deliver the same message twice and show that only one note arises
+- Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
 - Length: 18 pages
 
 ### Reasoning about programs: why it is right (Über Programme nachdenken: warum es stimmt)
@@ -669,66 +747,6 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Exercise: Write the invariant before the loop: the largest number, Dijkstra's flag, a loop of your own
 - Figures: zones.svg shows the invariant of the binary search as three zones
 - Length: 14 pages
-
-### SOLID: five principles and their price (SOLID: fünf Prinzipien und ihr Preis)
-- File: chapters/solid/content/solid.md
-- Learning goal: The reader can explain each of the five principles, recognize a violation and say when the repair is not worth it.
-- Why: Alone: The five questions replace the colleague who frowns during the review. With AI: with them you can say exactly what is wrong with a generated design, and recognize an overdone one too.
-- Must cover: each principle with its own example, violation and objection, see the table above
-- Concepts: SOLID principles (SOLID-Prinzipien), single responsibility principle (Eine Zuständigkeit), open-closed principle (Offen-geschlossen-Prinzip), Liskov substitution principle (Liskovsches Substitutionsprinzip), interface segregation principle (Trennung der Schnittstellen), dependency inversion principle (Umkehr der Abhängigkeit), subtype polymorphism (Subtyp-Polymorphie), parametric polymorphism (Parametrische Polymorphie), composition (Komposition)
-- People: Robert C. Martin ("Uncle Bob") (The SOLID principles); Bertrand Meyer (Open-closed principle); Barbara Liskov (Substitution principle)
-- Prerequisites: chapters @types, @styles, @design
-- Languages: Go leads, which does without inheritance; inheritance in Python and traits in Rust for comparison
-- Aimee: The storage of the notes can be exchanged, and the search page sees only what it needs
-- Security Book: "Hardening Servers" (`hardening-servers`), least privilege: a narrow interface is the same thing in code
-- Exercise: Match five short programs to the violated principle, repair two and justify for one why it may stay
-- Figures: solid-storage.svg shows the core, its interface and two storages behind it, because the inverted direction of the dependency is hard to see in text
-- Length: 16 pages
-
-### Design patterns: solutions with names (Entwurfsmuster: Lösungen mit Namen)
-- File: chapters/design-patterns/content/design-patterns.md
-- Learning goal: The reader can recognize and name common design patterns in code and decide whether one helps here or only gets in the way.
-- Why: Alone: A name saves you from inventing a solution again. With AI: a name tells the AI in one word what otherwise takes a paragraph, and you recognize a pattern nobody needs.
-- Must cover: twelve patterns, each with a problem that Aimee really has, see the table above; how each lowers coupling
-- Concepts: design pattern (Entwurfsmuster), factory (Fabrik), adapter, facade (Fassade), decorator (Dekorierer), proxy (Stellvertreter), composite (Kompositum), strategy (Strategie), observer (Beobachter), iterator, visitor (Besucher), command (Kommando), dependency injection (Abhängigkeitsinjektion), anti-pattern (Antimuster)
-- People: Kent Beck and Ward Cunningham (Patterns come to software); Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides (The best-known catalog of patterns)
-- Prerequisites: chapters @styles, @query-language, @design, @solid
-- Languages: Go leads; the same pattern in Python and Rust shows what the language already brings along
-- Aimee: The kind of search becomes exchangeable, every file type gets its importer, and the tree of the query language is walked cleanly
-- Security Book: "The Web Proxy as a Doorkeeper" (`web-proxy`), the proxy pattern, built large
-- Exercise: Find and name three patterns in a foreign library; then remove one from your own code and show that the tests stay green
-- Figures: strategy.svg shows one interface with three exchangeable searches, because the common connection is scattered in the source code
-- Length: 16 pages
-
-### Software architecture: arranging the whole (Softwarearchitektur: das Ganze ordnen)
-- File: chapters/architecture/content/architecture.md
-- Learning goal: The reader can name common architectural patterns, choose one for a project and record the decision with its drawbacks.
-- Why: Alone: There is nobody to share the burden of an expensive decision later. With AI: an AI builds any architecture; which one fits, and why, you record yourself.
-- Must cover: requirements you cannot see; ports and adapters as dependency inversion on a large scale; one part answers a question instead of handing over the data; a random identifier for each purpose, so that stolen data sets cannot simply be joined
-- Concepts: software architecture (Softwarearchitektur), architectural pattern (Architekturmuster), layered architecture (Schichtenarchitektur), hexagonal architecture (Hexagonale Architektur), client-server model (Client-Server-Modell), monolith, microservice, event-driven architecture (Ereignisgesteuerte Architektur), domain-driven design (Domänengetriebener Entwurf), ubiquitous language (Allgegenwärtige Sprache), bounded context (Abgegrenzter Kontext), architecture decision record (Architekturentscheidung), pseudonym, privacy by design (Datenschutz durch Technikgestaltung)
-- People: Robert C. Martin ("Uncle Bob") (Dependency inversion on a large scale); Eric Evans (Domain-driven design)
-- Prerequisites: chapters @design-patterns, @networking, @databases
-- Languages: none leads; the drawing comes before the code, examples from the service in Go
-- Aimee: Aimee gets an architecture with reasons: one service whose core knows neither database nor web interface
-- Security Book: "Understanding and Planning Firewalls" (`planning-firewalls`), zones: separate what deserves different trust; "A Shop That Does Not Know Its Customers" (`online-shop`), answers instead of data, an identifier for every purpose
-- Exercise: Replace the database by a list in memory and show that the core stays unchanged; record the decision on half a page
-- Figures: architecture-patterns.svg puts the same Aimee side by side in three architectures, because the difference lies only in the arrangement
-- Length: 20 pages
-
-### Distributed systems: when a part is missing (Verteilte Systeme: wenn ein Teil fehlt)
-- File: chapters/distributed-systems/content/distributed-systems.md
-- Learning goal: The reader can predict what a distributed system does during an outage, and build it so that a repetition does no harm.
-- Why: Alone: Two devices of your own are already a distributed system, and nobody else clears up the conflicts. With AI: generated code often assumes that the network works, so you have to ask about the outage.
-- Must cover: what the CAP theorem does not say; cache invalidation as the other hard thing
-- Concepts: distributed system (Verteiltes System), partial failure (Teilausfall), replication (Replikation), CAP theorem (CAP-Theorem), eventual consistency (Letztendliche Konsistenz), idempotence (Idempotenz), cache (Zwischenspeicher), cache invalidation (Cache-Invalidierung), message queue (Nachrichtenwarteschlange), exponential backoff (Wartezeit mit Zuwachs), logical clock (Logische Uhr)
-- People: Leslie Lamport (Order without a common clock); Eric Brewer (The CAP theorem); Phil Karlton (the two hard things, cache invalidation); Robert Metcalfe and David Boggs (Wait at random after a collision); Leslie Lamport, Robert Shostak and Marshall Pease (Byzantine faults); Miguel Castro and Barbara Liskov (Byzantine faults in real systems); Jeffrey Dean and Sanjay Ghemawat (Work for many machines)
-- Prerequisites: chapters @concurrency, @networking, @databases, @architecture
-- Languages: Go leads; Rust and Python as further participants, because the protocol knows no language
-- Aimee: Two devices sync their notes, even if one was without a network for a while
-- Security Book: "The Day the Photos Are Gone" (`photos-gone`), a sync also spreads the deletion
-- Exercise: Separate both devices, change the same note on both and predict what stands there after connecting; then deliver the same message twice and show that only one note arises
-- Figures: sync.svg shows two devices and their messages on a timeline, because the conflict becomes visible only in the order
-- Length: 18 pages
 
 ### Model checking: try every order (Model Checking: jede Reihenfolge ausprobieren)
 - File: chapters/model-checking/content/model-checking.md
@@ -781,7 +799,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Must cover: storing passwords; secrets outside the source code; encrypt data at rest and on the way, and where the key lives; what a certificate proves and what it does not; all explained in full, because the German reference is no help to an English reader
 - Concepts: threat model (Bedrohungsmodell), trust boundary (Vertrauensgrenze), access control (Zugriffskontrolle), password hash (Passwort-Hash), secret (Geheimnis), encryption (Verschlüsselung), digital signature (Digitale Signatur), certificate (Zertifikat), side channel (Seitenkanal), coordinated disclosure (Koordinierte Offenlegung)
 - People: Phil Zimmermann (Encryption for everybody); Ron Rivest, Adi Shamir and Leonard Adleman (RSA: keys that can be public); Robert Tappan Morris (The first famous worm)
-- Prerequisites: chapters @web-application, @other-peoples-code
+- Prerequisites: chapters @login, @other-peoples-code
 - Languages: Go leads; Rust and Python for cryptographic libraries
 - Aimee: Several people use Aimee, and each sees only their own notes
 - Security Book: "Assessing Risks" (`risks`), the threat model; "Web Applications and OWASP" (`owasp`), A01, broken access control; "What You May Test" (`permission`), what you may test; "Understanding and Using Cryptography" (`cryptography`), storing passwords, encryption and signatures; "Keys and Certificates in Operation" (`keys-and-certificates`), certificates for your own services; "Scripts of Your Own That Give Nothing Away" (`own-scripts`), where secrets go
@@ -808,9 +826,9 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/teams/content/teams.md
 - Learning goal: The reader can organize work on a program so that several people change it without breaking it for each other, and say what makes a program stable and what keeps it maintainable.
 - Why: Alone: In half a year you are the colleague who has forgotten everything. With AI: it starts every task without having been there, and writes faster than anybody can understand.
-- Must cover: what stable and maintainable mean, and what threatens both, with pointers to the chapters that explain the protection; agreements that a program checks, among them the prefix `maybe`; small changes merged often; review as a conversation; ownership, pairs and new people; changing what others use
-- Concepts: maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
-- People: Fred Brooks (More people make a late project later); Meir Lehman (Laws of software evolution); Tom DeMarco and Tim Lister (Quiet, and people before technology)
+- Must cover: what stable and maintainable mean, and what threatens both, with pointers to the chapters that explain the protection; agreements that a program checks, among them the prefix `maybe`; how a team decides what comes next, with Scrum and Kanban and their price; small changes merged often; review as a conversation; ownership, pairs and new people; changing what others use
+- Concepts: maintainability (Wartbarkeit), stability (Stabilität), bus factor (Bus-Faktor), user story, Scrum, Kanban, semantic conflict (Semantischer Konflikt), deprecation (Abkündigung), code ownership (Code-Eigentum), pair programming (Paarprogrammierung), onboarding (Einarbeitung)
+- People: Fred Brooks (More people make a late project later); Meir Lehman (Laws of software evolution); Tom DeMarco and Tim Lister (Quiet, and people before technology); Ken Schwaber and Jeff Sutherland (Scrum); David J. Anderson (Kanban); Kent Beck and Ron Jeffries (user stories)
 - Prerequisites: chapters @versions, @clean-code, @other-peoples-code
 - Languages: Python leads; Rust and Go only for the mark "deprecated"
 - Aimee: unchanged; the chapter uses `rounds`, a small program with a history by four people
@@ -823,7 +841,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/history/content/history.md
 - Learning goal: The reader can judge a new way of programming by the problem it solves and the one it brings, and can read a program that is older than they are.
 - Why: Alone: You can tell a fashion from a step forward. With AI: The end of programming has been announced before, and it helps to know what happened then.
-- Must cover: one scarcity per era and what came after it; the same task in Fortran, COBOL and BASIC, really run; data whose form is only in the program; the swing between shared and own computers; five questions for the next revolution; how a compiler differs from a language model
+- Must cover: one scarcity per era and what came after it; the same task in Fortran, COBOL and BASIC, really run; data whose form is only in the program; the swing between shared and own computers; the years from 2007 to 2015 in one paragraph; a look back at all of part II; five questions for the next revolution; how a compiler differs from a language model
 - Concepts: punched card (Lochkarte), batch processing (Stapelverarbeitung), time sharing (Time-Sharing), software crisis (Softwarekrise), spreadsheet (Tabellenkalkulation), mainframe (Großrechner)
 - People: The six programmers of ENIAC, Eckert and Mauchly (Programs of cables); John Backus (Automatic programming); Jean Sammet and Grace Hopper (A common language for business); Fernando Corbató (Time sharing); John Kemeny and Thomas Kurtz (Programming for everybody); Gordon Moore (Doubling); Ken Thompson and Dennis Ritchie (Unix in C); Gary Kildall (An operating system for many machines); Dan Bricklin and Bob Frankston (The spreadsheet); Richard Stallman (Free software)
 - Prerequisites: chapters @source-to-machine, @teams
@@ -884,8 +902,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/answers-with-sources/content/answers-with-sources.md
 - Learning goal: The reader can have a language model answer from their own documents, and measure how often the answer is right and backed by a source.
 - Why: Alone: You can build a tool on your own that knows your documents. With AI: sources make an answer checkable.
-- Must cover: retrieval compared with fine-tuning; planted instructions; outages and cost
-- Concepts: retrieval-augmented generation (Abrufgestützte Erzeugung), system prompt (Systemprompt), structured output (Strukturierte Ausgabe), prompt injection, answer evaluation (Bewertung)
+- Must cover: retrieval compared with fine-tuning; planted instructions; outages and cost; what the user sees while the model works
+- Concepts: retrieval-augmented generation (Abrufgestützte Erzeugung), system prompt (Systemprompt), structured output (Strukturierte Ausgabe), prompt injection, answer evaluation (Bewertung), streaming
 - Prerequisites: chapters @query-language, @semantic-search, @secure-programs
 - Languages: Go leads; Python for the evaluation
 - Aimee: Aimee answers questions and names the notes the answer comes from; the model searches through the query language, and the parser rejects nonsense
@@ -898,7 +916,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/ai-agents/content/ai-agents.md
 - Learning goal: The reader can hand a larger task to an agent, limit its rights and accept or refuse the result.
 - Why: Alone: Several tasks run while you work on one. With AI: without limits and acceptance you take over work that nobody has checked.
-- Must cover: instructions in the repository; several tasks side by side
+- Must cover: instructions in the repository; several tasks side by side; the same tasks for a small and a strong model; what a run costs
 - Concepts: AI agent (KI-Agent), tool use (Werkzeugaufruf), agent loop (Agentenschleife), sandbox (Abgeschottete Umgebung), human in the loop (Mensch in der Schleife), Model Context Protocol (MCP), prompt injection (Prompt-Injection)
 - Prerequisites: chapters @coding-with-ai, @secure-programs
 - Languages: all three, depending on the part of Aimee
@@ -914,7 +932,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Why: Alone: The environment is written down and does not have to stay in your head. With AI: an agent gets a room in which it can break nothing important.
 - Must cover: what a container is not; why the images of Go and Rust are small and that of Python is not
 - Concepts: container, container image (Image), image layer (Image-Schicht), registry, volume, orchestration (Orchestrierung)
-- Prerequisites: chapters @operating-system, @web-application
+- Prerequisites: chapters @operating-system, @login
 - Languages: all three
 - Aimee: Service, database and AI part run in containers of their own
 - Security Book: "Confining Services and Containers" (`confining-services`), running containers safely; "Kubernetes: Many Containers, One Cluster" (`kubernetes`), many containers, one cluster
@@ -926,12 +944,12 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/cloud/content/cloud.md
 - Learning goal: The reader can choose fitting cloud services for a project and estimate the monthly cost beforehand.
 - Why: Alone: You rent the operations of a whole team, and get the bill too. With AI: a generated setup can be expensive or open without anyone noticing.
-- Must cover: where the data lies
-- Concepts: infrastructure as a service (Infrastruktur als Dienst), managed service (Verwalteter Dienst), serverless, scaling (Skalierung), region, vendor lock-in (Anbieterbindung)
+- Must cover: where the data lies; what the public Aimee can do without models; reaching the reader's own Aimee at home without making it public (SSH tunnel, WireGuard)
+- Concepts: infrastructure as a service (Infrastruktur als Dienst), managed service (Verwalteter Dienst), serverless, tunnel (Tunnel), virtual private network (Virtuelles privates Netz), scaling (Skalierung), region, vendor lock-in (Anbieterbindung)
 - Prerequisites: chapters @containers, @networking
 - Languages: Go leads; one small job in Python as a function without a server
-- Aimee: Aimee can be reached on the road, with the invented sample collection
-- Security Book: "The Office in the Cloud" (`office-cloud`), who does what, and how do you move out again; "Central Login and Administrator Accounts" (`central-login`), separate accounts for administration and daily work; "Rented Servers in the Cloud" (`rented-servers`), what is different from a server of your own
+- Aimee: Aimee can be reached on the road: in public with the invented sample collection and without models, and through a tunnel at home with the reader's own notes
+- Security Book: "The Office in the Cloud" (`office-cloud`), who does what, and how do you move out again; "Central Login and Administrator Accounts" (`central-login`), separate accounts for administration and daily work; "Rented Servers in the Cloud" (`rented-servers`), what is different from a server of your own; "Setting Up and Running a VPN" (`vpn`), all steps of WireGuard
 - Exercise: Run it in public, set a cost limit, then delete everything and check that nothing keeps running
 - Figures: who-does-what.svg shows what the provider runs and what you run, because price and effort hang on it
 - Length: 18 pages
@@ -940,8 +958,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/delivery/content/delivery.md
 - Learning goal: The reader can have every change tested and delivered automatically, and take back a bad one.
 - Why: Alone: The pipeline forgets no step, not even at midnight. With AI: every change goes through the same check, no matter who wrote it.
-- Must cover: secrets in the pipeline
-- Concepts: continuous integration (Kontinuierliche Integration), continuous delivery (Kontinuierliche Auslieferung), pipeline, infrastructure as code (Infrastruktur als Code), rollback (Rücknahme), feature flag (Funktionsschalter)
+- Must cover: secrets in the pipeline; a pull request is tested in the merged state (promised by @teams); known holes with the Go that builds the image
+- Concepts: continuous integration (Kontinuierliche Integration), continuous delivery (Kontinuierliche Auslieferung), pipeline, branch protection (Branch-Schutz), infrastructure as code (Infrastruktur als Code), rollback (Rücknahme), feature flag (Funktionsschalter)
 - Prerequisites: chapters @versions, @first-tests, @cloud
 - Languages: all three in one pipeline
 - Aimee: Every accepted change reaches Aimee by itself
@@ -952,7 +970,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 
 ### Operations: running and watching (Betrieb: laufen lassen und beobachten)
 - File: chapters/operations/content/operations.md
-- Learning goal: The reader learns about an outage before the users do, and finds the cause in the records.
+- Learning goal: The reader learns about an outage before the users do, finds the cause in the records, and can put the questions of famous failures to their own program.
 - Why: Alone: You cannot watch all the time, so the service has to report to you. With AI: some faults in generated code and in answers show up only in operation.
 - Must cover: watching cost and quality of the AI; a deadline for every kind of data; a deleted note leaves the backups in time, and does not come back with a restore; famous failures (Therac-25, Ariane 5, Patriot, Mars Climate Orbiter, Knight Capital, CrowdStrike), Apollo 11 as the case that held, and their common causes
 - Concepts: observability (Beobachtbarkeit), metric (Messwert), trace, alert (Alarm), availability (Verfügbarkeit), recovery (Wiederherstellung), postmortem (Nachbetrachtung), deletion policy (Löschkonzept), canary release (Canary Release)
@@ -961,7 +979,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Languages: Go leads; Python for the analysis
 - Aimee: Aimee reports outages, rising cost and answers that get worse
 - Security Book: "Monitoring and Detecting" (`monitoring`), from the alarm to the human; "Backups That Nobody Can Delete" (`server-backup`), the backup nobody can delete; "Responding and Improving" (`responding`), what to do in an incident; "Data Protection in the Office" (`data-protection`), the plan for deleting
-- Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup and show that a deleted note does not come back
+- Exercise: Let the service fail on purpose and measure how long the alarm takes; restore a backup and show that a deleted note does not come back; answer the questions of the famous failures for Aimee
 - Figures: alarm-path.svg shows the way from the fault to the human, because every station can fail
 - Length: 18 pages
 
@@ -969,7 +987,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - File: chapters/one-weekend/content/one-weekend.md
 - Learning goal: The reader has built an idea of their own, published it and shown it to a person who uses it.
 - Why: Alone: Having gone the whole way once takes the fear out of the next idea. With AI: here it shows what you hand over and what you decide yourself.
-- Must cover: choosing the language with reasons; building with agents; the reader's own language of the year
+- Must cover: choosing the language with reasons; building with agents, with a measured second run; the ten minutes on a real device; the notes of part III; the reader's own language of the year
 - Concepts: no new ones, the chapter applies the known ones
 - Prerequisites: chapters @scoping to @operations
 - Languages: the reader's choice, with reasons
@@ -1016,7 +1034,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Coupling and cohesion before the patterns | @design, then @design-patterns |
 | A query language with parser and interpreter | @query-language, used in @databases, @web-application, @design-patterns and @answers-with-sources |
 | Language of the year | @first-program (the idea), @racket, @smalltalk, @haskell, @one-weekend (the reader's own choice) |
-| Virtual machine, image and test-driven development | @smalltalk |
+| Virtual machine, image and test-driven development | @smalltalk, the virtual machine also in @source-to-machine |
 | The people behind the ideas | line "People" in the chapters, overview above |
 | Design patterns | @design-patterns |
 | Architectural patterns | @architecture |
@@ -1024,8 +1042,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 | How data lies in the machine | @numbers-and-text, @memory, @data-structures |
 | Estimate and measure running time | @data-structures, @algorithms, @faster |
 | Operating system and network | @files-and-errors, @operating-system, @concurrency, @networking |
-| Databases and SQL | @databases |
-| Web applications | @web-application |
+| Databases and SQL, isolation, ORM and the N+1 problem | @databases |
+| Web applications, same-origin policy and CORS | @web-application |
 | Clean Code: core ideas and objections | @clean-code, applied in @coding-with-ai |
 | Human readable code: what the term means | @clean-code |
 | The two hard things: naming, and cache invalidation | @clean-code, @distributed-systems |
@@ -1061,7 +1079,8 @@ Each person appears where their idea is explained, in a few sentences and withou
 | Ideas from the Security Book | every chapter, line "Security Book"; brought together in @secure-programs |
 | From the idea to a first version | @scoping, @one-weekend |
 | Encryption, digital signatures, certificates | @secure-programs |
-| Login through another service, limits on attempts | @web-application |
+| Login, sessions, attacks on web applications | @login |
+| Login through another service, limits on attempts | @login |
 | Personal data and deleting for real | @semantic-search, @operations |
 | Privacy by design: answers instead of data | @architecture |
 | Cloud and containers | @containers, @cloud |
@@ -1090,7 +1109,7 @@ Decided by Ralf:
 16. **Two languages of the book:** the whole book is written in English first and then translated into German, chapter 1 included. The translation starts after Ralf has read the English book, and Ralf's corrections go in first (29 December 2026). The same order holds for every later update, in both books: first the English edition, then the translation, because the books are updated regularly (31 December 2026).
 17. **Topics from the Security Book:** encryption, signatures and certificates, personal data and deletion, login through another service, limits on login attempts, and answers instead of data are sections of their own, explained in full.
 18. **Basics by name:** variables, loops, functions, data structures and the like stand by name in the table of contents.
-19. **Table of contents:** approved by Ralf on 28 December 2026. Eight chapters came later at Ralf's wish, see point 25.
+19. **Table of contents:** approved by Ralf on 28 December 2026. Nine chapters came later at Ralf's wish, see points 25 and 35.
 20. **The name of the example** is Aimee, short for "AI Memory Engine for Everyone", and the command is `aimee`. The text calls Aimee "it", because a program is not a person. Whether the name stays is open, see the end of this section.
 21. **Marks at the side:** every program shows its language and file, every command its operating system.
 22. **Tables** have a border around every cell.
@@ -1120,21 +1139,31 @@ Decided by Ralf:
 32. **Titles of the Security Book** stand in English in the English edition (28 December 2026).
 33. **Facts and quotes** are compared with the original sources. This was done for the whole book on 29 December 2026 at Ralf's wish, and it holds for everything that is added.
 34. **Old modules on purpose:** `other-peoples-code` brings modules with known holes. A file in both repositories tells Dependabot to leave them alone, after a question by Ralf.
+35. **Review of the whole book (31 December 2026).** Ralf asked for a review and then: "Fix all in docs, prompts and English version only." So all points of the report are in the book:
+    - **A chapter of its own for the login** (@login), split off from @web-application, which now has a guided build and the same-origin policy.
+    - **Order:** @reasoning stands directly before @model-checking.
+    - **Copying a new state:** commit, make a branch, copy, look, then "What changed". Chapter @source-to-machine shows it, all later chapters do it. In @databases, @networking and from @design to @distributed-systems, the reader first writes one function of the new state.
+    - **Checkpoints** where Aimee is rebuilt or much is typed (@numbers-and-text, @files-and-errors, @algorithms, @query-language), start files in @memory, and small tasks in Go from part I on.
+    - **Added:** exceptions of one's own, comprehensions, bit flags, priority queue, search tree, code coverage, remotes and rebase, tail calls, virtual memory, file descriptor, scheduler, isolation, object-relational mappers, consensus, user stories with Scrum and Kanban, the years 2007 to 2015, a tunnel and a VPN to the Aimee at home, tests of the merge result, and early hits while the AI still answers.
+    - **A strong model beside the small one:** real runs in @coding-with-ai, @ai-agents and @one-weekend, and real answers in the exercises of @design, @solid, @design-patterns, @architecture and @distributed-systems. They come from Claude models, and the text says so.
+    - **Shorter:** @haskell, the famous failures in @operations, `maybe` in @files-and-errors.
+    - **No Wikipedia** as a source for facts, quotes or ideas.
+36. **No German texts for now (31 December 2026):** Ralf translates later. The German glossary is taken out, and `LANGS` in the `Makefile` names only `en`. German titles and terms stay, because the translation needs them.
 
 Proposals. The book follows them, and Ralf can still change them:
 
-35. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-36. **One leading language per chapter.** The others join where the comparison teaches something.
-37. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-38. **The example grows** from a script to a service on the network, then to the cloud and AI.
-39. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
-40. **Title:** "Art of Coding", after the name of the project, in both editions.
-41. **Readers:** part I starts without previous knowledge. The parts build on each other.
-42. **Length:** no page limit. The PDF has about 1,000 pages. The lengths in section 1 are the estimates from before the writing.
-43. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-44. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-45. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
-46. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+37. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+38. **One leading language per chapter.** The others join where the comparison teaches something.
+39. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+40. **The example grows** from a script to a service on the network, then to the cloud and AI.
+41. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+42. **Title:** "Art of Coding", after the name of the project, in both editions.
+43. **Readers:** part I starts without previous knowledge. The parts build on each other.
+44. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
+45. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+46. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+47. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+48. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
 
 Open:
 
@@ -1144,7 +1173,7 @@ Open:
 - **A license for the text of the book.** Only the programs have one, MIT.
 - **Private repositories:** `security-book` and `software-development-examples` are private. The book links to both, so they must be public before it is published.
 - **AI as author:** @coding-with-ai says that its draft was written with a Claude model, and @one-weekend that an AI agent built its program. Ralf was asked whether the first sentence stays.
-- **Not tried out:** the programs run on Linux, and GitHub tests them on macOS and Windows too, except those of @reasoning, @model-checking and @machine-proofs, whose tests it has not started yet. The steps to install and use tools there, a rented server and the service of Mistral were not tried out. The boxes "Tested with" say so for each chapter.
+- **Not tried out:** the programs run on Linux, and GitHub tests them on macOS and Windows too, except those of @reasoning, @model-checking and @machine-proofs, whose tests it has not started yet. The steps to install and use tools there, a rented server, a real telephone with the calendar file of @one-weekend, and the service of Mistral were not tried out. The pipeline of @delivery ran in Gitea on 31 December 2026, for pushes and for two pull requests, with settings for our network; protecting the branch, a pull request from a stranger, and GitHub were not tried out. The boxes "Tested with" say so for each chapter.
 
 ## 4. Tools
 
@@ -1167,6 +1196,8 @@ The versions are those of the tests, on Ubuntu 26.04 LTS in December 2026. "All"
 | pytest 9.0.2, go test, cargo test | craft | run tests | all | pytest: MIT; the others belong to their language | from @first-tests |
 | TLA+ tools (TLC), with Java | craft | check every order of steps in a model | all | MIT | @model-checking |
 | Dafny 4.11.0 | craft | proofs that a machine checks | all | MIT | @machine-proofs |
+| govulncheck | craft | find known holes in the libraries of a Go program | all | BSD, 3 clauses | from @other-peoples-code |
+| WireGuard | operations | a private network between your own devices | all | GPL 2 on Linux, other parts MIT and others | @cloud |
 | Podman 5.7.0 with podman-compose 1.5.0 | operations | build and start containers | all, on macOS and Windows through a Linux machine | Apache 2.0; podman-compose: GPL 2 | from @containers |
 | AI assistant and agent | AI | explain, create and change code | the reader's choice | depends on the maker | @ai-as-tutor, @coding-with-ai, @ai-agents |
 | llama.cpp 8681 with small open models | AI | search by meaning, answer questions, on the reader's own computer | all | MIT; each model has its own | from @understanding-ai |

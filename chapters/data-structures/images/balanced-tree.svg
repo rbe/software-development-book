@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
+<title id="t">The same seven words in two search trees</title>
+<desc id="d">On the left a balanced tree: hail at the top, dew and rain below it, then beans, frost, peas and snow. On the right the words were inserted in alphabetical order: beans at the top, and each further word to the right below the one before it, seven rows deep.</desc>
+<defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
+<rect width="760" height="400" fill="#ffffff"/>
+<text x="190" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">inserted in mixed order</text>
+<text x="590" y="28" font-size="15" text-anchor="middle" fill="#0f172a" font-weight="bold">inserted in sorted order</text>
+<polyline points="190,102 95,151" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="190,102 285,151" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="95,192 48,241" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="95,192 142,241" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="285,192 238,241" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<polyline points="285,192 332,241" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="152" y="64" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="190" y="87.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">hail</text>
+<rect x="57" y="154" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="95" y="177.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">dew</text>
+<rect x="247" y="154" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="285" y="177.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">rain</text>
+<rect x="10" y="244" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="48" y="267.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">beans</text>
+<rect x="104" y="244" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="142" y="267.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">frost</text>
+<rect x="200" y="244" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="238" y="267.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">peas</text>
+<rect x="294" y="244" width="76" height="36" rx="7" fill="#e3f1e5" stroke="#2f6b3a" stroke-width="2"/>
+<text x="332" y="267.25" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">snow</text>
+<text x="190" y="320" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">at most 3 looks</text>
+<rect x="420" y="44" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="458" y="62.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">beans</text>
+<polyline points="479,73 479,93" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="462" y="96" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="500" y="114.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">dew</text>
+<polyline points="521,125 521,145" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="504" y="148" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="542" y="166.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">frost</text>
+<polyline points="563,177 563,197" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="546" y="200" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="584" y="218.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">hail</text>
+<polyline points="605,229 605,249" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="588" y="252" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="626" y="270.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">peas</text>
+<polyline points="647,281 647,301" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="630" y="304" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="668" y="322.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">rain</text>
+<polyline points="689,333 689,353" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
+<rect x="672" y="356" width="76" height="27" rx="7" fill="#f9e1de" stroke="#9b2c1f" stroke-width="2"/>
+<text x="710" y="374.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">snow</text>
+<text x="480" y="350" font-size="14" text-anchor="middle" fill="#0f172a" font-style="italic">up to 7 looks</text>
+</svg>

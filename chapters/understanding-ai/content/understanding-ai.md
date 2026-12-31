@@ -254,9 +254,9 @@ What takes the place of our map? A calculation with very many numbers in it, the
 
 Step 4 sounds impossible. How do you find the right direction for four billion weights, without trying out each one? You go backwards: from the error at the end, layer by layer, you calculate how much each weight contributed to it. The method is called **backpropagation**. David Rumelhart, Geoffrey Hinton and Ronald Williams showed in 1986 that a network trained this way finds useful features by itself, ones that nobody had given it [3]. They made the method known, but they did not invent it. Seppo Linnainmaa had published the calculation in 1970, without neural networks in mind [4].
 
-For a long time, few believed in it. In 1969, Marvin Minsky and Seymour Papert had proved what networks with a single layer can *not* learn, for example whether a number of points is odd. Many took this as a verdict on all networks, and whether the book is to blame for that is disputed to this day [5]. A small group carried on: Hinton, Yann LeCun, whose network read handwriting on checks at Bell Labs, and Yoshua Bengio [6]. What they lacked were examples and computing power. Fei-Fei Li provided the examples and had millions of pictures labeled by hand for *ImageNet*. In 2012, a network by Hinton and two students won the competition with these pictures by a large margin [6][7]. The method was then 26 years old. The data was new.
+For a long time, few believed in it. In 1969, Marvin Minsky and Seymour Papert had proved what networks with a single layer can *not* learn, for example whether a number of points is odd. Many took this as a verdict on all networks. The sociologist Mikel Olazaran, who studied the quarrel, found that the book was the last push in it, not its beginning, and that people who worked on networks read the same proofs as a reason to try more layers [5]. A small group carried on: Hinton, Yann LeCun, whose network read handwriting on checks at Bell Labs, and Yoshua Bengio [6]. What they lacked were examples and computing power. Fei-Fei Li provided the examples and had millions of pictures labeled by hand for *ImageNet*. In 2012, a network by Hinton and two students won the competition with these pictures: with five guesses for each picture, it missed 16.4 percent, the next best 26.2 [6, 7]. The method was then 26 years old. The data was new.
 
-Nobody has to write the right answers, because the text itself contains them. To predict the next token well, it helps to pick up grammar, then facts, then how an argument usually goes on. All of it ends up spread over the weights. There is no line in there that says "Canberra".
+Nobody has to write the right answers, because the text itself contains them. To predict the next token well, it helps to pick up grammar, then facts, then how an argument usually goes on. All of it ends up spread over the weights. There is no line in there that says "a week has seven days".
 
 A decisive idea came in 2017. That year, a group at Google and the University of Toronto was working on translation and proposed to build a network almost entirely on **attention** [8]. For each token, the model works out how much each of the earlier ones matters to it, and mixes their meaning in, according to this share. In "She parked the car by the", "parked" and "car" should get a large share, and then the side of the road wins over the river. This happens in every layer, each time with the results of the one before. Which words matter to which is learned like everything else.
 
@@ -504,6 +504,8 @@ If your assistant says that it searched the web, look at whether the source real
 - Counter-check: at least one question that you expected to fail was answered correctly, or you chose only questions that confirm what you believed.
 - After Part C, the same model gives the right answer, and you can say what you changed: the context or the task.
 
+Which answer surprised you most? Write it down as a note of your own, with `python3 aimee.py add ...`. Chapter @one-weekend searches these notes later.
+
 ## Summary
 
 - A language model calculates probabilities for the next token. One is chosen, added, and it starts again.
@@ -549,9 +551,9 @@ The right five notes in the context are worth more than a larger model. But whic
 2. llama.cpp, "Quick start", <https://github.com/ggml-org/llama.cpp>
 3. David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams: "Learning representations by back-propagating errors", Nature 323, 1986, <https://www.doi.org/10.1038/323533A0>
 4. Jürgen Schmidhuber: "Deep Learning in Neural Networks: An Overview", 2014, section 5.5, <https://arxiv.org/pdf/1404.7828>
-5. Wikipedia: "Perceptrons (book)", <https://en.wikipedia.org/wiki/Perceptrons_(book)>
+5. Mikel Olazaran: "A Sociological History of the Neural Network Controversy", Advances in Computers 37, 1993, <https://gwern.net/doc/ai/nn/1993-olazaran.pdf>
 6. University of Toronto: "A.M. Turing Award, the 'Nobel Prize of computing,' given to Hinton and two other AI pioneers", 2019, <https://www.utoronto.ca/news/am-turing-award-nobel-prize-computing-given-hinton-and-two-other-ai-pioneers>
-7. Wikipedia: "ImageNet", <https://en.wikipedia.org/wiki/ImageNet>
+7. Olga Russakovsky and others: "ImageNet Large Scale Visual Recognition Challenge", 2014, <https://arxiv.org/abs/1409.0575>
 8. Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
 9. Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
 10. Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>

@@ -22,7 +22,7 @@ Seven seconds, then fourteen, then twenty-one. Why seven? Adaeze makes it two. A
 
 Everything in this function is correct, and the name is good. The comment even warned. What Levin knew was in one head, and the head has moved to another city.
 
-So far, the chapters of this part asked how to build a program well. This one asks how it survives the people who build it, and how those people get along with each other's changes. If you work alone, stay: you write with somebody who will have forgotten everything in half a year, and more and more often with an AI, which starts every task without having been there.
+So far, the chapters of this part asked how to build a program well. This one asks how it survives the people who build it, and how those people get along with each other's changes. A team is smaller than you may think. You and yourself in half a year are two people, and the second one has forgotten everything. Add an AI, which starts every task without having been there, and you are three.
 
 ## Stable and maintainable: what the words mean
 
@@ -104,7 +104,7 @@ Messages   The first line says what changes, the text below says why.
 Finished   Tests green, read by a second person, README still true, merged.
 ```
 
-The last line looks like the least important one, and it prevents the most disputes. If "finished" means "it runs on my computer" to one and "the drivers have it" to another, both are right and annoyed. Teams that work in short rounds call this line their *definition of done*.
+The last line looks like the least important one, and it prevents the most disputes. If "finished" means "it runs on my computer" to one and "the drivers have it" to another, both are right and annoyed. In Scrum, which you will meet [in a moment](#which-wish-comes-first), this line is called the *definition of done*.
 
 How do you get people to keep to a page like that? Reminding each other is unpleasant, and in a review it uses up the attention that the hard questions need. So let a machine do it wherever it can. A formatter ends every discussion about spaces, a linter finds known patterns, and chapter @clean-code introduced both. For an agreement of your own, you sometimes need a tool of your own.
 
@@ -140,6 +140,42 @@ The exit code is 1, so a script or a server that tests every change can stop the
 
 Keep the page short. An agreement that nobody can give a reason for is deleted, and whoever wants a new one brings the case in which it would have helped. A decision that is expensive to take back gets more than a line: the decision record from chapter @architecture, with its context and its drawbacks.
 
+### Which wish comes first?
+
+The agreements say how the four work. They do not say on what. The drivers want one thing, the kitchen another, and Joon has an idea. So far, the loudest wish won, and a test for `send.py` is never the loudest.
+
+The first step is one place for all wishes. Most teams use the *issues* of the service that holds their repository: each wish or fault gets a number, a title and a discussion. A good entry says who needs something and what for, because then somebody may find a simpler way to it. This is number 12 of the kitchen:
+
+```text
+12  As a driver, I want the message soon, even if the first attempt fails,
+    so that I do not stand at the ramp and wait.
+    Done when: a test shows that the second attempt comes after more than
+    5 seconds and less than 10.
+```
+
+An entry of this kind is a **user story**. The term comes from Extreme Programming, the method of Kent Beck [5]. In 2001, Ron Jeffries described the three parts of a story: a card, a conversation and a confirmation [6]. The card only reminds everybody to talk, and the confirmation is a test. The price: a wish that nobody talks about remains two lines, from which everybody understands something else.
+
+Then somebody has to choose. Put the issues on a *board*, with the next one on top:
+
+```text
+Next                           In work (at most 2)              Done
+12 message after a failed try  13 distances in meters (Marit)   10 find a stop by its name
+15 more than one bike          14 minutes of a round (Joon)     11 test an empty round
+```
+
+Two methods for this have a name that you will hear in every job interview:
+
+| | **Scrum** | **Kanban** |
+|---|---|---|
+| Where from | Ken Schwaber and Jeff Sutherland, first shown in 1995 [7] | a card that orders new parts in the factories of Toyota [8]. David J. Anderson set up something like it for a software team at Microsoft in 2004, and later gave it this name [9] |
+| How | rounds of fixed length, a month at most. At the start, the team takes from an ordered list what it can finish. At the end, it shows the result and talks about its way of working | no rounds. A limit for each column of the board. Whoever finishes something pulls the next one |
+| What it solves | plans that change every day, and a year in which nobody outside sees a result | much is begun and little gets done |
+| What it costs | several meetings in each round, and a fault that cannot wait breaks the plan | nobody promises a date, and somebody has to say "not yet" when the column is full |
+
+For a team this small, with one evening a week, the board and the limit are enough. Numbers 13 and 14 are open branches in `rounds`, and both places are taken. So Adaeze, who is free this evening, does not begin number 12. Adaeze reads what the other two have written and helps to finish it. That feels like waiting. But [the next section](#small-changes-merged-often) shows what two open branches do to each other, and three would not be better.
+
+Working in short rounds is older than both names, and chapter @scoping uses it for a program of one person. Be careful with the names themselves. A team that holds all the meetings and shows nobody a result has the costs and not the use.
+
 ## Small changes, merged often
 
 Since June, two branches have been open in `rounds`. Marit is tired of kilometers with a decimal point and has changed `distance` to meters, together with the test. Joon has written `times.py`, which says how long a round takes. Look at both, and test each one:
@@ -167,15 +203,15 @@ FAILED test_times.py::test_minutes - AssertionError: assert 12010 == 22
 1 failed, 4 passed in 0.02s
 ```
 
-No conflict, and yet the round now takes 12,010 minutes, which is more than eight days. Joon calculates four minutes for each kilometer, and since the merge gets meters. Git compares lines, and no line was changed twice. This is a **semantic conflict**: two changes that fit together as text and contradict each other in their meaning [5]. You met the same slip on a larger scale if you have heard of the Mars Climate Orbiter, and chapter @operations tells that story.
+No conflict, and yet the round now takes 12,010 minutes, which is more than eight days. Joon calculates four minutes for each kilometer, and since the merge gets meters. Git compares lines, and no line was changed twice. This is a **semantic conflict**: two changes that fit together as text and contradict each other in their meaning [10]. You met the same slip on a larger scale if you have heard of the Mars Climate Orbiter, and chapter @operations tells that story.
 
 ![Two branches leave main. On the branch meters, the function distance changes its unit, and the tests are green. On the branch minutes, a new file relies on kilometers, and the tests are green. After the merge there is no conflict in Git, and the tests are red.](../images/semantic-conflict.svg)
 *Figure: Each branch was tested against the main of the past. Only the last test, after the merge, has seen both changes.*
 
 Nobody was careless here. Marit even looked for every use of `distance`, and found all of them. Joon's was not there yet. Three habits make such days rare:
 
-1. **Test the result of the merge, and not only the branch.** Services such as GitHub can test each branch together with the current `main` before they let it in. Chapter @delivery builds this.
-2. **Merge often.** What is on `main` after one day, everybody sees on the next. A branch of three weeks is three weeks of changes that nobody knows. The research program DORA found that teams deliver better which have at most three active branches and merge into `main` at least once a day [6].
+1. **Test the result of the merge, and not only the branch.** Chapter @delivery builds a step that tests the result of the merge before it goes into `main`.
+2. **Merge often.** What is on `main` after one day, everybody sees on the next. A branch of three weeks is three weeks of changes that nobody knows. The research program DORA found that teams deliver better which have at most three active branches and merge into `main` at least once a day [11].
 3. **Cut the work so that it can be merged often.** Half a feature may go into `main` if nobody calls it yet, or if a switch keeps it off.
 
 The third point is the hard one. A large task becomes a chain of steps, and after each step the program works. "Rebuild the sending" is no step. "Send through a function that we can replace in the test" is one, and it is useful even if the rest never comes.
@@ -190,9 +226,9 @@ $ git reset --hard ORIG_HEAD
 
 ## Change what others use
 
-How should Marit have done it? The unit was a promise to everybody who calls `distance`, also to those whose code did not exist yet. Hyrum Wright, who works at Google, noticed that it goes further than promises: with enough users, somebody will depend on everything that can be observed about your system, whether you promised it or not. This is known as *Hyrum's law* [7].
+How should Marit have done it? The unit was a promise to everybody who calls `distance`, also to those whose code did not exist yet. Hyrum Wright, who works at Google, noticed that it goes further than promises: with enough users, somebody will depend on everything that can be observed about your system, whether you promised it or not. This is known as *Hyrum's law* [12].
 
-You know the way out from chapter @networking, where a field got a new name: add the new, move everybody over, remove the old. It is called parallel change [8], and it works in the same way inside a program. The new function gets a new name, and this time the name carries the unit:
+You know the way out from chapter @networking, where a field got a new name: add the new, move everybody over, remove the old. It is called parallel change [13], and it works in the same way inside a program. The new function gets a new name, and this time the name carries the unit:
 
 ```python {file=expand/stops.py}
 def distance_in_meters(a, b):
@@ -206,7 +242,7 @@ def distance(a, b):
     return distance_in_meters(a, b) / 1000
 ```
 
-Something is **deprecated** if it still works, but should no longer be used and will be removed. The decorator `deprecated` from Python's module `warnings` says so to everybody who calls it [9]. Copy the file over the old one and test:
+Something is **deprecated** if it still works, but should no longer be used and will be removed. The decorator `deprecated` from Python's module `warnings` says so to everybody who calls it [14]. Copy the file over the old one and test:
 
 ```console {os="Linux, macOS"}
 $ cp ../expand/stops.py stops.py
@@ -246,7 +282,7 @@ warning: use of deprecated function `distance`: use distance_in_meters
 ...
 ```
 
-In Go it is a convention: a paragraph in the comment of the function that begins with `Deprecated:`. The compiler ignores it, and tools such as Staticcheck and the documentation pages read it [10].
+In Go it is a convention: a paragraph in the comment of the function that begins with `Deprecated:`. The compiler ignores it, and tools such as Staticcheck and the documentation pages read it [15].
 
 The price of all this is that both versions exist for a while, and somebody must remember to take the old one away. Write the date of the removal into the message. If all callers are in your own repository and nobody has an open branch, change them all at once, and spare yourself the detour.
 
@@ -254,7 +290,7 @@ The price of all this is that both versions exist for a while, and somebody must
 
 Chapter @versions showed what to look for in a change. In a team, a review is also a conversation between people who want to work together next week.
 
-What does it achieve? Alberto Bacchelli and Christian Bird asked developers at Microsoft what they expected from it, and then looked at 570 comments from real reviews. Finding faults was the first reason that people gave. In the comments, only 14 percent were about faults. The largest group, 29 percent, was about improving the code, and understanding the change came second [11]. In return, the reviews did something that nobody had put first: people learned what the others were doing. For `send.py`, a second reader in April would have asked "why seven?", and the answer would have been in two heads.
+What does it achieve? Alberto Bacchelli and Christian Bird asked developers at Microsoft what they expected from it, and then looked at 570 comments from real reviews. Finding faults was the first reason that people gave. In the comments, only 14 percent were about faults. The largest group, 29 percent, was about improving the code, and understanding the change came second [16]. In return, the reviews did something that nobody had put first: people learned what the others were doing. For `send.py`, a second reader in April would have asked "why seven?", and the answer would have been in two heads.
 
 For the person who wrote the change:
 
@@ -264,10 +300,10 @@ For the person who wrote the change:
 
 For the person who reads it:
 
-- **Answer soon.** Google's advice for its reviewers asks for an answer within one working day, and says that most complaints about reviews disappear when the answers get faster [12].
+- **Answer soon.** Google's advice for its reviewers asks for an answer within one working day, and says that most complaints about reviews disappear when the answers get faster [17].
 - **Ask about the code, and leave the person out.** "What happens here with an empty list?" can be answered. "You never think of empty lists" cannot.
 - **Say how serious it is.** Mark what must change before the merge, and what is only an idea. Otherwise the author has to guess, and usually guesses the worse one.
-- **Do not wait for perfect.** The same advice says that a change may go in when it clearly improves the state of the program, even if it could be better still [13].
+- **Do not wait for perfect.** The same advice says that a change may go in when it clearly improves the state of the program, even if it could be better still [18].
 
 | Hard to answer | Better |
 |---|---|
@@ -283,7 +319,7 @@ If a discussion goes back and forth three times, stop writing and talk. Afterwar
 
 ### Whose code is this? Code ownership
 
-Who may change `send.py`? Martin Fowler describes three kinds of **code ownership** [14]:
+Who may change `send.py`? Martin Fowler describes three kinds of **code ownership** [19]:
 
 | Kind | Who may change a part | What it costs |
 |---|---|---|
@@ -295,17 +331,17 @@ Fowler prefers the collective kind and dislikes the strong one most. Services su
 
 ### Two people, one keyboard: pair programming
 
-**Pair programming** means that two people work on the same change at the same time. The *driver* types and thinks about the next lines. The *navigator* watches, thinks further ahead and asks questions, and they change places often. It is review while writing, and the knowledge is in two heads from the first line. Birgitta Böckeler and Nina Siessegger, who describe it in detail, also say that it is exhausting, and advise against more than six hours of it a day [15].
+**Pair programming** means that two people work on the same change at the same time. The *driver* types and thinks about the next lines. The *navigator* watches, thinks further ahead and asks questions, and they change places often. It is review while writing, and the knowledge is in two heads from the first line. Birgitta Böckeler and Nina Siessegger, who describe it in detail, also say that it is exhausting, and advise against more than six hours of it a day [20].
 
 It is worth the two chairs when a part is risky, when nobody knows how to begin, or when one of the two is new. For a change of a label it is not.
 
 ### Quiet, and a door that closes
 
-"The major problems of our work are not so much technological as sociological in nature", Tom DeMarco and Tim Lister wrote in "Peopleware" in 1987 [16]. One of their themes is quiet. Whoever thinks about a program holds many things in their head at once, and a short question lets all of it fall down. So agree on hours without questions, write down what can wait, and do not count the messages answered. An AI that reports every two minutes interrupts just as well as a colleague.
+On a long night flight, one of two consultants said to the other that perhaps "the major problems of systems work are not so much technological as sociological". Out of that, Tom DeMarco and Tim Lister made the book "Peopleware" in 1987 [21]. A whole part of it is about the office, with chapters on the telephone and on doors that close. Whoever thinks about a program holds many things in their head at once, and a short question lets all of it fall down. So agree on hours without questions, write down what can wait, and do not count the messages answered. An AI that reports every two minutes interrupts just as well as a colleague.
 
 ### The first day of somebody new: onboarding
 
-More people do not mean more work done, at least not at once. Fred Brooks led the development of an operating system at IBM in the 1960s, and drew from it the sentence that is now called *Brooks's law*: "Adding manpower to a late software project makes it later" [17]. The newcomers have to be taught by those who know the program, who are the same people that are already late. And if everybody has to agree with everybody, the number of conversations grows much faster than the team:
+More people do not mean more work done, at least not at once. Fred Brooks led the development of an operating system at IBM in the 1960s, and drew from it the sentence that is now called *Brooks's law*: "Adding manpower to a late software project makes it later" [22]. The newcomers have to be taught by those who know the program, who are the same people that are already late. And if everybody has to agree with everybody, the number of conversations grows much faster than the team:
 
 ![Three groups of dots on circles, each dot joined with every other. 3 people have 3 lines, 5 people have 10 lines, 10 people have 45 lines.](../images/ways.svg)
 *Figure: Each line is a pair of people who may misunderstand each other. For n people there are n times (n - 1) divided by 2.*
@@ -335,7 +371,7 @@ Read the table once with a program of your own in mind, and write "yes", "no" or
 
 Two rules hold for all lines. First, **fail loudly and early**. A program that stops with a clear sentence gets repaired. One that goes on with a wrong number is believed. If `text_for` meets a round without stops, a message to Marit is better than an empty one to the driver.
 
-Second, **stay boring**. Each additional language, service and library is something that can break, and something that a new person must learn. Dan McKinley's advice to choose proven technology is known by the words "choose boring technology": a team can afford only a few adventures, so spend them where they make a difference for the users [18]. For the kitchen, that would be the message to the driver, and certainly not a new database.
+Second, **stay boring**. Each additional language, service and library is something that can break, and something that a new person must learn. Dan McKinley's advice to choose proven technology is known by the words "choose boring technology": a team can afford only a few adventures, so spend them where they make a difference for the users [23]. For the kitchen, that would be the message to the driver, and certainly not a new database.
 
 ## What keeps a program maintainable
 
@@ -363,7 +399,7 @@ And sometimes the right answer is to stop. A program that nobody uses does not n
 
 ## An AI in the team
 
-An AI writes changes faster than any of the four. What does it do to a team? DORA's report of 2025 calls it an amplifier: it makes a well-organized team better and shows the weaknesses of the others more clearly. In their survey, more use of AI came with more changes delivered, and also with more delivered changes that caused trouble [19]. That is an answer from a questionnaire, and it does not prove a cause. But it fits what you have seen in this chapter. Writing was never the narrow place. Understanding, checking and agreeing are.
+An AI writes changes faster than any of the four. What does it do to a team? DORA's report of 2025 calls it an amplifier: it makes a well-organized team better and shows the weaknesses of the others more clearly. In their survey, more use of AI came with more changes delivered, and also with more delivered changes that caused trouble [24]. That is an answer from a questionnaire, and it does not prove a cause. But it fits what you have seen in this chapter. Writing was never the narrow place. Understanding, checking and agreeing are.
 
 For everything above, an AI is a new colleague on the first day, every day:
 
@@ -426,6 +462,7 @@ def first_far_stop(stops):
 - Stable means that users can rely on a program. Maintainable means that a person who did not write it can change it and prove that the change is right. Both get lost without work.
 - The bus factor counts how many people may leave. Comments with reasons, tests, reviews and pairs raise it.
 - Agreements stand in the repository, on one page. Whatever a program can check is checked by a program.
+- One ordered list says what comes next. Scrum works in rounds of fixed length, Kanban limits what is in work. Both pay off only if things get finished.
 - Two green branches can be red together. Small changes that are merged often keep the surprise small.
 - Whatever others use is changed in three steps: add the new, move everybody over, remove the old.
 - A review spreads knowledge and improves code, more than it finds faults. It needs a quick answer and a friendly question.
@@ -442,7 +479,8 @@ def first_far_stop(stops):
 4. Why does `agreed.py` also complain about a `maybe_` that is not needed?
 5. When may you change a function and all of its callers in a single step?
 6. A project is late, and somebody offers three more programmers. What do you ask?
-7. An AI has written a change, all tests are green, and nobody on the team understands it. What speaks against merging it?
+7. Five of six issues on a board are "in work", and none has been finished for three weeks. What would you change?
+8. An AI has written a change, all tests are green, and nobody on the team understands it. What speaks against merging it?
 
 <details>
 <summary>Answers</summary>
@@ -453,13 +491,14 @@ def first_far_stop(stops):
 4. A name without `maybe_` is a promise only if the prefix is used exactly. A needless one leads to needless checks, and soon nobody believes the others either.
 5. If you can reach all callers, that is, if they are in your repository and nobody has an open branch with new ones.
 6. Who will teach them, and what will those people not get done meanwhile? Is there a part with a narrow interface that they can work on without asking about everything?
-7. When it breaks, nobody can repair it, and nobody can say whether the tests ask the right thing. Its bus factor is zero from the first day.
+7. Set a limit, and finish before you begin. Ask at each of the five what is missing, and let two people do that one thing.
+8. When it breaks, nobody can repair it, and nobody can say whether the tests ask the right thing. Its bus factor is zero from the first day.
 
 </details>
 
 ### New terms
 
-maintainability, stability, bus factor, semantic conflict, deprecation, code ownership, pair programming, onboarding. Short explanations are in the glossary (chapter @glossary).
+maintainability, stability, bus factor, user story, Scrum, Kanban, semantic conflict, deprecation, code ownership, pair programming, onboarding. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -471,20 +510,25 @@ You can now build a program that lasts, and work on it with others. Before part 
 2. Meir M. Lehman: "Programs, Life Cycles, and Laws of Software Evolution", Proceedings of the IEEE 68, September 1980, pages 1060 to 1076, <https://gwern.net/doc/cs/1980-lehman.pdf>
 3. Brian Fitzpatrick: "How to Work Well on Teams", chapter 2 of the book in [1], <https://abseil.io/resources/swe-book/html/ch02.html>
 4. Guilherme Avelino, Leonardo Passos, Andre Hora, Marco Tulio Valente: "A Novel Approach for Estimating Truck Factors", 22 April 2016, <https://arxiv.org/abs/1604.06766>
-5. Martin Fowler: "Semantic Conflict", 4 August 2011, <https://martinfowler.com/bliki/SemanticConflict.html>
-6. DORA: "Trunk-based development", <https://dora.dev/capabilities/trunk-based-development/>
-7. "Hyrum's Law", <https://www.hyrumslaw.com/>
-8. Danilo Sato: "Parallel Change", 13 May 2014, <https://martinfowler.com/bliki/ParallelChange.html>
-9. Python documentation, "warnings: Warning control", <https://docs.python.org/3/library/warnings.html>
-10. Go Wiki, "Deprecated", <https://go.dev/wiki/Deprecated>
-11. Alberto Bacchelli, Christian Bird: "Expectations, Outcomes, and Challenges of Modern Code Review", ICSE 2013, <https://2013.icse-conferences.org/content/expectations-outcomes-and-challenges-modern-code-review.html>
-12. Google Engineering Practices, "Speed of Code Reviews", <https://google.github.io/eng-practices/review/reviewer/speed.html>
-13. Google Engineering Practices, "The Standard of Code Review", <https://google.github.io/eng-practices/review/reviewer/standard.html>
-14. Martin Fowler: "Code Ownership", 12 May 2006, <https://martinfowler.com/bliki/CodeOwnership.html>
-15. Birgitta Böckeler, Nina Siessegger: "On Pair Programming", 15 January 2020, <https://martinfowler.com/articles/on-pair-programming.html>
-16. Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", 1987, after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Peopleware:_Productive_Projects_and_Teams>
-17. Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
-18. Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
-19. DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>
+5. Martin Fowler: "UserStory", 22 April 2013, <https://www.martinfowler.com/bliki/UserStory.html>
+6. Ron Jeffries: "Essential XP: Card, Conversation, Confirmation", 30 August 2001, <https://ronjeffries.com/xprog/articles/expcardconversationconfirmation>
+7. Ken Schwaber, Jeff Sutherland: "The Scrum Guide", November 2020, <https://scrumguides.org/scrum-guide>
+8. Toyota UK Magazine: "Kanban - Toyota Production System guide", <https://mag.toyota.co.uk/kanban-toyota-production-system/>
+9. David J. Anderson: "A Brief History of Kanban for Knowledge Work", 21 July 2014, <https://djaa.com/?p=9477>
+10. Martin Fowler: "Semantic Conflict", 4 August 2011, <https://martinfowler.com/bliki/SemanticConflict.html>
+11. DORA: "Trunk-based development", <https://dora.dev/capabilities/trunk-based-development/>
+12. "Hyrum's Law", <https://www.hyrumslaw.com/>
+13. Danilo Sato: "Parallel Change", 13 May 2014, <https://martinfowler.com/bliki/ParallelChange.html>
+14. Python documentation, "warnings: Warning control", <https://docs.python.org/3/library/warnings.html>
+15. Go Wiki, "Deprecated", <https://go.dev/wiki/Deprecated>
+16. Alberto Bacchelli, Christian Bird: "Expectations, Outcomes, and Challenges of Modern Code Review", ICSE 2013, <https://2013.icse-conferences.org/content/expectations-outcomes-and-challenges-modern-code-review.html>
+17. Google Engineering Practices, "Speed of Code Reviews", <https://google.github.io/eng-practices/review/reviewer/speed.html>
+18. Google Engineering Practices, "The Standard of Code Review", <https://google.github.io/eng-practices/review/reviewer/standard.html>
+19. Martin Fowler: "Code Ownership", 12 May 2006, <https://martinfowler.com/bliki/CodeOwnership.html>
+20. Birgitta Böckeler, Nina Siessegger: "On Pair Programming", 15 January 2020, <https://martinfowler.com/articles/on-pair-programming.html>
+21. Tom DeMarco, Tim Lister: "Peopleware: Productive Projects and Teams", first edition 1987, preface and contents of the third edition of 2013, <https://ptgmedia.pearsoncmg.com/images/9780321934116/samplepages/0321934113.pdf>
+22. Frederick P. Brooks: "The Mythical Man-Month: Essays on Software Engineering", Addison-Wesley 1975, chapter 2, <https://courses.cs.duke.edu/compsci408/fall16/readings/mythical_man_month.pdf>
+23. Dan McKinley: "Choose Boring Technology", 30 March 2015, <https://mcfunley.com/choose-boring-technology>
+24. DORA: "State of AI-assisted Software Development", 2025, <https://services.google.com/fh/files/misc/2025_state_of_ai_assisted_software_development.pdf>
 
 The kitchen, its program and its history, Marit, Joon, Adaeze and Levin are invented.

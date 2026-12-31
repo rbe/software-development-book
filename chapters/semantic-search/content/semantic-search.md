@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @understanding-ai and @databases. Start with your state from chapter @secure-programs, without its folder `parts/`. You need Go, Rust with a C compiler, Python 3.12 or newer, `make`, `llama-server` from chapter @understanding-ai, 1 GB of free memory and 600 MB on the disk.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4 and llama.cpp 8681, on four processor cores without a graphics card, on 29 December 2026. The model is Granite Embedding 278M Multilingual. The times come from a machine that was also doing other work. macOS and Windows were not tried out, and neither was a collection with more than 3,040 notes.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4 and llama.cpp 8681, on four processor cores without a graphics card, on 29 December 2026. The model is Granite Embedding 278M Multilingual. The times come from a machine that was also doing other work. `servers.py` and the steps with Git were tried on 31 December 2026, with small programs in place of the models, and the memory of `service.py` and `aimeed` was measured the same way. macOS and Windows were not tried out, and neither was a collection with more than 3,040 notes.
 
 ## The place with the terrace: when words are not enough
 
@@ -26,7 +26,23 @@ Where does the similarity come from? From examples again. In 2013, a group aroun
 
 ### Three programs
 
-Take the files of this chapter from the folder `semantic-search` of the [examples](https://github.com/rbe/software-development-examples), and put `collection` beside them. Work in a folder of its own for now, with a new database. First fetch the model:
+Commit your work, as in section @copy-a-new-state-and-keep-your-own. Then make a branch, without the old folder `parts`:
+
+```console {os=all}
+$ git switch -c semantic-search
+$ git rm -r parts
+```
+
+Copy the content of the folder `semantic-search` of the [examples](https://github.com/rbe/software-development-examples) over your `aimee`, and read what `git diff --stat` and `git status --short -uall` say. In our folder, 17 old files change and 33 new ones arrive. A line of yours that `git diff` shows with a minus, in the `Makefile` for example, you type in again. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `embed/service.py` | new, 117 lines: turns texts into vectors |
+| `core/meaning.go` | new, 168 lines: the ways to search by meaning, by words, and by both |
+| `store/sqlite/vectors.go` | new, 174 lines: keeps the vectors and compares them |
+| `cmd/aimeed/learn.go` | new, 35 lines: fetches a vector for each new note, in the background |
+
+Rename your `aimee.db`, because this chapter begins with an empty one, and work in a new terminal, in which `AIMEE_DB` is not set. Then fetch the model:
 
 ```console {os=all}
 $ python3 embed/fetch.py models/granite-278m.gguf
@@ -35,7 +51,16 @@ models/granite-278m.gguf: complete and unchanged
 
 It comes from the registry Docker Hub, and `fetch.py` compares its SHA-256 with the one of the file that we tested. We chose this model because its license is Apache 2.0, it was trained for twelve languages, German and French among them, and it runs on an ordinary processor [2]. In a trial with our twenty questions, three others did just as well.
 
-Now start the two servers, each in a terminal of its own:
+Aimee is about to become several programs that talk to each other, all on your computer:
+
+| Program | Port | What it does | Memory |
+|---|---|---|---|
+| `bin/aimeed` | 8080 | pages, search, database | about 40 MB |
+| `embed/service.py` | 8060 | cuts notes into pieces, passes them to the model | about 30 MB |
+| `llama-server` with Granite | 8091 | turns a text into numbers | keep 1 GB free |
+| `llama-server` with the language model, only from chapter @answers-with-sources on | 8090 | writes answers | keep 4 GB free |
+
+Start Granite and then the service by hand once, each in a terminal of its own, so that you have seen what they say:
 
 ```console {os=all}
 $ llama-server -m models/granite-278m.gguf --alias granite-278m --embedding --port 8091
@@ -46,7 +71,18 @@ $ python3 embed/service.py
 Turning texts into vectors on http://127.0.0.1:8060
 ```
 
-`llama-server` calculates. `service.py` is ours, with about a hundred lines. It cuts notes into pieces, asks the model, and hides from the rest of Aimee which model that is. It writes nothing to the disk and nothing to a log. Now a look at a vector:
+`llama-server` calculates. `service.py` is ours, with about a hundred lines. It cuts notes into pieces, asks the model, and hides from the rest of Aimee which model that is. It writes nothing to the disk and nothing to a log.
+
+From tomorrow on, one command is enough. Stop both with Ctrl and C, and let `servers.py` start them, one after the other, as soon as the one before answers:
+
+```console {os=all}
+$ python3 servers.py
+Port 8091 answers.
+Port 8060 answers.
+Ctrl and C stops them.
+```
+
+If a server does not come up, `models/8091.log` or `models/8060.log` says why. Leave it running, open another terminal, and look at a vector:
 
 ```console {os=all}
 $ python3 parts/similar.py "Where can I sit outside?" "Beer garden under the chestnut trees" "Outdoor pool" "Tax papers"
@@ -243,7 +279,7 @@ Does Aimee need one? With all 3,040 notes, a search by meaning took between 90 a
 
 ## Hybrid search: words and meaning together
 
-Now Marit's question. Log in as in chapter @web-application, open the search page, choose "meaning" and type:
+Now Marit's question. Log in as in chapter @login, open the search page, choose "meaning" and type:
 
 > Where was that place with the terrace by the water?
 
@@ -288,7 +324,7 @@ On the search page, "words and meaning" is now the first choice. Programs that a
 
 The vectors give us something else for free. In chapter @smalltalk, a prototype showed related notes by counting shared words. Now the page of a note shows the three nearest. Beside the beer garden stand the plan for the garden, the wine bar and the hike to the mill, and beside the Grüne Soße stands the pumpkin soup.
 
-The word search is not outdated by this. Behind many search fields stands *Lucene*, a library that Doug Cutting wrote in 1999, as a fifth search engine after four others, and then gave to everybody. The search server Elasticsearch builds on it [5]. At its heart is what Aimee has had since chapter @data-structures: a map from each word to its places.
+The word search is not outdated by this. Behind many search fields stands *Lucene*, a library that Doug Cutting wrote in spare time, in late 1997 and early 1998 [5]. It was a fifth search engine after four others, two of them at Xerox and one each at Apple and Excite. In April 2000 it was given to everybody, and the search server Elasticsearch builds on it [6]. At its heart is what Aimee has had since chapter @data-structures: a map from each word to its places.
 
 ## Precision and recall: measure how good it is
 
@@ -299,7 +335,7 @@ Two numbers describe a list of hits:
 - **Recall:** of all the right notes, how many are in the list?
 - **Precision:** of the notes in the list, how many are right?
 
-Each is easy to get alone. Show all notes, and the recall is perfect. Show only one when you are quite sure, and the precision is. So always give both. Testing a search with fixed questions and known answers is older than the computer on your desk: from 1958 on, the librarian Cyril Cleverdon compared ways to index papers like that, at a college of aeronautics in Cranfield [6]. Our `questions.tsv` is a small grandchild of that.
+Each is easy to get alone. Show all notes, and the recall is perfect. Show only one when you are quite sure, and the precision is. So always give both. Testing a search with fixed questions and known answers is older than the computer on your desk: from 1958 on, the librarian Cyril Cleverdon compared ways to index papers like that, at a college of aeronautics in Cranfield [7]. Our `questions.tsv` is a small grandchild of that.
 
 We look at the first five hits, because the language model of the next chapters will get no more than five. `clients/evaluate.py` sends every question to the running Aimee. It needs the ticket from a login:
 
@@ -348,13 +384,13 @@ Marit has written another note, after a talk on the stairs:
 
 > Second floor. The neighbor has lost the job at the bakery. Told me in confidence.
 
-No name anywhere. Still, everybody in the house knows who is meant. **Personal data** is, in the words of the European data protection law, "any information relating to an identified or identifiable natural person" [7]. Identifiable is enough. A floor and a bakery will do.
+No name anywhere. Still, everybody in the house knows who is meant. **Personal data** is, in the words of the European data protection law, "any information relating to an identified or identifiable natural person" [8]. Identifiable is enough. A floor and a bakery will do.
 
-Is the vector of this note personal data too? It consists of 768 numbers that nobody can read. But ask "Who is unemployed?" and it leads straight to the neighbor. In 2023, researchers went further and trained a program to turn embeddings back into text. For texts of 32 tokens, it recovered 92 percent word for word [8]. That was for certain models and short texts. Our note is a short text.
+Is the vector of this note personal data too? It consists of 768 numbers that nobody can read. But ask "Who is unemployed?" and it leads straight to the neighbor. In 2023, researchers went further and trained a program to turn embeddings back into text. For texts of 32 tokens, it recovered 92 percent word for word [9]. That was for certain models and short texts. Our note is a short text.
 
 So treat a vector like the note from which it was made: same owner, same protection, same end. In our database, a search by meaning compares only vectors of the person who asks. `docs/threats.md` has a new line for it, and a test with two users.
 
-A week later the neighbor asks Marit to forget the whole thing. The law gives people such a right in many cases, against companies and offices [9]. A private notebook is usually not meant by it, and this is no legal advice. Marit simply wants to keep a promise.
+A week later the neighbor asks Marit to forget the whole thing. The law gives people such a right in many cases, against companies and offices [10]. A private notebook is usually not meant by it, and this is no legal advice. Marit simply wants to keep a promise.
 
 ### Where the note is
 
@@ -392,7 +428,7 @@ $ python3 parts/traces.py confidence aimee.db
 aimee.db: 3 times
 ```
 
-SQLite marks the space of a deleted row as free and leaves the bytes where they are, until something else needs the place. This is normal, it is fast, and file systems do the same with deleted files. Two settings change it. The first is in the list of `Open`: `secure_delete(1)` makes SQLite overwrite deleted content with zeros [10]. The second is needed because of the log of changes from chapter @databases, the file `aimee.db-wal`, in which the old pages also stand. After each deletion, `wipe` moves its content into the database and cuts it to length 0:
+SQLite marks the space of a deleted row as free and leaves the bytes where they are, until something else needs the place. This is normal, it is fast, and file systems do the same with deleted files. Two settings change it. The first is in the list of `Open`: `secure_delete(1)` makes SQLite overwrite deleted content with zeros [11]. The second is needed because of the log of changes from chapter @databases, the file `aimee.db-wal`, in which the old pages also stand. After each deletion, `wipe` moves its content into the database and cuts it to length 0:
 
 ```go {file=store/sqlite/sqlite.go}
 	if err := s.db.QueryRow("PRAGMA wal_checkpoint(TRUNCATE)").Scan(&busy, &pages, &moved); err != nil {
@@ -464,7 +500,9 @@ Somebody proposes: "Let us store each question with its vector, so that repeated
 - `make test` is green, and red as soon as you remove `, "secure_delete(1)"` in `store/sqlite/sqlite.go`.
 - Your table for Part A has at least one line in which the meaning loses. If it has none, ask harder questions.
 - For Part C you have four outputs: found and not found, each for words and for meaning, and the numbers of `traces.py` before and after.
-- Counter-check: stop `service.py`. The search by meaning says that it does not answer, and the search for exact words still works.
+- Counter-check: stop `servers.py`. The search by meaning says that it does not answer, and the search for exact words still works.
+
+Before you close the folder, write a note about what surprised you today, into your own folder of notes: `python3 aimee.py add ...`. In chapter @one-weekend, you search these notes.
 
 ## Summary
 
@@ -512,11 +550,12 @@ Aimee now finds five notes for a whole sentence, and Marit still has to read the
 2. Docker Hub, "ai/granite-embedding-multilingual", <https://hub.docker.com/r/ai/granite-embedding-multilingual>; IBM Research: "Granite Embedding Models", 2025, <https://arxiv.org/abs/2502.20204>
 3. Yu. A. Malkov, D. A. Yashunin: "Efficient and robust approximate nearest neighbor search using Hierarchical Navigable Small World graphs", 2016, <https://arxiv.org/abs/1603.09320>
 4. Gordon V. Cormack, Charles L. A. Clarke, Stefan Büttcher: "Reciprocal Rank Fusion outperforms Condorcet and individual Rank Learning Methods", SIGIR 2009, <https://cormack.uwaterloo.ca/cormacksigir09-rrf.pdf>
-5. Wikipedia: "Apache Lucene", <https://en.wikipedia.org/wiki/Apache_Lucene>
-6. Stephen Robertson: "On the history of evaluation in IR", Journal of Information Science, 2008, preprint, <https://www.staff.city.ac.uk/~sbrp622/papers/JIS_history_preprint.pdf>
-7. Regulation (EU) 2016/679 (General Data Protection Regulation), article 4, <https://gdpr-info.eu/art-4/>
-8. John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov, Alexander M. Rush: "Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, <https://aclanthology.org/2023.emnlp-main.765>
-9. Regulation (EU) 2016/679, article 17, <https://gdpr-info.eu/art-17/>
-10. SQLite, "Pragma statements", sections "secure_delete" and "wal_checkpoint", <https://www.sqlite.org/pragma.html>, read in Ubuntu's package `sqlite3-doc`
+5. Jakarta Lucene, "Who We Are", the early page of the project, in a copy at Stanford, <https://web.stanford.edu/class/cs276a/projects/docs/lucene/whoweare.html>
+6. Elastic: "Celebrating Lucene", <https://www.elastic.co/celebrating-lucene>
+7. Stephen Robertson: "On the history of evaluation in IR", Journal of Information Science, 2008, preprint, <https://www.staff.city.ac.uk/~sbrp622/papers/JIS_history_preprint.pdf>
+8. Regulation (EU) 2016/679 (General Data Protection Regulation), article 4, <https://gdpr-info.eu/art-4/>
+9. John X. Morris, Volodymyr Kuleshov, Vitaly Shmatikov, Alexander M. Rush: "Text Embeddings Reveal (Almost) As Much As Text", EMNLP 2023, <https://aclanthology.org/2023.emnlp-main.765>
+10. Regulation (EU) 2016/679, article 17, <https://gdpr-info.eu/art-17/>
+11. SQLite, "Pragma statements", sections "secure_delete" and "wal_checkpoint", <https://www.sqlite.org/pragma.html>, read in Ubuntu's package `sqlite3-doc`
 
 Marit, the friends and the neighbor are invented. The answers of the model are not.

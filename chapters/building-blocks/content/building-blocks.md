@@ -32,7 +32,7 @@ Everything this chapter teaches is in these five lines. The number in your head 
 
 Taking a task apart like this has a name, **stepwise refinement**. Niklaus Wirth, who also created the language Pascal, described it in 1971 with a puzzle on a chessboard: in each step, you replace one or several instructions by more detailed ones, until all of them can be said in a programming language [1]. "Count the notes" was such an instruction. Now it is five lines, and each of them is almost Python.
 
-If you work alone, these few blocks carry you a long way, because every small task can be taken apart into them. If an AI writes the program, they are what you look for first when you read it: what does it remember, what does it decide, what does it repeat, and when does it stop?
+These few blocks carry you a long way, because every small task can be taken apart into them. They also give you the questions for a program that somebody else wrote, whether a person or an AI: what does it remember, what does it decide, what does it repeat, and when does it stop?
 
 ## Variables and assignment
 
@@ -351,7 +351,7 @@ The second answer is wrong, and the bins stay full for another week. To the prog
 
 A **loop** repeats a part of the program. There are two kinds, and the difference is a question you can ask before writing: is it clear beforehand what is to be gone through?
 
-The idea is older than any computer that could run it. In 1843, Ada Lovelace wrote notes on the Analytical Engine, a calculating machine that Charles Babbage had designed and never finished. In them, a *cycle* is "any set of operations which is repeated more than once", and a plan for calculating certain numbers, the Bernoulli numbers, goes through the same steps again for every further number [5]. Many call this plan the first program. Historians argue about that title, because Babbage had sketched simpler ones before [6].
+The idea is older than any computer that could run it. In 1843, Ada Lovelace wrote notes on the Analytical Engine, a calculating machine that Charles Babbage had designed and never finished. In them, a *cycle* is "any set of operations which is repeated more than once", and a plan for calculating certain numbers, the Bernoulli numbers, goes through the same steps again for every further number [5]. Many call this plan the first program. Historians argue about that title, because Babbage had sketched 26 such examples between 1836 and 1841 [6]. They also argue about how much of the plan was Lovelace's own work. The archives speak for Lovelace [7].
 
 ### for: once for each
 
@@ -553,7 +553,7 @@ That `>` looks like Aimee, but Aimee has not even started. The command line itse
 | `*` | the note consists of the names of all files in the folder |
 | `"New hose: $15"` | the note is `New hose: 5`, because `$1` stands for something else, which is empty here |
 
-The last line is the worst, because it looks right. Put a note with such characters into quotes: into `"..."` if it contains a `'`, and into `'...'` if it contains a `$`. PowerShell also replaces what follows a `$` within double quotes, and leaves single quotes alone [7]. If the note contains both, start Aimee without an argument and type it at the question. There, nobody reads along.
+The last line is the worst, because it looks right. Put a note with such characters into quotes: into `"..."` if it contains a `'`, and into `'...'` if it contains a `$`. PowerShell also replaces what follows a `$` within double quotes, and leaves single quotes alone [8]. If the note contains both, start Aimee without an argument and type it at the question. There, nobody reads along.
 
 ### Input is text, and it can be anything
 
@@ -591,7 +591,7 @@ Now the telescope once more in the two other languages. You will not write these
 	fmt.Println("Months:", months)
 ```
 
-Two assignments, a loop with its condition, two additions, one output. Go has no `while`. The word `for` does both jobs, and with only a condition behind it, it is Python's `while` [8]. `months++` adds 1. Curly brackets show what belongs to the loop, and the indentation is only for people. And `:=` creates a new variable, whereas a plain `=` changes one that exists. This difference would have saved many a Python program, where a misspelled name on the left side of `=` silently creates a second variable.
+Two assignments, a loop with its condition, two additions, one output. Go has no `while`. The word `for` does both jobs, and with only a condition behind it, it is Python's `while` [9]. `months++` adds 1. Curly brackets show what belongs to the loop, and the indentation is only for people. And `:=` creates a new variable, whereas a plain `=` changes one that exists. This difference would have saved many a Python program, where a misspelled name on the left side of `=` silently creates a second variable.
 
 The core of `saving.rs`:
 
@@ -606,7 +606,7 @@ The core of `saving.rs`:
     println!("Months: {months}");
 ```
 
-You can read this without help. `let` creates a variable. `mut` you know from [the last chapter](#chapter-first-program): without it, a variable keeps its first value forever [9]. Leave it out at `months`, and the compiler objects:
+You can read this without help. `let` creates a variable. `mut` you know from [the last chapter](#chapter-first-program): without it, a variable keeps its first value forever [10]. Leave it out at `months`, and the compiler objects:
 
 ```console {os=all}
 $ rustc --edition 2024 saving.rs
@@ -678,7 +678,7 @@ $ rustc --edition 2024 bins.rs
 error[E0004]: non-exhaustive patterns: `&_` not covered
 ```
 
-*Exhaustive* means that every possible case is dealt with [10]. There are more strings than anybody can list, so Rust insists on a line for the rest. It cannot know whether the answer in that line is any good. It only makes sure that you thought about it for as long as it takes to type the line.
+*Exhaustive* means that every possible case is dealt with [11]. There are more strings than anybody can list, so Rust insists on a line for the rest. It cannot know whether the answer in that line is any good. It only makes sure that you thought about it for as long as it takes to type the line.
 
 ### The blocks side by side
 
@@ -695,7 +695,7 @@ error[E0004]: non-exhaustive patterns: `&_` not covered
 
 Python's `and`, `or` and `not` are written `&&`, `||` and `!` in the other two. One row needs an explanation: Go's `for` with two semicolons holds three things: the start, the question before every round, and the step after every round. It is a `while` with everything about the counter in one line.
 
-If an AI hands you a page of Go, cover the unknown words and look for these rows. You will not understand everything, but you will be able to say where it decides, where it repeats, and what makes it stop. The questions to ask it follow from there.
+When you get a page of Go that you did not write, cover the unknown words and look for these rows. You will not understand everything, but you will be able to say where it decides, where it repeats, and what makes it stop. The questions to ask about it follow from there.
 
 ## Exercise: how often, and does it stop?
 
@@ -836,10 +836,11 @@ Aimee can count your notes, but it cannot show you the ones you are looking for,
 3. Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 4. Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
 5. Ada Lovelace: notes E and G to her translation of L. F. Menabrea, "Sketch of the Analytical Engine Invented by Charles Babbage", Scientific Memoirs, volume 3, 1843, <https://www.yorku.ca/pclassic/Lovelace/lovelace.htm>
-6. Wikipedia, "Note G", <https://en.wikipedia.org/wiki/Note_G>; against the title, and for Lovelace as the author, Thomas J. Misa: comment on "Was Ada Lovelace Actually the First Programmer?", 2022, <https://arxiv.org/pdf/2402.00749>
-7. Microsoft, PowerShell documentation, "about_Quoting_Rules", <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules>
-8. The Go Programming Language Specification, "For statements", <https://go.dev/ref/spec#For_statements>
-9. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Variables and Mutability", <https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html>
-10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "The match Control Flow Construct", <https://doc.rust-lang.org/book/ch06-02-match.html>
+6. Raúl Rojas: "The First Computer Program", 2023, <https://arxiv.org/pdf/2303.13740>
+7. Thomas J. Misa: "Comment on: 'Was Ada Lovelace Actually the First Programmer?'", 2022, <https://arxiv.org/pdf/2402.00749>
+8. Microsoft, PowerShell documentation, "about_Quoting_Rules", <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules>
+9. The Go Programming Language Specification, "For statements", <https://go.dev/ref/spec#For_statements>
+10. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Variables and Mutability", <https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html>
+11. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "The match Control Flow Construct", <https://doc.rust-lang.org/book/ch06-02-match.html>
 
 The scene in the library, the telescope and all notes are invented.

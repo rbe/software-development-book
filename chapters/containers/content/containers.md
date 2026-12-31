@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can pack a program and its environment into an image that runs the same on another machine.
 
-**Prerequisites:** chapters @operating-system and @web-application. Start with your state from chapter @ai-agents. For answers to questions, you also need the two models from chapters @semantic-search and @answers-with-sources.
+**Prerequisites:** chapters @operating-system and @login. Start with your state from chapter @ai-agents. For answers to questions, you also need the two models from chapters @semantic-search and @answers-with-sources.
 
 > **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0 and podman-compose 1.5.0, as a normal user, on 29 December 2026. This Ubuntu was itself a container on a computer with Linux 6.18. The image from the registry also ran under Ubuntu 24.04 with Podman 4.9.3, and there we tried the limit for memory. Of Docker, only its Compose 5.8.1 was tried, with Podman behind it. What else is said about Docker comes from its documentation. macOS, Windows, a registry on the Internet and a Kubernetes cluster were not tried out.
 
@@ -87,7 +87,25 @@ The chapter ["Confining Services and Containers"](https://github.com/rbe/securit
 
 ## Write the Containerfile
 
-Copy the files of this chapter from the folder `containers` of the [examples](https://github.com/rbe/software-development-examples) over your state. We begin with the smallest of our programs, the one that turns texts into vectors. It is two Python files and needs nothing but Python:
+First comes the new state, in the four steps of section @copy-a-new-state-and-keep-your-own: commit, branch, copy, look. The files are in the folder `containers` of the [examples](https://github.com/rbe/software-development-examples).
+
+```console {os=all}
+$ git commit -a -m "My Aimee after the agents"
+$ git switch -c containers
+$ git diff --stat
+$ git status --short -uall
+```
+
+Copy between the second line and the third. In our folder, 5 old files change and 13 new ones arrive. In the program itself, it is one setting in two places. If a `README.md` of your own is among the five, look at it with `git diff`. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `embed/service.py`, `cmd/aimeed/main.go` | a setting for the address on which they listen, 5 and 9 lines |
+| `embed/Containerfile` | new: the recipe for the smallest image |
+| `Containerfile` | new: the recipe for `aimeed`, in three stages |
+| `compose.yaml`, `env.example` | new: all four programs together, and their settings |
+
+We begin with the smallest of our programs, the one that turns texts into vectors. It is two Python files and needs nothing but Python:
 
 ```dockerfile {file=parts/first.Containerfile}
 FROM docker.io/library/python:3.14.11-slim-trixie
@@ -531,6 +549,8 @@ Now run `go test -count=1 -v ./trials/escape` in it, the test that wants to brea
 
 Pack the Aimee from part I, `aimee.py`, for the command line. `search "ladder and not cellar"` and `add` should work, with your folder of notes. The image should have less than 200 MB and hold no Go.
 
+Before you go on, write one note into your Aimee: what surprised you in this chapter? You will search for such notes in chapter @one-weekend.
+
 <details>
 <summary>Hints for the solution</summary>
 
@@ -605,7 +625,7 @@ Aimee now fits into a package that runs behind a stage as well as on a laptop. N
 1. Podman, README, <https://github.com/containers/podman>
 2. Linux manual pages namespaces(7), cgroups(7) and pid_namespaces(7), <https://man7.org/linux/man-pages/man7/namespaces.7.html>, read in the source text at <https://github.com/mkerrisk/man-pages>
 3. Podman documentation, podman-machine(1), <https://docs.podman.io/en/latest/markdown/podman-machine.1.html>
-4. Wikipedia, "Docker (software)", <https://en.wikipedia.org/wiki/Docker_(software)>
+4. Solomon Hykes: "The future of Linux Containers", talk at PyCon US, 15 March 2013, <https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html>
 5. Open Container Initiative: "About", <https://opencontainers.org/about/overview/>; "Image Layer Filesystem Changeset", <https://github.com/opencontainers/image-spec/blob/main/layer.md>
 6. Docker documentation, "Docker security", <https://docs.docker.com/engine/security/>
 7. Docker documentation, "Port publishing and mapping", <https://docs.docker.com/engine/network/port-publishing/>

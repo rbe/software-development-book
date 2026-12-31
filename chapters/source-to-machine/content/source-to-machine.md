@@ -62,7 +62,7 @@ $ python3 -m dis minutes.py
               RETURN_VALUE
 ```
 
-This is **bytecode**: a list of small steps, made for a program to read. No processor understands it. The steps are carried out by a *virtual machine*, a computer that exists only as software [1]. The program `python3` contains both: a compiler that turns your text into bytecode, and the virtual machine that works through it. What we have called the interpreter is these two together.
+This is **bytecode**: a list of small steps, made for a program to read. No processor understands it. The steps are carried out by a **virtual machine**, a computer that exists only as software [1]. The program `python3` contains both: a compiler that turns your text into bytecode, and the virtual machine that works through it. What we have called the interpreter is these two together.
 
 Where are `hours` and 60 multiplied? On a stack. Each `LOAD` puts a value on top. An operation takes the top two away and puts its result there. You can build such a machine yourself. Its program is a list:
 
@@ -105,9 +105,9 @@ $ python3 tiny.py
 
 In chapter @query-language, your interpreter walked over a tree. This one walks along a list, which is shorter to store and quicker to follow. Real machines of this kind also have steps that jump, for `if` and loops.
 
-Bytecode buys something. The same list runs on every computer that has the virtual machine, whatever processor is in it. And the machine can look after the program: it checks indexes, clears up memory, and can say in which line something went wrong. Java and Smalltalk are built this way too. It costs time, because every step is first read and decided on before anything is multiplied.
+Bytecode buys something. The same list runs on every computer that has the same virtual machine, whatever processor is in it. And the machine can look after the program: it checks indexes, clears up memory, and can say in which line something went wrong. Java and Smalltalk are built this way too. It costs time, because every step is first read and decided on before anything is multiplied.
 
-Python's bytecode is private to one version of Python, and nobody promises that it stays the same [1]. The files that you find in `__pycache__` hold it. They save the translation at the next start, and they can always be made again.
+Python's bytecode is private to one version of Python, and nobody promises that it stays the same [1]. So you pass on the source code, and each computer makes its own bytecode. The files that you find in `__pycache__` hold it. They save the translation at the next start, and they can always be made again.
 
 ### JIT: translate what is worth it
 
@@ -140,7 +140,7 @@ And Python? Since version 3.13 it has had a JIT compiler, which is still marked 
 | | Compiler | Bytecode only | Bytecode and JIT |
 |---|---|---|---|
 | In this book | Go, Rust, C | Python | JavaScript |
-| You pass on | machine code for one kind of system | source code or bytecode | source code or bytecode |
+| You pass on | machine code for one kind of system | source code; the bytecode fits only one version | source code |
 | Start | at once | short translation | short translation, then warming up |
 | Long calculations | fast | slow | fast after a while |
 
@@ -166,7 +166,7 @@ minutes:
 
 Each line is one **machine instruction**, a single step that the processor itself can carry out. In memory it is a number of a few bytes. This way of writing it, with a short name for each instruction, is called **assembly language**, and the program that turns it into numbers is an *assembler*.
 
-That an instruction is a number in memory, just like the data, is what lets a compiler write a program as if it were a text. The idea is called the **stored program**. John von Neumann described it in 1945 in a report on a planned computer, the EDVAC, and many books speak of the *von Neumann architecture*. But J. Presper Eckert, John Mauchly and others had discussed the idea in the same project, and the draft went around with von Neumann's name alone [4].
+That an instruction is a number in memory, just like the data, is what lets a compiler write a program as if it were a text. The idea is called the **stored program**. John von Neumann described it in 1945 in the draft of a report on a planned computer, the EDVAC [4], and many books speak of the *von Neumann architecture*. The draft went around with von Neumann's name alone. The computer was being planned by a group at the Moore School in Philadelphia, with J. Presper Eckert and John Mauchly, and the draft is "often described as the collective work" of that group [5].
 
 `edi`, `esi` and `eax` are **registers**: places for a single value inside the processor. A 64-bit PC has sixteen of them for general use. They have no address, and nothing is closer to where the calculation takes place, so compilers try to keep everything in them that is needed at the moment. `rdi` and `rsi` are the same places as `edi` and `esi`, seen in their full width of 64 bits.
 
@@ -250,7 +250,7 @@ $ ./show
 
 ### The linker believes in names
 
-In 1952, Grace Hopper presented a paper with the title "The Education of a Computer" [5]. Programs were assembled from proven pieces of code, and every address in a piece had to fit its new place. That took weeks and invited mistakes. Hopper gave the work to the machine itself. From a short description, it fetched the pieces from a library, corrected the addresses, and put a finished program together: "the compiling routine is the programmer" [5]. Hopper called this compiling. In today's words, much of it is the work of a linker.
+In 1952, Grace Hopper presented a paper with the title "The Education of a Computer" [6]. Programs were assembled from proven pieces of code, and every address in a piece had to fit its new place. That took weeks and invited mistakes. Hopper gave the work to the machine itself. From a short description, it fetched the pieces from a library, corrected the addresses, and put a finished program together: "the compiling routine is the programmer" [6]. Hopper called this compiling. In today's words, much of it is the work of a linker.
 
 A machine that joins pieces does not understand them. In C you can see how little it knows. This file is faulty on purpose, because it announces `minutes` with only one parameter:
 
@@ -273,7 +273,7 @@ No message at all. The compiler saw only the announcement, and the linker compar
 
 ### What a build does against a buffer overflow
 
-Chapter @memory ended a buffer overflow with the message `stack smashing detected`. The guard behind that is put in by the compiler [6]. Let us build Bruno's splitter without it:
+Chapter @memory ended a buffer overflow with the message `stack smashing detected`. The guard behind that is put in by the compiler [7]. Let us build Bruno's splitter without it:
 
 ```console {os=Linux}
 $ cd ../splitter
@@ -338,7 +338,7 @@ A language brings some code that has to be present whenever a program runs: it s
 |---|---|---|
 | C | a little code around `main` and the C library | mostly on the system |
 | Rust | also small, no garbage collection | in the program |
-| Go | garbage collection, goroutines (a later topic), checks | in every program [7] |
+| Go | garbage collection, goroutines (a later topic), checks | in every program [8] |
 | Python | the virtual machine and the garbage collection | in `python3`, which must be installed |
 
 That explains the sizes on our machine: `show` has 16 kilobytes, `aimee-query` 2.8 megabytes. It also explains Thea's trouble. With Python, the *user* needs the runtime. With Go and Rust, only whoever *builds* needs the tools.
@@ -352,7 +352,7 @@ $ python3 -c "from importlib.metadata import requires; print(requires('pytest'))
 [..., 'iniconfig>=1.0.1', 'packaging>=22', 'pluggy<2,>=1.5', 'pygments>=2.7.2', ...]
 ```
 
-You wanted one package and got five. `>=22` means "version 22 or newer", so the same command brings something else next year. That is why tools keep two files. In one, you write what you want. In the other, the tool notes the exact versions it chose. In Rust they are `Cargo.toml` and `Cargo.lock` [8]. In Go, `go.mod` holds the exact versions, and `go.sum` the checksums of what was fetched [9]. Both belong in the repository, so that others build with the same pieces.
+You wanted one package and got five. `>=22` means "version 22 or newer", so the same command brings something else next year. That is why tools keep two files. In one, you write what you want. In the other, the tool notes the exact versions it chose. In Rust they are `Cargo.toml` and `Cargo.lock` [9]. In Go, `go.mod` holds the exact versions, and `go.sum` the checksums of what was fetched [10]. Both belong in the repository, so that others build with the same pieces.
 
 Aimee in Go and Rust has got by with the standard libraries so far. Each new dependency saves work and lets somebody else write part of your program, at their pace and with their mistakes. An AI adds one with a single line. Ask what it is needed for before you accept that line.
 
@@ -369,7 +369,7 @@ A **build system** knows the parts of a program, what each one is made from, and
 
 `venv` makes a folder with its own set of packages for one project, so that two projects can need different versions. Aimee needs no package while it runs, so it can wait. So can Cargo, since our splitter is a single file for now.
 
-Aimee has parts in three languages, and no tool of a single language covers them all. **make** does not care about languages. It appeared at Bell Laboratories in the 1970s, where Stuart Feldman wrote it because people lost track of which files had to be compiled again after a change [10].
+Aimee has parts in three languages, and no tool of a single language covers them all. **make** does not care about languages. It appeared at Bell Laboratories in the 1970s, where Stuart Feldman wrote it because people lost track of which files had to be compiled again after a change [11].
 
 **Linux:** `sudo apt install make` installs it.
 
@@ -419,7 +419,34 @@ clean:
 
 `test` needs `all`, so nobody can test an old program by accident. The packages are named one by one. `./...` would mean all of them, and that would include the loose `.go` files from earlier chapters in your folder, several of which have a `main`. `rm -rf bin` deletes the folder `bin` without asking, and what is in it can be made again.
 
-One part had no test yet, the splitter in Rust. Copy `test_splitter.py`, `README.md` and `.gitignore` from the folder `source-to-machine` of the repository [software-development-examples](https://github.com/rbe/software-development-examples). The test compares the words of `bin/split` with those of `text.py`, for all forty notes. Your `bin` still holds the program from chapter @query-language, so begin by clearing it away:
+## Copy a new state and keep your own
+
+One part had no test yet, the splitter in Rust. We have written one, and you copy it. From now on you will often copy new files into `aimee`, and some of them replace files in which your own work is. So make a habit of four steps: commit your work, make a branch, copy, and look at what was replaced.
+
+```console {os=all}
+$ git add Makefile parts/*.c parts/*.py parts/*.js
+$ git commit -m "Makefile, and experiments with compilers"
+$ git switch -c build
+```
+
+Now copy `test_splitter.py`, `README.md` and `.gitignore` from the folder `source-to-machine` of the repository [software-development-examples](https://github.com/rbe/software-development-examples). Then look:
+
+```console {os=all}
+$ git diff --stat
+ .gitignore |  7 +++++++
+ README.md  | 14 ++++++++++----
+ 2 files changed, 17 insertions(+), 4 deletions(-)
+```
+
+This list has only files that were there before and are different now. Your numbers depend on what you had in them. New files appear in `git status`. `git diff README.md` shows with a minus what has gone. If a line of your own is among it, type it in again below, or take your whole file back with `git restore README.md`. **What changed:**
+
+| File | What it does |
+|---|---|
+| `test_splitter.py` | new: compares the words of `bin/split` with those of `text.py`, for all forty notes |
+| `README.md` | says how Aimee is built, with make and without |
+| `.gitignore` | keeps object files and the programs in `parts` out of the repository |
+
+Your `bin` still holds the program from chapter @query-language, so begin by clearing it away:
 
 ```console {os="Linux, macOS"}
 $ make clean
@@ -463,10 +490,10 @@ $ make
 go build -trimpath -o bin/ ./cmd/aimee-query
 # example.org/aimee/query
 query/match.go:24:15: note.Wrds undefined (type Note has no field or method Wrds)
-make: *** [Makefile:9: bin/aimee-query] Error 1
+make: *** [Makefile:8: bin/aimee-query] Error 1
 ```
 
-Read this from the inside out. The third line is from the Go compiler and holds the reason. The last one is from make: the recipe in line 9 failed, for this target. Make stops there. People often send only the last line to a colleague or an AI, and it is the one that says least. Repair the word.
+Read this from the inside out. The third line is from the Go compiler and holds the reason. The last one is from make: the recipe in line 8 failed, for this target. Make stops there. People often send only the last line to a colleague or an AI, and it is the one that says least. Repair the word.
 
 ### What make does not see
 
@@ -474,7 +501,7 @@ Make compares times and nothing else. If you change an option in the `Makefile` 
 
 ## Reproducible builds
 
-Thea has a program now. Can Thea check that it was really made from the source code in the repository, with nothing added? Yes, if everybody who builds the same source code in the same way gets the same file, byte for byte. That is a **reproducible build** [11].
+Thea has a program now. Can Thea check that it was really made from the source code in the repository, with nothing added? Yes, if everybody who builds the same source code in the same way gets the same file, byte for byte. That is a **reproducible build** [12].
 
 You might expect that of any compiler. Try it with `parts/built.c`, whose `main` has one interesting line:
 
@@ -493,7 +520,7 @@ $ sha256sum parts/built
 2e2c08b1f76e366f650f50ef10b883fb8ab0db3b0648e5f203a2dd64fb7b5faf  parts/built
 ```
 
-Same source code, same compiler, two programs. The time was an input that nobody had thought of. The folder is another: Go writes the paths of the source files into the program, so that error messages can name them. Your `/home/you/aimee` is then in there, and Thea's folder has another name. `-trimpath` leaves the paths out. The developers of Go removed such hidden inputs from their own build one after another, until everybody could rebuild their published files exactly [12].
+Same source code, same compiler, two programs. The time was an input that nobody had thought of. The folder is another: Go writes the paths of the source files into the program, so that error messages can name them. Your `/home/you/aimee` is then in there, and Thea's folder has another name. `-trimpath` leaves the paths out. The developers of Go removed such hidden inputs from their own build one after another, until everybody could rebuild their published files exactly [13].
 
 Is Aimee reproducible? Copy the whole folder, build in both places, and compare:
 
@@ -550,7 +577,7 @@ Build Aimee with `make`. Then move `query/words.go` out of the way with `mv quer
 
 ### Part D: Thea's computer (15 minutes)
 
-Commit everything that `git status` lists and that belongs to Aimee, above all `Makefile`, `test_splitter.py` and `splitter/split.rs`. Clone your repository into a new folder with `git clone aimee fresh`, one level above `aimee`, and run `make test` there. Then add a target `check` that looks at the code without running it, with `go vet ./query ./cmd/aimee-query` and `mypy --strict aimee.py`. For this target there is no solution here.
+Commit everything that `git status` lists and that belongs to Aimee, above all `test_splitter.py` and `splitter/split.rs`. Bring it to the main line with `git switch main` and `git merge build`. Clone your repository into a new folder with `git clone aimee fresh`, one level above `aimee`, and run `make test` there. Then add a target `check` that looks at the code without running it, with `go vet ./query ./cmd/aimee-query` and `mypy --strict aimee.py`. For this target there is no solution here, but keep it: the next chapters will replace the `Makefile`, and you carry it over.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -588,6 +615,7 @@ The third comes from the compiler, with a line number: `implicit declaration of 
 - Part A: `-O0` has a jump that begins with `j`, `-O1` has none with our gcc. With another compiler the instructions may differ, and you can explain yours line by line.
 - Part B: your notes say who speaks and why. After you restore `show.c` and build again, `./show` prints 135.
 - Part D: `make test` in `fresh` ends with `40 passed, 3 xfailed`. Counter-check: if it complains about a missing file, that file was only on your machine. You have found the fault before Thea did.
+- Part D, `make check`: it ends with `Success: no issues found`. Counter-check: write `return 1` in a function of `text.py` that promises a text. Make must report an error.
 
 ## Summary
 
@@ -621,7 +649,7 @@ Thea installs Go and Rust, types `make`, and searches for "toaster". There are e
 
 ### New terms
 
-machine instruction, assembly language, stored program, register, bytecode, just-in-time compilation, runtime, library, dependency, build system, linker, reproducible build. Short explanations are in the glossary (chapter @glossary).
+machine instruction, assembly language, stored program, register, bytecode, virtual machine, just-in-time compilation, runtime, library, dependency, build system, linker, reproducible build. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -632,15 +660,16 @@ Now `make` builds a fast splitter that Aimee never calls. Would it help? Python 
 1. Python documentation, "Glossary", entries "bytecode" and "virtual machine", <https://docs.python.org/3/glossary.html>
 2. Ross McIlroy: "Firing up the Ignition interpreter", V8, 23 August 2016, <https://v8.dev/blog/ignition-interpreter>
 3. Python documentation, "What's new in Python 3.14", section "Binary releases for the experimental just-in-time compiler", <https://docs.python.org/3/whatsnew/3.14.html>
-4. IEEE Computer Society, Computer Pioneers, "John Louis von Neumann", <https://history.computer.org/pioneers/von-neumann.html>; on the report and the dispute, Wikipedia, "First Draft of a Report on the EDVAC", <https://en.wikipedia.org/wiki/First_Draft_of_a_Report_on_the_EDVAC>
-5. Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
-6. GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
-7. Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>
-8. The Cargo Book, "Cargo.toml vs Cargo.lock", <https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html>
-9. Go documentation, "Managing dependencies", <https://go.dev/doc/modules/managing-dependencies>
-10. Stuart I. Feldman: "Make: A Program for Maintaining Computer Programs", Bell Laboratories, 1978, <https://john.cs.olemiss.edu/~hcc/csci450/notes/localcopy/make.pdf>
-11. Reproducible Builds, "Definitions", <https://reproducible-builds.org/docs/definition/>
-12. Russ Cox: "Perfectly Reproducible, Verified Go Toolchains", The Go Blog, 28 August 2023, <https://go.dev/blog/rebuild>
+4. John von Neumann: "First Draft of a Report on the EDVAC", 30 June 1945, edited by Michael D. Godfrey, <https://ia801606.us.archive.org/10/items/vnedvac/vnedvac.pdf>
+5. Michael D. Godfrey, David F. Hendry: "The Computer as von Neumann Planned It", IEEE Annals of the History of Computing, volume 15, number 1, 1993, <https://ia800609.us.archive.org/24/items/vonneumann_computer/vonneumann_computer.pdf>
+6. Grace Murray Hopper: "The Education of a Computer", Association for Computing Machinery, Pittsburgh, 1952, <https://fermatslibrary.com/s/the-education-of-a-computer>
+7. GCC documentation, "Program Instrumentation Options", <https://gcc.gnu.org/onlinedocs/gcc/Instrumentation-Options.html>
+8. Go documentation, "Frequently Asked Questions", section "Does Go have a runtime?", <https://go.dev/doc/faq>
+9. The Cargo Book, "Cargo.toml vs Cargo.lock", <https://doc.rust-lang.org/cargo/guide/cargo-toml-vs-cargo-lock.html>
+10. Go documentation, "Managing dependencies", <https://go.dev/doc/modules/managing-dependencies>
+11. Stuart I. Feldman: "Make: A Program for Maintaining Computer Programs", Bell Laboratories, 1978, <https://john.cs.olemiss.edu/~hcc/csci450/notes/localcopy/make.pdf>
+12. Reproducible Builds, "Definitions", <https://reproducible-builds.org/docs/definition/>
+13. Russ Cox: "Perfectly Reproducible, Verified Go Toolchains", The Go Blog, 28 August 2023, <https://go.dev/blog/rebuild>
 
 Further reading: GNU Make manual, "Rule Syntax", <https://www.gnu.org/software/make/manual/html_node/Rule-Syntax.html>
 

@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can estimate how the running time of a program grows with the data, and check the estimate by measuring.
 
-**Prerequisites:** chapter @data-structures. For [the last section](#ranking-the-hits-and-finding-a-word-with-a-typo), you need your folder `aimee` with the types from chapter @types. Go and Rust are needed only for one comparison.
+**Prerequisites:** chapter @data-structures. For [the last section](#ranking-the-hits-and-finding-a-word-with-a-typo), you need your folder `aimee` with the types from chapter @types. Go and Rust are needed for one comparison, and Go for one part of the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores, and they vary from run to run. mypy 1.19.1 finds nothing wrong in the type hints. macOS and Windows were not tried out. State: December 2026.
 
@@ -52,7 +52,7 @@ The second column roughly doubles. The first grows about fourfold. With twice as
 
 So what happens to Gesine? The library has 40 times as many titles, which makes 40 times 40, or 1,600 times the work. From 15.5 milliseconds, that gives 25 seconds. We measured 32 seconds for `by_pairs` and 8 milliseconds for `by_set`.
 
-You can do this calculation before you build anything. If you work alone, that saves you the evening on which a finished program turns out to be useless. If an AI writes the code, it is the question that a correct result does not answer: can you afford the way that led there?
+You can do this calculation before you build anything, and it saves you the evening on which a finished program turns out to be useless. When an AI brings you a program with a correct result, one question is still open: can you afford the way that led there?
 
 ## Searching: linear and binary
 
@@ -289,7 +289,7 @@ def merge_sort(values):
 
 Read the columns downwards. The first grows fourfold, the second a little more than twofold. The third grows like the second and is about nine times faster, because it is written in C and makes use of parts that are already in order.
 
-Two names belong to this section. Tony Hoare needed a sort in 1959 as a visiting student in Moscow, because Russian words had to be in order before a program could look them up on a magnetic tape. The answer was *Quicksort*: choose one value, put everything smaller to its left and everything larger to its right, and do the same with both sides [6]. It divides before the work, where merge sort joins after it. And Tim Peters wrote the sort that Python has used since 2002, a merge sort that first looks for stretches which are in order already. Peters called it, "modestly", *timsort*, and credited it with "supernatural performance" on data that is partly sorted [7]. Real lists often are.
+Two names belong to this section. Tony Hoare met the problem as a visiting student in Moscow, through a project for translating Russian: the words of a sentence had to be in order before a program could look them up on a magnetic tape. The first idea was a slow one, today called bubble sort. The second was *Quicksort*: choose one value, put everything smaller to its left and everything larger to its right, and do the same with both sides [6]. It divides before the work, where merge sort joins after it. And Tim Peters wrote the sort that Python has used since 2002, a merge sort that first looks for stretches which are in order already. Peters called it, "modestly", *timsort*, and credited it with "supernatural performance" on data that is partly sorted [7]. Real lists often are.
 
 So here too, take the finished one. You write a merge sort to understand it. For your program, you want the sort that thousands of others have already tested for you.
 
@@ -334,7 +334,7 @@ def fewest(amount):
     return 1 + min(fewest(amount - stamp) for stamp in STAMPS if stamp <= amount)
 ```
 
-`calls` only counts how often the function is called, and `global` lets it change the variable outside. The last line goes through all stamps that are not too large, calls the function for what each of them leaves, and `min` takes the smallest answer. The amount must be a multiple of 10, or `min` has nothing to choose from.
+`calls` only counts how often the function is called, and `global` lets it change the variable outside. In the brackets of `min` stands a loop in its short form, as you know it from chapter @functions-and-lists. The last line goes through all stamps that are not too large, calls the function for what each of them leaves, and `min` takes the smallest answer. The amount must be a multiple of 10, or `min` has nothing to choose from.
 
 The result is right. The price is terrible, because the function solves the same tasks again and again. It gets to 30 cents by 50, by 40 and 10, by 10 and 40, by five times 10, and every time it starts from zero. A piece of paper helps:
 
@@ -380,7 +380,7 @@ No faster computer helps against that. There are cleverer ways than trying every
 
 Behind them is the most famous open question of computer science, *P versus NP*: if a solution is easy to check, is it also easy to find? Whoever answers it gets a million dollars from the Clay Mathematics Institute [11]. So far, nobody has. In practice, one thing counts: if your task is of this kind, neither you nor an AI will come up with the fast and always perfect solution this afternoon. Be suspicious if somebody claims to have it.
 
-How do you know that a task is of this kind? In 1971, Stephen Cook proved it for a first one from logic. A year later, Richard Karp led 21 well-known tasks back to one another, among them the question whether a round trip exists that touches each point of a net exactly once [12]. Whoever finds a fast way for one of these tasks has found it for all of them. They are called *NP-complete*, and the word is worth knowing, because it ends the search for a perfect solution and starts the one for a good solution.
+How do you know that a task is of this kind? In 1971, Stephen Cook proved it for a first one from logic. A year later, Richard Karp showed that twenty more tasks, about packing, routes and timetables for example, are just as hard as the first [12][13]. The question whether a round trip exists that touches each point of a net exactly once is of this kind too. Whoever finds a fast way for one of these tasks has found it for all of them. They are called *NP-complete*, and the word is worth knowing, because it ends the search for a perfect solution and starts the one for a good solution.
 
 ### Good enough
 
@@ -424,7 +424,7 @@ The simplest score counts how often the words occur. That is what the function `
 
 ### TF-IDF: rare words count more
 
-In 1972, Karen Spärck Jones suggested giving a match on a rare word more weight than one on a frequent word, and showed with three collections of documents that searches got better [13]. A common form of this today is *TF-IDF*, short for "term frequency, inverse document frequency". It multiplies two numbers for each word:
+In 1972, Karen Spärck Jones suggested giving a match on a rare word more weight than one on a frequent word, and showed with three collections of documents that searches got better [14]. A common form of this today is *TF-IDF*, short for "term frequency, inverse document frequency". It multiplies two numbers for each word:
 
 - the share of the word in this note: how often it occurs, divided by the number of words
 - its rarity: the logarithm of the number of all notes divided by the number of notes with the word
@@ -507,7 +507,7 @@ def similar(word: str, known_words: list[str]) -> list[str]:
     return sorted(close)
 ```
 
-If the lengths differ by two, one change cannot be enough. This shortcut is exact, unlike a heuristic. Python also has a finished tool for the purpose, `difflib.get_close_matches` [14]. It uses another measure of similarity, and we want a rule that can be explained in one sentence.
+If the lengths differ by two, one change cannot be enough. This shortcut is exact, unlike a heuristic. Python also has a finished tool for the purpose, `difflib.get_close_matches` [15]. It uses another measure of similarity, and we want a rule that can be explained in one sentence.
 
 ### Into Aimee
 
@@ -556,6 +556,17 @@ Found: 0
 
 In the second search, the first two notes have the same score, so the name decides. The third one shows why Aimee asks back: with short words, one letter changes everything. And here is a counter-check that ought to fail: `search terarce`, with two letters swapped, finds nothing, because swapping counts as two changes.
 
+**Checkpoint.** You have changed `aimee.py` in several places, so compare. Its functions now stand in this order: `read_notes`, `add_note`, `count_words`, `line_for`, `correct`, `run`, `main`. In `ranking.py` they are `rank`, `distance` and `similar`. One command runs through all the new ones:
+
+```console {os=all}
+$ python3 aimee.py --notes collection search café terace
+No note has "terace". Searching for "terrace".
+2026-06-11-roof-cafe.txt: Café on the roof
+Found: 1
+```
+
+If yours says something else, lay it beside the finished files, [aimee.py](https://github.com/rbe/software-development-examples/blob/main/algorithms/aimee.py) and [ranking.py](https://github.com/rbe/software-development-examples/blob/main/algorithms/ranking.py).
+
 ## Exercise: the program that counts too often
 
 Gesine's choir writes a list at the door: one name per visit. Everybody who has come to at least three concerts gets a free ticket. `regulars.py` finds these people, correctly and slowly:
@@ -587,6 +598,18 @@ Write `regulars_fast(visits)` with the same result in the same order. Before you
 
 Give `regulars` to an AI and ask for a faster version and its big O. Check the claim without asking the AI again.
 
+### Part E: the same in Go (20 minutes)
+
+Write the fast version once more, in Go. `regulars.go` has the signature of `regularsFast` and returns nothing useful yet, and `regulars_test.go` has the test. It expects the names in the order of their first visit:
+
+```console {os=all}
+$ go test regulars.go regulars_test.go
+--- FAIL: TestRegularsFast (0.00s)
+...
+```
+
+Can you translate your Python line by line? Try it, and read what the test says.
+
 <details>
 <summary>Hints for the solution</summary>
 
@@ -615,6 +638,21 @@ At 4,000 visits, the new one is about 500 times faster. At 40,000, the slow one 
 
 **Part D.** Use the same `assert` with lists of several sizes, an empty one included, then double the data and measure. A version that sorts first is right as well, with O(n log n), but it gives the names in another order.
 
+**Part E.** Counting is even shorter than in Python: `counts[name]++`. But a walk through a map has no fixed order in Go, so the last line of the Python version cannot be translated. The names need a list of their own:
+
+```go {file=regulars_solution.go}
+	counts := map[string]int{}
+	var names []string
+	for _, name := range visits {
+		counts[name]++
+		if counts[name] == 1 {
+			names = append(names, name)
+		}
+	}
+```
+
+A second loop goes through `names` and keeps those with three visits or more. The complete function is in `regulars_solution.go`. It is still O(n): two walks, one after the other.
+
 </details>
 
 ### How to check your solution
@@ -622,6 +660,7 @@ At 4,000 visits, the new one is about 500 times faster. At 40,000, the slow one 
 - Beside every measured time stands an estimate that you wrote down earlier.
 - From 1,000 to 4,000 visits, the old version gets about 16 times slower and the new one about 4 times.
 - Counter-check: change `>= 3` to `> 3` in the new version. The `assert` must stop the program. If it does not, it compares nothing.
+- `go test regulars.go regulars_test.go` begins with `ok`. The test calls your function twenty times for each case, because a wrong order can be right by chance.
 
 ## Summary
 
@@ -670,14 +709,15 @@ So far, the price of an algorithm was time. The next one is paid in bytes. Chapt
 3. Python documentation, "Sorting Techniques", <https://docs.python.org/3/howto/sorting.html>
 4. Go documentation, package `slices`, <https://pkg.go.dev/slices>
 5. Rust documentation, standard library, primitive type `slice`, <https://doc.rust-lang.org/std/primitive.slice.html>
-6. Wikipedia: "Quicksort", section "History", <https://en.wikipedia.org/wiki/Quicksort>
+6. "An Interview With C.A.R. Hoare", led by Jonathan P. Bowen in 2006, edited by Len Shustek, Communications of the ACM, <https://cacm.acm.org/?p=20664>
 7. Tim Peters: "listsort.txt", description in the source code of Python, 2002, <https://svn.python.org/projects/python/trunk/Objects/listsort.txt>
 8. Edsger W. Dijkstra in an interview of 2001, printed as "An Interview With Edsger W. Dijkstra", Communications of the ACM, 2010, <https://cacm.acm.org/news/an-interview-with-edsger-w-dijkstra>
 9. Python documentation, "functools: Higher-order functions and operations on callable objects", <https://docs.python.org/3/library/functools.html>
 10. Cornell University, Computational Optimization Open Textbook, "Traveling salesman problem", <https://optimization.cbe.cornell.edu/index.php/Traveling_salesman_problem>
 11. Clay Mathematics Institute, "The Millennium Prize Problems", <https://www.claymath.org/millennium-problems>
-12. Wikipedia: "Karp's 21 NP-complete problems", on Richard M. Karp: "Reducibility Among Combinatorial Problems", 1972, and the theorem of Stephen Cook, 1971, <https://en.wikipedia.org/wiki/Karp%27s_21_NP-complete_problems>
-13. Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
-14. Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>
+12. Richard M. Karp: "Reducibility Among Combinatorial Problems", in: Complexity of Computer Computations, 1972, pages 85 to 103 (we read the abstract), <https://link.springer.com/doi/10.1007/978-1-4684-2001-2_9>
+13. Stephen Cook: "The P versus NP Problem", description of the problem for the Clay Mathematics Institute, <https://www.claymath.org/wp-content/uploads/2022/06/pvsnp.pdf>
+14. Karen Spärck Jones: "A statistical interpretation of term specificity and its application in retrieval", Journal of Documentation 28(1), 1972, reprinted in 60(5), 2004, <https://www.staff.city.ac.uk/~sb317/idfpapers/ksj_orig.pdf>
+15. Python documentation, "difflib: Helpers for computing deltas", <https://docs.python.org/3/library/difflib.html>
 
 Gesine, the choir, the library with its 40,000 titles, the drawer with the stamps and all notes are invented.

@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads because it allows several styles. Go and Rust show in one comparison how a language suggests one.
 - **Aimee:** before: `correct` in `aimee.py` prints while it calculates. After: `ranking.py` has `score`, `best_first`, `rank`, `distance`, `similar` and `correct(index, words)`, which returns the words and the messages. All of them are pure, and `aimee.py` prints. The answers stay the same.
 - **People:** Edsger Dijkstra.
-- **Security Book:** `untrusted-input`: validate, encode, sanitize as three pure functions. In the section on functional style.
+- **Security Book:** `untrusted-input`: validate, encode, sanitize as three pure functions, in two sentences with `borders.py`, which stays in the repository. In the section on functional style.
 - **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1). macOS and Windows were not tried.
 
 ## Opening scene
@@ -27,7 +27,7 @@ Jasper asks an AI for the same small search four times and gets four programs th
   - Inheritance and polymorphism: same question, different answers
   - Where objects come from
 - Functional: pure functions, map and filter
-  Higher-order functions, the one-line form, pure functions, three protections.
+  Higher-order functions, the one-line form, pure functions.
   - Pure functions
 - State, side effects and immutable data
   A function that turns the week around, frozen data, pure core and thin edge, then Aimee.

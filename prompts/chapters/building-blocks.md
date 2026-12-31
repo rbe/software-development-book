@@ -75,7 +75,8 @@ stepwise refinement (Schrittweise Verfeinerung), value (Wert), variable (Variabl
 - Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 - Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
 - Ada Lovelace: notes E and G to her translation of L. F. Menabrea, "Sketch of the Analytical Engine Invented by Charles Babbage", Scientific Memoirs, volume 3, 1843, <https://www.yorku.ca/pclassic/Lovelace/lovelace.htm>
-- Wikipedia, "Note G", <https://en.wikipedia.org/wiki/Note_G>; against the title, and for Lovelace as the author, Thomas J. Misa: comment on "Was Ada Lovelace Actually the First Programmer?", 2022, <https://arxiv.org/pdf/2402.00749>
+- Raúl Rojas: "The First Computer Program", 2023, <https://arxiv.org/pdf/2303.13740>
+- Thomas J. Misa: "Comment on: 'Was Ada Lovelace Actually the First Programmer?'", 2022, <https://arxiv.org/pdf/2402.00749>
 - Microsoft, PowerShell documentation, "about_Quoting_Rules", <https://learn.microsoft.com/powershell/module/microsoft.powershell.core/about/about_quoting_rules>
 - The Go Programming Language Specification, "For statements", <https://go.dev/ref/spec#For_statements>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Variables and Mutability", <https://doc.rust-lang.org/book/ch03-01-variables-and-mutability.html>

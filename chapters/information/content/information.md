@@ -77,7 +77,7 @@ def make_codes(text):
     return groups[0][2]
 ```
 
-`heapq` turns a list into a *heap*, a structure that always hands you its smallest value quickly. That is exactly what step 2 needs. Each group is a tuple of its count, one of its characters as a name, and a map from its characters to their codes so far. The name decides when two counts are equal, so that the result is the same every time. `|=` adds the entries of the second map to the first.
+`heapq` is the priority queue from chapter @data-structures. It always hands out the smallest value, and step 2 needs exactly that, twice in each round. Each group is a tuple of its count, one of its characters as a name, and a map from its characters to their codes so far. The name decides when two counts are equal, so that the result is the same every time. `|=` adds the entries of the second map to the first.
 
 ![A tree for the text banana bread. From the root with 12 characters, 0 leads to a group of 4 and 1 to a group of 8. Below 0 stand the group of e and r, and n. Below 1 stand a group with space, d and b, and the letter a.](../images/huffman-tree.svg)
 *Figure: The way from the top to a character is its code. All characters stand at the ends of the branches, so no code can be the beginning of another.*
@@ -437,7 +437,7 @@ information, entropy, lossless compression, lossy compression, Huffman coding, p
 
 1. Claude E. Shannon: "A Mathematical Theory of Communication", Bell System Technical Journal 27, 1948, reprint, <https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf>
 2. David A. Huffman: "A Method for the Construction of Minimum-Redundancy Codes", Proceedings of the IRE, September 1952, pages 1098 to 1101, <https://www.csd.uoc.gr/~hy474/bibliography/Huffman.pdf>
-3. Wikipedia, "Huffman coding", for the story of the term paper and the proof, <https://en.wikipedia.org/wiki/Huffman_coding>
+3. Inna Pivkina, New Mexico State University: "Discovery of Huffman Codes", with excerpts from the paper, <https://www.cs.nmsu.edu/historical-projects/Projects/18920140825Huffman.pdf>
 4. Jacob Ziv, Abraham Lempel: "A Universal Algorithm for Sequential Data Compression", IEEE Transactions on Information Theory, volume 23, number 3, May 1977, <https://archive.air.cit.tum.de/pub/Main/TeachingSs2006EinfuehrungInformatik2/lz77.pdf>
 5. L. Peter Deutsch: RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3", May 1996, <https://www.rfc-editor.org/rfc/rfc1951.txt>
 6. Python documentation, "zipfile: Work with ZIP archives", section "Decompression pitfalls", <https://docs.python.org/3/library/zipfile.html>

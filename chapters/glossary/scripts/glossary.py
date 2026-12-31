@@ -82,7 +82,10 @@ labels = {folder.name for folder in CHAPTERS.iterdir()}
 problems += [f"glossary.txt: no such chapter: {entry[0]}" for entry in entries if entry[0] not in labels]
 if problems:
     sys.exit("\n".join(problems))
-for language in EDITIONS:
+for language, (suffix, *_) in EDITIONS.items():
+    # The German glossary needs intro.de.md and self-test.de.md, which come with the translation
+    if not (SCRIPTS / f"intro{suffix}.md").exists():
+        continue
     path, chapter = build(entries, language)
     if not os.environ.get("CHECK"):
         path.write_text(chapter, encoding="utf-8")

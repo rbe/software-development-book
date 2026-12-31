@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can keep many values in lists and maps, and divide a program into functions with parameters and return values.
-- **Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust).
+- **Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust), and Go in part D of the exercise.
 - **Why it matters:** Alone: a function is a piece you can finish, test and then forget about. With AI: a function with a clear name, parameters and return value is the smallest piece you can order and check.
 - **Languages:** Python leads. Go and Rust show the same small function `count` and what fixed types change in lists, maps and functions.
 - **Aimee:** before: `python3 aimee.py TEXT...` stores one note and counts all. After: the commands `add TEXT...` (asks without text), `list`, `find WORD`, `words`, with the functions `read_notes()`, `add_note(text)`, `clean_word(word)`, `split_words(text)`, `find(notes, word)`, `count_words(notes)` and `main()`. One line of `notes.txt` is one note.
@@ -20,14 +20,16 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
   Index from 0, `IndexError`, -1, slices (explains `sys.argv[1:]`), `append` changes the list and returns `None`.
   - A list can change
 - Looping through a list
-  `show.py`: build a list, `enumerate`. Searching with `in`: a part of a string, a complete value of a list. `split`.
+  `show.py`: build a list, `enumerate` and its tuples. Searching with `in`: a part of a string, a complete value of a list. `split`.
   - Looking for something
+  - A list from a list, in one line
+    The list comprehension beside its loop, its price, and half a sentence on the generator expression. The chapter itself goes on with loops.
 - Maps: find a value by its key
   Lent things. A key exists once. A missing key: ask, or `get`. Counting with a map. When a list, when a map.
   - When the key is not there
   - Counting with a map
 - Functions: parameters and return values
-  `shorten`. Returning is not printing. Aimee gets `read_notes`, `add_note`, `clean_word`, `split_words`.
+  Functions and methods. `shorten`. Returning is not printing. Aimee gets `read_notes`, `add_note`, `clean_word`, `split_words`.
   - Returning is not printing
   - Aimee in functions
   - Functions that use functions
@@ -40,6 +42,7 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
 - Standard library: use what is already there
   `string.punctuation`, `textwrap.shorten`, `Counter`. A function that sounds right and does not exist. A file with the name of a library part. `__name__`.
   - Finding out whether it exists
+    Keyword arguments and defaults. A list as a default is shared by all calls.
   - Your own files can be imported too
 - Checking input before you use it
   `main` with `match` on the list of words: name what is allowed. The line break from the last chapter. Repair or refuse.
@@ -58,6 +61,7 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
 - Part A: predict four outputs (10 minutes)
 - Part B: `find` as a function, with one case that succeeds and one that must fail, then as a command (30 minutes)
 - Part C: count words with a map, then the command `words` (20 minutes)
+- Part D: `countWords` in Go, with a start file and a test in `code/count/`, solution in `code/count/solution/` (20 minutes)
 
 ## Take care
 - `find` compares whole words: `art` must not find "Start".
@@ -68,12 +72,12 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
 - In Go, printing a whole map with `fmt` sorts the keys. Only a loop shows the changing order.
 
 ## New terms
-list (Liste), index (Position), map (Map), key (Schlüssel), function (Funktion), parameter (Parameter), return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
+list (Liste), index (Position), tuple (Tupel), list comprehension (List Comprehension), map (Map), key (Schlüssel), function (Funktion), method (Methode), parameter (Parameter), return value (Rückgabewert), scope (Gültigkeitsbereich), recursion (Rekursion), standard library (Standardbibliothek)
 
 ## Sources
 - Python tutorial, "Data Structures", <https://docs.python.org/3/tutorial/datastructures.html>
 - Python tutorial, "More Control Flow Tools", <https://docs.python.org/3/tutorial/controlflow.html>
-- Python documentation, "Programming FAQ", "What are the rules for local and global variables in Python?", <https://docs.python.org/3/faq/programming.html>
+- Python documentation, "Programming FAQ", "What are the rules for local and global variables in Python?" and "Why are default values shared between objects?", <https://docs.python.org/3/faq/programming.html>
 - Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 - Python documentation, "string: Common string operations", <https://docs.python.org/3/library/string.html>
 - Python documentation, "The Python Standard Library", <https://docs.python.org/3/library/index.html>

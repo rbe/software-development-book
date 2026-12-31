@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 440" role="img" aria-labelledby="t d" font-family="Helvetica, Arial, sans-serif">
 <title id="t">Browser and server</title>
-<desc id="d">On the left the browser, on a computer that you do not control: the page from HTML, its look from CSS, search.js, which may run or not, and the cookie. On the right the server, your computer: guard, login, templates and the database. HTML, CSS and JavaScript are stored on the server and sent to the browser. Back come addresses, forms and cookies, and all of them are claims that the server checks.</desc>
+<desc id="d">On the left the browser, on a computer that you do not control: the page from HTML, its look from CSS, search.js, which may run or not, and the form. On the right the server, your computer: guard, routes, templates and the database. HTML, CSS and JavaScript are stored on the server and sent to the browser. Back come addresses and forms, and all of them are claims that the server checks.</desc>
 <defs><marker id="p" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#334155"/></marker><marker id="r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#9b2c1f"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#2f6b3a"/></marker></defs>
 <rect width="760" height="440" fill="#ffffff"/>
 <rect x="10" y="10" width="290" height="420" rx="7" fill="#e0ecf8"/>
@@ -19,26 +19,26 @@
 <text x="155" y="275.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">search.js</text>
 <text x="155" y="296.75" font-size="15" text-anchor="middle" fill="#0f172a">runs here, or is changed, or not</text>
 <rect x="30" y="336" width="250" height="66" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
-<text x="155" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Cookie</text>
-<text x="155" y="384.75" font-size="15" text-anchor="middle" fill="#0f172a">kept and sent along</text>
+<text x="155" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Form</text>
+<text x="155" y="384.75" font-size="15" text-anchor="middle" fill="#0f172a">filled in, or made up</text>
 <rect x="480" y="72" width="250" height="66" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
 <text x="605" y="99.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Guard</text>
 <text x="605" y="120.75" font-size="15" text-anchor="middle" fill="#0f172a">web.go: address, origin</text>
 <rect x="480" y="160" width="250" height="66" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
-<text x="605" y="187.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Who is there?</text>
-<text x="605" y="208.75" font-size="15" text-anchor="middle" fill="#0f172a">login.go: session, password</text>
+<text x="605" y="187.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Routes</text>
+<text x="605" y="208.75" font-size="15" text-anchor="middle" fill="#0f172a">web.go: who answers what</text>
 <polyline points="605,138 605,158" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="480" y="248" width="250" height="66" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
 <text x="605" y="275.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Pages and forms</text>
 <text x="605" y="296.75" font-size="15" text-anchor="middle" fill="#0f172a">pages.go, templates</text>
 <polyline points="605,226 605,246" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <rect x="480" y="336" width="250" height="66" rx="7" fill="#ffffff" stroke="#1d4e89" stroke-width="2"/>
-<text x="605" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Notes, users, sessions</text>
+<text x="605" y="363.75" font-size="16" text-anchor="middle" fill="#0f172a" font-weight="bold">Notes</text>
 <text x="605" y="384.75" font-size="15" text-anchor="middle" fill="#0f172a">store, SQLite</text>
 <polyline points="605,314 605,334" fill="none" stroke="#334155" stroke-width="2.5" marker-end="url(#p)"/>
 <polyline points="300,105 478,105" fill="none" stroke="#9b2c1f" stroke-width="2.5" marker-end="url(#r)"/>
-<text x="380" y="78" font-size="14" text-anchor="middle" fill="#0f172a">address, form,</text>
-<text x="380" y="95" font-size="14" text-anchor="middle" fill="#0f172a">cookie: claims</text>
+<text x="380" y="78" font-size="14" text-anchor="middle" fill="#0f172a">address, form:</text>
+<text x="380" y="95" font-size="14" text-anchor="middle" fill="#0f172a">only claims</text>
 <polyline points="480,281 302,281" fill="none" stroke="#2f6b3a" stroke-width="2.5" marker-end="url(#g)"/>
 <text x="380" y="236" font-size="14" text-anchor="middle" fill="#0f172a">HTML, style.css,</text>
 <text x="380" y="253" font-size="14" text-anchor="middle" fill="#0f172a">search.js, JSON:</text>

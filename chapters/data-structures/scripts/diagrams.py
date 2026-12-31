@@ -35,3 +35,24 @@ for number, pairs in enumerate(contents):
         pic.box(456 + place * 140, y, 130, 34, pair, "red" if len(pairs) > 1 else "blue", bold=0, size=14, rx=3)
 pic.line((322, 246), (360, 246), (360, 297), (396, 297))
 pic.save("hash-table.svg")
+
+pic = Drawing(760, 400, "The same seven words in two search trees",
+              "On the left a balanced tree: hail at the top, dew and rain below it, then beans, frost, peas and snow. On the right "
+              "the words were inserted in alphabetical order: beans at the top, and each further word to the right below the one before it, seven rows deep.")
+pic.text(190, 28, "inserted in mixed order", bold=True)
+pic.text(590, 28, "inserted in sorted order", bold=True)
+places = {"hail": (190, 64), "dew": (95, 154), "rain": (285, 154),
+          "beans": (48, 244), "frost": (142, 244), "peas": (238, 244), "snow": (332, 244)}
+for parent, child in (("hail", "dew"), ("hail", "rain"), ("dew", "beans"), ("dew", "frost"), ("rain", "peas"), ("rain", "snow")):
+    (x1, y1), (x2, y2) = places[parent], places[child]
+    pic.line((x1, y1 + 38), (x2, y2 - 3))
+for word, (x, y) in places.items():
+    pic.box(x - 38, y, 76, 36, word, "green")
+pic.text(190, 320, "at most 3 looks", size=14, italic=True)
+for row, word in enumerate(sorted(places)):
+    x, y = 420 + row * 42, 44 + row * 52
+    if row:
+        pic.line((x + 17, y - 23), (x + 17, y - 3))
+    pic.box(x, y, 76, 27, word, "red")
+pic.text(480, 350, "up to 7 looks", size=14, italic=True)
+pic.save("balanced-tree.svg")

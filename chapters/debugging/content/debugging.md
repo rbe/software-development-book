@@ -291,7 +291,7 @@ word = 'seven'
 found = ['winter.txt', 'boards.txt']
 ```
 
-The second call has only just begun, and `found` is already full. The function starts with `def gather(word, found=[])`. Python creates such a default value once, when it reads the definition, and not at each call. Its own collection of common questions explains why, and recommends `found=None` and a new list inside the function [3].
+The second call has only just begun, and `found` is already full. The function starts with `def gather(word, found=[])`: the trap from chapter @functions-and-lists, a list as a default, made once and shared by all calls. The cure is the same too, `found=None` and a new list inside the function [3].
 
 The three tools speak nearly the same language, which is good for your memory:
 

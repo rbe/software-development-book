@@ -4,13 +4,13 @@
 
 **Prerequisites:** chapters @scoping to @operations, and the sheet with your own idea from chapter @scoping. An agent of your choice is useful. Without one, you write the program yourself and plan twice the time for it.
 
-> **Tested with:** The program of this chapter was written on 29 December 2026 by an AI assistant working as an agent (Claude Opus 5.6). It also wrote the rules and the tests, reviewed the result and delivered it. No human checked its work while it was being built. It ran on Ubuntu 26.04 LTS with Go 1.26.8, Podman 5.7.0 and podman-compose 1.5.0, on the practice server from chapter @operations. The language in [the last section](#your-language-of-the-year) was tried out as printed there. Not tried out: a real server, a real telephone and its calendar, macOS and Windows. And nobody has baked by it. The hours in the figure are a plan and were not measured.
+> **Tested with:** The program of this chapter was written on 29 December 2026 by an AI assistant working as an agent (Claude Opus 5.6). It also wrote the rules and the tests, reviewed the result and delivered it. No human checked its work while it was being built. A second agent, with the model `claude-sonnet-5-6`, built the same program on 31 December 2026, and its times come from its Git log. All programs ran on Ubuntu 26.04 LTS with Go 1.26.8, Podman 5.7.0 and podman-compose 1.5.0, on the practice server from chapter @operations. The language in [the last section](#your-language-of-the-year) was tried out as printed there. Not tried out: a real server, a real telephone and its calendar, macOS and Windows. And nobody has baked by it. The hours in the figure are a plan. Only the building was measured.
 
 ## Friday evening: cut the idea down
 
-Anneli bakes six loaves for the Sunday market. The bread takes a day and a half, and most of that time it needs nobody. But when it does need somebody, it is particular about the hour. So on Thursday she takes a pencil and calculates backwards from Sunday at eight: an hour to cool, fifty minutes to bake, fourteen hours in the refrigerator. From then on, a kitchen timer tells her when each step is over. That works on most Sundays. On the last one in March, the clocks went forward during the night. The timer did not know that, and the first customers got their bread hot and an hour late.
+Anneli bakes six loaves for the Sunday market. The bread takes a day and a half, and most of that time it needs nobody. But when it does need somebody, it is particular about the hour. So on Thursday Anneli takes a pencil and calculates backwards from Sunday at eight: an hour to cool, fifty minutes to bake, fourteen hours in the refrigerator. From then on, a kitchen timer says when each step is over. That works on most Sundays. On the last one in March, the clocks went forward during the night. The timer did not know that, and the first customers got their bread hot and an hour late.
 
-You could help her, and you know what happens to such ideas. First comes a page for recipes, then a database for flour.
+You could help, and you know what happens to such ideas. First comes a page for recipes, then a database for flour.
 
 You have a sheet of your own from chapter @scoping. Take it out now. We carry out a second idea beside yours, Anneli's, so that you can see each step on a real thing. Hers looks like this:
 
@@ -20,9 +20,9 @@ For whom: Anneli, who bakes six loaves for the Sunday market.
 Situation: Thursday evening, with the telephone in hand, before going to bed.
 Question it answers: "The bread has to be ready on Sunday at eight. When do I feed the starter?"
 Result: six times, and an alarm on the telephone for each of them.
-Time: one weekend, 16 hours. After that she uses it, or we stop.
+Time: one weekend, 16 hours. After that Anneli uses it, or we stop.
 Slice: one page with one field, the times below it, a file for the calendar.
-Already there: a rented server, a calendar on her telephone that can ring.
+Already there: a rented server, a calendar on the telephone that can ring.
 Not now: other breads, amounts of flour, a login, a list of old plans, an app.
 Success: for four Sundays, no step is late because of a wrong time.
   Today: at least one of the last four was.
@@ -30,12 +30,12 @@ Success: for four Sundays, no step is late because of a wrong time.
 
 The line that saves the weekend is "Already there". An alarm that rings at night, even when the telephone is locked, would be a project of its own. Every calendar can do it, and chapter @coding-with-ai has taken calendar files apart. Now we write one.
 
-One assumption carries all of this: her telephone accepts such a file and rings. Write a file with two events by hand, send it to her, and wait for the ringing. That takes ten minutes, and if it fails, you have saved a weekend. (We had no telephone to ask. With your own idea, do not skip this.)
+One assumption carries all of this: the telephone accepts such a file and rings. The test for it takes ten minutes. Write a file with two events by hand, send it to a real telephone, and wait for the ringing. If it stays silent, you have saved a weekend. We have not made this test, because we have no telephone, and no Anneli either. So our program stands on an assumption that nobody has checked. Yours should not, and the exercise begins with these ten minutes.
 
 ### Divide the hours before you begin
 
 ![Three rows for Friday, Saturday and Sunday with blocks as long as the planned hours. Friday: cut down, 2 hours. Saturday: rules and examples, 3 hours, and build, 4 hours. Sunday: check, 2 hours, deliver, 2 hours, show, 1 hour, and a reserve of 2 hours.](../images/schedule.svg)
-*Figure: The plan for 16 hours. Building gets four of them. Whoever plans twelve for it delivers on Monday, or never.*
+*Figure: The plan for 16 hours. Building gets four of them. Whoever plans twelve for it delivers on Monday, or never. With a strong agent, it takes minutes, and the other blocks stay.*
 
 The end of each block is fixed, and its content shrinks if necessary. If building takes longer than four hours, something goes to the list "Not now".
 
@@ -46,7 +46,7 @@ Not every project needs what Aimee has. The chapter ["Assessing Risks"](https://
 | What can happen | How often | How bad | What we do |
 |---|---|---|---|
 | a time is wrong | hardly noticed in a test | six loaves, a morning at the market | the most careful tests of the weekend |
-| the page is down on Thursday | rarely | she takes the pencil | nothing at night, no watcher |
+| the page is down on Thursday | rarely | the pencil comes out again | nothing at night, no watcher |
 | a stranger opens the page | certainly | they see when bread gets baked | no login |
 | somebody breaks into the server | rarely | bad, others are on it too | everything from chapter @cloud, without exception |
 
@@ -87,7 +87,7 @@ The program falls into three parts, and only one of them knows the web:
 | `calendar.go` | turns the starts into a calendar file | the format |
 | `page.go` | shows the form, the starts and the link | HTTP |
 
-The steps stand in a file of their own, `bread.txt`. If Anneli changes her mind about the refrigerator, no program changes. The numbers are the minutes until the next step:
+The steps stand in a file of their own, `bread.txt`. If Anneli wants a shorter night in the refrigerator, no program changes. The numbers are the minutes until the next step:
 
 ```text {file=bread.txt}
 720 Feed the starter
@@ -110,7 +110,7 @@ Rule 5 is the reason for the whole program, and it is one line. The page has nin
 
 ### Ask Aimee first
 
-You have learned something in the last months, and forgotten part of it. If you wrote notes while reading, Aimee has them. If not, begin with this chapter. The folder `notes` of our program holds six invented ones, such as a reader might have written. Before the first line of code, ask for the words that stand in your rules:
+You have learned something in the last months, and forgotten part of it. Since chapter @scoping, each chapter has asked you for a note about what surprised you. They are in Aimee now, and this is the moment for which you wrote them. Before the first line of code, search for the words that stand in your rules. We show it with six invented notes in the folder `notes`, such as a reader might have written:
 
 ```console {os="Linux, macOS"}
 $ python3 aimee.py --notes ../bread/notes search container
@@ -124,7 +124,7 @@ got the date of yesterday. Say the zone, and try it in the container, because
 at my desk it always works.
 ```
 
-An agent can ask the same through `aimee-mcp` from chapter @ai-agents. We tried that, and it got the same note. (Ours had written the notes itself, so it was no great surprise. With your own, it may be one.) Remember the last sentence.
+An agent can ask the same through `aimee-mcp` from chapter @ai-agents. We tried that, and it got the same note. Invented notes prove only that the search works. Yours are worth more, because they name the places where *you* went wrong once. Remember the last sentence of this one, it will come back.
 
 ## Saturday: build with agents
 
@@ -193,6 +193,31 @@ $ go run .
 ```
 
 Open the address in the browser, and choose Sunday, 28 March 2027, 8:00. The first step must be on Friday at 21:25.
+
+### Less than three minutes
+
+Our figure gives four hours to building. How long does it really take? We gave a second agent the sheet, `bread.txt` and the three files in `tasks/`, and nothing else. It got the rules in their corrected form. (The model was `claude-sonnet-5-6` of Anthropic. This book was drafted with a Claude model too, so do not take it for a recommendation.) This is its log:
+
+```console {os=all}
+$ git log --reverse --format="%ad  %s" --date=format:%H:%M:%S
+12:21:25  Start
+12:23:01  Plan the starts of the bread from the ready time
+12:23:02  Write the plan as a calendar file with alarms
+12:24:00  Serve the page with the times and the calendar file
+12:24:12  Add a Containerfile for an image from scratch
+```
+
+167 seconds from the first line to the last, for 297 lines of Go and 464 lines of tests. Then we ran *our* tests against its program. What do you expect? The plan and the calendar were green, the night in March included. Three tests of the page were red:
+
+| What our test asked | Ours | The second agent's |
+|---|---|---|
+| How does a date look? | `Sunday, 14 March, 01:15` | `Sunday 14 March 2027, 01:15 CET` |
+| It is Sunday, 7:59. Which day is "next Sunday, 8:00"? | today, in a minute | the Sunday a week later |
+| What do you say to somebody who is late? | "The earliest is Monday, 1 March, 18:45" | the same time, in other words |
+
+Neither of the two is wrong. Each red test points to a place that the rules leave open, and each program contains an answer to a question that nobody had asked. We found a fourth place by hand. In the night in March, there is no half past two. Ours takes bread for 2:30 and quietly calculates with 3:30. The second one says: "The clocks skip this time that night. Choose another time." That is better, and our tests had not noticed the difference, because we had not thought of it.
+
+What does this mean for the 16 hours? The blue block shrinks to minutes. The others do not. Somebody must still know that a night has a missing hour, decide what "next Sunday" means, try the thing in its real place, and sit beside Anneli. Give the hours that you gain to these blocks, and not to more features.
 
 ## Sunday morning: check and deliver
 
@@ -319,7 +344,7 @@ The third line is invented, and you can expect something like it. It is a new wi
 
 Ask at the end: "When will you use it next?" A day is a good answer. "It's really nice!" is a kind one. Then look at the date that you wrote on your sheet. For Anneli, that is after four Sundays. Until then, you repair what is broken, and add nothing.
 
-If they do not use it, you have lost one weekend and learned what it was that they needed. If they do use it, ask yourself one more thing: what will they do if you stop? Anneli still has her pencil. Tell her that she should keep it.
+If they do not use it, you have lost one weekend and learned what it was that they needed. If they do use it, ask yourself one more thing: what will they do if you stop? Anneli still has the pencil. It should stay in the drawer.
 
 ## What you decided yourself
 
@@ -332,7 +357,7 @@ Take a sheet and draw a line down the middle. On the left goes everything that a
 | rules, from the sheet | that nothing is stored, and that no login is needed |
 | container, script, commits | when it is good enough for somebody else |
 
-For our program, the heading of the right column is not true, and you should know it. No human stood at the right side while this program was being built. The agent decided both columns, from the plan for this chapter. It found four faults of its own, because it ran the image in an empty place, tried the page with odd times, and let foreign programs read its file. What it did not find, it could not tell us. Perhaps nobody wants to be woken by the telephone at 5:25 to heat an oven that has a timer.
+For our program, the heading of the right column is not true, and you should know it. No human stood at the right side while this program was being built. The agent decided both columns, from the plan for this chapter. It found four faults of its own, because it ran the image in an empty place, tried the page with odd times, and let foreign programs read its file. What it did not find, it could not tell us. The second agent answered three open questions in its own way, and said a word about only one of them. Perhaps nobody wants to be woken by the telephone at 5:25 to heat an oven that has a timer.
 
 This is the kind of fault that no test finds, no compiler and no second AI. It takes somebody who has stood in that kitchen. So the right side does not get shorter when the agents get better. It is where you spend the hours that they save you.
 
@@ -382,7 +407,7 @@ In the first quarter, let no agent write for you, because the goal is not the pr
 
 There is one exercise left, and it takes 16 hours. You need the sheet from chapter @scoping.
 
-**Part A: Friday (2 hours).** Read your sheet as if a stranger had written it. Is the riskiest assumption tested? Draw your own figure with seven blocks. Fill in the table about risks, and strike out all protection for which you find no damage, and nothing else. Search your notes in Aimee for three words from the sheet.
+**Part A: Friday (2 hours).** Begin with ten minutes on a real device. If your idea needs a telephone, a printer or somebody else's computer, make the smallest file or page that can prove the riskiest assumption, and try it there. For Anneli's idea, that is a calendar file with two events, on your own telephone: does it ring, also when it is locked? Only then read your sheet as if a stranger had written it. Draw your own figure with seven blocks. Fill in the table about risks, and strike out all protection for which you find no damage, and nothing else. Search your notes in Aimee for three words from the sheet, and read what you noted at the end of the chapters since @scoping.
 
 **Part B: Saturday (7 hours).** Fill in the table of languages with the questions of *your* program, and write your reason in one sentence. Write the rules for each part, then tests with results from paper, then let the program be written. Make a commit for each accepted part. In the evening, stop.
 
@@ -404,7 +429,7 @@ There is one exercise left, and it takes 16 hours. You need the sheet from chapt
 | For whom, situation, question | kept |
 | Result | kept, and one more sentence on the page for somebody who is late. Caused by the program: we tried it |
 | Slice | kept. In between, it had a `/health`, out of habit |
-| Already there | the server, yes. That her calendar rings is still a claim |
+| Already there | the server, yes. That the calendar rings is still a claim |
 | Not now | nothing came back |
 | Success | open. It takes four Sundays and a person |
 
@@ -414,6 +439,7 @@ Two lines are open, and they are the ones about the person. We could not close t
 
 ### How to check your solution
 
+- The ten minutes on the real device are done, and you know the result, before the first rule was written.
 - A person who is not you has used it for the question on the sheet, without help. You have one sentence of theirs, word for word.
 - You can go back to the version from before with one command, and you have done it.
 - Counter-check: put a fault into the most important calculation, commit it, and try to deliver it. Something other than you must stop it.
@@ -422,7 +448,8 @@ Two lines are open, and they are the ones about the person. We could not close t
 
 ## Summary
 
-- Fix the hours first. Building gets a quarter of them, and checking, delivering and showing have places of their own.
+- Fix the hours first. Building gets a quarter of them at most, and with a strong agent only minutes. Thinking, checking, delivering and showing keep theirs.
+- Two agents with the same rules give different answers wherever the rules are silent. Tests from another head show you these places.
 - Choose the language by the questions of this program, and write the reason down.
 - What you leave out has a value that you can see: whoever stores nothing needs no copies and no plan for deleting.
 - Tests can bring along what the program lacks. Try the finished thing where it will live.
@@ -430,7 +457,7 @@ Two lines are open, and they are the ones about the person. We could not close t
 - Whether it is of any use, only the person can say, and only after the date you agreed on.
 - For the year: one language, chosen for an idea that you do not have yet, with an end for each quarter.
 
-On Thursday evening, Anneli types in Sunday at eight. Friday, 22:25, says the page. She looks at the pencil, puts it back into the drawer, and closes the drawer only halfway.
+On Thursday evening, Anneli types in Sunday at eight. Friday, 22:25, says the page. The pencil goes back into the drawer, and the drawer stays half open.
 
 ### Review questions
 
@@ -471,4 +498,4 @@ If you find a mistake in the book, tell us in its repository. Say what you expec
 8. Uiua, README, <https://github.com/uiua-lang/uiua>
 9. Pat Eyler: "New Year, New Language", Linux Journal, 2 January 2003, <https://www.linuxjournal.com/node/6536>
 
-Anneli, her bread with its times, and the notes in the folder `notes` are invented. The program, its faults and its outputs are real.
+Anneli, the bread with its times, and the notes in the folder `notes` are invented. Both programs, their faults, times and outputs are real.

@@ -78,7 +78,7 @@ The result is right and the reason is false. The hyphen remains because it stand
 
 The models in this chapter are tiny compared with the assistants you can rent, and we chose them for that: they run on an ordinary computer, and their mistakes come quickly enough for a book. Expect a large assistant to know what `strip` does. Expect it to be wrong elsewhere, less often, and in the same tone.
 
-If you work alone, an AI is the colleague at the next desk whom you do not have, and you can ask it at eleven at night. If you go on to let an AI write whole programs, you will need the skill of this chapter every day: telling a convincing explanation from a correct one. It is easiest to learn on ten lines that you wrote yourself.
+For everybody without a colleague at the next desk, an AI is the one whom you can ask, even at eleven at night. The skill of this chapter is to tell its convincing explanations from the correct ones, and you will need it every day once an AI writes whole programs for you. It is easiest to learn on ten lines that you wrote yourself.
 
 ## Prompts: ask so that you learn something
 
