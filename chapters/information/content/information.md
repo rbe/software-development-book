@@ -248,7 +248,7 @@ temperature -4 wind west 7 | parity 1 | sum 59 | CRC 8dbd1e28
 
 The 5 has one other bit than the 4, and the parity sees it. The 7 has two, and the parity is blind. In the last line, two digits have changed places, and even the sum of all bytes is the same. Only the third check notices everything here. *CRC*, the cyclic redundancy check, treats the whole message as one long number and takes the remainder of a special kind of division. It is made for the errors of lines and disks, and it is in ZIP files and in every packet on an Ethernet cable.
 
-None of the three helps against a person. Whoever changes the message on purpose calculates a new CRC and sends it along. The manual of Python says so too: it is no protection against forgery [7]. For that, you need a cryptographic hash such as SHA-256, which nobody can forge to order, and a safe way to get it, or a signature (chapter @secure-programs).
+None of the three helps against a person. Whoever changes the message on purpose calculates a new CRC and sends it along. The manual of Python says so too: it is no protection against forgery [7]. For that, you need a cryptographic hash such as SHA-256, which nobody can forge to order, and a safe way to get it, or a signature (chapter @secure-programs). The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book lets you change one character in a signed invoice and watch the check fail.
 
 | You want to know | Take |
 |---|---|

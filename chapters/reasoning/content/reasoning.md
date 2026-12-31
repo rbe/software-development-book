@@ -90,6 +90,8 @@ A promise can be kept without any use to you. With sorting, it is the same. "The
 
 > **Remember:** Test your postcondition with the laziest program you can think of. If the lazy program keeps the promise, a sentence is missing.
 
+The same gap opens when you change a firewall. "The new service can be reached" is also true if you let everything through. The missing half is: what was blocked before is still blocked. The chapter ["Running pf"](https://github.com/rbe/security-book/blob/main/chapters/running-pf/content/running-pf.md) of the Security Book therefore checks both after every change.
+
 For the search we choose a sentence that leaves no way out. It does not ask for the wanted number, but for the border: the place of the first number that is not smaller. Everything before the result is smaller than `wanted`, and everything from the result on is not smaller. For every row in order there is exactly one such place, even if the number itself is missing. Then `find` has little left to do:
 
 ```python {file=search.py}

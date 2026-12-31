@@ -349,7 +349,7 @@ State 3: <Look("waiter") line 9, col 12 to line 12, col 28 of module Lock>
 /\ busy = FALSE
 ```
 
-You know this picture: check, then act, and in between comes somebody else. What counts is how the steps are cut. Had I written looking and entering as *one* step, the model would be free of errors, and it would describe a door that does not exist. A real lock is a device that makes exactly this one step out of two.
+You know this picture: check, then act, and in between comes somebody else. What counts is how the steps are cut. Had I written looking and entering as *one* step, the model would be free of errors, and it would describe a door that does not exist. A real lock is a device that makes exactly this one step out of two. A database can do it too. In the chapter ["Web Applications and OWASP"](https://github.com/rbe/security-book/blob/main/chapters/owasp/content/owasp.md) of the Security Book, two clicks redeem the same voucher, until a single `UPDATE` both looks whether it is unused and marks it as used.
 
 > **Remember:** A step in the model must be something that nobody can interrupt in reality. If you cut the steps too coarse, the checker finds nothing, and the mistake stays in the program.
 

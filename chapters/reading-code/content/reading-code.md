@@ -161,6 +161,8 @@ If you have ever learned a foreign language, you know words that look familiar a
 
 The last row has cost many people an afternoon. Nobody warns you, because 3 is a perfectly good number.
 
+The order can be a false friend too. The rules of a firewall look like a list that is read from the top until one fits. In pf, the firewall of OpenBSD, the *last* rule that fits decides, unless a rule says `quick`. If the exception comes first and `block all` below it, the exception is gone. The chapter ["Setting Up pf on OpenBSD"](https://github.com/rbe/security-book/blob/main/chapters/setting-up-pf/content/setting-up-pf.md) of the Security Book explains how to read such rules.
+
 > **Tip:** When you change from one language to another for a day, write down each false friend that caught you. The list stays short, and it is worth more than a list of all rules.
 
 ## Little syntax, much syntax: what each one costs

@@ -247,6 +247,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapter @functions-and-lists
 - Languages: Python leads; the same function in JavaScript, Go, Rust, C, Haskell and Racket, only to read
 - Aimee: unchanged
+- Security Book: "Setting Up pf on OpenBSD" (`setting-up-pf`), a list of rules can look alike and be read in another order
 - Exercise: Predict what programs in Racket and Haskell print; decide with a rule from Go's manual what is allowed
 - Figures: blocks.svg shows the same structure in three spellings, because the signs hide that it is the same
 - Length: 16 pages
@@ -364,6 +365,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @numbers-and-text, @algorithms
 - Languages: Python alone, because the ideas are the same everywhere
 - Aimee: unchanged; the programs work with the invented log of a weather hut
+- Security Book: "Understanding and Using Cryptography" (`cryptography`), a hash shows that something changed, a signature shows who it comes from
 - Exercise: Predict what can be packed, repair the coder for a text of one letter, and make the Hamming code survive a long disturbance
 - Figures: huffman-tree.svg shows the way to each character as its code, because in the program the tree is hidden; hamming.svg shows which check watches which place, because the failing checks add up to the wrong place
 - Length: 16 pages
@@ -603,6 +605,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @web-application, @information
 - Languages: JavaScript in the browser, Python for the calculations
 - Aimee: unchanged; the exercise watches people use the search page
+- Security Book: "The Mail That Is in a Hurry" (`urgent-mail`), a confirmation that names the amount is read, and it stops a fraud
 - Exercise: Write down five guesses, watch three people, compare, and repair one thing
 - Figures: gulfs.svg shows the two ways between person and program, because every problem lies on one of them
 - Length: 16 pages
@@ -662,6 +665,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @algorithms, @design
 - Languages: Python, Rust for `debug_assert!`
 - Aimee: unchanged
+- Security Book: "Running pf" (`running-pf`), after a change, prove what works now and what is still blocked
 - Exercise: Write the invariant before the loop: the largest number, Dijkstra's flag, a loop of your own
 - Figures: zones.svg shows the invariant of the binary search as three zones
 - Length: 14 pages
@@ -736,6 +740,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @distributed-systems, @reasoning
 - Languages: Python, TLA+
 - Aimee: unchanged; a simpler exchange with an outbox is modeled
+- Security Book: "Web Applications and OWASP" (`owasp`), two clicks redeem one voucher, until looking and marking are one step
 - Exercise: Extend the exchange by a power failure and repair it until the checker finds nothing
 - Figures: orders.svg shows the one way of a test and another order that loses a text
 - Length: 18 pages
@@ -794,6 +799,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @reasoning, @coding-with-ai
 - Languages: Dafny; a look at Lean
 - Aimee: unchanged
+- Security Book: "Understanding and Using Cryptography" (`cryptography`), attackers do not break the encryption, they go around it
 - Exercise: Write a promise that no lazy program can keep, and let an AI prove it
 - Figures: trust.svg shows who has to be trusted when a machine checks the proof
 - Length: 15 pages
@@ -808,6 +814,7 @@ Each person appears where their idea is explained, in a few sentences and withou
 - Prerequisites: chapters @versions, @clean-code, @other-peoples-code
 - Languages: Python leads; Rust and Go only for the mark "deprecated"
 - Aimee: unchanged; the chapter uses `rounds`, a small program with a history by four people
+- Security Book: "Scripts of Your Own That Give Nothing Away" (`own-scripts`), a script of the predecessor that nobody has read
 - Exercise: Raise the bus factor of a file, keep an agreement that a program checks, change a unit without a red test in between, and hand a program of your own to somebody else
 - Figures: semantic-conflict.svg shows two green branches and their red merge, because Git reports no conflict; ways.svg shows how the number of pairs grows with the team
 - Length: 18 pages
@@ -1070,7 +1077,7 @@ Decided by Ralf:
 3. **Three parts:** from beginner to expert, as in the Security Book.
 4. **Languages:** all three from the start. Memory problems in C and their solution in Rust stand directly side by side.
 5. **AI:** helps from part I.
-6. **Security Book:** the chapters refer to it and take up its ideas and concepts.
+6. **Security Book:** the chapters refer to it and take up its ideas and concepts. A chapter where nothing fits has no reference, for example @history.
 7. **Running example:** the reader's own AI memory. It searches the reader's notes and documents and later answers questions about them.
 8. **Concepts:** named and explained throughout, from the means of the languages to design and architectural patterns. This includes the programming styles (short), declarative and logic programming, type systems with type inference, and Turing completeness.
 9. **Further topics:** how languages run, strategies for memory, errors as a concept, polymorphism and composition, state and side effects, models of concurrency, limits of the computable, coupling and cohesion before the patterns.
@@ -1135,7 +1142,6 @@ Open:
 - **Stories from Ralf:** one in @first-program, two in @history, each marked `[CHECK: story from Ralf ...]`.
 - **A license for the text of the book.** Only the programs have one, MIT.
 - **Private repositories:** `security-book` and `software-development-examples` are private. The book links to both, so they must be public before it is published.
-- **Links to the Security Book:** @reading-code, @information, @usability, @reasoning, @model-checking, @machine-proofs, @teams and @history, all written later, do not refer to it yet, although point 6 wants it for the chapters.
 - **AI as author:** @coding-with-ai says that its draft was written with a Claude model, and @one-weekend that an AI agent built its program. Ralf was asked whether the first sentence stays.
 - **Not tried out:** the programs run on Linux, and GitHub tests them on macOS and Windows too, except those of @reasoning, @model-checking and @machine-proofs, whose tests it has not started yet. The steps to install and use tools there, a rented server and the service of Mistral were not tried out. The boxes "Tested with" say so for each chapter.
 

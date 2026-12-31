@@ -88,7 +88,7 @@ function remove(index) {
 
 `filter` makes a new list without the entry, and the old one stays as it was in `before`. That is the immutable data of chapter @styles, and here it pays off: to undo means to take the old list again. `show` draws the list and the message, and if it gets a function, it puts a button "Undo" beside the message. The message stands in an element with `role="status"`, so that a screen reader reads it out.
 
-A real program must also say how long the way back stays open. And some things cannot be taken back: an email that has been sent, a payment. There the question has its place, if it is rare and says what will happen. "Pay 340 euros to the plumber?" is a question that people read. Chapter @design-patterns gives Aimee an undo for its notes.
+A real program must also say how long the way back stays open. And some things cannot be taken back: an email that has been sent, a payment. There the question has its place, if it is rare and says what will happen. "Pay 340 euros to the plumber?" is a question that people read. It even helps when somebody else has set the trap. In the chapter ["The Mail That Is in a Hurry"](https://github.com/rbe/security-book/blob/main/chapters/urgent-mail/content/urgent-mail.md) of the Security Book, a false parcel service asks for 1.99 euros, but the banking app asks about 1,990.00. Mira reads it and presses "Decline". Chapter @design-patterns gives Aimee an undo for its notes.
 
 ## How fast is fast enough?
 

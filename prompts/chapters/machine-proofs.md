@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Dafny; a look at Lean.
 - **Aimee:** unchanged.
 - **People:** K. Rustan M. Leino, Xavier Leroy, John Regehr and colleagues, Gerwin Klein and colleagues, Leonardo de Moura.
-- **Security Book:** none.
+- **Security Book:** `cryptography`: attackers do not break the encryption, they go around it; in "What has been proved".
 - **Box "Tested with":** Dafny 4.11.0, .NET 10, Z3 4.13.3 and Lean 4.33.0 on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, Visual Studio Code, the exercise with an AI.
 
 ## Opening scene
