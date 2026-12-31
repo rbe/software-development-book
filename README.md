@@ -150,7 +150,7 @@ The translation starts when Ralf has read the whole English book. Step 4 of [`pr
 3. Add the German explanations to `glossary.txt`.
 4. Run `make diagrams glossary`, then `make translated CHAPTER=LABEL`. This notes in the German file which English version it follows.
 
-If the English chapter changes later, `make status` reports the German one as behind and names the command that shows the change. As long as a chapter is not translated, the German edition shows the English text with a note.
+Later updates follow the same order: first the English chapter, then the translation. When the English chapter has changed, `make status` reports the German one as behind and names the command that shows the change. As long as a chapter is not translated, the German edition shows the English text with a note.
 
 ### Order, parts and numbers
 

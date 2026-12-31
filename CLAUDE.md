@@ -11,6 +11,7 @@ For everybody who changes the book, people and AI alike. The full rules are in [
   - `README.md`: table of topics, number of chapters, state, structure
   - `ROADMAP.md`: remove an idea that is now in the book
 - **Every reference is a link** (rule by Ralf for all books, 30 December 2026): chapters, sections, figures, sources, terms, programs, the Security Book. Write `@label`, or `[the next section](#its-heading)`, never plain text. See "Every reference is a link" in `prompts/book.md`.
+- **English first, then the translation** (rule by Ralf for both books, 31 December 2026): every change goes into `LABEL.md` first and is carried over to `LABEL.de.md` afterwards, never the other way round. `make status` lists the German chapters that are behind. The first translation starts when Ralf has read the English book.
 - Compare with the chapter itself, not with memory. Then run `make diagrams glossary check`. The check finds differences in titles, sections, goals, terms and sources, and a chapter that is missing in the topics or the required items, but not a single topic that is missing there.
 - Change programs only here, in `chapters/LABEL/code/`. The repository `software-development-examples` is generated with `make code`.
 - Figures and the glossary are generated too. Change their sources.
