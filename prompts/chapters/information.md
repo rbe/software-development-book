@@ -20,7 +20,7 @@ Solveig gets the log of a weather hut by a slow and disturbed radio: 860 centime
 - How much information is in a message?
   Shannon 1948. News in bits, entropy, `surprise.py`. Characters alone, and characters after others.
 - Huffman coding: short codes for frequent characters
-  No code begins another. Joining the two rarest groups with a heap. Greedy, and here it is proved right. The table of codes must travel too.
+  No code begins another. Joining the two rarest groups with the priority queue of chapter @data-structures. Greedy, and here it is proved right. The table of codes must travel too.
 - Say it once: repetition
   Ziv and Lempel 1977. `longest`, `pack`, `unpack`, a pointer into the text that is just produced.
 - ZIP, gzip and their limits
@@ -53,7 +53,7 @@ Solveig gets the log of a weather hut by a slow and disturbed radio: 860 centime
 - `hut.txt` is fixed. All numbers in the text belong to it.
 - Sizes from `zlib` differ a little between versions, so `test.py` compares them roughly.
 - A Hamming code repairs one error in a block and makes two errors worse. Say so.
-- The original of Huffman's paper is a scan; the story of the term paper comes from Wikipedia.
+- The original of Huffman's paper is a scan; the story of the term paper and the statement that the paper contains the proof come from Inna Pivkina's teaching material, which prints excerpts.
 
 ## New terms
 information (Information), entropy (Entropie), lossless compression (Verlustfreie Kompression), lossy compression (Verlustbehaftete Kompression), Huffman coding (Huffman-Kodierung), parity bit (Paritätsbit), checksum (Prüfsumme), error correction (Fehlerkorrektur)
@@ -61,7 +61,7 @@ information (Information), entropy (Entropie), lossless compression (Verlustfrei
 ## Sources
 - Claude E. Shannon: "A Mathematical Theory of Communication", Bell System Technical Journal 27, 1948, reprint, <https://people.csail.mit.edu/dmoshkov/courses/codes/shannon1948.pdf>
 - David A. Huffman: "A Method for the Construction of Minimum-Redundancy Codes", Proceedings of the IRE, September 1952, pages 1098 to 1101, <https://www.csd.uoc.gr/~hy474/bibliography/Huffman.pdf>
-- Wikipedia, "Huffman coding", for the story of the term paper and the proof, <https://en.wikipedia.org/wiki/Huffman_coding>
+- Inna Pivkina, New Mexico State University: "Discovery of Huffman Codes", with excerpts from the paper, <https://www.cs.nmsu.edu/historical-projects/Projects/18920140825Huffman.pdf>
 - Jacob Ziv, Abraham Lempel: "A Universal Algorithm for Sequential Data Compression", IEEE Transactions on Information Theory, volume 23, number 3, May 1977, <https://archive.air.cit.tum.de/pub/Main/TeachingSs2006EinfuehrungInformatik2/lz77.pdf>
 - L. Peter Deutsch: RFC 1951, "DEFLATE Compressed Data Format Specification version 1.3", May 1996, <https://www.rfc-editor.org/rfc/rfc1951.txt>
 - Python documentation, "zipfile: Work with ZIP archives", section "Decompression pitfalls", <https://docs.python.org/3/library/zipfile.html>

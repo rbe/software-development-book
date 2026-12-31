@@ -59,7 +59,7 @@ Of ten coats, four are missing. Nadia's tests happened to ask for the others. An
 
 Trying out all small cases is a strong kind of test, and you will use it again below. It shows *that* something is wrong. It does not say *why*, and it says nothing about rows of 400. For that we need another tool, and it works without a computer: **reasoning** about the program, one sentence at a time, until you know why it must be right, or until you find the place where the sentence breaks.
 
-This is worth your time even though an AI writes such functions in seconds. Alone, you often stand in front of a loop that works for nine and fails for ten, and shift a `+ 1` until the tests are green. With an AI, you are the reader of a program whose author cannot be asked what it was thinking. The sentences of this chapter are the question to put to it.
+You know the evening on which a loop works for nine and fails for ten, and somebody shifts a `+ 1` until the tests are green. An AI can shift faster, and it cannot be asked afterwards what it was thinking. In both cases, the sentences of this chapter are what is missing.
 
 ## Before and after: what a program promises
 
@@ -349,7 +349,7 @@ Write down the precondition, the postcondition and the invariant. Test your post
 
 ### Part B: Dijkstra's flag (45 minutes)
 
-A list holds the words "red", "white" and "blue" in any order. Sort it in a single pass, only by swapping two places, so that all red ones stand first, then the white, then the blue. Dijkstra invented this task, with the flag of the Netherlands in mind [8].
+A list holds the words "red", "white" and "blue" in any order. Sort it in a single pass, only by swapping two places, so that all red ones stand first, then the white, then the blue. Dijkstra used this task to teach how a program and its proof grow together, and it is named after the flag of the Netherlands [8].
 
 Before you write a line of code, draw the list as it looks in the *middle* of the work. How many zones are there? Give their borders names and write the invariant. Then write the loop, with the invariant as `assert`.
 
@@ -419,7 +419,7 @@ Hoare triple, weakest precondition, loop invariant, loop variant. Short explanat
 
 ### What comes next
 
-You can now say of ten lines why they are right. A good design is more than the sum of such lines. In Aimee, `search` asks for a `Source` and does not care whether a database is behind it. `web`, on the other hand, still holds the whole store in its hands, with passwords, tokens and all. Chapter @solid asks whether that is a problem, with five questions that you can put to any design. In chapter @model-checking, the sentences return, for programs that run in several places at once, and in chapter @machine-proofs a machine reads the proof.
+Every loop in this chapter had its list to itself. The two laptops of chapter @distributed-systems do not: while one compares, the other writes, and in between a message gets lost. An invariant still helps, but now every step of everybody has to keep it, in every order in which the steps can happen. Those are too many for a pencil. In chapter @model-checking, a small program goes through all of them. Later, in chapter @machine-proofs, a machine also reads the kind of proof that you have just written.
 
 ## Sources {-}
 
@@ -430,6 +430,6 @@ You can now say of ten lines why they are right. A good design is more than the 
 5. Stijn de Gouw, Frank de Boer: "Fixing the Sorting Algorithm for Android, Java and Python", <https://ir.cwi.nl/pub/23712/23712A.pdf>
 6. Rust documentation, `debug_assert!`, <https://doc.rust-lang.org/std/macro.debug_assert.html>
 7. Joshua Bloch: "Extra, Extra - Read All About It: Nearly All Binary Searches and Mergesorts are Broken", Google Research Blog, 2 June 2006, <https://research.google/blog/extra-extra-read-all-about-it-nearly-all-binary-searches-and-mergesorts-are-broken/>
-8. Wikipedia: "Dutch national flag problem", after Edsger W. Dijkstra: A Discipline of Programming, Prentice-Hall, 1976, <https://en.wikipedia.org/wiki/Dutch_national_flag_problem>
+8. NIST, Dictionary of Algorithms and Data Structures: "Dutch national flag", which names Edsger W. Dijkstra: A Discipline of Programming, 1976, <https://xlinux.nist.gov/dads/HTML/DutchNationalFlag.html>
 
 Nadia, the theater and the green coat are invented.

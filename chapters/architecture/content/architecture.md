@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @design-patterns, @networking and @databases. You need Go, Python, Git and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8 and Python 3.14.4. macOS, Windows and part D of the exercise were not tried out. The parts about data protection were not checked by a lawyer and are no legal advice. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8 and Python 3.14.4. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. macOS and Windows were not tried out. The parts about data protection were not checked by a lawyer and are no legal advice. State: December 2026.
 
 ## Expensive to change: what architecture is
 
@@ -16,7 +16,7 @@ Nobody can tell in advance that dogs are cheap and spreadsheets are expensive, u
 
 From this follows what good architecture is for. Martin Fowler wrote in 2003 that one of the most important tasks of an architect is "to remove architecture by finding ways to eliminate irreversibility in software designs" [1]. Had one single part of Eskil's program known the spreadsheet, moving would have been a design question, too.
 
-In a project of your own, you are the architect, whether you like the word or not, and in two years nobody but you will pay. An AI makes the question more urgent: it builds any architecture you name, in minutes, and one of its own choice if you name none. It cannot see whether that fits forty pitches or forty countries. You have to tell it.
+In a project of your own, you are the architect, whether you like the word or not, and in two years nobody but you will pay. You cannot hand the title to an AI. It builds any architecture you name, in minutes, and one of its own choice if you name none, and it cannot see whether that fits forty pitches or forty countries.
 
 An **architectural pattern** is a proven arrangement for a whole system, as a design pattern is one for a few functions. This chapter shows five of them. They do not exclude each other, and Aimee uses three at the same time.
 
@@ -82,15 +82,47 @@ Look for the inside of Aimee as chapter @design-patterns left it. The rules for 
 
 Every test was green, and the next change would have hurt in each of the four places.
 
-The new package `core` collects them. Make a branch and copy the content of the folder `architecture` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. The old homes of the rules have to go, or their tests will no longer compile:
+The new package `core` collects them. It is the inside, so it has to work without everything outside, and you can try that out: build the inside first, and write its most important rule yourself.
+
+Commit your work and make a branch. From the folder `architecture` of [software-development-examples](https://github.com/rbe/software-development-examples), copy only the folder `core`, the file `store/memory/memory.go` and the file `parts/your_turn.patch`. The patch empties one function in `core/aimee.go`, so apply it before you look:
 
 ```console {os=all}
 $ git switch -c architecture
+$ git apply parts/your_turn.patch
+$ go test ./core
+--- FAIL: TestNoteIsNeverReplaced (0.00s)
+    aimee_test.go:33: got , <nil>, want 2026-05-14-wash-the-car.txt
+...
+```
+
+Pages, interface and database do not compile at the moment, and the core does not mind. Write `Add`, which stores a new note and returns its name (20 minutes):
+
+1. `document.CleanTitle` checks the title. If it objects, return its text as a `Refused`.
+2. A text that is not valid UTF-8 is `Refused` too.
+3. The name comes from `document.FileName`, with today's date from `a.clock()`.
+4. `a.Restore(Note{name, title, text})` stores the note. If the error is `fs.ErrExist`, the name is taken: try again with `-2` in front of `.txt`, then with `-3`, until one is free.
+5. Any other error goes back to the caller.
+
+You are done when `go test ./core` is green. Commit, and only then copy the whole folder `architecture` over your `aimee`. The old homes of the rules have to go, or their tests will no longer compile:
+
+```console {os=all}
 $ git rm -r search
 $ git rm store/store.go store/user.go store/write.go store/sqlite/clock_test.go
 $ git rm query/sql.go query/sql_test.go web/password.go web/bench_test.go
 $ git rm cmd/aimeed/follow.go cmd/aimeed/follow_test.go
+$ git diff --stat
+$ git status --short
 ```
+
+As in section @copy-a-new-state-and-keep-your-own, look for work of your own among the files that were replaced. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `core/ports.go` | new, 63 lines: what the core expects of a place for notes |
+| `core/aimee.go` | new, 93 lines: the rules, and your `Add` |
+| `store/sqlite/users.go` | answers whether a password is right, and keeps the hash to itself |
+| `web/pages.go`, `api/api.go` | only translate between the web and the core |
+| `cmd/aimeed/main.go` | puts the parts together |
 
 Then `make` and `make test`, and commit. This is one of the ports of `core`, in full:
 
@@ -110,7 +142,7 @@ type Writer interface {
 
 No table, no transaction, no file name with `.db`. The port speaks of documents and names, because it was written from the inside. A `Reader` finds notes, a `Remover` takes away those without a file, and `core.Notes` is all three together. The two adapters `store/sqlite` and `store/memory` now only keep things.
 
-The rules are methods of one type, `core.Aimee`. Here is how a new note gets its name, after the title and the text have been checked:
+The rules are methods of one type, `core.Aimee`. This is how our `Add` finds the name, after the title and the text have been checked. Compare it with yours, or ask `git diff core/aimee.go`:
 
 ```go {file=core/aimee.go}
 	first := document.FileName(a.clock().Format("2006-01-02"), title)
@@ -254,7 +286,7 @@ one number: {17: ('back at 03:40', 'eleven beers')}
 one number for each purpose: {}
 ```
 
-With one number, the lists fit together. With a number for each purpose, nothing is left over. An identifier that stands for a person and can be translated back only with a separate table or key is a **pseudonym**. The login through another service, from chapter @web-application, knows the idea as well: OpenID Connect describes identifiers that differ for each application, so that two applications cannot compare them [6].
+With one number, the lists fit together. With a number for each purpose, nothing is left over. An identifier that stands for a person and can be translated back only with a separate table or key is a **pseudonym**. The login through another service, from chapter @login, knows the idea as well: OpenID Connect describes identifiers that differ for each application, so that two applications cannot compare them [6].
 
 The idea has limits:
 
@@ -425,7 +457,7 @@ Start `bin/aimeed`, search for something, add a note on the page, and restart.
 
 **Part C: record (20 minutes).** Would you want to keep it that way? Write `docs/decisions/0004-....md`, at most half a page, about where Aimee keeps its notes: SQLite or memory. ([The next chapter](#chapter-distributed-systems) brings its own record 0004. Give yours the next free number if you keep it.) Name at least two drawbacks of what you choose, and the condition under which you would decide again.
 
-**Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from [the section on hidden requirements](#hidden-requirements-what-nobody-writes-down) for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them.
+**Part D: a foreign plan (15 minutes).** Ask an AI: "Suggest an architecture for the booking program of a campsite." Then answer the six questions from [the section on hidden requirements](#hidden-requirements-what-nobody-writes-down) for Sunniva's campsite, and ask again with your answers in the request. Compare the two suggestions, and the number of programs in them. Does either one name a drawback of its own?
 
 <details>
 <summary>Hints for the solution</summary>
@@ -444,6 +476,18 @@ Then `web.New` gets `users` in place of `notes`. The block about files that went
 **Part C.** There is no single right answer. For SQLite speaks that notes from the page have no file: in memory they are gone after a restart, and you have just seen it. For memory speaks that there is one file less to back up. A good condition would be: "again, as soon as every note has a file".
 
 **Part D.** Look at whether the second answer has become smaller, and whether it names drawbacks. If it still suggests several services for two users and Eskil's Sundays, ask which of your answers calls for them.
+
+Our two answers came from `claude-haiku-5-5`. Without the six answers, it drew seven components: an application, a PostgreSQL database and a queue for the mails, so three programs, and outside of them a payment service. With them, it says near its beginning:
+
+```text
+Forty pitches and two to five users at once do not need microservices, a
+message queue or a cluster. The hard parts are not load. They are double
+bookings, nobody being on call, and a system that is still usable on a bad day.
+```
+
+One application and one database are left, or even a single program if the database is a file. The queue and the payment while booking are gone. In exchange came a printed list of arrivals, a backup and a restore to practice once a season. Both answers thought of something that Sunniva had not said: the *database* must refuse the same pitch twice for the same night.
+
+What is missing in both is the price. Neither says what speaks against its own plan, although the second adds at its end that buying a finished program is often better. And one sentence of the second cannot work: the list is to be printed "on the morning of any day the program is down". By then it is too late for that.
 
 </details>
 

@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can pack a program and its environment into an image that runs the same on another machine.
-- **Prerequisites:** chapters @operating-system and @web-application. Start with your state from chapter @ai-agents. For answers to questions, you also need the two models from chapters @semantic-search and @answers-with-sources.
+- **Prerequisites:** chapters @operating-system and @login. Start with your state from chapter @ai-agents. For answers to questions, you also need the two models from chapters @semantic-search and @answers-with-sources.
 - **Why it matters:** Alone: the environment is written down and does not have to stay in your head. With AI: an agent gets a room in which it can break nothing important.
 - **Languages:** all three. Python for the smallest image, Go and Rust in the image of `aimeed`.
 - **Aimee:** before: the state of chapter @ai-agents. After: the settings `AIMEE_LISTEN` and `AIMEE_EMBED_LISTEN`, `Containerfile`, `embed/Containerfile`, `llama/Containerfile`, `.containerignore`, `compose.yaml`, `env.example`, decision record 8. `parts/` is only for this chapter.
@@ -21,7 +21,7 @@ Ilka is the prompter of a theater group. An hour before the premiere, `aimeed` d
   Another system, the same kernel, one process. Namespaces and control groups in one sentence each. Hykes and Docker 2013, the Open Container Initiative 2015.
   - What it is not
 - Write the Containerfile
-  The Python service first, because it is the smallest. The trap with `127.0.0.1`, and publishing with an address.
+  Commit, branch, copy, look, and the table "What changed". Then the Python service first, because it is the smallest. The trap with `127.0.0.1`, and publishing with an address.
   - Stop when somebody asks
     The first process of a container ignores `SIGTERM` without a handler. `STOPSIGNAL SIGINT`.
   - What does not get in
@@ -51,6 +51,7 @@ Ilka is the prompter of a theater group. An hour before the premiere, `aimeed` d
 - Part B: delete everything (15 minutes)
 - Part C: a room for an agent (15 minutes)
 - Part D: on your own (40 minutes)
+- At the end, one note into the reader's own Aimee about what was surprising. @one-weekend searches for it.
 
 ## Take care
 - Versions in the Containerfiles age: raise them, build, and run `test.py`.
@@ -67,7 +68,7 @@ container (Container), container image (Container-Image), image layer (Image-Sch
 - Podman, README, <https://github.com/containers/podman>
 - Linux manual pages namespaces(7), cgroups(7) and pid_namespaces(7), <https://man7.org/linux/man-pages/man7/namespaces.7.html>, read in the source text at <https://github.com/mkerrisk/man-pages>
 - Podman documentation, podman-machine(1), <https://docs.podman.io/en/latest/markdown/podman-machine.1.html>
-- Wikipedia, "Docker (software)", <https://en.wikipedia.org/wiki/Docker_(software)>
+- Solomon Hykes: "The future of Linux Containers", talk at PyCon US, 15 March 2013, <https://pyvideo.org/pycon-us-2013/the-future-of-linux-containers.html>
 - Open Container Initiative: "About", <https://opencontainers.org/about/overview/>; "Image Layer Filesystem Changeset", <https://github.com/opencontainers/image-spec/blob/main/layer.md>
 - Docker documentation, "Docker security", <https://docs.docker.com/engine/security/>
 - Docker documentation, "Port publishing and mapping", <https://docs.docker.com/engine/network/port-publishing/>

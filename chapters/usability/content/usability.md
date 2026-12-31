@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can find the places where people fail with your program, explain why, and repair them, and you have watched somebody use it.
 
-**Prerequisites:** chapters @web-application, with its Aimee, and @information. You need Python and a browser, and three people who have half an hour for you.
+**Prerequisites:** chapters @web-application, @login and @information. Part A and part B of the exercise use Aimee as it stands after chapter @login. You need Python and a browser, and three people who have half an hour for you.
 
 > **Tested with:** The programs in Python were run on Ubuntu 26.04 LTS with Python 3.14.4, and the two pages in Chromium, where a program did the clicking. So the book has no times of its own for hitting a target: that program always needs the same time. Nobody was watched for this chapter. macOS, Windows and other browsers were not tried out. State: December 2026.
 
@@ -16,7 +16,7 @@ The program has no fault that a test would find. The button does exactly what In
 
 **Usability** is the word for what is missing here. The standard ISO 9241-11 asks three questions: do certain people, in a certain situation, reach their goal with it? How much effort does it take? And are they content? [2] The words "certain people" and "certain situation" matter. A program is not usable in itself. It is usable for a cook with wet hands and no time.
 
-If you work alone, you are the only one who has ever used your program, and you know where everything is. That makes you the worst person to judge it. An AI does not help much there. It builds pages that look like a thousand others, and it has never stood in a kitchen.
+Ines was the worst person to judge the program, because nobody else had used it so often, and nobody else knew where everything was. Asking an AI for a better page would have brought one that looks like a thousand others, from an author that has never stood in a kitchen.
 
 ## What people see, and what they think it does
 
@@ -70,7 +70,7 @@ You cannot avoid all modes. These habits take away their danger:
 
 Ines has an idea: before the list is emptied, the program shall ask "Are you sure?" Will that help?
 
-For a week. After that, the click on "Yes" belongs to the action. Whoever deletes something ten times a day no longer reads the question. The finger is faster than the eye. Jef Raskin, who started the Macintosh project at Apple, therefore argued in "The Humane Interface" in 2000 that such warnings are useless and that a program should be able to take everything back [8]. Raskin's son Aza put it in one sentence: "Never use a warning when you mean undo" [9].
+For a week. After that, the click on "Yes" belongs to the action. Whoever deletes something ten times a day no longer reads the question. The finger is faster than the eye. Jef Raskin, who started the Macintosh project at Apple, therefore argued in "The Humane Interface" in 2000 against the box with "OK" and "Cancel": people click it out of habit, just when it matters. The whole computer should have one undo that always works the same way [8]. Raskin's son Aza put it in one sentence: "Never use a warning when you mean undo" [9].
 
 So do it at once, say what you did, and offer the way back. The folder `usability` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) has the page `undo.html`. Open it in your browser. This is its heart:
 
@@ -161,7 +161,7 @@ What follows from it? What is needed often should be large and near. The whole r
 
 ## Words on the screen
 
-Most of what a program says, it says in words, and mostly they are written last, by whoever was in a hurry. Give them the same care as names in a program (chapter @clean-code). Read the left column as a cook, and then the right one:
+Most of what a program says, it says in words, and mostly they are written last, by whoever was in a hurry. Give them the same care as the names in your program. Read the left column as a cook, and then the right one:
 
 | Instead of | Better |
 |---|---|
@@ -170,7 +170,7 @@ Most of what a program says, it says in words, and mostly they are written last,
 | Operation completed successfully | Saved. |
 | No results | Nobody has "seasame". Did you mean "sesame"? |
 
-A good **error message** says what happened, in the words of the user, and what they can do now. It does not blame anybody. The details for you, with the number and the stack trace, belong in the log (chapter @debugging). And whatever the user has typed is still there afterwards. Whoever loses a long text because of a missing date does not write it a second time.
+A good **error message** says what happened, in the words of the user, and what they can do now. It does not blame anybody. The details for you, with the number and the stack trace, belong in the log, the file in which a program notes for its makers what it did. And whatever the user has typed is still there afterwards. Whoever loses a long text because of a missing date does not write it a second time.
 
 Better than a good message is none. If the field accepts `14.5.2026` and `2026-05-14`, half of the errors disappear.
 
@@ -309,10 +309,10 @@ The users now understand what Aimee does. Do its developers? Before the program 
 5. Computer History Museum: "Net@50: Did Engelbart's 'Mother of All Demos' Launch the Connected World?", <https://computerhistory.org/blog/net-50-did-engelbart-s-mother-of-all-demos-launch-the-connected-world/>
 6. IEEE Spectrum: "Of Modes and Men", 1 August 2005, <https://spectrum.ieee.org/of-modes-and-men>
 7. Larry Tesler: "A Personal History of Modeless Text Editing and Cut/Copy-Paste", interactions, July and August 2012, <https://interactions.acm.org/archive/view/july-august-2012/a-personal-history-of-modeless-text-editing-and-cut-copy-paste>
-8. Jef Raskin: The Humane Interface, Addison-Wesley, 2000; after the summary in Wikipedia, <https://en.wikipedia.org/wiki/The_Humane_Interface>
+8. Simson Garfinkel: "Undo me!", Salon, 1 June 2000, about Jef Raskin: The Humane Interface, Addison-Wesley, 2000, <https://www.salon.com/2000/06/01/undo/>
 9. Aza Raskin: "Never Use a Warning When you Mean Undo", A List Apart, 2007, <https://alistapart.com/article/neveruseawarning>
 10. Jakob Nielsen: "Website Response Times", 20 June 2010, <https://www.nngroup.com/articles/website-response-times/>
-11. Stuart K. Card, Thomas P. Moran, Allen Newell: "The Keystroke-Level Model for User Performance Time with Interactive Systems", Communications of the ACM, July 1980; after the summary in Wikipedia, <https://en.wikipedia.org/wiki/Keystroke-level_model>
+11. Stuart K. Card, Thomas P. Moran, Allen Newell: "The Keystroke-Level Model for User Performance Time with Interactive Systems", Communications of the ACM, volume 23, number 7, July 1980, <https://iiif.library.cmu.edu/file/Newell_box00072_fld05094_doc0001/Newell_box00072_fld05094_doc0001.pdf>
 12. David Kieras: "Using the Keystroke-Level Model to Estimate Execution Times", University of Michigan, 1993, <https://www.cs.umd.edu/~golbeck/INST631/KSM.pdf>
 13. I. Scott MacKenzie: "Fitts' Law", 2018, with the original of 1954 and the forms of the formula, <https://www.yorku.ca/mack/hhci2018.html>
 14. T. V. Raman: "Emacspeak: A Speech Interface", CHI 1996, <https://www.cs.cornell.edu/info/people/raman/publications/chi96-emacspeak/paper.html>

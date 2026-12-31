@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @types, @styles and @design. You need Go, Python, Rust and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. macOS, Windows and part D of the exercise were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. The answer in part D of the exercise is real: `claude-haiku-5-5`, a small rented model of Anthropic, got the request once on 31 December 2026. macOS and Windows were not tried out.
 
 ## Five letters: where SOLID comes from
 
@@ -12,7 +12,7 @@ An allotment association has 31 people on its waiting list for a garden. The lis
 
 It was the list that got flushed.
 
-Birte could have read the documentation. But another question is more useful: why was a page for printing able to empty the list at all? A colleague would have frowned at that during a review. At your own desk, nobody frowns. An AI hands you designs faster than you can form a feeling about them, and "somehow this is wrong" is a poor request for a correction.
+Birte could have read the documentation. But another question is more useful: why was a page for printing able to empty the list at all? A colleague would have frowned at that during a review. At your own desk, nobody frowns, and "somehow this is wrong" is a poor request for a correction, whoever is to do the correcting.
 
 Five questions can take the place of the frown. Behind each stands a principle, and their first letters make the word **SOLID principles**:
 
@@ -24,13 +24,13 @@ Five questions can take the place of the frown. Behind each stands a principle, 
 | I | interface segregation | Does somebody get more than they need? |
 | D | dependency inversion | Who has to follow whom when the technology changes? |
 
-The collection comes from Robert C. Martin, known as "Uncle Bob". Martin explained O, L, I and D in magazine columns in 1996, and again in the paper "Design Principles and Design Patterns" of 2000 [1]. Single responsibility is not among them. Two of the ideas are older and belong to others, Bertrand Meyer and Barbara Liskov, as you will see. The word SOLID was coined around 2004 by Michael Feathers [2]. The order of the letters is therefore no ranking. It makes a word.
+The collection comes from Robert C. Martin, known as "Uncle Bob". Martin explained O, L, I and D in magazine columns in 1996, and again in the paper "Design Principles and Design Patterns" of 2000 [1]. Single responsibility is not among them. Two of the ideas are older and belong to others, Bertrand Meyer and Barbara Liskov, as you will see. The word came later: Martin remembers an e-mail by Michael Feathers, probably in 2004, which said that the principles spell SOLID if you rearrange them [2]. The order of the letters is therefore no ranking. It makes a word.
 
 All five were written down for languages with classes and inheritance. Go has no inheritance, and they hold there too, because they are about who relies on what.
 
 ### Before you take over the new state
 
-Chapter @reasoning ended with a doubt: `web` holds the whole store in its hands. A second doubt is new. Does the search, which only sorts numbers, need a database? Write down your guess. Then ask in your folder, in the old state:
+Chapter @design ended with a doubt: the pages in `web` hold the whole store in their hands. Here is a second one. Does the search, which only sorts numbers, need a database? Write down your guess. Then ask in your folder, in the old state:
 
 ```console {os="Linux, macOS"}
 $ go list -deps ./search | grep sqlite
@@ -41,12 +41,79 @@ modernc.org/sqlite
 
 `-deps` lists everything that a package needs, directly or through others. We get back to this under the letter D.
 
-Now make a branch, and copy the content of the folder `solid` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`. Four files have moved, so take the old ones away:
+### Write the heart of a second store
+
+In the new state, there are two places for notes: the database, and one in the memory of the program, for tests. You write the most important function of the second one, before you copy the rest. Commit your work and make a branch. Then copy only the folder `store` and the file `parts/your_turn.patch` from the folder `solid` of [software-development-examples](https://github.com/rbe/software-development-examples). Four files have moved, so take the old ones away. The last command cuts our solution out of `store/memory/memory.go`, so do not look at that file earlier:
 
 ```console {os=all}
 $ git switch -c solid
 $ git rm store/search.go store/schema.go store/users.go store/store_test.go
+$ git apply parts/your_turn.patch
 ```
+
+Now open the file. The notes are in `s.notes`, a map from the name to an `entry` with the note and its counted words. `Matches` is empty (20 minutes):
+
+1. Hold `s.lock` for reading, as `Get` does.
+2. `Documents` is the number of all notes.
+3. `With` has, for each word in `query.Wanted(node)`, the number of notes that contain it.
+4. `Found` has each note that matches, with its shares. `query.Match` decides. It wants a `query.NewNote`, made from `query.DateOf(name)` and from title and text together. `e.shares(words)` calculates the shares.
+
+The rest of Aimee does not compile at the moment, and that is no problem. Test only this package:
+
+```console {os=all}
+$ go test ./store/memory
+--- FAIL: TestContract (0.00s)
+    --- FAIL: TestContract/same_answers_as_query.Match (0.00s)
+        storetest.go:129: since:2026-03: got [], want [2026-05-14-garden.txt 2026-05-23-boards.txt]
+...
+```
+
+The queries are random, so yours is another one. What this test is, you will see [under the letter L](#a-contract-that-can-be-run). When it is green, commit, and compare with our loop for the third rule:
+
+<details>
+<summary>Our version</summary>
+
+```go {file=store/memory/memory.go}
+	for _, word := range words {
+		matches.With[word] = 0
+		for _, e := range s.notes {
+			if e.counts[word] > 0 {
+				matches.With[word]++
+			}
+		}
+	}
+```
+
+The fourth rule is one loop more:
+
+```go {file=store/memory/memory.go}
+	for name, e := range s.notes {
+		if query.Match(node, query.NewNote(query.DateOf(name), e.note.Title+"\n"+e.note.Text)) {
+			matches.Found = append(matches.Found, store.Match{Note: e.note, Shares: e.shares(words)})
+		}
+	}
+```
+
+</details>
+
+### Copy the rest
+
+Now copy the whole content of the folder `solid` over your `aimee`, and look, as in section @copy-a-new-state-and-keep-your-own:
+
+```console {os=all}
+$ git diff --stat
+$ git status --short
+```
+
+`git diff store/memory/memory.go` is your function against ours. Put your target `check` back into the `Makefile`. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `store/store.go` | was 160 lines with SQL, is 45 lines without: what Aimee expects of a place for notes |
+| `store/sqlite/`, `store/memory/` | the two places that fulfill it |
+| `store/storetest/storetest.go` | the test that both have to pass |
+| `cmd/aimeed/follow.go` | new, 30 lines: what happens when a file in the folder changes |
+| `web/web.go` | the pages say what they need, and get no more |
 
 Then `make` and `make test`. Aimee answers as before. Commit the new state.
 
@@ -148,7 +215,7 @@ beds.md     Raised beds           Raised beds
 ferry.mail  Subject: Ferry times  Ferry times
 ```
 
-The idea is Bertrand Meyer's, from the book "Object-Oriented Software Construction" of 1988. The problem was a contradiction. Others can rely on a module only when it is finished, and it is never finished, because the wishes go on. Martin's column of 1996 names Meyer as the origin and gives the rule the form in which it is mostly quoted: open for extension, but closed for modification [4]. Meyer thought of inheritance: the old class stays untouched, and a new one inherits from it [5]. Today an interface or a function handed over does the same job.
+The idea is Bertrand Meyer's, from the book "Object-Oriented Software Construction" of 1988. The problem was a contradiction. Others can rely on a module only when it is finished, and it is never finished, because the wishes go on. Martin's column of 1996 names Meyer as the origin and gives the rule the form in which it is mostly quoted: open for extension, but closed for modification [4]. In that column, an abstract class does the work: the old code calls it, and each new kind is one more class that inherits from it. Today an interface or a function handed over does the same job.
 
 **In Aimee:** `search.Find` asks for a `Source`. In this chapter a second place for notes joins the database, and you can check what that did to the search. Compare the branches, with the name of your old one:
 
@@ -179,11 +246,11 @@ func (Store) Delete(string) error                { return errFrozen }
 
 The **Liskov substitution principle** (LSP) says: every implementation keeps what the interface promises, so that nobody who uses it has to ask which one it is. As soon as a caller needs an `if` such as "unless it is the frozen one", the principle is broken.
 
-Barbara Liskov described the idea in 1987, in a talk at a conference on object-oriented programming. Inheritance was used for two different things: to take over code, and to say that something *is* a kind of something else. Liskov separated the two. A type S is a subtype of T only if a program written for T behaves just the same with an object of type S [6]. Whether S has inherited anything does not matter.
+Barbara Liskov described the idea in 1987, in a talk at a conference on object-oriented programming. Inheritance was used for two different things: to take over code, and to say that something *is* a kind of something else. Liskov separated the two. A type S is a subtype of T only if a program written for T behaves just the same with an object of type S [5]. Whether S has inherited anything does not matter.
 
-The well-known example is a square. In geometry each square is a rectangle. In a program, somebody sets the width of a rectangle to 5 and relies on the height staying as it was. With a square it changes too. What decides is what the users of a rectangle rely on [7].
+The well-known example is a square. In geometry each square is a rectangle. In a program, somebody sets the width of a rectangle to 5 and relies on the height staying as it was. With a square it changes too. What decides is what the users of a rectangle rely on [6].
 
-You already have the tool for this: the contract from chapter @design. An implementation may ask *less* of its caller than the contract says, and may deliver *more*, never the other way round. Martin took this rule from Meyer [7].
+You already have the tool for this: the contract from chapter @design. An implementation may ask *less* of its caller than the contract says, and may deliver *more*, never the other way round. Martin took this rule from Meyer [6].
 
 ### A contract that can be run
 
@@ -266,7 +333,7 @@ web/pages.go:38:10: s.notes.Delete undefined (type api.Notes has no field or met
 
 The object behind it is still the database, and it still has a `Delete`. The page just does not see it. Take the line out again.
 
-The **interface segregation principle** (ISP) says: nobody depends on functions they do not use. Martin wrote it down in 1996, and at that time a very practical reason was building: change a method that only one user needs, and all the others must be compiled again [8]. Go compiles fast enough to make this reason weak. Two others have stayed.
+The **interface segregation principle** (ISP) says: nobody depends on functions they do not use. Martin wrote it down in 1996, and at that time a very practical reason was building: change a method that only one user needs, and all the others must be compiled again [7]. Go compiles fast enough to make this reason weak. Two others have stayed.
 
 The first is safety. In the Security Book, the chapter ["Hardening Servers"](https://github.com/rbe/security-book/blob/main/chapters/hardening-servers/content/hardening-servers.md) explains *least privilege*: each person and each program gets just the rights that the task needs, so that a break-in stays small. A narrow interface is the same idea inside a program. Its limit has to be said as well: it protects against mistakes, not against an attacker who already runs code in the service.
 
@@ -284,9 +351,9 @@ The second is testing. Whoever asks for little is easy to satisfy. `search.Sourc
 
 `follower` never calls `Add`, so strictly speaking its view is too wide. We left it. The part whose job is to delete notes gains no safety from not being able to add one, and one more interface would need one more name.
 
-That Go makes this cheap has to do with structural typing. The database does not have to declare that it is a `Source`. The user writes down what it needs, next to its own code, and the Go project recommends just that: an interface belongs in the package that uses it [9]. In Rust, the type has to say `impl Source for ...`, in one of the two packages.
+That Go makes this cheap has to do with structural typing. The database does not have to declare that it is a `Source`. The user writes down what it needs, next to its own code, and the Go project recommends just that: an interface belongs in the package that uses it [8]. In Rust, the type has to say `impl Source for ...`, in one of the two packages.
 
-**The price:** many small interfaces are many names for one thing. Martin's paper warns of a class with hundreds of them [1]. Dan North, the sharpest critic of SOLID in this chapter, asks another question: if an object needs five interfaces, is it perhaps simply too big [10]? Look at our table and you will see that this hits something. Notes and users are two topics in one store. They share it only because they share a file.
+**The price:** many small interfaces are many names for one thing. Martin's paper warns of a class with hundreds of them [1]. Dan North, the sharpest critic of SOLID in this chapter, asks another question: if an object needs five interfaces, is it perhaps simply too big [9]? Look at our table and you will see that this hits something. Notes and users are two topics in one store. They share it only because they share a file.
 
 ## D: dependency inversion
 
@@ -343,7 +410,9 @@ All five letters live on the fact that one call can do different things. Chapter
 | a trait that is declared | Rust | the type says `impl ... for` | either |
 | a gap for a type | Rust, Go, Python with mypy | nobody: any type fits, or any with a given ability | before the start |
 
-The first three are **subtype polymorphism**: several types can stand where one common type is expected, and each brings its own behavior. The last is **parametric polymorphism**: the code is the same for all types, and the type is a parameter. Luca Cardelli and Peter Wegner put the kinds in order in 1985, building on a distinction by Christopher Strachey from 1967 [11].
+The first two are **subtype polymorphism**: several types can stand where one common type is expected, and each brings its own behavior. The last is **parametric polymorphism**: the code is the same for all types, and the type is a parameter. A Rust trait serves both. Behind `dyn` it works like a common type, and otherwise it is a bound: `T: Source` is a gap for any type that has the trait, and the compiler fills it before the start.
+
+Luca Cardelli and Peter Wegner put the kinds in order in 1985, building on a distinction by Christopher Strachey from 1967 [10]. They name a third kind, **ad hoc polymorphism**: one name stands for several unrelated functions, and the types decide which one is meant. Its best-known form is *overloading*. In Python, `+` adds numbers and joins strings.
 
 Rust has both, and lets you see the difference. This function takes a list in which the types are mixed:
 
@@ -401,7 +470,7 @@ $ python3 parts/log_dict.py
 3 notes, in the log: ['a.txt']
 ```
 
-`update` belongs to `dict` and writes directly, without going through our method. Nothing in the call shows it. To inherit safely, you would have to know how the other class works inside, for each method, and in the next version too. Erich Gamma, one of the authors of the best-known book on design patterns, calls inheritance brittle for this reason, and prefers composition [12].
+`update` belongs to `dict` and writes directly, without going through our method. Nothing in the call shows it. To inherit safely, you would have to know how the other class works inside, for each method, and in the next version too. Erich Gamma, one of the authors of the best-known book on design patterns, calls inheritance brittle for this reason, and prefers composition [11].
 
 **Composition** means that an object *has* another one as a part, and does not claim to *be* one:
 
@@ -417,13 +486,13 @@ $ python3 parts/log_dict.py
 
 There is one way in, `put`, and it writes the log. This version prints all three names. The price is visible at once: everything that others need must be written down, such as `__len__` for the number of notes. That is typing work, and it is also a list of what is allowed.
 
-Go has only composition, by decision of its makers [13]. For the typing work there is a shortcut, *embedding*, and you have already seen it: `type Store struct{ store.Reader }` in the frozen store has a reader as a part and passes `Get` and `Matches` on. It looks like inheritance. The difference is that the inner object never learns that it is inside another one.
+Go has only composition, by decision of its makers [12]. For the typing work there is a shortcut, *embedding*, and you have already seen it: `type Store struct{ store.Reader }` in the frozen store has a reader as a part and passes `Get` and `Matches` on. It looks like inheritance. The difference is that the inner object never learns that it is inside another one.
 
 Inheritance is still right where a library expects it, and where the child passes the question of the letter L. Then keep it to one level.
 
 ## When a principle does harm
 
-In 2016, Dan North gave a talk of five minutes with the title "Why Every Element of SOLID is Wrong" [10]. North's advice is to write simple code. "One reason to change" is vague, because nobody knows the reasons in advance. Instead of keeping old code closed, you can replace it when it no longer fits. And dependency inversion has made many programs depend on frameworks whose only job is to put objects together.
+In 2016, Dan North gave a talk of five minutes with the title "Why Every Element of SOLID is Wrong" [9]. North's advice is to write simple code. "One reason to change" is vague, because nobody knows the reasons in advance. Instead of keeping old code closed, you can replace it when it no longer fits. And dependency inversion has made many programs depend on frameworks whose only job is to put objects together.
 
 These are strong objections, and each has a true core. Our answer is modest: "simple" is no question that you can ask a piece of code. The five questions are. What comes out of them is a reason to think, and no order to rebuild.
 
@@ -436,7 +505,7 @@ TitleFormatter           interface, one implementation
 TitleProviderFactory     makes DefaultTitleProvider
 ```
 
-Each of the five questions gets a good answer here, and nobody finds the line that prints the title. The Go project warns against it: do not define an interface before there is a use for it, because without a real example you cannot tell whether you need it, let alone which methods [9].
+Each of the five questions gets a good answer here, and nobody finds the line that prints the title. The Go project warns against it: do not define an interface before there is a use for it, because without a real example you cannot tell whether you need it, let alone which methods [8].
 
 So this is the bill for our own rebuilding, the package `store` before and after, without tests:
 
@@ -540,6 +609,17 @@ def income(prices, day):
 storetest.go:185: after Delete: <nil>
 ```
 
+`claude-haiku-5-5` got the changed file with the question "Is this file correct?" and listed seven points. This is the first, shortened:
+
+```text
+1. `Get` (line 36-44) returns `store.Note{}, nil` for a missing name. If
+   `store.Reader` promises an error for a missing note (for example
+   `fs.ErrNotExist`, as `insert` uses `fs.ErrExist` for conflicts), this is
+   a bug. Check the contract in `store`.
+```
+
+It found the place, and it could not say more: whether this is a mistake stands in no line of the file. Points 4 and 6 end in the same way, at files it had not read. We looked them up, and there Aimee is right: the words are counted from the same text that `Match` reads, and deleting a name that is not there is no error. So one fault stands among six harmless points, in the same tone, and only the contract tells them apart. The test needs no such list. It names the broken promise.
+
 </details>
 
 ### How to check your solution
@@ -547,7 +627,7 @@ storetest.go:185: after Delete: <nil>
 - Part A: all five letters occur once.
 - Part B: `b.py` prints "Come in" and "Please wait". Counter-check for `c`: with the prices 12, 3 and 2 from your test, the sum is 17, and there was no need for tickets in a `ferry.db`.
 - Part C: your event is something that you would notice. "If it gets more complicated" is not one.
-- Part D: `git restore store/memory/memory.go`, and `make test` is green again.
+- Part D: you can name the sentence of the contract that `Get` breaks. `git restore store/memory/memory.go`, and `make test` is green again.
 
 ## Summary
 
@@ -583,7 +663,7 @@ Birte's waiting list came back, by the way. It was typed in again from the print
 
 ### New terms
 
-SOLID principles, single responsibility principle, open-closed principle, Liskov substitution principle, interface segregation principle, dependency inversion principle, subtype polymorphism, parametric polymorphism, composition. Short explanations are in the glossary (chapter @glossary).
+SOLID principles, single responsibility principle, open-closed principle, Liskov substitution principle, interface segregation principle, dependency inversion principle, subtype polymorphism, parametric polymorphism, ad hoc polymorphism, composition. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -592,17 +672,16 @@ The `switch` in `importer.Import` is still there, and the store that passes ever
 ## Sources {-}
 
 1. Robert C. Martin: "Design Principles and Design Patterns", 2000, <https://eli.sdsu.edu/courses/fall19/cs635/Principles_and_Patterns.pdf>
-2. Wikipedia, "SOLID", on the origin of the word, with reference to Robert C. Martin: "Clean Architecture", <https://en.wikipedia.org/wiki/SOLID>
+2. InfoQ: "Uncle Bob on SOLID, DDD", a conversation with Robert C. Martin, <https://www.infoq.com/podcasts/uncle-bob-solid-ddd>
 3. Robert C. Martin: "The Single Responsibility Principle", 8 May 2014, <https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html>
 4. Robert C. Martin: "The Open-Closed Principle", The C++ Report, 1996, <https://www.cs.utexas.edu/~downing/papers/OCP-1996.pdf>
-5. Wikipedia, "Open–closed principle", on Meyer's use of inheritance and the later one of interfaces, <https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle>
-6. Barbara Liskov: "Data Abstraction and Hierarchy", OOPSLA '87, Addendum to the Proceedings, October 1987, <https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Liskov_Data_Abstraction_and_Hierarchy_1987.pdf>
-7. Robert C. Martin: "The Liskov Substitution Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/LSP-1996.pdf>
-8. Robert C. Martin: "The Interface Segregation Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/ISP-1996.pdf>
-9. Go Wiki, "Go Code Review Comments", section "Interfaces", <https://go.dev/wiki/CodeReviewComments#interfaces>
-10. Daniel Terhorst-North (Dan North): "Why Every Element of SOLID is Wrong", slides of a talk at PubConf London 2016, <https://speakerdeck.com/tastapod/why-every-element-of-solid-is-wrong>
-11. Luca Cardelli and Peter Wegner: "On Understanding Types, Data Abstraction, and Polymorphism", Computing Surveys 17 (4), December 1985, <https://classes.cs.uchicago.edu/archive/2012/spring/22300-1/papers/Cardelli-Wegner.pdf>
-12. Bill Venners: "Design Principles from Design Patterns", a conversation with Erich Gamma, 6 June 2005, <https://www.artima.com/articles/design-principles-from-design-patterns>
-13. Go, "Frequently Asked Questions", "Why is there no type inheritance?", <https://go.dev/doc/faq#inheritance>
+5. Barbara Liskov: "Data Abstraction and Hierarchy", OOPSLA '87, Addendum to the Proceedings, October 1987, <https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Liskov_Data_Abstraction_and_Hierarchy_1987.pdf>
+6. Robert C. Martin: "The Liskov Substitution Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/LSP-1996.pdf>
+7. Robert C. Martin: "The Interface Segregation Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/ISP-1996.pdf>
+8. Go Wiki, "Go Code Review Comments", section "Interfaces", <https://go.dev/wiki/CodeReviewComments#interfaces>
+9. Daniel Terhorst-North (Dan North): "Why Every Element of SOLID is Wrong", slides of a talk at PubConf London 2016, <https://speakerdeck.com/tastapod/why-every-element-of-solid-is-wrong>
+10. Luca Cardelli and Peter Wegner: "On Understanding Types, Data Abstraction, and Polymorphism", Computing Surveys 17 (4), December 1985, <https://classes.cs.uchicago.edu/archive/2012/spring/22300-1/papers/Cardelli-Wegner.pdf>
+11. Bill Venners: "Design Principles from Design Patterns", a conversation with Erich Gamma, 6 June 2005, <https://www.artima.com/articles/design-principles-from-design-patterns>
+12. Go, "Frequently Asked Questions", "Why is there no type inheritance?", <https://go.dev/doc/faq#inheritance>
 
 Birte, the allotment association and the ferry are invented.

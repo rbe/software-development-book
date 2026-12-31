@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can watch a running program and explain which files, rights and processes it uses.
 
-**Prerequisites:** chapter @source-to-machine, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust and Python. [The section on system calls](#system-calls-asking-the-kernel) installs `strace`.
+**Prerequisites:** chapters @source-to-machine and @faster, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust with Cargo and Python. [The section on system calls](#system-calls-asking-the-kernel) installs `strace`.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC with Linux 6.18, Go 1.26.8, Rust 1.93.1, Python 3.14.4, strace 6.19 and GNU Make 4.4.1. The service ran under systemd 259 in a container, not on a machine that was started normally. For macOS and Windows, `aimeed` was compiled but not run, and everything said about these systems and about WSL comes from the manuals. State: December 2026.
 
@@ -89,7 +89,32 @@ This is the end of `Look(folder)`. Before it, `os.ReadDir` lists the files. Look
 
 Asking at intervals like this is called *polling*. The kernel can also report changes by itself. On Linux that is called inotify, and it needs no pause, but it works differently on each system and misses changes that other computers make on a shared network folder [1]. Two seconds of delay are fine for notes, and the same code runs everywhere.
 
-Copy the folders `watch`, `cmd/aimeed` and `deploy`, the file `splitter/split.rs` and the new `Makefile` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and read `watch.go` and `main.go` once from top to bottom. (This `Makefile` builds the simple splitter `bin/split` again, because we need it for [the section on the command line](#the-command-line-small-tools-combined). The library from chapter @faster returns in [the next chapter](#chapter-concurrency).) Then build, and start the service with your own folder of notes:
+Now bring the service into your folder. Commit your own work first and make a branch, as in chapter @source-to-machine:
+
+```console {os=all}
+$ git commit -a -m "My state before the service"
+$ git switch -c service
+```
+
+Copy the folders `watch`, `cmd/aimeed` and `deploy` and the files `Makefile`, `README.md` and `.gitignore` from the folder `operating-system` of the repository [software-development-examples](https://github.com/rbe/software-development-examples), and look at what was replaced:
+
+```console {os=all}
+$ git diff --stat
+ .gitignore |  2 ++
+ Makefile   | 12 ++++++------
+ README.md  | 12 +++++++++++-
+ 3 files changed, 19 insertions(+), 7 deletions(-)
+```
+
+Your target `check` is missing in the `Makefile` again, so put it back. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `watch/watch.go` | new: the three functions from above, 93 lines |
+| `cmd/aimeed/main.go` | new: settings, signals and the output, 49 lines |
+| `Makefile` | builds `bin/aimeed` beside the rest |
+
+Read the first two once from top to bottom. Then build, and start the service with your own folder of notes:
 
 ```console {os="Linux, macOS"}
 $ make
@@ -122,7 +147,7 @@ $ ps -C aimeed -o pid,ppid,user,rss,args
 
 The parent here is the program that reads your commands. It has a parent too, and so on up to the process with the number 1, the first one the kernel started.
 
-Each process sees only its own memory. The same address in two processes leads to two different places, and the pointer that ran wild in chapter @memory can ruin its own process but not the one beside it. When a process ends, the kernel takes back its memory and closes its files.
+Each process sees only its own memory. The same address in two processes leads to two different places, and the pointer that ran wild in chapter @memory can ruin its own process but not the one beside it. This is **virtual memory**: the addresses in a program are not places in the memory chips. The kernel keeps a table for each process, and the processor looks up in it where a piece of memory really lies, at every access. A process that uses an address without an entry is stopped, on Linux with the message `Segmentation fault`. When a process ends, the kernel takes back its memory and closes its files.
 
 Linux shows what the kernel knows about a process as files under `/proc`. `pgrep` finds the number for us:
 
@@ -132,7 +157,7 @@ lrwxrwxrwx 1 you you 0 ... /proc/1480/cwd -> /home/you/aimee
 lrwxrwxrwx 1 you you 0 ... /proc/1480/exe -> /home/you/aimee/bin/aimeed
 ```
 
-`$( )` runs the command inside and puts its output there. `cwd` is the folder in which the process works, and it explains why the program found `notes` without a full path. The folder `/proc/1480/fd` lists the open files. Each has a number, and three are there from the start: 0 is standard input, 1 standard output and 2 standard error, which you know from chapter @files-and-errors.
+`$( )` runs the command inside and puts its output there. `cwd` is the folder in which the process works, and it explains why the program found `notes` without a full path. The folder `/proc/1480/fd` lists the open files. A process knows each of them by a small number, its **file descriptor**. Three are there from the start: 0 is standard input, 1 standard output and 2 standard error, which you know from chapter @files-and-errors. The number counts only in this process, and it may also stand for a pipe or a connection to another computer. There is a limit to how many a process may hold, so a program that never closes its files gets stuck one day.
 
 ### Ending a process
 
@@ -217,7 +242,7 @@ $ strace -f -e trace=openat,read ./title-go locked.txt 2>&1 | grep -A 2 'openat(
 [pid  1344] read(3, "", 456)            = 0
 ```
 
-The answer is now 3, the number of the open file. `read` uses it and gets 56 bytes, then 0, which means the end of the file. `-A 2` makes `grep` show two more lines after each match.
+The answer is now 3, the first free file descriptor. `read` uses it and gets 56 bytes, then 0, which means the end of the file. `-A 2` makes `grep` show two more lines after each match.
 
 > **Remember:** Whatever a program does outside its own memory, it does through a system call. If you want to know what it really does, look there. Its comments and its author can be wrong.
 
@@ -345,7 +370,7 @@ You have used an environment variable since chapter @first-program without seein
 
 The program that reads your commands is called a **shell**. It is an ordinary process. On Ubuntu it is `bash`, on macOS `zsh`, on Windows PowerShell. It starts each command as a child process and, before that, can connect their inputs and outputs.
 
-`bin/split` from chapter @source-to-machine reads text and writes one word per line. It does nothing else. With four tools that are decades old, it counts the most frequent words of the collection:
+`bin/split` from chapter @source-to-machine reads text and writes one word per line. It does nothing else. Aimee itself uses the library from chapter @faster, but a library has no standard input, so the small program was worth keeping. With four tools that are decades old, it counts the most frequent words of the collection:
 
 ```console {os="Linux, macOS"}
 $ cat collection/*.txt collection/*.md | bin/split | sort | uniq -c | sort -rn | head -n 3
@@ -369,7 +394,7 @@ Aimee's own command `words` gives the same numbers. Compare with `python3 aimee.
 
 All six processes run at the same time. The kernel keeps a small buffer in each pipe. If it is full, the writer waits, and if it is empty, the reader does. This is why a pipe can handle a file that is larger than the memory.
 
-In 1978, Doug McIlroy of Bell Laboratories, who had insisted on pipes until Unix got them in 1972 [12], wrote down with two colleagues what had grown out of them. "Make each program do one thing well" is the first rule. The second is to expect that the output of a program becomes the input of another one that nobody has thought of yet [11]. `bin/split` keeps both, without having been planned that way.
+In 1978, Doug McIlroy of Bell Laboratories, who had insisted on pipes until Unix got them in 1972 [11], wrote down with two colleagues what had grown out of them. "Make each program do one thing well" is the first rule. The second is to expect that the output of a program becomes the input of another one that nobody has thought of yet [12]. `bin/split` keeps both, without having been planned that way.
 
 Combining also explains strange programs. Which system calls does `title.py` make most often?
 
@@ -585,7 +610,7 @@ To clean up, run `sudo systemctl disable --now aimeed`. Then delete the files th
 ## Summary
 
 - The kernel stands between programs and hardware. A program asks it through system calls, and it decides by user, whatever language the program is written in.
-- A process is a running program with its own memory, open files, environment and user. A signal asks it to stop, and `SIGKILL` does not ask.
+- A process is a running program with its own virtual memory, open files, environment and user. A signal asks it to stop, and `SIGKILL` does not ask.
 - Rights stand on files and folders for owner, group and all others. Whoever may write in a folder may delete in it.
 - Environment variables are copied from parent to child at the start. They are good for settings and bad for secrets.
 - Pipes connect small programs that run at the same time. Look at the exit code of every part.
@@ -614,7 +639,7 @@ The cake was a success. Wim acted surprised, and did it well. The sixty candles 
 
 ### New terms
 
-kernel, process, signal, system call, file permissions, environment variable, shell, pipe, service, least privilege. Short explanations are in the glossary (chapter @glossary).
+kernel, process, virtual memory, file descriptor, signal, system call, file permissions, environment variable, shell, pipe, service, least privilege. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -632,8 +657,8 @@ While `aimeed` waits for two seconds, the processor could have read all your not
 8. Microsoft, Windows commands, "icacls", <https://learn.microsoft.com/windows-server/administration/windows-commands/icacls>
 9. Linux man-pages, environ(7), <https://man7.org/linux/man-pages/man7/environ.7.html>
 10. systemd, manual page systemd.exec(5), <https://man7.org/linux/man-pages/man5/systemd.exec.5.html>
-11. M. D. McIlroy, E. N. Pinson, B. A. Tague: "UNIX Time-Sharing System: Foreword", The Bell System Technical Journal, July-August 1978, <https://ia902701.us.archive.org/12/items/bstj57-6-1899/bstj57-6-1899_text.pdf>
-12. Dennis M. Ritchie: "The Evolution of the Unix Time-sharing System", section "Pipes", <https://cseweb.ucsd.edu/~ricko/CSE80/Evolution_Unix_hist.html>
+11. Dennis M. Ritchie: "The Evolution of the Unix Time-sharing System", section "Pipes", <https://cseweb.ucsd.edu/~ricko/CSE80/Evolution_Unix_hist.html>
+12. M. D. McIlroy, E. N. Pinson, B. A. Tague: "UNIX Time-Sharing System: Foreword", The Bell System Technical Journal, July-August 1978, <https://ia902701.us.archive.org/12/items/bstj57-6-1899/bstj57-6-1899_text.pdf>
 13. Apple, Documentation Archive, "Creating Launch Daemons and Agents", <https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/CreatinglaunchdJobs.html>
 14. Microsoft, "Use systemd to manage Linux services with WSL", <https://learn.microsoft.com/windows/wsl/systemd>
 15. Jerome H. Saltzer, Michael D. Schroeder: "The Protection of Information in Computer Systems", 1975, <https://web.mit.edu/Saltzer/www/publications/protection/Basic.html>

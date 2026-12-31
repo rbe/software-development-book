@@ -3,12 +3,12 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can divide a program so that a foreseeable change touches only one part, and justify the cut in technical terms.
-- **Prerequisites:** chapters @types, @styles, @web-application and @clean-code, and the package `importer` from chapter @coding-with-ai. You need Go, Python, Rust and `make`.
+- **Prerequisites:** chapters @types, @styles, @login and @clean-code, and the package `importer` from chapter @coding-with-ai. You need Go, Python, Rust and `make`.
 - **Why it matters:** Alone: you can change one part without having the rest in your head. With AI: borders decide how much it reads and how much you check.
 - **Languages:** Go leads. Python and Rust show who enforces a border, Rust also the states as a sum type.
-- **Aimee:** before: two lines, the service of @web-application and the importers of @coding-with-ai. After: one base for all later chapters, with the new packages `document` and `search`, the same answers, and imports that lead only downwards.
+- **Aimee:** before: two lines, the service of @login and the importers of @coding-with-ai. After: one base for all later chapters, with the new packages `document` and `search`, the same answers, and imports that lead only downwards.
 - **Security Book:** `owasp`: A06, insecure design. In the section on contracts: a kept contract does not make a sensible agreement.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not macOS, Windows, or part D with an AI.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows.
 
 ## Opening scene
 Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know that a price is a whole number, the twelfth shows up when it rains. The summary returns to it.
@@ -17,7 +17,10 @@ Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know 
 - One small change, eleven files: why design matters
   The scene. A fourth field in `Note`, the question left by @coding-with-ai: what the compiler reports. How to get the new state.
   - Count for yourself
+  - Write one rule yourself
+  `document.CleanTitle`, 15 minutes, before the rest is copied: the rule for titles had two homes, `api` and `web`. The test is `document/document_test.go`.
   - The new state
+  Commit, branch, copy, look. "What changed" with the files to read first.
 - Coupling and cohesion
   Strengths of coupling, from the inside to a common form. The rule with two homes: file names of 50 and of 60 characters. The drawer `utils`.
 - Modules and information hiding
@@ -47,11 +50,11 @@ Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know 
 - Part A: predict (15 minutes)
 - Part B: build it in (30 minutes)
 - Part C: a forbidden step (15 minutes)
-- Part D: the narrow view (15 minutes)
+- Part D: the narrow view (15 minutes). The hints print a real answer, whole in `parts/from-ai/`; `test.py` puts it in.
 
 ## Take care
 - The first experiment needs the importer of @coding-with-ai, before the reader takes over the new state. There, `csv.go` and `ics.go` write their notes without field names.
-- The answers of Aimee must stay the same as in @web-application. This was compared once for all words with four or more letters in the collection.
+- The answers of Aimee must stay the same as in @login. This was compared once for all words with four or more letters in the collection.
 - A panic in a worker of `aimeed` ends the service, one in a web request only the request.
 - Meyer speaks against testing a precondition again in the body. Do not claim Meyer's support for the check in `store.write`.
 - The law of Demeter is not about the number of dots.
@@ -62,7 +65,7 @@ module (Modul), abstraction (Abstraktion), information hiding (Geheimnisprinzip)
 
 ## Sources
 - Edward Yourdon and Larry L. Constantine: "Structured Design", 1979, definitions of coupling and cohesion, quoted by Tom Verhoeff, <https://wstomv.win.tue.nl/quotes/structured-design.html>
-- Wikipedia, "Coupling (computer programming)", section on the history, with the paper by Stevens, Myers and Constantine of 1974, <https://en.wikipedia.org/wiki/Coupling_(computer_programming)>
+- IEEE Computer Society, "Computer Pioneers": "Larry L. Constantine", <https://history.computer.org/pioneers/pdfs/C/Constantine.pdf>
 - David L. Parnas: "On the Criteria To Be Used in Decomposing Systems into Modules", Communications of the ACM 15 (12), December 1972, <https://www.laputan.org/pub/papers/p1053-parnas.pdf>
 - Python, PEP 8, "Style Guide for Python Code", section "Descriptive: Naming Styles", <https://peps.python.org/pep-0008/>
 - The Go Programming Language Specification, "Exported identifiers", <https://go.dev/ref/spec#Exported_identifiers>

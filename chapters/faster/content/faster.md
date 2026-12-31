@@ -26,7 +26,7 @@ Now guess before you go on. A search reads the files, splits them into words, bu
 
 You are in good company if you are wrong. In 1974, Donald Knuth wrote about programmers who had begun to use measuring tools, and what they all found out: "their intuitive guesses fail" [1]. On the same page stands the famous sentence that "premature optimization is the root of all evil" [1]. It is often quoted as an excuse to ignore speed. Knuth went on to say that a small part of a program is worth the effort, about three percent, and that you should work on it once you have found it.
 
-Without colleagues, nobody will tell you that you are repairing the television. Only a measurement does. An AI writes you "a faster version" of any function in half a minute. It may really be faster. It may also be the wrong function, or give other results. You need the same tools either way.
+Nobody will tell Milan that this weekend goes into the television. Only a measurement does. The same holds for "a faster version" of some function that an AI writes in half a minute. It may really be faster. It may also be the wrong function, or give other results.
 
 ## Measuring running time and its spread
 
@@ -219,11 +219,36 @@ Python and Rust do not know each other's strings or lists. They meet on neutral 
 
 ### A library with Cargo
 
-Copy the whole folder first, so that we can compare old and new later. Then copy the new `splitter/` with its three files from the folder `faster` of the repository of examples, and look at them with us. The old `split.rs` and `split.c` are no longer needed, and Git still has them.
+This time, files of yours will be replaced, so take the steps from chapter @source-to-machine: commit your own work, then make a branch. Copy the whole folder too, so that we can compare old and new later:
 
 ```console {os="Linux, macOS"}
+$ git add big.py bench.py query/bench_test.go
+$ git commit -m "Tools for measuring"
+$ git switch -c faster
 $ cp -r ../aimee ../before
 ```
+
+Then copy from the folder `faster` of the repository of examples: `Makefile`, `README.md`, `.gitignore`, `text.py`, `test_splitter.py`, `bench_split.py`, `quick.py` and, into your `splitter/`, the files `Cargo.toml`, `Cargo.lock` and `src/lib.rs`.
+
+```console {os=all}
+$ git diff --stat
+ .gitignore       |  9 +++++++--
+ Makefile         | 13 ++++++++-----
+ README.md        |  9 ++++++---
+ test_splitter.py | 39 +++++++++++++++++++++++++++++++++------
+ text.py          | 38 +++++++++++++++++++++++++++++++++++++-
+ 5 files changed, 91 insertions(+), 17 deletions(-)
+```
+
+One loss is certain: `git diff Makefile` shows your target `check` from the last exercise with a minus. Type or copy its lines to the end of the new `Makefile`, without the minus. **What changed**, in the order in which we read it:
+
+| File | What it does |
+|---|---|
+| `splitter/src/lib.rs` | new: the splitter as a library, 81 lines |
+| `text.py` | loads the library and calls it; the old way is still there |
+| `Makefile` | builds the library as `bin/splitter.so`, beside the two programs |
+
+`split.rs` stays, and so does `bin/split`. It reads a text and writes words, which a library cannot do on the command line. Chapter @operating-system uses it.
 
 The splitter will need three libraries from other people, so it becomes a Cargo project. `splitter/Cargo.toml` says what it is made of:
 
@@ -337,7 +362,7 @@ def split(text: str) -> list[str]:
 
 Such a second way is called a *fallback*. A Python text can contain half a character, which UTF-8 does not allow. `"surrogatepass"` lets it through, Rust refuses it and returns the null pointer, and Python does the work. All other modules still call `split` and notice nothing.
 
-In the `Makefile`, a rule for `bin/splitter.so` replaces the one for `bin/split`. It calls Cargo and copies the result, whose name differs between Linux and macOS:
+In the `Makefile`, the rule for `bin/splitter.so` stands beside the one for `bin/split`. It calls Cargo and copies the result, whose name differs between Linux and macOS:
 
 ```make {file=Makefile}
 bin/splitter.so: $(RUST_FILES)
@@ -346,7 +371,7 @@ bin/splitter.so: $(RUST_FILES)
 	cp splitter/target/release/libsplitter.$(SUFFIX) bin/splitter.so
 ```
 
-`--locked` insists on the exact versions in `Cargo.lock`. Copy the `Makefile` too, along with `text.py`, `bench_split.py`, `test_splitter.py` and `.gitignore`.
+`--locked` insists on the exact versions in `Cargo.lock`.
 
 ### The result, and a disappointment
 
@@ -425,7 +450,7 @@ Now all characters agree, and so does the accent of chapter @memory:
 ```console {os="Linux, macOS"}
 $ make test
 ...
-50 passed, 3 xfailed in 5.52s
+51 passed, 3 xfailed in 4.67s
 $ python3 -c 'from text import split; print(split("cafe\u0301"))'
 ['café']
 ```
@@ -497,38 +522,62 @@ So keep the dangerous place small. In our library, `unsafe` stands in two functi
 
 ## When to stop
 
-The splitter is three times as fast. Milan does not care about the splitter. Milan cares about the search, so the last measurement is always the whole. We had about 600 milliseconds, of which about 280 were splitting. A third of 280 is a little over 90. Calculate what you expect, then measure:
+The splitter is three times as fast. Milan does not care about the splitter. Milan cares about the search, so the last measurement is always the whole. And we owe Milan a question that we skipped on the way to Rust: how far would Python alone have got?
 
-```console {os="Linux, macOS"}
-$ python3 bench.py "python3 ../before/aimee.py --notes big search ladder" "python3 aimee.py --notes big search ladder"
- fastest   middle  slowest  (milliseconds)
-   560.4    589.9    811.3  1 python3 ../before/aimee.py --notes big search ladder
-   373.6    403.1    498.8  2 python3 aimee.py --notes big search ladder
+Look at the data once more. Most parts of a text are plain words, and `trim` has nothing to cut off there. `isalnum` answers with a single call, written in C, whether a part has only letters and digits. In `quick.py`, this one line replaces the one with `trim`:
+
+```python {file=quick.py}
+        # Most parts are letters and digits only, so there is nothing to cut off.
+        word = part if part.isalnum() else text.trim(part)
 ```
 
-The search is about one and a half times as fast, in the fastest run as in the middle one, and that fits the calculation. Then we tried the same with our forty notes:
-
 ```console {os="Linux, macOS"}
-$ python3 bench.py "python3 ../before/aimee.py --notes collection search ladder" "python3 aimee.py --notes collection search ladder"
+$ python3 quick.py big
  fastest   middle  slowest  (milliseconds)
-    44.4     48.9     54.3  1 python3 ../before/aimee.py --notes collection search ladder
-    49.8     51.5     55.7  2 python3 aimee.py --notes collection search ladder
+   190.5    196.2    239.6  Python
+   122.9    124.0    137.0  quick
+    65.5     68.1     76.6  Rust
 ```
 
-With forty notes, the new Aimee is slower by a few milliseconds. Loading `ctypes` and the library costs more than the fast splitting saves. Nobody will feel it, but it belongs in the report.
+One line, one and a half times as fast, and the words are the same. It is the idea of the way for ASCII: recognize the common case and do little for it. Now the whole search. Make a third copy with `cp -r ../before ../quick` and change that line in `split`, in its `text.py`. There, `trim` stands without `text.` in front. Calculate what you expect, then measure:
+
+```console {os="Linux, macOS"}
+$ python3 bench.py "python3 ../before/aimee.py --notes big search ladder" "python3 ../quick/aimee.py --notes big search ladder" "python3 aimee.py --notes big search ladder"
+ fastest   middle  slowest  (milliseconds)
+   539.6    552.3    577.6  1 python3 ../before/aimee.py --notes big search ladder
+   451.4    461.9    571.7  2 python3 ../quick/aimee.py --notes big search ladder
+   378.8    387.4    477.0  3 python3 aimee.py --notes big search ladder
+```
+
+The library makes the search 1.4 times as fast, and more than half of that gain was to be had with one line of Python. Then we tried the same with our forty notes:
+
+```console {os="Linux, macOS"}
+$ python3 bench.py "python3 ../before/aimee.py --notes collection search ladder" "python3 ../quick/aimee.py --notes collection search ladder" "python3 aimee.py --notes collection search ladder"
+ fastest   middle  slowest  (milliseconds)
+    48.1     51.0     66.1  1 python3 ../before/aimee.py --notes collection search ladder
+    47.9     51.5     54.1  2 python3 ../quick/aimee.py --notes collection search ladder
+    52.0     54.3     63.7  3 python3 aimee.py --notes collection search ladder
+```
+
+With forty notes, the version with the library is slower by a few milliseconds. Loading `ctypes` and the library costs more than the fast splitting saves. Nobody will feel it, but it belongs in the report.
 
 Was it worth it? Put both sides on paper:
 
-| Benefit | Effort |
-|---|---|
-| 0.2 seconds per search in 2,000 notes | an afternoon |
-| 20 searches a day: 4 seconds a day, about 25 minutes a year | three dependencies, one of theirs, and all updates |
-| nothing with forty notes | Rust on every computer that builds Aimee |
-| | two functions with `unsafe`, for good |
+| | One line of Python | Library in Rust |
+|---|---|---|
+| A search in 2,000 notes | 0.09 seconds less | 0.16 seconds less |
+| 20 searches a day, for a year | about 11 minutes | about 20 minutes |
+| A search in forty notes | the same | a little slower |
+| Work | a minute | an afternoon |
+| To maintain | nothing | three dependencies, one of theirs, and all updates |
+| To build Aimee | nothing new | Rust on every computer |
+| Dangerous places | none | two functions with `unsafe`, for good |
 
-For Milan alone, hardly. For a service that splits the notes of many people all day, which is where Aimee is going, it looks better. Security people decide in the same way. They ask how likely the damage is and how large, and compare that with the price of the protection. Otherwise they lock the window of an empty garage while the front door stands open. The chapter ["Assessing Risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book shows how to put such a list in order.
+We built the right column first because we wanted to show you how two languages meet. In your own project, begin on the left, with the cheapest thing that could work, and measure before you go on.
 
-Before you start, write down a goal: "a search in 2,000 notes takes less than half a second". When it is reached, stop. Without a goal there is always one more function to polish. Stop as well when the profile has become flat, with no single function standing out, and when the next step would make the code hard to read. Otherwise go on in this order:
+For Milan alone, the library was hardly worth it. For a service that splits the notes of many people all day, which is where Aimee is going, it looks better. Security people decide in the same way. They ask how likely the damage is and how large, and compare that with the price of the protection. Otherwise they lock the window of an empty garage while the front door stands open. The chapter ["Assessing Risks"](https://github.com/rbe/security-book/blob/main/chapters/risks/content/risks.md) of the Security Book shows how to put such a list in order.
+
+Before you start, write down a goal: "a search in 2,000 notes takes less than half a second". The line in Python has reached this one. When a goal is reached, stop. Without a goal there is always one more function to polish. Stop as well when the profile has become flat, with no single function standing out, and when the next step would make the code hard to read. Otherwise go on in this order:
 
 1. **Do not do the work.** Aimee builds the whole index anew for every search. No splitter, however fast, beats an index that is still there from the last time.
 2. **Choose a better algorithm or data structure,** as in chapters @algorithms and @data-structures.
@@ -544,17 +593,18 @@ The first point is waiting for a program that keeps running between two searches
 
 The splitter has been dealt with. Order these by the time they take in the new Aimee, before you look: reading the files, waiting for the Go program, `build`, `split`. Then run the profiler with `-s tottime` on the search in `big`.
 
-### Part B: faster without Rust (30 minutes)
+### Part B: another line of Python (30 minutes)
 
-Whoever has no Rust gets the fallback. Make `python_split` faster in Python alone.
+`quick.py` asks each part whether it is plain. There is another question, and it helps more: have we seen this part before?
 
-1. Which function does the profile of the *old* version name, and how often is it called?
-2. For most parts, that function has nothing to do. Find a question that costs little and recognizes these parts. The methods of a Python text are listed with `help(str)`.
-3. Write your version as `quick_split` in a new file `quick.py`. Compare its words with those of `python_split` first, for all of `big`, with `assert`. Then measure with `compare`.
+1. How many parts do the 2,000 reports have, and how many *different* ones? Guess first. Then count, with `normalize(text).split()` and a set.
+2. `trim` is a pure function in the sense of chapter @styles. What may you therefore do with its answers? The module `functools` has something ready-made for it.
+3. Write your version as `cached_split` in a new file `cached.py`, modeled on `quick.py`. Compare its words with those of `python_split` first, for all of `big`, with `assert`. Then measure all four versions with `compare`.
+4. Predict what happens if you put both ideas in one line, `isalnum` first. Measure that too.
 
 ### Part C: decide (10 minutes)
 
-Now you have three versions. Was the library in Rust worth it for Milan? Give your answer in three sentences with at least two measured numbers.
+Milan's goal is half a second for a search in 2,000 reports. With which version would you have stopped, and what would you tell Milan about the others? Give your answer in three sentences with at least two measured numbers. Then name one thing about the folder `big` that makes your line from part B look better than it would be with real reports.
 
 ### Part D: let an AI try (15 minutes)
 
@@ -575,24 +625,25 @@ Give an AI `index.py` and ask for a faster `build`. Before you run its answer, w
 
 `build` leads, together with the `add` that it calls 600,000 times. Then comes the wait for Go. No single function takes most of the time any more.
 
-**Part B.** It is `trim`, with almost 800,000 calls. If a part has only letters and digits, there is nothing to cut off, and `isalnum` answers that with a single call:
+**Part B.** There are about 604,000 parts and only 2,433 different ones. The same inputs always give the same result, so an answer that was worked out once can be kept. `cache` does that, with a dictionary inside:
 
-```python {file=quick.py}
-        # Most parts are letters and digits only, so there is nothing to cut off.
-        word = part if part.isalnum() else text.trim(part)
+```python {file=cached.py}
+trim = cache(text.trim)
 ```
 
-```console {os=all}
-$ python3 quick.py big
+```console {os="Linux, macOS"}
+$ python3 cached.py big
+CacheInfo(hits=601567, misses=2433, maxsize=None, currsize=2433)
  fastest   middle  slowest  (milliseconds)
-   204.3    214.3    221.1  Python
-   134.2    139.4    146.6  quick
-    68.9     73.1     79.4  Rust
+   193.2    200.1    259.8  Python
+   123.9    129.3    131.4  quick
+    87.8     89.8    106.7  cached
+    66.2     71.1    109.7  Rust
 ```
 
-One line gives a factor of 1.5. It is the same idea as the way for ASCII in Rust: recognize the common case and do little for it.
+`misses` counts how often `trim` really ran. This line leaves Rust only a third ahead. Both ideas together were slower than `cache` alone on our machine, about 96 milliseconds: the question with `isalnum` now costs more than the look into the dictionary that it saves.
 
-**Part C.** One possible answer: the line in Python saves about 75 of 215 milliseconds and costs nothing. The library saves about 65 more and brings three dependencies and `unsafe`. For Milan, the line in Python would have been enough, and if we had tried it first, we might have stopped there.
+**Part C.** One possible answer: with the line from `quick.py`, a search took 0.46 seconds, which reaches the goal, so we would have stopped there. The library brings it to 0.39 seconds, for three dependencies and `unsafe`. The folder `big` is mixed from forty notes, so its words repeat far more often than in real reports, and a cache lives from repetition. This one also never forgets anything. In a program that runs for weeks, it needs a limit, which `lru_cache` has.
 
 **Part D.** `build` without the splitting takes about 0.2 seconds under the profiler, and less without it. Typical suggestions are `defaultdict`, `setdefault`, or going through `set(split(text))`, so that a word that occurs twice in a note is added only once. Whether that helps, your benchmark says.
 
@@ -601,9 +652,9 @@ One line gives a factor of 1.5. It is the same idea as the way for ASCII in Rust
 ### How to check your solution
 
 - Beside each measured number stands your prediction.
-- Part B: the `assert` passes before anything is measured. For the counter-check, use `part.isascii()` as the question. The `assert` must fail, because `shed.` is ASCII and has a full stop.
+- Part B: the `assert` passes before anything is measured. For the counter-check, use `part.isascii()` in place of `part.isalnum()` in `quick.py`. The `assert` must fail, because `shed.` is ASCII and has a full stop.
 - The gain is larger than the difference between twins, in the column "fastest" and in the column "middle".
-- `make test` still ends with `50 passed, 3 xfailed`.
+- `make test` still ends with `51 passed, 3 xfailed`.
 
 ## Summary
 
@@ -613,7 +664,7 @@ One line gives a factor of 1.5. It is the same idea as the way for ASCII in Rust
 - Memory is slow, the cache is fast and works in lines. Data that is used together should lie together.
 - Through the rules of C, one language calls another. Nobody checks the types there, and each call has a price.
 - `unsafe` marks the places where a person takes over from the compiler. Keep them few, small and explained.
-- A faster language does not repair a slow plan.
+- A faster language does not repair a slow plan. Try the cheapest change first: one line of Python won more than half of what the library won.
 
 Milan's search now takes 0.4 seconds, and the way of reading files is still the simple one. The old freezer has been switched off. The peas were eaten the same evening, under the light of the television.
 

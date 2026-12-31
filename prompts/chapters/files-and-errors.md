@@ -3,7 +3,7 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can read and write files so that nothing is lost when something fails, and so that the message helps the person who reads it.
-- **Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust).
+- **Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust), and Go in part D of the exercise.
 - **Why it matters:** Alone: nobody else has a copy of the lost file. With AI: an AI tends to write the smooth path first, so the question "what if it stops here?" has to come from the reader.
 - **Languages:** Python leads. Go and Rust solve one small task, the first line of several files, because they return errors as values.
 - **Aimee:** before: the state of chapter @numbers-and-text, one file `notes.txt`. After: the module `notes.py` with `read_folder`, `title_of`, `date_of`, `new_path` and `save`; the option `--notes FOLDER`, by default `notes`; `list` and `find` print the file name and the title; `add` makes one file per note; `move.py` moves the lines of `notes.txt` into the folder.
@@ -27,6 +27,8 @@ A robot vacuum cleaner pulls the cable of a laptop without a battery, while a pr
   `ask.py`: `ValueError` asks again, `EOFError` goes to the caller. The family of `OSError`. `except Exception` hides a misspelled name. `title.py`.
   - On the way up
   - Catch by name
+  - Raise one yourself
+    `parse_price` in `price.py` with `PriceError`, a kind of `ValueError`. When to raise, when to return `None`.
 - Errors as values in Go
   `title.go`. `nil`, `fmt.Errorf`, `%w`. The underscore throws an error away.
   - What Go lets you overlook
@@ -34,14 +36,15 @@ A robot vacuum cleaner pulls the cable of a laptop without a battery, while a pr
   `title.rs`. `Ok`, `Err`, `?`. What the compiler refuses, what it only warns about, `unwrap`. A table of the three languages.
   - Can you overlook it here?
 - Handle an error or pass it on
-  Expected failure or programming mistake. `read_folder` reports and goes on. `glob` on a missing folder gives an empty list. The option `--notes`, the new `main`, messages, standard error, exit code. When in doubt, no.
+  Expected failure or programming mistake. Who handles an error. When in doubt, no.
   - Let the name say that it can fail
-    `price.py`. The prefixes `maybe`, `try` and `must`, one meaning each. Java and Swift let the compiler remind the caller.
-  - Aimee reads a folder
+    `maybe_price`. The prefixes `maybe`, `try` and `must`, one meaning each, one line for Python, Rust and Go. @types explains `maybe` in full.
+  - When in doubt, no
+- Aimee reads a folder: an option, two outputs, an exit code
+  `read_folder` reports and goes on. `glob` on a missing folder gives an empty list. The option `--notes`, the new `main`, messages. Ends with a check of the state, as in @numbers-and-text.
   - Aimee gets an option
   - The last one who can say something
   - Two outputs and a number
-  - When in doubt, no
 - Replace a file safely
   The temporary file, `flush`, `fsync`, `os.replace`, `finally`. The price and the limits. File names from foreign text. `add` and `move.py`.
   - What it costs, and what it does not do
@@ -57,8 +60,10 @@ A robot vacuum cleaner pulls the cable of a laptop without a battery, while a pr
 - Part A: `change.py` ends without warning at line 4, and the file is empty (10 minutes)
 - Part B: write `change_all.py`, which changes a text in all notes of a folder with `save` (35 minutes)
 - Part C: stop `save` at three places, predict and look (25 minutes)
+- Part D: `parsePrice` in Go, with a start file and a test in `code/price/`, solution in `code/price/solution/` (15 minutes)
 
 ## Take care
+- This is the longest chapter of part I. What is added must replace something.
 - After Ctrl and C, `with` still closes the file, so four lines are left. After `os._exit(1)` or a power failure, the file has 0 bytes, because the text was still in the buffer.
 - `os._exit` skips `finally`, so the temporary file stays. That is intended in part C.
 - `Path.glob` and `iterdir` differ for a missing folder: an empty list, and a `FileNotFoundError`.
@@ -76,22 +81,19 @@ path (Dateipfad), exception (Ausnahme), error value (Fehlerwert), result type (E
 - Python documentation, "Built-in Functions", function `open`, <https://docs.python.org/3/library/functions.html#open>
 - Python tutorial, "Input and Output", <https://docs.python.org/3/tutorial/inputoutput.html>
 - Python documentation, "Built-in Exceptions", <https://docs.python.org/3/library/exceptions.html>
+- Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
 - Go documentation, "Frequently Asked Questions", "Why does Go not have exceptions?", <https://go.dev/doc/faq#exceptions>
 - Rob Pike: "Errors are values", The Go Blog, 12 January 2015, <https://go.dev/blog/errors-are-values>
 - Damien Neil, Jonathan Amsterdam: "Working with Errors in Go 1.13", The Go Blog, 2019, <https://go.dev/blog/go1.13-errors>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Recoverable Errors with Result", <https://doc.rust-lang.org/book/ch09-02-recoverable-errors-with-result.html>
 - Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "To panic! or Not to panic!", <https://doc.rust-lang.org/book/ch09-03-to-panic-or-not-to-panic.html>
 - Ding Yuan and others: "Simple Testing Can Prevent Most Critical Failures", OSDI 2014, <https://www.usenix.org/conference/osdi14/technical-sessions/presentation/yuan>
-- Microsoft, .NET documentation, "Exceptions and Performance", section "Try-Parse Pattern", <https://learn.microsoft.com/dotnet/standard/design-guidelines/exceptions-and-performance>
 - Rust, standard library, trait `TryFrom`, <https://doc.rust-lang.org/std/convert/trait.TryFrom.html>
 - Go documentation, package `regexp`, function `MustCompile`, <https://pkg.go.dev/regexp#MustCompile>
-- The Java Language Specification, Java SE 25, section 11.2, "Compile-Time Checking of Exceptions", <https://docs.oracle.com/javase/specs/jls/se25/html/jls-11.html>
-- The Swift Programming Language, "Error Handling", <https://docs.swift.org/swift-book/documentation/the-swift-programming-language/errorhandling/>
-- Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 - OWASP Top 10:2025, "A10:2025 Mishandling of Exceptional Conditions", <https://owasp.org/Top10/2025/A10_2025-Mishandling_of_Exceptional_Conditions/>
+- Python documentation, "sys: System-specific parameters and functions", <https://docs.python.org/3/library/sys.html>
 - Linux manual page rename(2), <https://man7.org/linux/man-pages/man2/rename.2.html>
 - Linux manual page fsync(2), <https://man7.org/linux/man-pages/man2/fsync.2.html>
-- Python tutorial, "Errors and Exceptions", <https://docs.python.org/3/tutorial/errors.html>
 - Python documentation, "os: Miscellaneous operating system interfaces", <https://docs.python.org/3/library/os.html>
 - Go documentation, package `os`, function `Rename`, <https://pkg.go.dev/os#Rename>
 - Apple, manual page fsync(2) of macOS, <https://github.com/apple-oss-distributions/xnu/blob/main/bsd/man/man2/fsync.2>

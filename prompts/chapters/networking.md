@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapter @concurrency, with `aimeed` and its index, and chapter @operating-system. You need Go, Python, Rust with Cargo, `curl`, and for TLS also OpenSSL 3.
 - **Why it matters:** Alone: when something fails, you find out yourself which station is to blame. With AI: AI services are services on a network too, and generated code likes to assume that they always answer.
 - **Languages:** Go leads and answers. Python asks, Rust reads the same answer, a small Go client shows the silent zero value.
-- **Aimee:** before: `aimeed` answers queries from standard input. After: `aimeed` answers on `127.0.0.1:8080` with `GET /search`, `GET /notes/{name}` and `POST /notes`. Package `api` is the HTTP part and knows only the interface `api.Notes`; package `folder` implements it with files and the index. Setting `AIMEE_PORT`.
+- **Aimee:** before: `aimeed` answers queries from standard input. After: `aimeed` answers on `127.0.0.1:8080` with `GET /search`, `GET /notes/{name}` and `POST /notes`. Package `api` is the HTTP part and knows only the interface `api.Notes`; package `folder` implements it with files and the index. Setting `AIMEE_PORT`. The reader writes `query.Wanted` first, with `query/wanted_test.go` as the check, and then copies the rest on a branch. The copy leaves out the folder `query`, so the reader's own parser stays.
 - **People:** Vint Cerf and Robert Kahn.
 - **Security Book:** `network-and-command-line`: layers, addresses and ports, in the section on addresses; `traffic-analysis`: what an eavesdropper sees, in the section on TLS.
 - **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. macOS and Windows were not tried out.
@@ -19,9 +19,9 @@ The heating app says "Something went wrong", because the certificate of the manu
   - Give Aimee a door
   The scene. Client and server as roles. The figure with the stations. Aimee gets a door, first question with `curl`.
 - Addresses, ports and names (DNS)
-  Parts of an address, loopback, port in use, why there is no setting for the address, DNS and its memory. Two stations, two messages. Link to the Security Book.
+  Parts of an address, IPv4 and IPv6 (`127.0.0.1`, `::1`), loopback, port in use, why there is no setting for the address, DNS and its memory. Two stations, two messages. Link to the Security Book.
 - TCP in brief
-  Unreliable packets, reliable stream. The ten packets of one question. A stream has no borders.
+  Unreliable packets, reliable stream. The ten packets of one question. A stream has no borders. UDP in two sentences, and HTTP/3, which runs over QUIC and so over UDP.
 - HTTP by hand
   - The status says whose turn it is
   - The server side
@@ -56,19 +56,21 @@ The heating app says "Something went wrong", because the certificate of the manu
 - Part D: add a field without breaking the old clients, alone (30 minutes)
 
 ## Take care
-- The address is fixed to the loopback, because there is no login yet. @web-application changes that.
+- The address is fixed to the loopback, because there is no login yet. @login changes that.
 - encryption, digital signature and certificate are explained here, but their glossary entries belong to @secure-programs.
 - Python checks authorities strictly: without `keyUsage`, it refuses the practice authority that `curl` accepts.
 - The dates of Let's Encrypt age. Check them before a release.
 - Under `fence.conf`, `POST /notes` needs `ReadWritePaths` and the right of the group to write.
 
 ## New terms
-client, server, protocol (Protokoll), port, DNS, TCP, HTTP, statelessness (Zustandslosigkeit), TLS, serialization (Serialisierung), JSON, API (Programmierschnittstelle), REST, backward compatibility (Abwärtskompatibilität), API versioning (API-Versionierung), timeout (Zeitgrenze)
+client, server, protocol (Protokoll), IP address (IP-Adresse), port, DNS, TCP, UDP, HTTP, statelessness (Zustandslosigkeit), TLS, serialization (Serialisierung), JSON, API (Programmierschnittstelle), REST, backward compatibility (Abwärtskompatibilität), API versioning (API-Versionierung), timeout (Zeitgrenze)
 
 ## Sources
 - Paul Mockapetris: RFC 1034, "Domain names - concepts and facilities", 1987, <https://www.rfc-editor.org/rfc/rfc1034>
 - RFC 9293, "Transmission Control Protocol (TCP)", 2022, <https://www.rfc-editor.org/rfc/rfc9293>
 - Barry M. Leiner, Vinton G. Cerf, Robert E. Kahn and others: "A Brief History of the Internet", Internet Society, <https://www.internetsociety.org/internet/history-internet/brief-history-internet/>
+- Jon Postel: RFC 768, "User Datagram Protocol", 1980, <https://datatracker.ietf.org/doc/html/rfc768>
+- Mike Bishop (editor): RFC 9114, "HTTP/3", 2022, <https://www.rfc-editor.org/rfc/inline-errata/rfc9114.html>
 - CERN, "A short history of the Web", <https://home.cern/science/computing/the-birth-of-the-web/short-history-web/>
 - Tim Berners-Lee: "The Original HTTP as defined in 1991", <https://www.w3.org/hypertext/WWW/Protocols/HTTP/AsImplemented.html>
 - RFC 9110, "HTTP Semantics", 2022, section 3.3, <https://www.rfc-editor.org/rfc/rfc9110.html>

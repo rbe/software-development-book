@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @containers and @networking. Start with your state from chapter @containers. An account with a provider is not needed: everything can be rehearsed on your own computer.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH 10.2, Caddy 2.11.9, Pebble 2.10.3 and PostgreSQL 18, on 29 December 2026. The rented server was a container on the same computer, set up by the files in `rehearsal/`. We rented nothing. So these things were not tried out: a real bill, a provider's console and firewall, a region, real DNS, a certificate from a public authority, and the restart of a server. Neither were macOS and Windows. All prices are invented. Laws and other people's documentation: state of December 2026.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH 10.2, Caddy 2.11.9, Pebble 2.10.3 and PostgreSQL 18, on 29 December 2026. The rented server was a container on the same computer, set up by the files in `rehearsal/`. The tunnels in [the section on reaching Aimee at home](#reach-it-without-making-it-public) were run on 31 December 2026 without containers: with OpenSSH 10.2 and WireGuard (`wireguard-go`) between three separate networks on one computer, which played the home, the server and the road. We rented nothing. So these things were not tried out: a real router at home, a real telephone, a real bill, a provider's console and firewall, a region, real DNS, a certificate from a public authority, and the restart of a server. Neither were macOS and Windows. All prices are invented. Laws and other people's documentation: state of December 2026.
 
 ## Somebody else's computer: what the cloud is
 
@@ -14,7 +14,9 @@ The program works. It is only in the wrong place. It needs a computer that never
 
 You can rent such a computer. That is the core of the **cloud**: somebody else's computers, rented through a web page or a program, in minutes and by the hour. The US standards institute NIST wrote down in 2011 what makes the difference to ordinary renting [1]. You help yourself, without a phone call. The service is reached over the network. Many customers share the machines. You can get more or less of it quickly. And what you use is measured, which is a polite way of saying: billed.
 
-Along with the computer, somebody who works alone rents the night shift of a whole team, and gets the bill too. An AI adds a danger: it writes a complete setup in a minute, and it looks finished. That a database in it is open to the world, or costs many times what you need, is not an error message anywhere. You notice it on the bill, or in the newspaper.
+The night shift of a whole team comes along with the computer, and so does its bill. And a setup is quickly written: an assistant delivers a complete one in a minute, and it looks finished. That a database in it is open to the world, or costs many times what you need, is not an error message anywhere. You notice it on the bill, or in the newspaper.
+
+What will be in public at the end of this chapter? A small Aimee. It has the pages, the login, the search for words, and the invented collection. It has no models, so it does not find by meaning, and it answers no questions in sentences. The models would need a much larger server, and Fenna's own notes have no business on a server for practice. How Fenna gets at them all the same, at hive 7, is a section of its own: [reach it without making it public](#reach-it-without-making-it-public).
 
 Many companies rent out such computers. This book names no favorite, and the steps work with any of them. The names differ, though, so here is a small dictionary. The words on the right are what you look for in your provider's web interface, the *console*:
 
@@ -90,7 +92,23 @@ The function has forgotten the first call. Real services often keep a process fo
 
 A rented server costs money from the first hour, and mistakes on it are public. So we rehearse. `rehearsal/compose.yaml` builds a small cloud on your computer from three containers: a server with nothing but SSH and Podman, an authority that signs certificates, and the service for functions. Their network plays the Internet, and in it the server is called `aimee.test`. Names that end in `.test` are reserved for such trials and lead nowhere in the real DNS [3].
 
-Copy the files of this chapter from the folder `cloud` of the [examples](https://github.com/rbe/software-development-examples) over your state. Then build the image of Aimee, make a key for the server, and start the small cloud:
+Commit your work, make a branch with `git switch -c cloud`, and copy the folder `cloud` of the [examples](https://github.com/rbe/software-development-examples) over your state. Then look, as in section @copy-a-new-state-and-keep-your-own:
+
+```console {os="Linux, macOS"}
+$ git diff --stat
+$ git status --short -uall
+```
+
+In our folder, 5 old files change and 23 new ones arrive. If your `Makefile` or `.gitignore` had lines of your own, put them back. `aimeed` itself has not changed at all. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `public.yaml`, `front/Caddyfile` | what runs on the server, and what stands in front |
+| `prepare.sh` | prepares a new server, once |
+| `rehearsal/` | the small cloud on your own computer |
+| `cmd/aimee-bill/`, `prices/` | calculate a month before you pay for it |
+
+Now build the image of Aimee, make a key for the server, and start the small cloud:
 
 ```console {os="Linux, macOS"}
 $ podman build -t localhost/aimee .
@@ -154,7 +172,7 @@ How does the authority know that the name is yours? Caddy asks for a certificate
       TZ: ${TZ:-UTC}
 ```
 
-It is the image from chapter @containers, unchanged. With an address that begins with `https`, Aimee sends its cookies only over TLS. The models are missing here on purpose: the language model needs 4 GB of memory, and that would decide the price of the server.
+It is the image from chapter @containers, unchanged. With an address that begins with `https`, Aimee sends its cookies only over TLS. The models are missing here on purpose: the language model needs 4 GB of memory, and that would decide the price of the server. Without `AIMEE_CHAT`, the page offers no questions, and without `AIMEE_EMBED`, the search goes by words only.
 
 ### Bring it there
 
@@ -200,6 +218,75 @@ On the real server, one thing comes before all this: the DNS entry, from your na
 
 > **Remember:** On a public server, only the program in front has open ports. Prove it from outside, because from the server itself everything looks reachable.
 
+## Reach it without making it public
+
+The collection in public is invented. Fenna's real notes name neighbors and prices, and the models are at home as well. So turn the question around. Can one person get from the road into the kitchen, and nobody else?
+
+The computer at home sits behind a router that lets nobody in. But it may call out, and a connection that it has opened itself carries data in both directions. At home, your Aimee runs on port 8080, as in chapter @containers. Open a second terminal there:
+
+```console {os="Linux, macOS"}
+$ ssh -N -R 8090:127.0.0.1:8080 server
+```
+
+`-R` asks the server to open its port 8090, and to pass on to your computer whatever arrives there. `-N` means that no command shall run. The line prints nothing and stays. Now predict what the server itself gets at this port:
+
+```console {os="Linux, macOS"}
+$ ssh server curl -sS http://127.0.0.1:8090/login
+Aimee has another address: 127.0.0.1:8080
+```
+
+The way works, because this answer comes from your kitchen. And Aimee refuses. It compares the address in the request with its own (chapter @web-application), and `8090` is not `8080`. Do not weaken this check. Let the way end at the right address, on the laptop that is on the road:
+
+```console {os="Linux, macOS"}
+$ ssh -N -L 8080:127.0.0.1:8090 server
+```
+
+`-L` is the opposite: port 8080 of this laptop leads to port 8090 of the server, and from there home. In its browser, `http://127.0.0.1:8080` shows the login page, and `AIMEE_ADDRESS` stays as it was. A search for `hive` then found a note that existed only at home:
+
+```text
+"title":"Hive 7, treated against mites", "excerpt":"On 14 August, with formic acid. Look again in October."
+```
+
+Two lines are not enough without the counter-check. A stranger tries port 8090 from outside. (203.0.113.5 stands for the address of the server.)
+
+```console {os="Linux, macOS"}
+$ curl http://203.0.113.5:8090/login
+curl: (7) Failed to connect to 203.0.113.5 port 8090 after 0 ms: Could not connect to server
+```
+
+SSH opens such a port only for the server itself, unless its administrator allows more with `GatewayPorts` [7]. A connection that travels inside another, encrypted one is called a **tunnel**. If one computer plays both home and road in your rehearsal, its port 8080 is taken, and the trial ends with the answer to the server. That proves the first half.
+
+### A network of your own: WireGuard
+
+On a telephone, two commands for SSH are no pleasure. There you want a **virtual private network**, VPN for short: devices in different places get a network that only they share, and everything in it travels encrypted through the Internet. WireGuard makes one with very little. Each device has a pair of keys, and a list of the public keys that it knows [8]. This is the file of the computer at home:
+
+```text
+[Interface]
+PrivateKey = ...
+ListenPort = 51820
+
+[Peer]
+PublicKey = ...
+AllowedIPs = 10.8.0.2/32
+```
+
+`Peer` is the telephone, which has the address `10.8.0.2` in the new network. The computer at home is `10.8.0.1`, and the router passes port 51820 on to it. So Aimee needs a new address, and it should listen nowhere else:
+
+```console {os="Linux, macOS"}
+$ AIMEE_LISTEN=10.8.0.1 AIMEE_ADDRESS=http://10.8.0.1:8080 bin/aimeed
+```
+
+`http` is enough here, because the VPN encrypts. From the road, `http://10.8.0.1:8080` showed the login page. The ordinary address of the same computer refused the connection. Then we deleted the telephone's key at home, and the next attempt got no answer at all. The chapter ["Setting Up and Running a VPN"](https://github.com/rbe/security-book/blob/main/chapters/vpn/content/vpn.md) of the Security Book goes through all steps, with the programs for each system.
+
+| | Tunnel through the server | WireGuard to your home |
+|---|---|---|
+| It needs | the rented server | a router that passes one port on, and a public address at home |
+| Who could read along | whoever controls the server, because both tunnels end there | only the two ends |
+| Strangers find | SSH, which is open anyway | nothing: a packet without a known key got no answer |
+| It suits | a laptop, now and then | a telephone, every day |
+
+Both have the same price. A computer at home has to be on, day and night, with its lid open, and it wants updates. Each device has a key that you must look after. If the telephone is lost, delete its key at home the same day. Until then, whoever finds it unlocked is Fenna, for as long as the login lasts.
+
 ## A managed database
 
 Aimee's notes lie in an SQLite file on the disk of the server. Many guides would now tell you to rent a database. What would you get for that?
@@ -224,7 +311,7 @@ $ podman run --rm --network rehearsal_internet docker.io/library/postgres:18 psq
 (1 row)
 ```
 
-It works, and that is the trouble. `f` stands for false: this connection is not encrypted, and nobody said so. By default, the library behind `psql` tries TLS first and goes on without it if that fails [7]. Add `sslmode=verify-full` to the text in quotation marks, and you get `server does not support SSL, but SSL was required`. With this setting, the program also checks the certificate and the name. It belongs into every line that leads to a rented database. End the trial with `podman rm -f -v database`.
+It works, and that is the trouble. `f` stands for false: this connection is not encrypted, and nobody said so. By default, the library behind `psql` tries TLS first and goes on without it if that fails [9]. Add `sslmode=verify-full` to the text in quotation marks, and you get `server does not support SSL, but SSL was required`. With this setting, the program also checks the certificate and the name. It belongs into every line that leads to a rented database. End the trial with `podman rm -f -v database`.
 
 Does Aimee need one? Not now. One program writes to it, the file is small, and a daily copy is enough, which we set up in chapter @operations. You rent a database when several servers must write to the same data, or when an hour without it costs more than a year of rent. Decision record 9 in `docs/decisions/` says so, with its reasons.
 
@@ -255,12 +342,14 @@ SSH can be divided as well. Suppose a friend should see whether everything runs 
 restrict,command="podman ps" ssh-ed25519 AAAA...
 ```
 
-`command` says what this key starts, whatever the visitor asks for, and `restrict` switches off everything else that SSH can do [8]. `rehearsal/ssh-config` has an entry `server-look` for it. Your friend tries to read the settings and gets the list of containers:
+`command` says what this key starts, whatever the visitor asks for, and `restrict` switches off everything else that SSH can do [10]. `rehearsal/ssh-config` has an entry `server-look` for it. Your friend tries to read the settings and gets the list of containers:
 
 ```console {os="Linux, macOS"}
 $ ssh server-look cat aimee/.env
 CONTAINER ID  IMAGE                           COMMAND  ...
 ```
+
+A key that only holds [the tunnel](#reach-it-without-making-it-public) open gets a rule of the same kind: `restrict,port-forwarding,permitlisten="8090",permitopen="127.0.0.1:8090",command="false"`. With it, port 8090 worked as before. For any other port, the server answered `administratively prohibited`.
 
 ## Scaling
 
@@ -273,7 +362,7 @@ Before you scale, measure. `parts/load.go` lets a number of visitors search with
 | 1 | 4,345 |
 | 2 | 5,762 |
 
-(Our test machine, 40 notes, all visitors on the same computer.) The second processor brought a third more, not twice as much. You know the reason from chapter @faster: Amdahl's law, because a part of the work has to wait in line.
+(Our test machine, 40 notes, all visitors on the same computer.) The second processor brought a third more, not twice as much. Is that Amdahl's law from chapter @faster? In part, perhaps: some work has to wait in line. But the 32 visitors ran on the same machine and wanted processors too, so the numbers also show how the two got in each other's way. Our measurement cannot separate these causes. For that, the visitors belong on a second computer.
 
 Now the other side. If the thousand readers of the newspaper all search once a minute, that is 17 searches per second. The smallest server is bored. This is the usual result for a small project, and it is worth more than any plan for growth. What runs full first at a small server is mostly memory or disk, not the processor. `aimeed` took 37 MB in our rehearsal, and Caddy 50.
 
@@ -329,7 +418,7 @@ The left column is what everybody estimates. The right column is what people wri
 
 ### An alarm is not a limit
 
-Every provider can send you a mail when a sum is reached. Set that up first, before the first server, at half of what you would accept. But know what it does. The cost data come hours later: AWS, for example, updates its budgets up to three times a day and warns that you may exceed the threshold before the message arrives [9]. A budget at Google watches and stops nothing. In 2026, Google added a cap that pauses some services, and even that does not act at once and leaves servers and disks running [10]. So look for what is really limited:
+Every provider can send you a mail when a sum is reached. Set that up first, before the first server, at half of what you would accept. But know what it does. The cost data come hours later: AWS, for example, updates its budgets up to three times a day and warns that you may exceed the threshold before the message arrives [11]. A budget at Google watches and stops nothing. In 2026, Google added a cap that pauses some services, and even that does not act at once and leaves servers and disks running [12]. So look for what is really limited:
 
 | Limit | Who enforces it |
 |---|---|
@@ -340,11 +429,11 @@ Every provider can send you a mail when a sum is reached. Set that up first, bef
 
 ## Regions: where the data lies
 
-A **region** is an area in which a provider has data centers, such as Frankfurt or Virginia. You choose it when you order, and at AWS, for example, nothing is copied to another region unless you arrange it [11]. Two things speak for a near one.
+A **region** is an area in which a provider has data centers, such as Frankfurt or Virginia. You choose it when you order, and at AWS, for example, nothing is copied to another region unless you arrange it [13]. Two things speak for a near one.
 
-The first is physics. In glass fiber, light covers about 200,000 kilometers per second. From New York to Sydney and back, that makes 160 milliseconds at best [12], and no money buys a faster answer. A page that asks 50 times one after the other then takes eight seconds.
+The first is physics. In glass fiber, light covers about 200,000 kilometers per second. From New York to Sydney and back, that makes 160 milliseconds at best [14], and no money buys a faster answer. A page that asks 50 times one after the other then takes eight seconds.
 
-The second is the law. As soon as Aimee holds notes about other people, the GDPR applies in the EU: you need a contract with the provider for processing the data [13], and there are extra conditions if they leave the EU [14]. The place alone does not settle it. Under US law, a provider has to hand over data that it controls, whether they lie inside or outside the United States [15]. So ask also to whom the provider belongs. (This is no legal advice.)
+The second is the law. As soon as Aimee holds notes about other people, the GDPR applies in the EU: you need a contract with the provider for processing the data [15], and there are extra conditions if they leave the EU [16]. The place alone does not settle it. Under US law, a provider has to hand over data that it controls, whether they lie inside or outside the United States [17]. So ask also to whom the provider belongs. (This is no legal advice.)
 
 "In Frankfurt" is seldom the whole answer either. Go through all the places where a note can lie:
 
@@ -369,7 +458,7 @@ For Aimee in public, the list is short: the notes are invented. That is the reas
 | the plain function in `look.py` | a function full of the provider's own calls |
 | your own domain name | an address under the provider's name |
 
-You do not have to avoid the right column. Sometimes it saves you months, and never being able to use anything special has a price as well. But decide it, write down why, and know the way out. In the EU, the Data Act helps: a contract may demand at most two months of notice, the move should normally take no more than 30 days, and your data stay available for at least another 30 [16]. From 12 January 2027, switching itself may cost nothing any more [17].
+You do not have to avoid the right column. Sometimes it saves you months, and never being able to use anything special has a price as well. But decide it, write down why, and know the way out. In the EU, the Data Act helps: a contract may demand at most two months of notice, the move should normally take no more than 30 days, and your data stay available for at least another 30 [18]. From 12 January 2027, switching itself may cost nothing any more [19].
 
 A right to move is worth little if you have never tried it. For Aimee, all that matters is in one volume. On the server:
 
@@ -396,11 +485,13 @@ Fill this in for two or three providers before you open an account:
 
 ## Exercise: in public, and gone again
 
-### Part A: your own rehearsal (40 minutes)
+### Part A: your own rehearsal (55 minutes)
 
 Go through "Run Aimee in public" with the practice server. Log in with `curl` or write a small script, and add a note about hive 7. Then prove three things: only ports 80 and 443 lead to Aimee; without a login, nobody reads a note; and `aimee` cannot administer the server.
 
 For the visitor who tries port 8080, you need somebody in the network: `podman run --rm --network rehearsal_internet localhost/rented curl http://aimee.test:8080/`.
+
+Then open the way home from [the section on tunnels](#reach-it-without-making-it-public), with the Aimee on your own computer. Prove that the server reaches it at port 8090, and that the visitor in the network does not.
 
 ### Part B: the limit (20 minutes)
 
@@ -422,10 +513,12 @@ Is everything gone? Check it, delete what is left, and then move into a new, emp
 
 You have an assistant's suggestion for a club of 30 people that wants to share photos: a cluster with three servers, a managed database, a load balancer. Write half a page: what do they need, at which height in the figure would you rent it, what does it cost in both columns, and how do they get out again?
 
+At the end, write a note into your Aimee about what surprised you here, with the word "cloud" in it, so that you find it again.
+
 <details>
 <summary>Hints for the solution</summary>
 
-**Part A.** The connection to port 8080 is refused. For the login, `curl` needs `-c cookies.txt -d name=fenna --data-urlencode 'password=...'`, afterwards `-b cookies.txt`.
+**Part A.** The connections to the ports 8080 and 8090 are refused. For the login, `curl` needs `-c cookies.txt -d name=fenna --data-urlencode 'password=...'`, afterwards `-b cookies.txt`.
 
 **Part B.** The line `question to a model` is in both price lists. 10 a day are 310 in a month, 50 a day 1,550. The large server costs 40 or 45, whether anybody asks or not. The questions cost 0.62 and 3.10 with the first list, 0.93 and 4.65 with the second. The traffic in the first list spoils the worst month either way.
 
@@ -444,24 +537,25 @@ Delete it with `podman volume rm rehearsal_disk`. Then `sh rehearsal/begin.sh` g
 
 ### How to check your solution
 
-- **A:** `curl` names no answer from port 8080 but "Could not connect", and `/search` without the cookie gives the status 401.
+- **A:** For the ports 8080 and 8090, the visitor's `curl` says "Could not connect". On the server, port 8090 says "Aimee has another address". Counter-check: end the first tunnel with Ctrl and C, and the server too gets "Could not connect". `/search` without the cookie gives the status 401.
 - **B:** `aimee-bill` prints its table without a complaint for the variant with the second price list, the rented model and a limit of 20.
 - **C:** After deleting, `curl -K rehearsal/visitor https://aimee.test/login` cannot connect, and `podman ps -a` and `podman volume ls` show nothing with `rehearsal`. On the new server, the note about hive 7 is there, and even your old cookie still works.
 - **D:** Give your half page to somebody who has to pay. They should be able to name the worst month.
 
-At a real provider, stopping is not deleting. AWS, for example, goes on charging for the disk and the fixed address of a stopped server [18]. Delete in this order: first the DNS entry, because the next customer gets your address, and your name would lead to their server. Then the server, its disks, snapshots, addresses, functions, and the API tokens. The counter-check is the bill: look at it after two days and again at the end of the month. Only a bill of zero proves that nothing is running.
+At a real provider, stopping is not deleting. AWS, for example, goes on charging for the disk and the fixed address of a stopped server [20]. Delete in this order: first the DNS entry, because the next customer gets your address, and your name would lead to their server. Then the server, its disks, snapshots, addresses, functions, and the API tokens. The counter-check is the bill: look at it after two days and again at the end of the month. Only a bill of zero proves that nothing is running.
 
 ## Summary
 
 - The cloud is rented computers, by the hour and without a phone call. The provider takes over the lower layers. Accounts and data stay with you at every height.
 - A function without a server suits short jobs that remember nothing. A service with a file on the disk wants a server.
 - In public, one program in front speaks TLS and has the open ports. Everything else is reached only through it.
+- What need not be public can stay at home. A tunnel or a VPN leads there, and it costs a computer that is always on and a key for each device.
 - Rehearse first: the same commands, no bill, no audience.
 - Estimate two months, the usual one and the worst. An alarm tells you about the damage, a limit prevents it.
 - Measure before you scale. One small server carries more than most projects ever need.
 - You can leave only if you have tried the way out. Deleting counts when the bill says so.
 
-Fenna's hive 7 was treated in August. The answer came on the phone, in front of the hive, through a server for a few taler a month. The gloves are still sticky.
+Fenna's hive 7 was treated on 14 August. The search showed the note on the telephone, in front of the hive, through a VPN from the laptop in the kitchen. Its lid stays open now. The gloves are still sticky.
 
 ### Review questions
 
@@ -479,14 +573,14 @@ Fenna's hive 7 was treated in August. The answer came on the phone, in front of 
 2. Each call may get a fresh process, or one that was used before. Its memory lasts for an unknown time.
 3. The container has no port on the server. Only containers in the same network can reach it, and there Caddy is the only other one.
 4. Yes. The alarm comes hours later and stops nothing.
-5. A part of the work cannot be divided. The longer everybody waits for this part, the less a further processor brings.
+5. A part of the work cannot be divided, and here the visitors also took processor time from Aimee. To say how much each one counts, you would have to run the visitors on another computer.
 6. For example: where are the copies and logs, and to which country's law is the provider subject?
 
 </details>
 
 ### New terms
 
-cloud, infrastructure as a service, managed service, serverless, scaling, region, vendor lock-in. Short explanations are in the glossary (chapter @glossary).
+cloud, infrastructure as a service, managed service, serverless, tunnel, virtual private network, scaling, region, vendor lock-in. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -500,17 +594,19 @@ You have now delivered Aimee by hand, with a dozen commands in the right order. 
 4. Caddy documentation, "Automatic HTTPS", <https://caddyserver.com/docs/automatic-https>, read in the source text at <https://github.com/caddyserver/website>
 5. Pebble, README, <https://github.com/letsencrypt/pebble>
 6. Let's Encrypt, "Rate Limits", <https://letsencrypt.org/docs/rate-limits/>, and "Staging Environment", <https://letsencrypt.org/docs/staging-environment/>, read in the source text at <https://github.com/letsencrypt/website>
-7. PostgreSQL 18 documentation, libpq, parameter `sslmode`, <https://www.postgresql.org/docs/18/libpq-connect.html>, read in the source text
-8. OpenSSH, manual page sshd(8), "AUTHORIZED_KEYS FILE FORMAT", <https://man.openbsd.org/sshd.8>, read in the source text
-9. AWS documentation, "Managing your costs with AWS Budgets", <https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html>, read on 29 December 2026
-10. Google Cloud documentation, "Manage spend cap budgets", <https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps>, state of 16 December 2026
-11. AWS documentation, "AWS Regions and Availability Zones", <https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html>
-12. Ilya Grigorik: "High Performance Browser Networking", chapter "Primer on Latency and Bandwidth", <https://hpbn.co/primer-on-latency-and-bandwidth/>
-13. General Data Protection Regulation, Article 28, <https://gdpr-info.eu/art-28-gdpr/>
-14. General Data Protection Regulation, Article 44, <https://gdpr-info.eu/art-44-gdpr/>
-15. United States Code, title 18, section 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
-16. Regulation (EU) 2023/2854 (Data Act), Article 25, <https://www.springlex.eu/en/packages/data-act/data-act-regulation/article-25/>
-17. Pinsent Masons, guide to the switching rules of the Data Act, <https://www.pinsentmasons.com/out-law/guides/switching-porting-rules-eu-data-act>
-18. AWS documentation, "Amazon EC2 instance state changes", <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html>
+7. OpenSSH, manual page sshd_config(5), "GatewayPorts", <https://man.openbsd.org/sshd_config.5>, read in the source text
+8. WireGuard, "Conceptual Overview", <https://www.wireguard.com/>
+9. PostgreSQL 18 documentation, libpq, parameter `sslmode`, <https://www.postgresql.org/docs/18/libpq-connect.html>, read in the source text
+10. OpenSSH, manual page sshd(8), "AUTHORIZED_KEYS FILE FORMAT", <https://man.openbsd.org/sshd.8>, read in the source text
+11. AWS documentation, "Managing your costs with AWS Budgets", <https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html>, read on 29 December 2026
+12. Google Cloud documentation, "Manage spend cap budgets", <https://docs.cloud.google.com/billing/docs/how-to/budgets-spend-caps>, state of 16 December 2026
+13. AWS documentation, "AWS Regions and Availability Zones", <https://docs.aws.amazon.com/global-infrastructure/latest/regions/aws-regions-availability-zones.html>
+14. Ilya Grigorik: "High Performance Browser Networking", chapter "Primer on Latency and Bandwidth", <https://hpbn.co/primer-on-latency-and-bandwidth/>
+15. General Data Protection Regulation, Article 28, <https://gdpr-info.eu/art-28-gdpr/>
+16. General Data Protection Regulation, Article 44, <https://gdpr-info.eu/art-44-gdpr/>
+17. United States Code, title 18, section 2713, <https://www.law.cornell.edu/uscode/text/18/2713>
+18. Regulation (EU) 2023/2854 (Data Act), Article 25, <https://www.springlex.eu/en/packages/data-act/data-act-regulation/article-25/>
+19. Pinsent Masons, guide to the switching rules of the Data Act, <https://www.pinsentmasons.com/out-law/guides/switching-porting-rules-eu-data-act>
+20. AWS documentation, "Amazon EC2 instance state changes", <https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-lifecycle.html>
 
 Fenna, the hives, both providers and all prices are invented.

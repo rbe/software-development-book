@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged. The models show a simpler exchange with an outbox.
 - **People:** Leslie Lamport, Yuan Yu, Edmund Clarke, Allen Emerson, Joseph Sifakis, Jean-Pierre Queille, Gary Peterson, Daniel Jackson, Chris Newcombe and colleagues.
 - **Security Book:** `owasp`: two clicks redeem one voucher, until looking and marking are one step; in "A lock".
-- **Box "Tested with":** Python 3.14.4, OpenJDK 21.0.13.1 and the TLA+ tools built from their source of 26 December 2026, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, the extension for Visual Studio Code.
+- **Box "Tested with":** Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, version of 31 December 2026, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, the extension for Visual Studio Code.
 
 ## Opening scene
 Kaja and Ulf from @distributed-systems. Ulf designs an outbox for the exchange. A thousand test runs are green, and three weeks later a sentence is missing. The summary returns to it.
@@ -55,6 +55,7 @@ Kaja and Ulf from @distributed-systems. Ulf designs an outbox for the exchange. 
 - Ralf chose the big version of "Proving programs right" on 30 December 2026.
 - Say clearly that the outbox is Ulf's idea and that `aimee-sync` works in another way.
 - TLA+ comes after the checker in Python, and every new sign is explained where it appears.
+- The circle that TLC prints for `Delivered` with weak fairness varies from run to run. Every version that sends and loses in turn is right.
 - A model never proves the program. Say it more than once.
 - The program `test.py` tries the models only where Java and `tla2tools.jar` are there (`TLA2TOOLS`).
 
@@ -63,9 +64,9 @@ model checking (Model Checking), model of a design (Modell eines Entwurfs), coun
 
 ## Sources
 - Leslie Lamport: "Proving the Correctness of Multiprocess Programs", IEEE Transactions on Software Engineering, March 1977, <https://www.microsoft.com/en-us/research/publication/proving-correctness-multiprocess-programs/>
-- Wikipedia: "TLA+", with its history, <https://en.wikipedia.org/wiki/TLA%2B>
+- Yuan Yu, Panagiotis Manolios, Leslie Lamport: "Model Checking TLA+ Specifications", CHARME '99, with a comment by Lamport, <https://www.microsoft.com/en-us/research/publication/model-checking-tla-specifications/>
 - The TLA+ tools, <https://github.com/tlaplus/tlaplus>
-- Wikipedia: "Peterson's algorithm", after G. L. Peterson: "Myths About the Mutual Exclusion Problem", Information Processing Letters, 1981, <https://en.wikipedia.org/wiki/Peterson%27s_algorithm>
+- Sun Microsystems: "Multithreaded Programming Guide", on Peterson's algorithm and store buffers, <https://docs.oracle.com/cd/E19455-01/806-5257/guide-16/index.html>
 - Edmund M. Clarke, E. Allen Emerson, Joseph Sifakis: "Model Checking: Algorithmic Verification and Debugging", Communications of the ACM, November 2009, <https://www.inf.ed.ac.uk/teaching/courses/coc/p74-clarke.pdf>
 - Daniel Jackson: "Analyzable Models for Software Design", talk at the University of York, 4 February 2004, <https://people.csail.mit.edu/dnj/talks/york04/york-04.ppt.pdf>
 - Chris Newcombe and others: "How Amazon Web Services Uses Formal Methods", Communications of the ACM, April 2015; excerpts, <https://lamport.azurewebsites.net/tla/amazon-excerpt.html>

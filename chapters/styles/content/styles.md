@@ -14,7 +14,7 @@ Three of them must be bad, thinks Jasper. But which three?
 
 None. They are written in four styles. A **programming paradigm** is a basic way to think about a program and to build it, and most people simply say *programming style*. Robert Floyd made the word the subject of a Turing Award lecture in 1978. One of its points: languages should support the ways of thinking that their users need, and programmers get better by collecting more of these ways [1].
 
-If you work alone, a second style makes some tasks suddenly small. If you work with an AI, the name of the style is the shortest way to get the one you want. Without a name, you take what comes, like Jasper.
+A second style makes some tasks suddenly small, and its name is the shortest way to order it from an AI. Without a name, you take what comes, like Jasper.
 
 We give the same task to all four: *find the notes that contain all wanted words, and put those first in which the words occur most often.* This is Aimee's search before it learned about rare words. Copy the programs of this chapter from the folder `styles` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) into `aimee`. The files `search.go` and `search.rs` take the place of those from chapter @algorithms.
 
@@ -267,25 +267,7 @@ What do you gain?
 - You can test it in one line: inputs, expected result, done. Nothing has to be set up or cleaned away.
 - You can call it twice, remember its result, or run two calls at the same time. The remembered answers of dynamic programming in chapter @algorithms were allowed only because of this.
 
-Pure functions suit places where a mistake is expensive. Text from outside has to pass three kinds of protection that are often confused, and each of them is a small pure function:
-
-```python {file=borders.py}
-def is_word(text):
-    # Validate: is this what we asked for? Yes or no.
-    return text.isalpha() and len(text) <= 40
-
-
-def encode(text):
-    # Encode: the same text, written so that a browser shows it and does not obey it.
-    return escape(text)
-
-
-def sanitize(text):
-    # Sanitize: keep what is allowed, drop the rest.
-    return "".join([char for char in text if char.isalnum() or char == " "])
-```
-
-`escape` comes from the module `html`. For the title `Bins <b>today</b>`, `is_word` returns `False`, `encode` gives `Bins &lt;b&gt;today&lt;/b&gt;`, and `sanitize` gives `Bins btodayb`. The last one is safe and ugly, and you see it at once, because nothing else is mixed in. Which protection belongs where is explained in the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
+Pure functions suit places where a mistake is expensive. Text from outside, for example, has to be checked, rewritten or cleaned before it reaches a browser, and `borders.py` in the repository does that with three small pure functions, each of which can be tested in one line. Which protection belongs where is explained in the chapter ["Untrusted Input and Cookies"](https://github.com/rbe/security-book/blob/main/chapters/untrusted-input/content/untrusted-input.md) of the Security Book.
 
 The functional style has its price as well. Nested calls are read from the inside out, which takes practice. New values instead of changed ones cost memory and time. And one sort of work does not fit in at all, as [the next section](#state-side-effects-and-immutable-data) shows.
 

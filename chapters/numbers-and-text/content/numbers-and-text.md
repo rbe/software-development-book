@@ -50,7 +50,7 @@ On the screen, they are the same word. For the machine, one of them is a charact
 
 This chapter is about that gap. A computer stores neither names nor prices nor days. It stores numbers of a limited size, and everything else is an agreement about how to read them. As long as everybody keeps to the same agreement, you never notice it. Then the first real invoice arrives.
 
-These faults have an unpleasant habit: they do not show with the data you make up yourself. `Buy milk` and `240` work under any agreement. If you work alone, you meet them months later, with nobody to ask. Code written by an AI has the same blind spot, because it is usually tried out with a sample such as "John" and 10.0, and it runs without a hitch until a customer is called Müller.
+These faults have an unpleasant habit: they do not show with the data you make up yourself. `Buy milk` and `240` work under any agreement. You meet them months later, when nobody remembers how the program came about. The code of an AI has the same blind spot, because it is usually tried out with a sample such as "John" and 10.0, and it runs without a hitch until a customer is called Müller.
 
 ## Bits and bytes
 
@@ -103,6 +103,25 @@ The `b` in front says that these are bytes. Python shows a byte as a letter wher
 
 > **Remember:** A byte means nothing by itself. It means what the program that reads it takes it for.
 
+### Flags: several answers in one number
+
+If one bit answers one question, a single number can answer several. May this file be read, written, added to? Give each question a place of its own:
+
+```python
+>>> READ, WRITE, APPEND = 0b001, 0b010, 0b100
+>>> mode = WRITE | APPEND
+>>> bin(mode)
+'0b110'
+>>> mode & APPEND
+4
+>>> mode & READ
+0
+```
+
+A bit with a meaning of its own is a **flag**. `|` puts a 1 wherever at least one of the two numbers has one, so it collects flags. `&` puts a 1 only where both have one, so it asks for a flag: 0 means no, anything else means yes. A third operator, `<<`, moves the bits to the left. `1 << 2` is 4, the same as `0b100`, and many programs number their flags that way.
+
+You typed such a line in chapter @first-program: `os.O_APPEND|os.O_CREATE|os.O_WRONLY` hands three answers to Go in one number. The `0o644` behind it is made of flags too, three bits for each digit: 6 is `110`, read and write, and 4 is `100`, only read. The price is that a bare number such as 6 explains nothing, so give your own flags names.
+
 ## Integers and overflow
 
 An **integer** is a whole number, positive, negative or zero. One byte has 256 patterns, so it can hold the numbers from 0 to 255 and no others. For larger numbers, several bytes are taken together:
@@ -114,7 +133,7 @@ An **integer** is a whole number, positive, negative or zero. One byte has 256 p
 | 4 bytes | `int32` | `i32` | -2,147,483,648 | 2,147,483,647 |
 | 8 bytes | `int64` | `i64` | about -9.2 × 10¹⁸ | about 9.2 × 10¹⁸ |
 
-If negative numbers are wanted, half of the patterns go to them. Such a type is called *signed*. That is why a signed byte ends at 127 and not at 255. The 32 in `i32` is the number of bits.
+If negative numbers are wanted, half of the patterns go to them. Such a type is called *signed*, and the 32 in `i32` is the number of its bits. The usual agreement for them is the **two's complement**: the first place counts negative. In a signed byte it is worth -128 instead of 128, and the others stay as they were. So `1000 0000` is -128, `1111 1111` is -128 + 127 = -1, and the largest number is `0111 1111`, which is 127.
 
 Two billion sounds like plenty. Let us see how long it lasts. A program should count the milliseconds until a reminder is due: days times 24 hours times 60 minutes times 60 seconds times 1000. For 25 days that makes 2,160,000,000, a little over the limit of 4 bytes. What happens?
 
@@ -164,7 +183,7 @@ $ ./days 50
 50 days = 25032704 milliseconds
 ```
 
-This is an **overflow**: the result of a calculation does not fit into the space that is reserved for it. The upper bits are lost, and the rest is read as if nothing had happened. Imagine a mileage counter in an old car with too few digits. After the last number it starts again at the beginning, only that for a signed number "the beginning" is the smallest negative one.
+This is an **overflow**: the result of a calculation does not fit into the space that is reserved for it. The upper bits are lost, and the rest is read as if nothing had happened. Imagine a mileage counter in an old car with too few digits. After the last number it starts again at the beginning. In two's complement, that is the smallest negative number: add 1 to `0111 1111`, and you get `1000 0000`.
 
 The reminder in 25 days is due before it was set. Somebody will notice that. The one in 50 days is worse: 25 million milliseconds look like a good answer, and they are about seven hours.
 
@@ -610,6 +629,19 @@ Found: 1
 
 As a counter-check, `find banana` must still say `Found: 0`, and so must `find Mull`. Notice what we did *not* change: `add` still writes the note exactly as you gave it. Only the comparison works with the normalized form.
 
+**Is everything in its place?** `text.py` holds `normalize`, `trim` and `split`. In `aimee.py` follow one another `read_notes`, `add_note`, `find`, `count_words` and `main`, while `clean_word`, `split_words` and `import string` are gone. Then this must come out:
+
+```console {os=all}
+$ python3 aimee.py words
+5 the
+3 on
+2 in
+2 müller
+...
+```
+
+If not, compare your files with the finished ones in the folder [`numbers-and-text`](https://github.com/rbe/software-development-examples/tree/main/numbers-and-text) of the repository. The finished `aimee.py` has one function more, `date_of`, which comes [further down](#aimee-sorts-by-date).
+
 > **Remember:** Keep the original, and compare a normalized copy. What you throw away while saving is gone, and tomorrow you may want to compare in another way.
 
 ## Characters that look alike
@@ -850,7 +882,7 @@ Are you finished? For an English or German reader, yes. In Swedish, `Å` is a le
 
 ## Summary
 
-- Everything in the machine is bits, in groups of eight. What a byte means is decided by whoever reads it.
+- Everything in the machine is bits, in groups of eight. What a byte means is decided by whoever reads it. A flag is a single bit with a meaning, set with `|` and asked for with `&`.
 - Integers have a fixed size in C, Go and Rust. If a result does not fit, C promises nothing, Go wraps around, and Rust stops or wraps around, depending on how it was built.
 - Floating-point numbers are built from halves, quarters, eighths. A tenth does not fit, so 0.1 + 0.2 lands next to 0.3. Do not compare with `==`, and count money in cents.
 - Unicode gives every character a number, UTF-8 turns the number into one to four bytes. Garbage appears when somebody writes with one encoding and reads with another.
@@ -882,7 +914,7 @@ Müller came again the following week. It was a Wednesday, and this time Aimee s
 
 ### New terms
 
-bit, byte, integer, overflow, floating-point number, character encoding, Unicode, UTF-8. Short explanations are in the glossary (chapter @glossary).
+bit, byte, flag, integer, two's complement, overflow, floating-point number, character encoding, Unicode, UTF-8. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 

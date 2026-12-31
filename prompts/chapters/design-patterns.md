@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads, because Aimee's service is in Go. Python shows a caching proxy, `@` and an overdone design. Rust shows that `match` over an enum makes the visitor unnecessary.
 - **Aimee:** before: the state of @solid without `parts/`. After: a map of formats in `importer`, a clock from outside in both stores, `search.Way` with `Best`, `Newest` and `Measured`, `query.Visitor`, and deletion with undo in `web`, with `store.Remover`. Searches without `by` answer as before.
 - **Security Book:** `web-proxy`: the proxy, built large. In the section on the proxy.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not macOS, Windows, or part D with an AI. The pages were tested by programs.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows. The pages were tested by programs.
 
 ## Opening scene
 Two volunteers write the program of a small toy museum. Oda describes a wrapper around the part that lends toys in a long message. Femi answers with one word: "decorator". Femi returns with a label printer made of three patterns, and in the summary.
@@ -17,6 +17,10 @@ Two volunteers write the program of a small toy museum. Oda describes a wrapper 
 - Solved before: what a pattern is, and what it is not
   The scene. Alexander, Beck and Cunningham, the four authors, Alexander's doubt. A table of all twelve: who need not know what, and whether it is new in Aimee.
   - Twelve patterns, and what each one hides
+  - Write one before you know its name
+  The adapter `one` in `importer/importer.go`, 15 minutes, still in the old state and with its old test. Named only in its own section.
+  - Get the new state
+  Commit, branch, copy, look. "What changed" with the files to read first.
 - Creating: factory and dependency injection
   Each pattern: problem, name, code, price or "when not".
   - Factory: who chooses?
@@ -49,12 +53,12 @@ Two volunteers write the program of a small toy museum. Oda describes a wrapper 
 - Part A: name them (15 minutes)
 - Part B: remove one (25 minutes)
 - Part C: decide (10 minutes)
-- Part D: a pattern on request (15 minutes)
+- Part D: a pattern on request (15 minutes). The hints use two real answers, whole in `parts/from-ai/`. Both print a wrong output; `test.py` shows it.
 
 ## Take care
 - The query never goes into the log.
 - `Put` must not bring back a note from the network: it would become a note with a file and disappear at the next start.
-- The books of Alexander and of the four authors were not opened. What the text says comes from the sources named.
+- The books of Alexander and of the four authors were not opened, only the pages of the books. That page says "more than 250" patterns, so the text does too.
 - Norvig speaks of 16 of 23 patterns "for at least some uses", in Lisp or Dylan compared with C++.
 - The lines in the bill: `web`, `store`, `search`, `api`, `importer`, `query`, `cmd` without tests and `storetest`. Count again after a change.
 - @other-peoples-code was written on the state with the `switch`. Its PDF importer becomes one line in `formats`.
@@ -63,9 +67,9 @@ Two volunteers write the program of a small toy museum. Oda describes a wrapper 
 design pattern (Entwurfsmuster), factory (Fabrik), adapter, facade (Fassade), decorator (Dekorierer), proxy (Stellvertreter), composite (Kompositum), strategy (Strategie), observer (Beobachter), iterator, visitor (Besucher), command (Kommando), dependency injection (Abhängigkeitsinjektion), anti-pattern (Antimuster)
 
 ## Sources
-- Wikipedia, "A Pattern Language", on the book by Christopher Alexander, Sara Ishikawa and Murray Silverstein, 1977, <https://en.wikipedia.org/wiki/A_Pattern_Language>
+- Christopher Alexander, Sara Ishikawa and Murray Silverstein: "A Pattern Language", Oxford University Press, 1977, page of the book, <https://www.patternlanguage.com/bookstore/pattern-language.html>
 - Kent Beck and Ward Cunningham: "Using Pattern Languages for Object-Oriented Programs", Technical Report CR-87-43, 17 September 1987, <https://c2.com/doc/oopsla87.html>
-- Wikipedia, "Design Patterns", with the list of the 23 patterns in the book by Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides, Addison-Wesley, October 1994, <https://en.wikipedia.org/wiki/Design_Patterns>
+- Erich Gamma, Richard Helm, Ralph Johnson and John Vlissides: "Design Patterns: Elements of Reusable Object-Oriented Software", Addison-Wesley, 31 October 1994, page of the publisher with description and contents, <https://www.informit.com/store/design-patterns-elements-of-reusable-object-oriented-software-9780201633610>
 - Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides: "Design Patterns: Abstraction and Reuse of Object-Oriented Design", ECOOP '93, abstract, <https://link.springer.com/content/pdf/10.1007%2F3-540-47910-4_21.pdf>
 - Christopher Alexander: "The Origins of Pattern Theory, the Future of the Theory, and the Generation of a Living World", talk at OOPSLA, San Jose, October 1996, <https://www.patternlanguage.com/archive/ieee.html>
 - Martin Fowler: "Inversion of Control Containers and the Dependency Injection pattern", January 2004, <https://martinfowler.com/articles/injection.html>

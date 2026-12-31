@@ -70,7 +70,7 @@ Chapter @styles called a function pure when the same inputs always give the same
 
 The gain has a name of its own. If `total [30, 12, 8]` is 50, you may write 50 wherever the call stands, and the other way round. This is **referential transparency**: an expression can be replaced by its value without changing what the program does. With Python's `input()` that fails: put the `"yes"` it returned in its place, and you have another program.
 
-So you can reason about a program as in school algebra, without asking what ran before. Ruben's claim has exactly this form. If you work alone, such a function is a relief: you can understand it, test it and reuse it by itself.
+So you can reason about a program as in school algebra, without asking what ran before. Ruben's claim has exactly this form. Such a function can be understood, tested and used again by itself, whatever surrounds it.
 
 For one function, everything depends on this. The chapter ["Understanding and Using Cryptography"](https://github.com/rbe/security-book/blob/main/chapters/cryptography/content/cryptography.md) of the Security Book uses a hash function as a fingerprint of data. Same data, same fingerprint. If the function looked at the clock as well, a comparison would prove nothing.
 
@@ -113,6 +113,43 @@ readNote folder name = do
 
 There are back doors, among them a function with the honest name `unsafePerformIO`. And the type does not tell you everything: a pure function can still stop with an error or run forever.
 
+### What the compiler works out by itself
+
+In chapter @types, Rust worked out the types inside a function, and you wrote those at its border. Haskell can work out both. Define a function and ask:
+
+```haskell
+ghci> swap (x, y) = (y, x)
+ghci> :type swap
+swap :: (b, a) -> (a, b)
+ghci> count wanted found = length (filter (== wanted) found)
+ghci> :type count
+count :: Eq a => a -> [a] -> Int
+```
+
+The small letters are gaps, as in a generic type: `swap` works for any two types. `count` compares, so its `a` must be a type that knows equality, and `Eq a =>` says so. `Eq` is a **type class**: a set of operations that a type can promise to have. You know the idea as the trait of chapter @types, and Rust's manual names Haskell's type classes among its influences [4]. Philip Wadler had the idea and worked it out with Stephen Blott [5]. With classes in the sense of chapter @styles it has nothing to do. In a file, people still write the type above every function, as a promise that the compiler checks.
+
+### A chain of steps: the monad
+
+Where does Emil get off the tram? You need the street first, then the stop, and either may be missing. `Maybe String` is what Rust calls `Option<String>`, with `Just` and `Nothing` for `Some` and `None`:
+
+```haskell
+ghci> streets = [("Emil", "Mill Street"), ("Jana", "Harbor Road")]
+ghci> stops = [("Mill Street", "Old Mill")]
+ghci> lookup "Emil" streets
+Just "Mill Street"
+```
+
+The second step needs a `String`, and the first one delivers a `Maybe String`. The operator `>>=`, called "bind", joins them. `\street -> ...` is a `lambda`:
+
+```haskell
+ghci> lookup "Emil" streets >>= \street -> lookup street stops
+Just "Old Mill"
+ghci> lookup "Jana" streets >>= \street -> lookup street stops
+Nothing
+```
+
+If the first step finds something, `>>=` unwraps it and gives it to the second. If not, it stops with `Nothing`. Rust's `?` does the same, and in Go an `if err != nil` would stand in between. A type with such a rule for chaining steps is a **monad** [6]. `IO` is one too, where the rule is "carry out the first action, then the second", and the `do` in `readNote` is another way to write it; for lists, the next step is done for every entry.
+
 ## Lazy evaluation: only when needed
 
 `[1 ..]` is the list of all numbers from 1 on. `(^ 2)` is the function that squares its input:
@@ -139,24 +176,7 @@ Why is the 64 there, although nobody got to see it? `takeWhile` had to look at i
 
 This is Hughes's second glue. One part of the program makes all candidates, another one chooses, and neither knows of the other [3]. In most languages, the rule for stopping sits in the middle of the loop that makes them.
 
-Laziness also explains the purity. If nobody can say when, or whether, an expression is calculated, then a `print` inside it would appear at some moment or never. The makers of Haskell write that laziness kept the language pure, where others could not resist the temptation of side effects [4]. Python has laziness on request, in `map` and `filter`, and Rust's iterators are lazy too [5].
-
-## Type inference at full strength
-
-In chapter @types, Rust worked out the types inside a function, and you wrote those at its border. Haskell can work out both. Define a function and ask:
-
-```haskell
-ghci> swap (x, y) = (y, x)
-ghci> :type swap
-swap :: (b, a) -> (a, b)
-ghci> count wanted found = length (filter (== wanted) found)
-ghci> :type count
-count :: Eq a => a -> [a] -> Int
-```
-
-The small letters are gaps, as in a generic type. `swap` works for any two types, and the compiler noticed that you do not care which. `count` compares, so its `a` must be a type that knows equality. That is what `Eq a =>` says. The compiler looks for the *most general* type that fits: Milner's work from chapter @types, applied to the whole program.
-
-A type also says what a function can do. What could a function of the type `a -> a` be, if it knows nothing about `a`? It can only return its input. (Or stop with an error, or never return.) And `(a -> b) -> [a] -> [b]`? You have known that one since chapter @styles. In a file, people still write the type above every function, as a promise that the compiler checks.
+Laziness also explains the purity. If nobody can say when, or whether, an expression is calculated, then a `print` inside it would appear at some moment or never. The makers of Haskell write that laziness kept the language pure, where others could not resist the temptation of side effects [5]. Python has laziness on request, in `map` and `filter`, and Rust's iterators are lazy too [7].
 
 ## Pattern matching and currying
 
@@ -175,7 +195,7 @@ data Query
   deriving (Show, Eq)
 ```
 
-A query is a word, *or* two queries joined by `And`, and so on: a sum type from chapter @types. In Go, the same tree took an interface and six structs. A note is a record. Its date may be missing, and `Maybe String` is what Rust calls `Option<String>`, with `Just` and `Nothing` for `Some` and `None`:
+A query is a word, *or* two queries joined by `And`, and so on: a sum type from chapter @types. In Go, the same tree took an interface and six structs. A note is a record. Its date may be missing, so it is a `Maybe String`. With `deriving`, the compiler writes what the type classes `Show` (print) and `Eq` ask for, as `#[derive(...)]` does in Rust:
 
 ```haskell {file=Query.hs}
 data Note = Note { date :: Maybe String, wordsOf :: [String] }
@@ -208,7 +228,7 @@ ghci> :type matches (Word "roof")
 matches (Word "roof") :: Note -> Bool
 ```
 
-You get a function that waits for the note. Every function in Haskell takes one input. If it needs two, it takes the first and returns a function for the second. This is **currying**, named after Haskell Curry, though the idea is older and goes back to Moses Schönfinkel and Gottlob Frege [4]. The saved query from chapter @racket is free here: `outside = matches (And (Word "terrace") (Not (Word "winter")))`, and `filter` takes it as it is.
+You get a function that waits for the note. Every function in Haskell takes one input. If it needs two, it takes the first and returns a function for the second. This is **currying**, named after Haskell Curry, though the idea is older and goes back to Moses Schönfinkel and Gottlob Frege [5]. The saved query from chapter @racket is free here: `outside = matches (And (Word "terrace") (Not (Word "winter")))`, and `filter` takes it as it is.
 
 With such pieces, a ranking is built by plugging functions together. Here is a small one that counts wanted words:
 
@@ -233,74 +253,6 @@ ghci> rank ["roof"] [("bins", ["bins"]), ("cafe", ["roof", "terrace"])]
 ```
 
 Each piece can be tried alone. There is a mistake in it all the same, and you will find it in the exercise.
-
-## Type classes and traits
-
-`count` worked for every type with equality. In Haskell, `Eq` is a **type class**: a set of operations that a type can promise to have. You can write your own, for example for things that have a label:
-
-```haskell {file=Query.hs}
-class Label a where
-  label :: a -> String
-```
-
-```haskell {file=Query.hs}
-instance Label Query where
-  label (Word w) = w
-  label (And left right) = "(" ++ label left ++ " and " ++ label right ++ ")"
-```
-
-The other four lines are alike; copy them from the repository. The *instance* says how a query keeps the promise: it prints a tree as Aimee's `--tree` does.
-
-This is the trait `Label` from chapter @types, with other words: `class` for `trait`, `instance` for `impl ... for`. Rust's manual names Haskell's type classes among its influences [6]. A class here has nothing to do with the classes of chapter @styles.
-
-For the common ones, `deriving (Show, Eq)` lets the compiler write the instances, as `#[derive(...)]` does in Rust. Philip Wadler had the idea of type classes and worked it out with Stephen Blott, at first to give `==` and `+` a decent place in the language [4].
-
-One thing goes further than an interface in Go: the compiler can choose by the type of the *result* that is wanted. "Give me a random value" can deliver a query in one place and a note in another. The tests below need that.
-
-## Monads without mystery
-
-Where does Emil get off the tram? You need the street first, then the stop, and either may be missing:
-
-```haskell
-ghci> streets = [("Emil", "Mill Street"), ("Jana", "Harbor Road")]
-ghci> stops = [("Mill Street", "Old Mill")]
-ghci> lookup "Emil" streets
-Just "Mill Street"
-```
-
-The second step needs a `String`, and the first one delivers a `Maybe String`. In Go, `if err != nil` would stand between them. Here is an operator that does this joining, written `>>=` and called "bind". `\street -> ...` is a `lambda`:
-
-```haskell
-ghci> lookup "Emil" streets >>= \street -> lookup street stops
-Just "Old Mill"
-ghci> lookup "Jana" streets >>= \street -> lookup street stops
-Nothing
-```
-
-If the first step finds something, `>>=` unwraps it and gives it to the second. If not, it stops with `Nothing`. Rust's `and_then` does the same, and `?` is its short form.
-
-Actions have the same need. The second step wants a `String`, and the first one is an `IO String`:
-
-```haskell
-ghci> readFile "Rank.hs" >>= putStr
-```
-
-And lists have it too, where a step may have several results:
-
-```haskell
-ghci> [1, 2, 3] >>= \n -> [n, n * 10]
-[1,10,2,20,3,30]
-```
-
-A **monad** is a type with a rule for chaining steps, where the next step uses the result of the one before. It needs `>>=` and a way to wrap a plain value, which is `return`. Three laws make sure that chains hold no surprises [7]. The rule differs from type to type:
-
-| Type | What `>>=` does between two steps |
-|---|---|
-| `Maybe` | stops when nothing is there |
-| `IO` | carries out the first action, then the second |
-| list | does the next step for every result and joins the lists |
-
-`Monad` is a type class with an instance for each of them. The `do` in `readNote` is another way to write `>>=`, so it works for `Maybe` as well. The word comes from mathematics, from category theory. Eugenio Moggi applied it to programs, and Philip Wadler showed what programmers can do with it [7]. You can use it without the mathematics.
 
 ## Property-based tests: let the machine find the counterexample
 
@@ -336,7 +288,7 @@ sameAnswer query note = matches (simplify query) note == matches query note
 
 Here referential transparency pays: nothing has to be set up or cleaned away, however often you ask. Koen Claessen and John Hughes built QuickCheck on this in 2000. "It is generally accepted that pure functions are much easier to test than side-effecting ones", their paper says [8].
 
-QuickCheck must know how to invent notes and queries. That is the type class `Arbitrary`, with a random value for each type:
+QuickCheck must know how to invent notes and queries. That is the job of the type class `Arbitrary`. An *instance* says how a type keeps the promise of a class, like `impl ... for` in Rust, here how to make a random note:
 
 ```haskell {file=Check.hs}
 import Query
@@ -391,7 +343,7 @@ The idea has spread. Python has Hypothesis [9], Rust a crate that is called quic
 
 ## The price of purity
 
-Even experienced programmers find it hard to predict how much memory a lazy program needs [4]. Add up ten million numbers, in `Fold.hs`:
+Even experienced programmers find it hard to predict how much memory a lazy program needs [5]. Add up ten million numbers, in `Fold.hs`:
 
 ```haskell {file=Fold.hs}
 main :: IO ()
@@ -419,9 +371,12 @@ Should Aimee be rewritten in Haskell? No. The ideas travel without the language:
 
 | Idea | Python | Go | Rust |
 |---|---|---|---|
-| Lazy evaluation | generators, `map`, `filter` | by hand | iterators [5] |
+| Side effects in the type | no | no | no |
+| Types worked out by the compiler | only by extra tools | inside a function | inside a function |
+| Steps that may find nothing | `if ... is None` | `if err != nil` | `?` and `and_then` |
+| Lazy evaluation | generators, `map`, `filter` | by hand | iterators [7] |
 | Patterns, checked for gaps | `match`, checked only by extra tools | not checked | `match` |
-| Type classes | `Protocol`, roughly | interfaces, roughly | traits [6] |
+| Type classes | `Protocol`, roughly | interfaces, roughly | traits [4] |
 
 ## Exercise: types, endless lists and a ranking with a fault
 
@@ -467,7 +422,7 @@ notes = listOf ((,) <$> name <*> listOf word)
 
 ### Part D: on your own, in Python (20 minutes)
 
-`distance` in Aimee's `ranking.py` counts the changes from one word to another. Which property connects `distance(a, b)` with `distance(b, a)`? Test it with a hundred random pairs, using only `random` and `assert`. Then put a fault into `distance`. If your property does not notice, look for a second one. There is no solution here.
+`distance` in Aimee's `ranking.py` counts the changes from one word to another. Which property connects `distance(a, b)` with `distance(b, a)`? Test it with a hundred random pairs, using only `random` and `assert`. Then put a fault into `distance`. If your property does not notice, look for a second one. There is no solution here, but [the checks](#how-to-check-your-solution) say when you are done.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -507,13 +462,14 @@ rank wanted notes = map fst (sortOn best notes)
 
 - In part C, `runghc RankCheck.hs` first shows a counterexample with two equal scores, and after the repair `+++ OK, passed 100 tests.`
 - Counter-check: take `name` out of `best` again. The test must fail.
+- Part D: your properties hold for the `distance` of the repository, and with your fault at least one of them fails. A fault that treats both words alike, such as `+ 2` in place of `+ 1` everywhere, passes the first property. Try it.
 
 ## Summary
 
 - In Haskell, `=` is an equation. Nothing is assigned, so an expression can be replaced by its value. That is referential transparency.
 - Side effects are allowed where the type says `IO`. A function without it can only calculate.
 - Lazy evaluation computes only what is needed. It separates making from choosing, and its price is memory that is hard to foresee.
-- The compiler finds the most general type by itself. Type classes are the ancestors of Rust's traits. A monad is a rule for chaining steps.
+- The compiler works out types by itself, and type classes are the ancestors of Rust's traits. A monad is a type with a rule for chaining steps.
 - A property-based test looks for a counterexample to a statement about all inputs. It is as good as its generator.
 
 Ruben deleted two lines and kept the property. The next suggestion of the AI will have to pass it, too.
@@ -548,10 +504,10 @@ A pure function answers the same question in the same way, at any time. A comput
 1. Haskell 2010 Language Report, "Preface", <https://www.haskell.org/onlinereport/haskell2010/haskellli2.html>
 2. GHCup, "Installation" and "First steps", <https://www.haskell.org/ghcup/install/>
 3. John Hughes: "Why Functional Programming Matters", written in 1984, published in The Computer Journal in 1989, <https://www.cse.chalmers.se/~rjmh/Papers/whyfp.html>
-4. Paul Hudak, John Hughes, Simon Peyton Jones, Philip Wadler: "A History of Haskell: Being Lazy With Class", 2007, sections 3.1 to 3.3, <https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf>
-5. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Processing a Series of Items with Iterators", <https://doc.rust-lang.org/book/ch13-02-iterators.html>
-6. The Rust Reference, chapter "Influences", <https://doc.rust-lang.org/reference/influences.html>
-7. Philip Wadler: "Monads for functional programming", <https://plv.mpi-sws.org/plerg/papers/monads-for-fp.pdf>
+4. The Rust Reference, chapter "Influences", <https://doc.rust-lang.org/reference/influences.html>
+5. Paul Hudak, John Hughes, Simon Peyton Jones, Philip Wadler: "A History of Haskell: Being Lazy With Class", 2007, sections 3.1 to 3.3, <https://www.cse.sc.edu/~mgv/csce590f20/haskell/historyOfHaskell2007.pdf>
+6. Philip Wadler: "Monads for functional programming", <https://plv.mpi-sws.org/plerg/papers/monads-for-fp.pdf>
+7. Steve Klabnik, Carol Nichols, Chris Krycho: The Rust Programming Language, "Processing a Series of Items with Iterators", <https://doc.rust-lang.org/book/ch13-02-iterators.html>
 8. Koen Claessen, John Hughes: "QuickCheck: A Lightweight Tool for Random Testing of Haskell Programs", ICFP 2000, <https://www.cs.tufts.edu/comp/150FP/archive/john-hughes/quick.pdf>
 9. Hypothesis, README, <https://github.com/HypothesisWorks/hypothesis>
 10. quickcheck for Rust, README, <https://github.com/BurntSushi/quickcheck>

@@ -21,7 +21,7 @@ Each library is a promise that *you* now have to keep. In a project of one, nobo
 
 ### First try it, then ask
 
-Copy the folders `samples` and `choice` from `other-peoples-code` in the repository [software-development-examples](https://github.com/rbe/software-development-examples) into your `aimee`. `choice/tabula` is a program of twenty lines around the library. The minutes come out well. `letter.pdf` holds a letter to the members, set by another program:
+Commit what you have, make a branch with `git switch -c pdf`, and copy the folders `samples` and `choice` from `other-peoples-code` in the repository [software-development-examples](https://github.com/rbe/software-development-examples) into your `aimee`. They replace nothing. `choice/tabula` is a program of twenty lines around the library. The minutes come out well. `letter.pdf` holds a letter to the members, set by another program:
 
 ```console {os=all}
 $ cd choice/tabula
@@ -131,7 +131,29 @@ For Aimee we take go-pdfium: right text, a license that leaves us free, and a fe
 
 ### Put it behind an adapter
 
-Now copy the folders `pdf` and `importer` and the files `go.mod`, `go.sum`, `Makefile` and `README.md`. The rest of Aimee must not learn the name of the library. The package `pdf` has one public function, `Text(data []byte) (string, error)`, and is the only place that knows go-pdfium. Such a translator between a foreign interface and our own is an *adapter*, known from chapter @design-patterns. This is its most important part:
+Now copy the folders `pdf` and `importer` and the files `go.mod`, `go.sum`, `Makefile` and `README.md`. This time old files are replaced, so look, as in section @copy-a-new-state-and-keep-your-own:
+
+```console {os=all}
+$ git diff --stat
+ Makefile                  |  4 ++--
+ README.md                 | 13 ++++++++----
+ go.mod                    |  6 +++++-
+ go.sum                    | 51 +++++++++++++++++++++++++++++++++++++++--------
+ importer/importer.go      |  1 +
+ importer/importer_test.go |  3 ++-
+ 6 files changed, 62 insertions(+), 16 deletions(-)
+```
+
+**What changed.** For a new kind of file, one line in the old code is not much. Read in this order:
+
+| File | What it does |
+|---|---|
+| `importer/importer.go` | one more entry in the map of formats |
+| `importer/pdf.go` | makes a note out of the text of a PDF (22 lines, new) |
+| `pdf/pdf.go` | gets the text out of the file, behind a fence (104 lines, new) |
+| `go.mod` | names the library, and what came along with it |
+
+The rest of Aimee must not learn the name of the library. The package `pdf` has one public function, `Text(data []byte) (string, error)`, and is the only place that knows go-pdfium. Such a translator between a foreign interface and our own is an *adapter*, known from chapter @design-patterns. This is its most important part:
 
 ```go {file=pdf/pdf.go}
 // start runs PDFium behind a fence: no files, no network, little memory.
@@ -359,7 +381,7 @@ $ wc -l before.txt
 1738 before.txt
 ```
 
-This is a **characterization test**, a term of Feathers: it records what a system does, not what it should do [17]. It is no proof of correctness. If the program has been wrong since 1994, the recording is wrong as well, and that is intended, because somebody may have got used to it.
+This is a **characterization test**, a term of Feathers: it records what a system does, not what it should do [17]. You have used one before it had a name: `compare.py` in chapter @clean-code asked the old and the new ranking the same thousands of questions. It is no proof of correctness. If the program has been wrong since 1994, the recording is wrong as well, and that is intended, because somebody may have got used to it.
 
 ### Tidy up, then change
 
@@ -538,7 +560,7 @@ PDFium sits behind a fence because we do not trust the files that it reads. Who 
 12. GitHub, Choose a License, "No License", <https://choosealicense.com/no-permission/>
 13. Open Source Initiative, "The Open Source Definition", <https://opensource.org/osd>
 14. Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
-15. Wikipedia: "The Open Source Definition", <https://en.wikipedia.org/wiki/The_Open_Source_Definition>
+15. Open Source Initiative: "History of the Open Source Initiative", <https://opensource.org/about/history-of-the-open-source-initiative>
 16. Michael Feathers: "Working Effectively with Legacy Code", 2004, quoted by Nicolas Carlo, "What is Legacy Code? Is it code without tests?", <https://understandlegacycode.com/blog/what-is-legacy-code-is-it-code-without-tests/>
 17. Michael Feathers: "Characterization Testing", 8 August 2016, <https://michaelfeathers.silvrback.com/characterization-testing>
 18. Martin Fowler: "StranglerFigApplication", 22 August 2024, <https://martinfowler.com/bliki/StranglerFigApplication.html>

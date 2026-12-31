@@ -22,11 +22,12 @@ Friends come on a warm weekend in June. Aimee offers a terrace with heat lamps, 
 - Grammar: write down the rules
   Four rules and the signs of EBNF. Precedence is a decision. The rule `query` is a place kept free for the exercise.
 - Lexer: from characters to tokens
-  Module and package, `go mod init`. Tokens with positions. Typing mistakes in filters are refused.
+  Module and package, `go mod init`. Tokens with positions. Typing mistakes in filters are refused. The first run comes right after the lexer, with a small test that prints the tokens.
   - A module and a package
   - Cut the text into pieces
+  - Look at the tokens
 - Parser: from tokens to a syntax tree
-  Node types, `String`, recursive descent with one function for each rule, tokens that are left over.
+  Node types, `String`, recursive descent with one function for each rule, tokens that are left over. The second run, with a test that prints the tree.
   - One function for each rule
 - Interpreter: evaluate the tree
   `Match`, dates compared as strings, `go test`. The forgotten case in Python, Go and Rust. The way from Python to Go, and the proof that plain words find what they found before.
@@ -51,10 +52,12 @@ Friends come on a warm weekend in June. Aimee offers a terrace with heat lamps, 
 - Part A: draw three trees, change two rules of the grammar (15 minutes)
 - Part B: build `or` and parentheses (30 minutes)
 - Part C: three wrong queries, predict the character (10 minutes)
-- Part D: `-winter` as "not winter", without a solution (20 minutes)
+- Part D: `-winter` as "not winter", without a solution, but with a line on how to know that it is right (20 minutes)
 
 ## Take care
-- `code/` holds the state after the exercise. The two functions of the parser that change are shown in their older form without a file name, and `test.py` rebuilds that older form and tests it.
+- `code/` holds the state after the exercise. The two functions of the parser that change are shown in their older form without a file name, the text says that they belong to `query/parser.go`, and `test.py` rebuilds that older form and tests it.
+- The text says at each point which files may be copied: `words.go` and `error.go` first, `lexer.go` if you like, the tests and `main.go` after the interpreter. The reader writes the parser.
+- `look_test.go` prints and checks nothing. Its line number in the output comes from the file.
 - Turing did not state the halting problem in 1936, but a closely related one. The name came with Martin Davis in 1958.
 - The proof speaks of all programs. For single programs the question is often easy.
 - Regular expressions "in the strict sense" cannot count. Some tools have extensions that can.

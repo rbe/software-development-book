@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can choose a fitting data structure for a task and justify the choice with a measurement.
 
-**Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on [records](#records-and-structs-fields-that-belong-together) and [arrays](#arrays-and-dynamic-lists).
+**Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on [records](#records-and-structs-fields-that-belong-together) and [arrays](#arrays-and-dynamic-lists), and Go for one part of the exercise.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores. Yours will differ, but the proportions should be similar. macOS and Windows were not tried out. State: December 2026.
 
@@ -37,7 +37,7 @@ $ python3 slow.py
 
 Ten times the notes, ten times the time. `find` splits every note into words and compares them one by one, two million words to find three. Half a second is bearable for one person with one question. It is less so if ten people ask at once, or if the diary is that of a whole town.
 
-A faster computer would make all three numbers smaller. The growth would stay. To change the growth, you have to arrange the data in another way, and a way of arranging data is called a **data structure**. If you work alone, this decision saves you more work than polishing a loop ever will. If an AI writes the code, it takes some structure without asking, usually a list, and you can only object if you know the others.
+A faster computer would make all three numbers smaller. The growth would stay. To change the growth, you have to arrange the data in another way, and a way of arranging data is called a **data structure**. This decision saves more work than polishing a loop ever will. An AI takes it for you without asking, usually in favor of a list, and only somebody who knows the others can object.
 
 ## Records and structs: fields that belong together
 
@@ -208,9 +208,35 @@ The same three values, and a different one comes out. A program that uses a queu
 
 > **Careful:** A queue that is filled faster than it is emptied grows until the memory is full. Decide in advance what happens when it gets too long: refuse new jobs, or throw old ones away.
 
+### First the smallest: the heap
+
+Often neither the newest nor the oldest is next, but the most urgent. A **priority queue** hands out the smallest value first, in whatever order the values came in. Python has one in the module `heapq` [4]:
+
+```python
+>>> import heapq
+>>> jobs = [(3, "mow"), (1, "water"), (2, "weed")]
+>>> heapq.heapify(jobs)
+>>> heapq.heappush(jobs, (0, "catch the goat"))
+>>> heapq.heappop(jobs)
+(0, 'catch the goat')
+>>> heapq.heappop(jobs)
+(1, 'water')
+```
+
+Pairs are compared by their first part, so the number is the urgency. `heapify` arranges the list as a *heap*, a structure in which only one thing is sure: the smallest value is at the front. The rest is in half-order, and that makes it cheap. With a million jobs, `heappush` and `heappop` need about twenty steps, where a sorted list would have to move up to a million values. (The memory area from chapter @memory has the same name and nothing else in common with it.)
+
+The same trick finds the ten best of many hits without sorting them all. Keep ten in a heap. The weakest of them is at the front, and every better hit pushes it out:
+
+```python
+>>> heapq.nlargest(2, [5, 12, 3, 40, 7])
+[40, 12]
+```
+
+The price is the half-order: whoever looks for another value than the smallest has to walk through everything.
+
 ## Hash tables: what is inside a map
 
-A map finds a value by its key, and in chapter @functions-and-lists that was a tool that works. Now open it. The idea goes back to Hans Peter Luhn, who suggested in 1953, in a memo at IBM, that a search gets faster if you put the items into "buckets" [4].
+A map finds a value by its key, and in chapter @functions-and-lists that was a tool that works. Now open it. The idea goes back to Hans Peter Luhn, who suggested in 1953, in a memo at IBM, that a search gets faster if you put the items into "buckets" [5].
 
 An array finds a place at once if you know its number. So make a number out of the key. A **hash table** is an array of buckets, and a *hash function* calculates from each key the bucket in which it belongs. Ours is as simple as possible. It adds up the numbers of the characters:
 
@@ -259,14 +285,14 @@ $ python3 buckets.py
 ![The key hail goes into the hash function, which gives 414 and the remainder 6. An arrow leads to bucket 6 of 8, which holds hail and frost. Bucket 3 holds pears and spare, three other buckets are empty.](../images/hash-table.svg)
 *Figure: The key itself says where to look. In the red buckets two keys have met, and there the program has to compare them.*
 
-This works well as long as the buckets are short. Two things ensure that. A real hash table grows: when it gets full, it takes a larger array and sorts everything in again. And its hash function spreads the keys better than ours, for which "pears" and "spare" are the same, since adding up does not care about the order of the letters. The maps of Go and Rust also deal with collisions in another way: the second key goes to another free place in the same array [4][6].
+This works well as long as the buckets are short. Two things ensure that. A real hash table grows: when it gets full, it takes a larger array and sorts everything in again. And its hash function spreads the keys better than ours, for which "pears" and "spare" are the same, since adding up does not care about the order of the letters. The maps of Go and Rust also deal with collisions in another way: the second key goes to another free place in the same array [5][7].
 
-`lookup.py` asks a hundred times for a name that does not exist, once in a list and once in a hash table:
+`lookup.py` asks a hundred times for a name that does not exist, once in a list and once in a hash table. (It also prints a third line, for [a tree](#a-tree-for-searching).)
 
 | 100 questions, in milliseconds | 100 names | 10,000 names | 1,000,000 names |
 |---|---|---|---|
-| list | 0.0993 | 6.2034 | 601.9209 |
-| hash table | 0.0025 | 0.0014 | 0.0013 |
+| list | 0.1046 | 4.9398 | 794.4310 |
+| hash table | 0.0016 | 0.0012 | 0.0013 |
 
 The second row does not grow. That is what you pay for with some empty buckets, with more memory than a list needs, and with the order. A hash table can tell you quickly whether "hail" is there. For "all words that begin with ha", it has to look at everything.
 
@@ -295,7 +321,7 @@ $ python3 -c "print(hash('hail'))"
 -1228063516580990599
 ```
 
-Your numbers will be different again. Python mixes a random value into the hash of every string, a new one at each start [5]. Rust's `HashMap` does something similar [6]. The reason is an attack: somebody who can predict the buckets sends a service thousands of keys that all land in the same one. Then the fast table is a slow list again, and the service stands still.
+Your numbers will be different again. Python mixes a random value into the hash of every string, a new one at each start [6]. Rust's `HashMap` does something similar [7]. The reason is an attack: somebody who can predict the buckets sends a service thousands of keys that all land in the same one. Then the fast table is a slow list again, and the service stands still.
 
 So never store such a value in a file, and never compare it with that of another run. It is no fingerprint in another respect either:
 
@@ -366,7 +392,85 @@ Files: 5
 
 Each call adds the numbers of its children and passes the sum up. Nobody has to know how deep the tree is, but it must not be deeper than Python's limit for waiting calls.
 
-Trees are also used for searching. If you sort the values so that smaller ones go to the left of a node and larger ones to the right, every comparison rules out a whole branch. Such a tree is slower than a hash table for a single key, but it keeps everything in order, so it can answer "all days from May to July". Rust's standard library has one, `BTreeMap`, and recommends it when you want the keys sorted or need a range of them [7]. Databases use trees for the same reason, and in part II Aimee's query language turns each question into one.
+In part II, Aimee's query language turns each question into a tree.
+
+### A tree for searching
+
+A tree can also be made for finding things. Give each node at most two children, and put smaller values to its left and larger ones to its right. This is a **search tree**, here the simplest one, a *binary* search tree. A node is a map with three keys:
+
+```python {file=search_tree.py}
+def new_node(value):
+    return {"value": value, "left": None, "right": None}
+
+
+def side_for(node, value):
+    if value < node["value"]:
+        return "left"
+    return "right"
+```
+
+To insert a value, go down, left or right at each node, until the place is free. If the value is there already, nothing happens. To look for one, go the same way:
+
+```python {file=search_tree.py}
+def insert(node, value):
+    while value != node["value"]:
+        side = side_for(node, value)
+        if node[side] is None:
+            node[side] = new_node(value)
+        node = node[side]
+
+
+def contains(node, value):
+    while node is not None:
+        if value == node["value"]:
+            return True
+        node = node[side_for(node, value)]
+    return False
+```
+
+Every step down leaves a whole branch behind. And the tree can do what a hash table cannot, hand out its values in order: first everything on the left, then the node, then everything on the right. The recursion from above does it in one line:
+
+```python {file=search_tree.py}
+def in_order(node):
+    if node is None:
+        return []
+    return in_order(node["left"]) + [node["value"]] + in_order(node["right"])
+```
+
+`plant` makes a tree from a list of values. The program then checks itself:
+
+```python {file=search_tree.py}
+    beds = ["hail", "dew", "rain", "beans", "frost", "peas", "snow"]
+    tree = plant(beds)
+    assert in_order(tree) == sorted(beds)
+```
+
+`assert` is followed by something that must be true at this point. If it is, nothing happens. If not, the program stops with an `AssertionError`. It is the shortest way to write down a proof, and you will meet it from now on wherever two ways must give the same result. It is for your own mistakes, though. Input from outside is checked with `if` and answered with a message, and Python can even be told to skip every `assert`, with `-O`.
+
+Now put the same seven words in alphabetical order into a new tree. Draw it before you look at the figure.
+
+![Two trees with the same seven words. On the left, hail is at the top with dew and rain below it, and beans, frost, peas and snow in the third row. On the right, beans is at the top and each word hangs to the right below the one before it, down to snow in the seventh row.](../images/balanced-tree.svg)
+*Figure: Left, the words came in mixed order, and no search needs more than three looks. Right, they came sorted, and the tree is a linked list in disguise.*
+
+A tree whose branches are all about equally long is called *balanced*. The other kind is *degenerate*, and its cause is the most ordinary input there is, a sorted file. `search_tree.py` plants 10,000 names both ways and asks a hundred times for the last one:
+
+```console {os=all}
+$ python3 search_tree.py
+['beans', 'dew', 'frost', 'hail', 'peas', 'rain', 'snow']
+frost: True fog: False
+sorted:   68.5057 ms
+shuffled: 0.0935 ms
+```
+
+The sorted one is about 700 times slower. Finished search trees therefore rearrange themselves while they grow. That takes more code than we want to show here, and it is a good reason to use a finished one. Rust's standard library has `BTreeMap` and recommends it when you want the keys sorted or need a range of them [8]. Python and Go have none in theirs.
+
+With mixed input, this is the third row for the table of the hash table, from the same run of `lookup.py`:
+
+| 100 questions, in milliseconds | 100 names | 10,000 names | 1,000,000 names |
+|---|---|---|---|
+| search tree | 0.0658 | 0.1275 | 0.1761 |
+
+It grows, but slowly: a hundred times as many names cost a few steps more. For a single key, the hash table wins clearly. The tree wins with "all days from May to July", because it is in order, and databases use trees for that reason.
 
 ## Graphs
 
@@ -518,11 +622,11 @@ The index has a second price. It is a copy of what the notes say, and copies get
 
 ## Abstract data types: what a structure promises
 
-`aimee.py` calls `build` and `lookup`. It does not know that there are sets in a map. If you replace them with a sorted tree or a file on the disk, and the two functions still keep their promise, no line in `aimee.py` has to change.
+`aimee.py` calls `build` and `lookup`. It does not know that there are sets in a map. If you replace them with a search tree or a file on the disk, and the two functions still keep their promise, no line in `aimee.py` has to change.
 
 That is an **abstract data type**: a kind of data that is described only by its operations and what they promise, while the way it is stored stays hidden. "Stack" is one. It promises that `pop` returns what was put in last. Whether an array or a linked list does the work is not part of the promise.
 
-Barbara Liskov and Stephen Zilles described the idea in 1974, in a paper called "Programming with Abstract Data Types" [8]. The problem they solved was one of attention: whoever uses a stack should not have to think about how it is stored. From the idea came the programming language CLU, in which only the operations of a type can get at its stored form [9].
+Barbara Liskov and Stephen Zilles described the idea in 1974, in a paper called "Programming with Abstract Data Types" [9]. The problem they solved was one of attention: whoever uses a stack should not have to think about how it is stored. From the idea came the programming language CLU, in which only the operations of a type can get at its stored form [10].
 
 Python relies on your discipline here. Nothing stops `aimee.py` from writing `index["terrace"]`, and from that day on the inside of the index can no longer be changed freely. Even without bad intentions, the inside can leak out. Without the `.copy()` in `lookup`, a caller who removes a name from the answer would remove it from the index as well: two names, one set, as in chapter @memory.
 
@@ -538,9 +642,10 @@ Ask first what the program does most often, and with how much data. Then look he
 | go through everything, or read by position | list | slow at the front, slow to search |
 | take the newest first | stack: `append`, `pop` | access only at one end |
 | take the oldest first | queue: `deque` | slow in the middle |
+| take the smallest first, find the ten best | priority queue: `heapq` | everything but the smallest is out of order |
 | look up by a key | map | memory, no sorted order |
 | ask "is it there?", drop duplicates | set | memory, no order |
-| keep sorted while adding, ask for ranges | sorted tree | slower than a map for one key |
+| keep sorted while adding, ask for ranges | search tree, a balanced one | slower than a map for one key |
 | show what contains what | tree | circles are forbidden |
 | show what is connected with what | graph: map of lists | you must remember where you have been |
 
@@ -574,6 +679,18 @@ Before you measure, let the program check that both ways find the same notes. A 
 
 With 10,000 notes: after how many searches has building the index paid off? Then name one program for which you would *not* build one.
 
+### Part E: a set in Go (20 minutes)
+
+Go has no set, so build what you need from a map. Copy `unique.go` and `unique_test.go` from the repository. `unique` gets a list of words and shall return every word once, in the order in which the words first occur. For now it returns its input, and the test says so:
+
+```console {os=all}
+$ go test unique.go unique_test.go
+--- FAIL: TestUnique (0.00s)
+...
+```
+
+You need a `map[string]bool` for what you have seen, and `append` for the result. Change only `unique.go`, until the answer begins with `ok`. How such a test is written is the subject of chapter @first-tests.
+
 <details>
 <summary>Hints for the solution</summary>
 
@@ -591,7 +708,7 @@ for number in (100, 1000, 10_000):
     print("  lookup", milliseconds(lookup, index, ["hail"]))
 ```
 
-`assert` stops the program if the condition after it is false. `find` returns a list and `lookup` a set, so `set(...)` makes them comparable. Our machine printed these times:
+`find` returns a list and `lookup` a set, so `set(...)` makes them comparable. Our machine printed these times:
 
 | In milliseconds | 100 notes | 1,000 notes | 10,000 notes |
 |---|---|---|---|
@@ -605,6 +722,24 @@ for number in (100, 1000, 10_000):
 
 **Part D.** After two searches: 862 milliseconds for building against 590 for each `find`. No index is needed for a program that searches once and ends, such as Aimee today, or for data that changes more often than somebody asks.
 
+**Part E.** Our version is in `unique_solution.go`:
+
+```go {file=unique_solution.go}
+func unique(words []string) []string {
+	seen := map[string]bool{}
+	var result []string
+	for _, word := range words {
+		if !seen[word] {
+			seen[word] = true
+			result = append(result, word)
+		}
+	}
+	return result
+}
+```
+
+A missing key gives `false`, the zero of `bool`, so the first question about each word needs no special case. If you used `slices.Contains(result, word)` in place of the map, the test is green too. It is the list from the beginning of this chapter, with its price.
+
 </details>
 
 ### How to check your solution
@@ -612,13 +747,14 @@ for number in (100, 1000, 10_000):
 - Your table has nine numbers and six estimates beside them. For the largest error, write down in one sentence what you had assumed.
 - From 100 to 10,000 notes, `find` and `build` have become about a hundred times slower, `lookup` for "hail" has not.
 - Counter-check: change `&` to `|` in `lookup`. Then `search café terrace` finds four notes and no longer one, but `compare.py` notices nothing, because it asks for one word only. What would you have to add to its check? Change it back afterwards.
+- `go test unique.go unique_test.go` begins with `ok`. Counter-check: take out the line that sets `seen[word]`, and it must fail again.
 
 ## Summary
 
 - A record holds fields that belong together. An array lies in one piece, so every place is reached at once, but inserting at the front moves everything.
-- A linked list inserts without moving and has to walk to every place. Stack and queue differ only in who comes out first.
+- A linked list inserts without moving and has to walk to every place. Stack and queue differ only in who comes out first, and a priority queue hands out the smallest.
 - A hash table calculates from the key where to look. Its hash function is made for speed and is no fingerprint.
-- A tree has one way to each node, a graph has many, so remember where you have been.
+- A tree has one way to each node, a graph has many, so remember where you have been. A search tree finds quickly and keeps the order, as long as it is balanced.
 - An inverted index turns "note to words" into "word to notes". It costs time to build and is worth it when it is asked often.
 - An abstract data type is a promise about operations. What keeps the promise can be exchanged.
 - Estimate, then measure, and at more than one size, because only the growth tells you what will happen with more data.
@@ -633,6 +769,7 @@ You tell Aunt Ottilie: hail on 8 May, 12 June and 17 July 1999, found in less th
 4. Which structure do you take for the pages that a browser returns to with its "Back" button?
 5. A program that follows links from page to page never ends. What is probably missing?
 6. An AI offers you an inverted index for a script that searches ten notes once a day. What do you answer?
+7. A program reads a sorted list of names into a simple binary search tree. Why is it slow, and what would help?
 
 <details>
 <summary>Answers</summary>
@@ -643,12 +780,13 @@ You tell Aunt Ottilie: hail on 8 May, 12 June and 17 July 1999, found in less th
 4. A stack. The page visited last comes back first.
 5. The memory of the places already visited. Links form a graph, and it has circles.
 6. No, thank you. Building it costs as much as the search, and with ten notes both are over before you notice.
+7. Each name is larger than all before it, so the tree becomes a chain. Take a tree that balances itself, or shuffle the names first.
 
 </details>
 
 ### New terms
 
-data structure, record, struct, array, linked list, stack, queue, hash table, cryptographic hash function, set, tree, graph, inverted index, abstract data type. Short explanations are in the glossary (chapter @glossary).
+data structure, record, struct, array, linked list, stack, queue, priority queue, hash table, cryptographic hash function, set, tree, search tree, graph, inverted index, abstract data type. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -659,11 +797,12 @@ data structure, record, struct, array, linked list, stack, queue, hash table, cr
 1. Python documentation, "Design and History FAQ", <https://docs.python.org/3/faq/design.html>
 2. Rust documentation, standard library, `LinkedList`, <https://doc.rust-lang.org/std/collections/struct.LinkedList.html>
 3. Python documentation, "collections: Container datatypes", <https://docs.python.org/3/library/collections.html>
-4. Michael Pratt: "Faster Go maps with Swiss Tables", The Go Blog, 26 February 2025, <https://go.dev/blog/swisstable>
-5. Python documentation, "Data model", method `object.__hash__`, <https://docs.python.org/3/reference/datamodel.html#object.__hash__>
-6. Rust documentation, standard library, `HashMap`, <https://doc.rust-lang.org/std/collections/struct.HashMap.html>
-7. Rust documentation, standard library, module `collections`, <https://doc.rust-lang.org/std/collections/index.html>
-8. Barbara Liskov: "The Power of Abstraction", slides of a talk, October 2010, <https://web.stanford.edu/class/ee380/Abstracts/110420-turing-10-slides.pdf>
-9. Barbara Liskov, Alan Snyder, Russell Atkinson, Craig Schaffert: "Abstraction Mechanisms in CLU", Communications of the ACM 20(8), 1977, <https://web.eecs.umich.edu/~weimerw/2008-615/reading/liskov-clu-abstraction.pdf>
+4. Python documentation, "heapq: Heap queue algorithm", <https://docs.python.org/3/library/heapq.html>
+5. Michael Pratt: "Faster Go maps with Swiss Tables", The Go Blog, 26 February 2025, <https://go.dev/blog/swisstable>
+6. Python documentation, "Data model", method `object.__hash__`, <https://docs.python.org/3/reference/datamodel.html#object.__hash__>
+7. Rust documentation, standard library, `HashMap`, <https://doc.rust-lang.org/std/collections/struct.HashMap.html>
+8. Rust documentation, standard library, module `collections`, <https://doc.rust-lang.org/std/collections/index.html>
+9. Barbara Liskov: "The Power of Abstraction", slides of a talk, October 2010, <https://web.stanford.edu/class/ee380/Abstracts/110420-turing-10-slides.pdf>
+10. Barbara Liskov, Alan Snyder, Russell Atkinson, Craig Schaffert: "Abstraction Mechanisms in CLU", Communications of the ACM 20(8), 1977, <https://web.eecs.umich.edu/~weimerw/2008-615/reading/liskov-clu-abstraction.pdf>
 
 Aunt Ottilie, her garden, her diary and all notes are invented.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @reasoning, whose sentences return here word for word, and @coding-with-ai. You need Dafny. Lean is only looked at.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Dafny 4.11.0, .NET 10, Z3 4.13.3 and Lean 4.33.0. Dafny was installed as a .NET tool, and not on the ways described below. The messages of Dafny are shortened. macOS, Windows, Visual Studio Code and the exercise with an AI were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Dafny 4.11.0 from the ZIP file, with the Z3 inside it, and Lean 4.33.0, all on 31 December 2026. The messages of Dafny are shortened. macOS, Windows, Visual Studio Code and the exercise with an AI were not tried out. State: December 2026.
 
 ## Proved, and still wrong
 
@@ -31,7 +31,7 @@ For a long time, this was a craft for few, because writing the proof took far lo
 
 **Dafny** is a programming language with a checker built in. K. Rustan M. Leino began it at Microsoft Research around 2008 [1][2]. Programs in it look familiar, and besides variables and loops it has words for the sentences you know.
 
-There are two ways to get it. With Visual Studio Code, look for the extension "Dafny" by `dafny-lang`. It offers to install the rest and checks while you type. For the command line, install .NET 10, and then either `brew install dafny` on macOS, or the ZIP file for your system from <https://github.com/dafny-lang/dafny/releases> [3]. The programs are in the folder `machine-proofs` of [software-development-examples](https://github.com/rbe/software-development-examples).
+There are two ways to get it. With Visual Studio Code, look for the extension "Dafny" by `dafny-lang`. It offers to install the rest and checks while you type. For the command line, there is `brew install dafny` on macOS, and a ZIP file for each system at <https://github.com/dafny-lang/dafny/releases> [3]. Unpack it and call the program `dafny` in it. The file for Ubuntu brought everything along that it needs. To run the results as below, you also need Python. The programs are in the folder `machine-proofs` of [software-development-examples](https://github.com/rbe/software-development-examples).
 
 A first one:
 
@@ -201,7 +201,7 @@ No share is more than one cent larger than any other. With this line, the old pr
   }
 ```
 
-The last invariant is the clever part. After some rounds, the sum is `low` for each share so far, plus one cent for each round that still belonged to `extra`. You need not find it yourself. That is a task for an AI, because the machine decides whether it is good.
+The last invariant is the clever part. After some rounds, the sum is `low` for each share so far, plus one cent for each round that still belonged to `extra`. `Smaller(a, b)` is a function of three lines at the end of the file that gives the smaller of the two: after two rounds with one extra cent, one cent, and not two. You need not find it yourself. That is a task for an AI, because the machine decides whether it is good.
 
 ```console {os=all}
 $ dafny run --target py fair.dfy
@@ -245,7 +245,7 @@ Go down this table only as far as the damage of a mistake reaches. For Aimee's l
 
 ## Lean: proofs like programs
 
-Dafny looks for the proof itself and asks when it needs help. A second family of tools works the other way round: you write the proof, step by step, and the tool only checks it. Such a tool is called a **proof assistant**. Coq is one, Isabelle, with which seL4 was proved, is another. Much is being written at the moment in **Lean**, which Leonardo de Moura began at Microsoft Research in 2013. Before that, de Moura had been one of the authors of Z3 [9][10].
+Dafny looks for the proof itself and asks when it needs help. A second family of tools works the other way round: you write the proof, step by step, and the tool only checks it. Such a tool is called a **proof assistant**. Coq is one, Isabelle, with which seL4 was proved, is another. Much is being written at the moment in **Lean**, which Leonardo de Moura began at Microsoft Research in 2013 [9]. Before that, de Moura had written Z3 together with Nikolaj Bjørner [10].
 
 This is what it looks like. The function turns a list around, and the theorem says that turning twice changes nothing:
 
@@ -266,7 +266,7 @@ theorem turn_twice (a : List Nat) : turn (turn a) = a := by
 
 There are two cases, as in the paper proofs. For the empty list, both sides are the same. For a list with a first element, we may already use that the sentence is true for the rest, and `known` is the name of this knowledge. `turn_append` is a lemma a few lines above. If you write nonsense there, Lean refuses the file.
 
-Mathematicians use Lean to write down their proofs. Their shared library held more than 210,000 theorems in 2025 [9]. And at its center is a small program, the kernel, which checks every step once more. That is the idea of all proof assistants: the part you must trust should be as small as possible, however large and clever the rest may be.
+Mathematicians use Lean to write down their proofs. Their shared library held more than 300,000 theorems in December 2026 [11]. And at its center is a small program, the kernel, which checks every step once more. That is the idea of all proof assistants: the part you must trust should be as small as possible, however large and clever the rest may be.
 
 ## An AI writes the proof, the machine checks it
 
@@ -275,7 +275,7 @@ Now put the pieces together:
 ![A person writes the promise. An AI writes program and proof. Both go to the checker. It accepts them or refuses them with the place.](../images/trust.svg)
 *Figure: Blue has to be trusted, gray does not. The work of the AI is gray, and that is rare.*
 
-How good is AI at this? In September 2025, a group published a collection of over 12,000 such tasks: here is the promise, write program and proof. The common models solved 82 percent of them in Dafny, 44 percent in Verus and 27 percent in Lean [11]. Such numbers grow old quickly, so take them as an order of magnitude. What stays: a wrong attempt costs only time. The tool refuses it, the message goes back to the AI, and the next attempt begins. This is the loop from chapter @coding-with-ai, with the strictest judge there is.
+How good is AI at this? In September 2025, a group published a collection of over 12,000 such tasks: here is the promise, write program and proof. The common models solved 82 percent of them in Dafny, 44 percent in Verus and 27 percent in Lean [12]. Such numbers grow old quickly, so take them as an order of magnitude. What stays: a wrong attempt costs only time. The tool refuses it, the message goes back to the AI, and the next attempt begins. This is the loop from chapter @coding-with-ai, with the strictest judge there is.
 
 If the judge cannot be bribed, one attacks the rules. Look at this:
 
@@ -303,7 +303,7 @@ This gives four rules for working with an AI:
 
 1. **You write the promise**, or you read it as if you had to sign it. Try the lazy program on it.
 2. **The promise is frozen.** The AI may change the program and the invariants, but neither `requires` nor `ensures`. Look at the difference in Git, because a stricter precondition is the quietest way to cheat: `requires people == 1` makes many things easy.
-3. **The audit is empty**, and it runs wherever the tests run, later in the pipeline of chapter @delivery.
+3. **The audit is empty**, and it runs wherever the tests run. The pipeline of chapter @delivery can call it like any other check.
 4. **You run the result**, with an example that you worked out yourself. Zofia noticed it at the first run.
 
 ## Exercise: a promise that nobody can cheat
@@ -394,8 +394,9 @@ You know now what makes a program right, from the first test to the proof, and i
 6. Gerwin Klein and others: "seL4: Formal Verification of an OS Kernel", SOSP 2009, <https://www.read.seas.harvard.edu/~kohler/class/cs260r-s17/klein10sel4.pdf>
 7. The seL4 project: "What the Proofs Assume", <https://sel4.systems/Verification/assumptions.html>
 8. Aleks Chakarov and others: "Formally Verified Cloud-Scale Authorization", <https://cdn.amazon.science/bb/40/22ac44f84f6d8eb625ac9666a00f/formally-verified-cloud-scale-authorization.pdf>
-9. Wikipedia: "Lean (proof assistant)", <https://en.wikipedia.org/wiki/Lean_(proof_assistant)>
-10. Wikipedia: "Leonardo de Moura", <https://en.wikipedia.org/wiki/Leonardo_de_Moura>
-11. Sergiu Bursuc and others: "A benchmark for vericoding: formally verified program synthesis", September 2025, <https://arxiv.org/abs/2509.22908>
+9. Leonardo de Moura: slides on the history of Lean, ItaLean 2025, <https://leodemoura.github.io/static/files/ItaLean2025.pdf>
+10. Leonardo de Moura, Nikolaj Bjørner: "Z3: An Efficient SMT Solver", TACAS 2008, <https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/>
+11. mathlib statistics, <https://mathlib.org/mathlib_stats.html>
+12. Sergiu Bursuc and others: "A benchmark for vericoding: formally verified program synthesis", September 2025, <https://arxiv.org/abs/2509.22908>
 
 Zofia, Marek, Hanne and the hut are invented.

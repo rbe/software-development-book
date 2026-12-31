@@ -6,7 +6,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapters @memory, @algorithms and @source-to-machine, and your folder `aimee` as chapter @source-to-machine left it, with `collection` in it. You need Go, Rust with Cargo, make and pytest, and a connection to the internet for the first build.
 - **Why it matters:** Alone: nobody tells you that you are working on the wrong place, except the measurement. With AI: an AI makes code faster on request, and only the comparison shows whether that is true.
 - **Languages:** Rust leads with the splitter as a library and with `grid.rs` for the cache. Python calls it through `ctypes`; its profiler counts calls, the one of Go takes samples.
-- **Aimee:** before: `text.py` splits in Python, `bin/split` is built and never called. After: `splitter/` is a Cargo project, `make` builds `bin/splitter.so`, `text.py` loads it with `ctypes` and falls back to `python_split`. Same words, separate accents included. New: `bench.py`, `test_splitter.py` over all characters.
+- **Aimee:** before: `text.py` splits in Python, `bin/split` is built and never called. After: `splitter/` is a Cargo project, `make` builds `bin/splitter.so` beside `bin/split`, which stays until @concurrency, `text.py` loads it with `ctypes` and falls back to `python_split`. Same words, separate accents included. New: `bench.py`, `big.py`, `test_splitter.py` over all characters and over the words of both programs. The reader copies this state on a branch of its own, as @source-to-machine shows.
 - **Security Book:** `risks`: weigh benefit against effort. In the section on stopping.
 - **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS (x86-64), on a rented virtual machine with other work on it. macOS and Windows were not tried out.
 
@@ -35,7 +35,7 @@ The electricity bill has doubled. The new television is suspected, the power met
 - What unsafe means in Rust
   What it allows, what stays on, the contract, giving memory back twice.
 - When to stop
-  Whole search, forty notes, benefit and effort.
+  How far Python alone comes: one line with `isalnum` (`quick.py`), one and a half times as fast. Whole search in three versions, forty notes, benefit and effort.
 - Exercise: the next suspect
   See below.
 
@@ -45,14 +45,16 @@ The electricity bill has doubled. The new television is suspected, the power met
 
 ## Exercise
 - Part A: predict the new profile and look (10 minutes)
-- Part B: make the Python version faster without Rust (30 minutes)
-- Part C: decide whether the Rust library is worth it, with numbers (10 minutes)
+- Part B: another line of Python, a memory for the answers of `trim` (`cached.py`) (30 minutes)
+- Part C: with which version would you have stopped? With numbers (10 minutes)
 - Part D: let an AI speed up `build` and judge it (15 minutes)
 
 ## Take care
 - Measured numbers come from a machine with other work on it. Give ratios, and compare in turn.
 - cProfile makes functions with many small calls look worse than they are: 74 percent for the splitting against about half in the clock.
 - Rust is not fast by itself: the first library was only about 7 percent faster than Python.
+- The line with `isalnum` stands in the text, because the reader must see that Rust was not the only way. The exercise needs another idea.
+- The reports of `big.py` repeat few words, which favors `cached.py`. Part C asks for this.
 - With forty notes, loading the library costs more than it saves. Say so.
 - The Rust tables must have the Unicode version of Python (3.14: Unicode 16), so the versions are pinned with `=`.
 - Python separates words at U+001C to U+001F as well, `split_whitespace` in Rust does not.

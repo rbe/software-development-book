@@ -34,7 +34,10 @@ A toy library charges late fees. An AI wrote the function and four green tests, 
   A fixed day, stub, fake and mock. A mock stays green while notes are lost.
   - When a mock deceives
 - Break it on purpose
-  The twenty questions miss a reversed order. Mutation testing with `faults.py`.
+  - Which lines were run?
+    Code coverage with Python's `trace`: the AI's four tests reach every line of `late_fee` and miss day 14.
+  - Which faults do they find?
+    The twenty questions miss a reversed order. Mutation testing with `faults.py`.
 - Exercise: how many faults do your tests find?
 
 ## Figures
@@ -54,7 +57,7 @@ A toy library charges late fees. An AI wrote the function and four green tests, 
 - If `ranking.py`, `notes.py` or `text.py` change, the texts in `FAULTS` must still occur exactly once.
 
 ## New terms
-test (Test), assertion (Zusicherung), unit test (Unittest), integration test (Integrationstest), edge case (Grenzfall), regression (Regression), counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock), mutation testing (Mutationstest)
+test (Test), assertion (Zusicherung), unit test (Unittest), integration test (Integrationstest), edge case (Grenzfall), regression (Regression), counter-check (Gegenprobe), test double (Testdoppel), mock object (Mock), code coverage (Testabdeckung), mutation testing (Mutationstest)
 
 ## Sources
 - Edsger W. Dijkstra: "The Humble Programmer", ACM Turing Lecture 1972, EWD340, <https://www.cs.utexas.edu/~EWD/transcriptions/EWD03xx/EWD340.html>
@@ -70,4 +73,5 @@ test (Test), assertion (Zusicherung), unit test (Unittest), integration test (In
 - Martin Fowler: "Test Double", 17 January 2006, <https://martinfowler.com/bliki/TestDouble.html>
 - Python documentation, "unittest.mock: mock object library", section "Autospeccing", <https://docs.python.org/3/library/unittest.mock.html>
 - Andrew Trenk, Dillon Bly: "Test Doubles", in: Software Engineering at Google, <https://abseil.io/resources/swe-book/html/ch13.html>
+- Python documentation, "trace: Trace or track Python statement execution", <https://docs.python.org/3/library/trace.html>
 - Timothy A. Budd, Richard A. DeMillo, Richard J. Lipton, Frederick G. Sayward: "Theoretical and Empirical Studies on Using Program Mutation to Test the Functional Correctness of Programs", 1980, <https://apps.dtic.mil/sti/pdfs/ADA083078.pdf>

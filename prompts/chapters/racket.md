@@ -22,7 +22,8 @@ Five programmers draw their language of the year from a helmet. The reader gets 
 - The REPL: try it in conversation
   Read, eval, print, loop. Two mistakes that everybody makes.
 - Closures: functions that remember
-  Two counters. Scheme 1975, by Sussman and Steele.
+  Two counters. Scheme 1975, by Sussman and Steele. Tail calls with a real run: ten million steps in Racket, and the same function in Python, which stops with a `RecursionError`.
+  - Recursion that does not run out
 - Code as data
   Quote, `eval`, a program changed as a list. Homoiconicity, with Python's `ast` as the contrast. McCarthy's `eval`, and Russell who made it run. The query language in Racket, with its limits. `read` against `eval` for foreign text.
   - Aimee's query language, once more
@@ -44,7 +45,7 @@ Five programmers draw their language of the year from a helmet. The reader gets 
 - Part A: write the expansion of `define-query` on paper (10 minutes)
 - Part B: write the macro and compare (15 minutes)
 - Part C: try it with a function (10 minutes)
-- Part D: `and` with any number of parts, without a solution (20 minutes)
+- Part D: `and` with any number of parts, without a solution, but with a line on how to know that it is right (20 minutes)
 
 ## Take care
 - The version in Racket has no good error messages and refuses numbers. It is a sketch, and the text says so.
@@ -54,21 +55,22 @@ Five programmers draw their language of the year from a helmet. The reader gets 
 - A saved query is data. It never goes to `eval`.
 
 ## New terms
-S-expression (S-Ausdruck), REPL, closure, homoiconicity (Homoikonizität), macro (Makro)
+S-expression (S-Ausdruck), REPL, closure, tail call (Endaufruf), homoiconicity (Homoikonizität), macro (Makro)
 
 ## Sources
 - John McCarthy: "History of Lisp", 1979, sections "Introduction", "LISP prehistory" and "The implementation of LISP", <https://www-formal.stanford.edu/jmc/history/lisp/lisp.html>
-- John McCarthy: "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM, April 1960, reprint of 1995, <https://informatik.uni-bremen.de/agbkb/lehre/pi3/folien/McCarthy-60.pdf>
 - Gerald Jay Sussman, Guy Lewis Steele Jr.: "SCHEME: An Interpreter for Extended Lambda Calculus", MIT, AI Memo 349, December 1975, <https://research.scheme.org/lambda-papers/lambda-papers-scheme-report.html>
-- "Revised(5) Report on the Algorithmic Language Scheme", section "Introduction", <https://people.csail.mit.edu/jaffer/r5rs/Introduction.html>
 - Common Lisp HyperSpec, section 1.1.2 "History", <https://cs.colostate.edu/meps/HyperSpec/Body/sec_1-1-2.html>
 - Matthias Felleisen, Robert Bruce Findler, Matthew Flatt, Shriram Krishnamurthi, Eli Barzilay, Jay McCarthy, Sam Tobin-Hochstadt: "The Racket Manifesto", SNAPL 2015, <https://users.cs.northwestern.edu/~robby/pubs/papers/manifesto.pdf>
 - Rich Hickey: "A History of Clojure", abstract, 2020, <https://hopl4.sigplan.org/details/hopl-4-papers/9/A-History-of-Clojure>
 - Clojure, "Rationale", <https://clojure.org/rationale>
 - Racket, "PLT Scheme is a Racket", <https://www.racket-lang.org/new-name.html>
-- Racket, download page of version 9.0, <https://download.racket-lang.org/releases/9.0>
+- Racket, download page of version 8.18, <https://download.racket-lang.org/releases/8.18/>
+- "Revised(5) Report on the Algorithmic Language Scheme", section "Introduction", <https://people.csail.mit.edu/jaffer/r5rs/Introduction.html>
 - The Go Programming Language Specification, section "Function literals", <https://go.dev/ref/spec>
+- "Revised(5) Report on the Algorithmic Language Scheme", section 3.5 "Proper tail recursion", <https://groups.csail.mit.edu/mac/ftpdir/scheme-reports/r5rs-html.old/r5rs_22.html>
 - "Don't say 'Homoiconic'", 2018, <https://www.expressionsofchange.org/dont-say-homoiconic/>
 - Python documentation, "ast: Abstract syntax trees", <https://docs.python.org/3/library/ast.html>
+- John McCarthy: "Recursive Functions of Symbolic Expressions and Their Computation by Machine, Part I", Communications of the ACM, April 1960, reprint of 1995, <https://informatik.uni-bremen.de/agbkb/lehre/pi3/folien/McCarthy-60.pdf>
 - The Racket Guide, section "Pattern-Based Macros", <https://docs.racket-lang.org/guide/pattern-macros.html>
 - The Rust Reference, chapters "Influences" and "Macros By Example", <https://doc.rust-lang.org/reference/influences.html>

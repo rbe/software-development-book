@@ -8,15 +8,19 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads, which has no inheritance. Python shows inheritance and its trap, Rust the two kinds of polymorphism side by side.
 - **Aimee:** before: the state of @design, one package `store` with SQLite. After: `store` holds only `Reader`, `Writer` and their words, `store/sqlite` and `store/memory` pass the contract test in `store/storetest`, and `web` sees only what it needs. Same answers.
 - **Security Book:** `hardening-servers`: least privilege; a narrow interface is the same idea in code. In the section on interface segregation.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not macOS, Windows, or part D with an AI.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows.
 
 ## Opening scene
 A page that prints a waiting list has the whole list object in its hands and empties it with `Flush()`. The summary returns to it.
 
 ## Outline and content
 - Five letters: where SOLID comes from
-  The scene. The five questions in a table. Martin, Feathers, and what is older. Before the new state: what `search` needs, measured with `go list -deps`. How to get the new state.
+  The scene. The five questions in a table. Martin, Feathers, and what is older. Before the new state: what `search` needs, measured with `go list -deps`. The doubt about `web` comes from the end of @design. How to get the new state.
   - Before you take over the new state
+  - Write the heart of a second store
+  `Matches` in `store/memory`, 20 minutes, before the rest is copied. `parts/your_turn.patch` empties the function, the contract test judges.
+  - Copy the rest
+  "What changed" with the files to read first.
 - S: single responsibility
   `read` in `parts/jobs` makes a date pretty and breaks the search. People as reasons. In Aimee: `follower` comes out of `run`. Price: jumps while reading.
 - O: open for extension, closed for change
@@ -29,7 +33,7 @@ A page that prints a waiting list has the whole list object in its hands and emp
 - D: dependency inversion
   An interface whose words were in the wrong package. 141 and 66 packages. Who puts the parts together. Price: the longest of the five.
 - Four ways to polymorphism
-  Inheritance, interface, trait, gap for a type. Subtype and parametric polymorphism in Rust, and in Aimee.
+  Inheritance, interface, trait, gap for a type. Subtype and parametric polymorphism in Rust, and in Aimee. A trait is subtype-like only behind `dyn`, otherwise a bound. Ad hoc polymorphism, with overloading, in two sentences.
 - Composition over inheritance
   A dictionary with a log: `update` goes around the method. The same as a part. Embedding in Go.
 - When a principle does harm
@@ -43,25 +47,25 @@ A page that prints a waiting list has the whole list object in its hands and emp
 - Part A: match (15 minutes)
 - Part B: repair two (30 minutes)
 - Part C: let one be (10 minutes)
-- Part D: break the contract (15 minutes)
+- Part D: break the contract (15 minutes). The hints print a real answer, whole in `parts/from-ai/`.
 
 ## Take care
 - Each principle needs its sentence, an example, a violation in Aimee and its price.
 - The paper of 2000 has four of the five principles. Single responsibility is missing there.
-- The word SOLID rests on Wikipedia, which names "Clean Architecture". The date is "around 2004".
-- Meyer's book was not opened. What it says comes from Martin and Wikipedia.
+- The origin of the word SOLID rests on what Martin says in a conversation: "I think it was 2004".
+- Meyer's book was not opened. What it says comes from Martin, so the text says nothing about Meyer and inheritance.
+- After a change of `store/memory/memory.go`, make `parts/your_turn.patch` again.
 - The counts of lines and packages belong to the code of this chapter. Count again after a change.
 - The line numbers of `storetest.go` stand in the text.
 
 ## New terms
-SOLID principles (SOLID-Prinzipien), single responsibility principle (Eine Zuständigkeit), open-closed principle (Offen-geschlossen-Prinzip), Liskov substitution principle (Liskovsches Substitutionsprinzip), interface segregation principle (Trennung der Schnittstellen), dependency inversion principle (Umkehr der Abhängigkeit), subtype polymorphism (Subtyp-Polymorphie), parametric polymorphism (Parametrische Polymorphie), composition (Komposition)
+SOLID principles (SOLID-Prinzipien), single responsibility principle (Eine Zuständigkeit), open-closed principle (Offen-geschlossen-Prinzip), Liskov substitution principle (Liskovsches Substitutionsprinzip), interface segregation principle (Trennung der Schnittstellen), dependency inversion principle (Umkehr der Abhängigkeit), subtype polymorphism (Subtyp-Polymorphie), parametric polymorphism (Parametrische Polymorphie), ad hoc polymorphism (Ad-hoc-Polymorphie), composition (Komposition)
 
 ## Sources
 - Robert C. Martin: "Design Principles and Design Patterns", 2000, <https://eli.sdsu.edu/courses/fall19/cs635/Principles_and_Patterns.pdf>
-- Wikipedia, "SOLID", on the origin of the word, with reference to Robert C. Martin: "Clean Architecture", <https://en.wikipedia.org/wiki/SOLID>
+- InfoQ: "Uncle Bob on SOLID, DDD", a conversation with Robert C. Martin, <https://www.infoq.com/podcasts/uncle-bob-solid-ddd>
 - Robert C. Martin: "The Single Responsibility Principle", 8 May 2014, <https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html>
 - Robert C. Martin: "The Open-Closed Principle", The C++ Report, 1996, <https://www.cs.utexas.edu/~downing/papers/OCP-1996.pdf>
-- Wikipedia, "Open–closed principle", on Meyer's use of inheritance and the later one of interfaces, <https://en.wikipedia.org/wiki/Open%E2%80%93closed_principle>
 - Barbara Liskov: "Data Abstraction and Hierarchy", OOPSLA '87, Addendum to the Proceedings, October 1987, <https://john.cs.olemiss.edu/~hcc/csci555/notes/localcopy/Liskov_Data_Abstraction_and_Hierarchy_1987.pdf>
 - Robert C. Martin: "The Liskov Substitution Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/LSP-1996.pdf>
 - Robert C. Martin: "The Interface Segregation Principle", The C++ Report, 1996, <https://cs.utexas.edu/~downing/papers/ISP-1996.pdf>

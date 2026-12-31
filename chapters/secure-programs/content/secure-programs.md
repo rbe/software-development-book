@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can draw up a threat model for your own program and show a test for every threat, and choose between hash, encryption and signature with reasons.
 
-**Prerequisites:** chapters @web-application and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
+**Prerequisites:** chapters @login and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were macOS, Windows, the online service for known passwords and part D of the exercise. State: December 2026.
 
@@ -48,7 +48,7 @@ Tilda found it, read it and deleted it. Bring it back as Tilda with `curl -s -b 
 
 This is the most common kind of hole there is. OWASP, an open community for the security of web applications, puts it in first place on its list of 2025 and writes that some form of it was found in all the applications tested [1]. It has nothing to do with clever attackers. Somebody changes a name in the address bar.
 
-As the only user, you never see this hole, because you are always logged in as yourself, and no security team looks at your program after you. Code from an AI is worse in one respect: it looks finished. The page is there, the login is there, all tests are green. Nothing on the screen says what nobody has asked for.
+Such a hole does not show. If you are the only user, you are always logged in as yourself, and no security team looks at your program after you. If an AI wrote it, the page is there, the login is there, and all tests are green. Nothing on the screen says what nobody has asked for.
 
 > **Careful:** Everything in this chapter is aimed at your own Aimee on your own computer. On programs of other people, you need permission first, in writing, also for harmless attempts. The chapter ["What You May Test"](https://github.com/rbe/security-book/blob/main/chapters/permission/content/permission.md) of the Security Book explains what is at stake.
 
@@ -102,7 +102,27 @@ Stored in post.db: 1 notes, after 0 ms
 
 `private.txt` is outside of the folder, and now it is a note. Whoever may write into the folder could read everything that `aimeed` may read, although they may not read it themselves. The program lends out its rights without noticing.
 
-Now copy the content of the folder `secure-programs` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`, on a branch of its own, and build with `make`. The repair is in `reader/reader.go`. It opens the folder once, with `os.OpenRoot`. A file opened through such a root cannot lie outside of it, whatever links and dots are in the way [3]:
+Now for the repair. Commit, make a branch, copy the content of the folder `secure-programs` from [software-development-examples](https://github.com/rbe/software-development-examples) over your `aimee`, and look (section @copy-a-new-state-and-keep-your-own):
+
+```console {os=all}
+$ git switch -c owners
+$ git diff --stat
+...
+ core/ports.go                |  26 +--
+...
+ 33 files changed, 692 insertions(+), 353 deletions(-)
+```
+
+It is the widest change so far, and most of it is one idea in many places. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `docs/threats.md` | new: who could do what, and the test for each threat |
+| `core/ports.go` | every question to the notes now names an owner |
+| `store/sqlite/schema.go`, `store/sqlite/search.go` | the owner in the database, and in every search |
+| `reader/reader.go` | reads files only inside the folder |
+
+At its next start, `aimeed` brings your `aimee.db` to the new schema, so copy that file before, as in chapter @databases. Then build with `make`. The repair for the link is in `reader/reader.go`. It opens the folder once, with `os.OpenRoot`. A file opened through such a root cannot lie outside of it, whatever links and dots are in the way [3]:
 
 ```go {file=reader/reader.go}
 	d := document.Start(name)
@@ -231,7 +251,7 @@ There is an entry with this name, A01, in the chapter ["Web Applications and OWA
 
 ## Storing passwords
 
-Now to Tilda's password. In chapter @web-application, `login.Hash` turned it into something that can be checked and not read back. This is the first of three tools that are often confused, so once more in order.
+Now to Tilda's password. In chapter @login, `login.Hash` turned it into something that can be checked and not read back. This is the first of three tools that are often confused, so once more in order.
 
 A **password hash** is the result of a one-way calculation that is slow on purpose. At the login, Aimee calculates it again and compares. Nobody has to be able to read the password, so nothing in the database can be turned back into it. That is why a password is *hashed* and not encrypted: what is encrypted can be decrypted, and whoever steals the database will look for the key as well.
 
@@ -251,7 +271,7 @@ BenchmarkSHA256-4     	11900572	       101.7 ns/op
 
 One guess takes 21.6 ms in place of 0.0001 ms. A list of a million passwords takes a tenth of a second with SHA-256, and six hours with Argon2id, for *each* user, on our machine. That is time to notice the theft and change the passwords.
 
-It does not help Tilda. Nobody starts guessing at random. A thief begins with a list of what other people have used, and 100,000 attempts take 36 minutes. NIST, the American institute for standards, therefore demands two things besides a length of 15 characters: a comparison with a list of passwords that are common, to be expected or already stolen, and *no* rules such as "at least one digit" [5]. Chapter @web-application left the list open. Here it is:
+It does not help Tilda. Nobody starts guessing at random. A thief begins with a list of what other people have used, and 100,000 attempts take 36 minutes. NIST, the American institute for standards, therefore demands two things besides a length of 15 characters: a comparison with a list of passwords that are common, to be expected or already stolen, and *no* rules such as "at least one digit" [5]. Chapter @login left the list open. Here it is:
 
 ```go {file=login/known.go}
 func Known(user, password string) bool {
@@ -464,7 +484,7 @@ When a report arrives:
 
 An AI can help with the third point. Give it the threat model and one door, and ask: "Which of these threats are not stopped here? Name the line." You will get true findings and invented ones. The judge is the test that you write for each.
 
-That such arrangements exist at all goes back to a night in 1988. On 2 November, Robert Tappan Morris, a student at Cornell, let a program loose that copied itself from computer to computer. It used a buffer overflow like the one in chapter @memory, an open test door in a mail program, and weak passwords. It was not meant to destroy anything. But it infected the same machines again and again until they stood still. Often 6,000 computers are named, and that number was only a guess. As a consequence, the first central office for such emergencies was founded, CERT [17]. All three holes are still on today's lists.
+That such arrangements exist at all goes back to a night in 1988. On 2 November, Robert Tappan Morris, a student at Cornell, let a program loose that copied itself from computer to computer. It used a buffer overflow like the one in chapter @memory, an open test door in a mail program, and weak passwords. It infected the same machines again and again until they stood still [17]. Often 6,000 computers are named. That number began as an estimate that a tenth of the machines at one university were infected, which somebody then applied to the whole Internet. In the same month, a central office for such emergencies was founded, CERT [18]. All three holes are still on today's lists.
 
 ## Exercise: a door too many
 
@@ -533,8 +553,6 @@ Tilda's request with `owner=1` now gets an answer without the party. The paramet
 
 Tilda had read the note, of course. On 14 March, Tilda opened the door to the terrace and was so astonished that Juna believes to this day that the repair came in time.
 
-This closes part II. It began with a small language for queries. Since then, Aimee has become a service with a database, a page and a login. It takes in calendars and PDF files, survives a lost connection, and can be rebuilt inside without anybody noticing outside. You have found its faults with a debugger, a profiler and a second user. What you can do now matters more than Aimee: you can look at a program, your own or a generated one, and say how you would prove that it is right.
-
 ### Review questions
 
 1. All tests of an application are green, and every page needs a login. Why can everybody still read everything?
@@ -582,6 +600,7 @@ Your program now withstands the strangers you have thought of. For a small core,
 14. systemd, "System and Service Credentials", <https://systemd.io/CREDENTIALS/>
 15. RFC 9116, "A File Format to Aid in Security Vulnerability Disclosure", April 2022, <https://www.rfc-editor.org/rfc/rfc9116>
 16. OWASP Cheat Sheet Series, "Vulnerability Disclosure", <https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html>
-17. Wikipedia: "Morris worm", <https://en.wikipedia.org/wiki/Morris_worm>
+17. Eugene H. Spafford: "The Internet Worm Incident", Purdue University, Technical Report CSD-TR-933, <https://www.cerias.purdue.edu/techreports-ssl/public/933.pdf>
+18. United States General Accounting Office: "Computer Security: Virus Highlights Need for Improved Internet Management", June 1989, <https://www.gao.gov/assets/imtec-89-57.pdf>
 
 Juna, Tilda, Birk and the party are invented.

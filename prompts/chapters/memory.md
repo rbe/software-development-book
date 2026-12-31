@@ -56,8 +56,8 @@ Bruno, who programmed elevators, counted that no word has more than fourteen cha
 ## Exercise
 - Part A: draw the memory of three faulty programs (15 minutes)
 - Part B: run them, plain and with a checking tool (15 minutes)
-- Part C: the same mistakes in Rust (25 minutes)
-- Part D: repair the splitter in C (30 minutes)
+- Part C: the same mistakes in Rust (35 minutes). `start_a.rs` to `start_c.rs` have `main` and the data and can be built, only the mistake is written by the reader. A small table C to Rust
+- Part D: repair the splitter in C (45 minutes). `splitter/split_start.c` has `resize`, only the condition, the growth and the `free` are missing
 
 ## Take care
 - The output of a faulty C program is not guaranteed. Name compiler and options, and let `test.py` check only the reports of the sanitizers.

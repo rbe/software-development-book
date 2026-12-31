@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged.
 - **People:** K. Rustan M. Leino, Xavier Leroy, John Regehr and colleagues, Gerwin Klein and colleagues, Leonardo de Moura.
 - **Security Book:** `cryptography`: attackers do not break the encryption, they go around it; in "What has been proved".
-- **Box "Tested with":** Dafny 4.11.0, .NET 10, Z3 4.13.3 and Lean 4.33.0 on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, Visual Studio Code, the exercise with an AI.
+- **Box "Tested with":** Dafny 4.11.0 from the ZIP file with its own Z3, and Lean 4.33.0, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, Visual Studio Code, the exercise with an AI.
 
 ## Opening scene
 Zofia, Marek and Hanne share the bill for a hut. An AI proves that no cent gets lost, and Zofia pays everything. The summary returns to it.
@@ -50,6 +50,7 @@ Zofia, Marek and Hanne share the bill for a hut. An AI proves that no cent gets 
 ## Take care
 - Ralf chose the big version of "Proving programs right" on 30 December 2026.
 - Every example of a real proof stands with what the proof assumes.
+- The number of theorems in mathlib grows. Look it up again before a release.
 - Success rates of AI models grow old. Give their date.
 - Nobody should think that web pages get proved. The table says where a proof pays.
 - The program `test.py` tries the proofs only where Dafny or Lean is installed (`DAFNY`, `LEAN`), and ends with 77 if neither is there.
@@ -66,6 +67,7 @@ formal verification (Formale Verifikation), Dafny (Dafny), solver (Solver), lemm
 - Gerwin Klein and others: "seL4: Formal Verification of an OS Kernel", SOSP 2009, <https://www.read.seas.harvard.edu/~kohler/class/cs260r-s17/klein10sel4.pdf>
 - The seL4 project: "What the Proofs Assume", <https://sel4.systems/Verification/assumptions.html>
 - Aleks Chakarov and others: "Formally Verified Cloud-Scale Authorization", <https://cdn.amazon.science/bb/40/22ac44f84f6d8eb625ac9666a00f/formally-verified-cloud-scale-authorization.pdf>
-- Wikipedia: "Lean (proof assistant)", <https://en.wikipedia.org/wiki/Lean_(proof_assistant)>
-- Wikipedia: "Leonardo de Moura", <https://en.wikipedia.org/wiki/Leonardo_de_Moura>
+- Leonardo de Moura: slides on the history of Lean, ItaLean 2025, <https://leodemoura.github.io/static/files/ItaLean2025.pdf>
+- Leonardo de Moura, Nikolaj Bjørner: "Z3: An Efficient SMT Solver", TACAS 2008, <https://www.microsoft.com/en-us/research/publication/z3-an-efficient-smt-solver/>
+- mathlib statistics, <https://mathlib.org/mathlib_stats.html>
 - Sergiu Bursuc and others: "A benchmark for vericoding: formally verified program synthesis", September 2025, <https://arxiv.org/abs/2509.22908>

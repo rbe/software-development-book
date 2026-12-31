@@ -14,7 +14,7 @@ A village fair in October, and the pumpkin contest is on. Philippa sits at the s
 
 Nothing about this is unusual. In every language of this book so far, a program starts, works and ends, and you can change it only while it is not running. To repair one line, the program had to die, and everything it knew died with it.
 
-Smalltalk does it another way. There, the program would have stopped at pumpkin forty-two and stayed. Philippa would have repaired the line while the forty-one weights lay beside it, and clicked "Proceed". You will do exactly that in this chapter. Seeing at once what a change does is the fastest feedback there is, above all for somebody who works alone. For your work with an AI, take home the habit from the second half: a small test, written first, is the clearest request you can hand over.
+Smalltalk does it another way. There, the program would have stopped at pumpkin forty-two and stayed. Philippa would have repaired the line while the forty-one weights lay beside it, and clicked "Proceed". You will do exactly that in this chapter. You see at once what a change does, and no colleague could tell you faster. The second half of the chapter has a habit to take home: a small test, written first. It is also the clearest request that you can hand to an AI.
 
 Smalltalk, the second guest of this book, was made in the 1970s at a research center of Xerox in Palo Alto. Alan Kay had the idea. Kay writes that it "always belonged more to the people who make it work and got it out the door, especially Dan Ingalls and Adele Goldberg" [1]. Ingalls built one version after another. Goldberg found ways to teach the language to children, and later led the documentation and the release that carried Smalltalk out of the laboratory [1].
 
@@ -156,7 +156,7 @@ Chapter @source-to-machine built a tiny machine that puts values on a stack and 
 
 Read it like the bytecode of Python: put the slot `weights`, the class `Number` and the text on the stack, send `readFrom:`, then `add:`, drop the answer and return. The two instructions with `send:` contain only names. Late binding is visible here: no address, no class, only "whoever is there, this is for you".
 
-A **virtual machine** is a computer that exists only as a program. It has its own instructions, and it looks the same on every real computer. Pharo's virtual machine is the program `vm/pharo`. It carries out the bytecode, translates busy methods with a JIT compiler, and clears up memory [4].
+Here is the *virtual machine* of chapter @source-to-machine again, the computer that exists only as a program. It has its own instructions, and it looks the same on every real computer. Pharo's virtual machine is the program `vm/pharo`. It carries out the bytecode, translates busy methods with a JIT compiler, and clears up memory [4].
 
 Python hides its machine inside `python3`. In Smalltalk, the border was drawn on purpose. In 1981, Dan Ingalls listed the design principles, and one of them says: "A virtual machine specification establishes a framework for the application of technology" [5]. In plain words: it is written down exactly what the machine must do, and how a computer does that is its own business. Whoever wanted Smalltalk on a new computer had to write the machine once, and everything above it came along. Pharo still works like this. On its server, the image is offered separately for Intel and for ARM processors. The files are the same, bit for bit. Only the virtual machines differ.
 
@@ -502,7 +502,7 @@ Create the method in the debugger that has come back, and click "Proceed". One l
 
 ### Part D: on your own (20 minutes)
 
-The notes about the dentist and the bicycle are related, because both contain a `4`. Decide whether a number alone should make two notes relatives, and write the test that says so before you change any code. There is no solution here.
+The notes about the dentist and the bicycle are related, because both contain a `4`. Decide whether a number alone should make two notes relatives, and write the test that says so before you change any code. There is no solution here, but [the checks](#how-to-check-your-solution) say when you are done.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -539,6 +539,7 @@ Shelf >> loners [
 - In the collection, exactly two notes are loners, `2026-03-28-gruen.txt` and `2026-05-09-strasse.txt`. Both are in German, among notes in English.
 - After the restart in part B, you could go on without repeating a step.
 - Counter-check: change the `3` in `isCommon:` to `300`. `testCommonWordsDoNotCount` must turn red, and only this one. Then change it back.
+- Part D: your new test was red with the old code and is green now, and the four others are still green. Ask for the relatives of the dentist again: the bicycle is there or not, as your test says.
 
 ## Summary
 
@@ -571,7 +572,7 @@ At the next village fair, Philippa weighs in Pharo and saves the image after eac
 
 ### New terms
 
-message, late binding, reflection, virtual machine, Smalltalk image, live programming, test-driven development. Short explanations are in the glossary (chapter @glossary).
+message, late binding, reflection, Smalltalk image, live programming, test-driven development. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 

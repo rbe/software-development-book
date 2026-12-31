@@ -52,7 +52,9 @@ carry the change over to the German one. Step 4 says how, under "Updates".
 - Labels, file names, code and its comments are English in both editions, so that one set of programs
   is tested once. Texts that a program shows to its user are English too.
 - The whole book is written in English first, and the translation starts after Ralf has read it (both decided by
-  Ralf). It begins with chapter @first-program. Until then the German edition shows the English text with a note.
+  Ralf). It begins with chapter @first-program. Until then there are no
+  German files, and `LANGS` in the `Makefile` names only `en` (Ralf, 31 December 2026). The build can still make a
+  German edition, in which a chapter without a translation shows the English text with a note.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -111,6 +113,7 @@ in every other format. Most of it happens by itself, if the text is written like
 
 ## Rules for the whole book
 **Evidence**
+- Wikipedia is no source for a fact, a quote or the idea of a person. Open the original and cite that.
 - Take syntax, versions, numbers and legal statements from the original sources named in
   the chapter file. Open each source again and check whether there is a newer version. An
   article about a source is not enough, because it is often older than the source.
@@ -146,6 +149,19 @@ in every other format. Most of it happens by itself, if the text is written like
   patterns, because they explain what a pattern is good for.
 - Describe styles and patterns with their price. None is the best one, and a pattern that solves no
   problem here is left out.
+
+**Building Aimee along with the reader**
+Rules from the review of the whole book (31 December 2026). They hold for every chapter that changes Aimee.
+- A reader who copies a new state must not lose their own work. The steps are always the same: commit, make a
+  branch, copy, look at `git diff --stat` and `git status --short`. Section @copy-a-new-state-and-keep-your-own
+  shows them in full, and other chapters refer to it.
+- After the copy stands "What changed": a short table with the few files to read first, in reading order, and the
+  numbers of a real diff between the folders `code/` of the two chapters. Count again when the code changes.
+- Before the reader copies much, they write one function of the new state themselves: signature, rules, a given
+  test, 10 to 20 minutes. It really stands in the code.
+- Where the reader types much, or changes a program by instructions, a checkpoint follows at the latest after about
+  100 lines: a command with its output, the functions that must be there now, and a link to the finished file.
+- An exercise in C, Go or Rust that the reader has only copied so far comes with a start file.
 
 **Alone and with AI**
 - Each chapter says in one or two sentences why its topic matters to somebody who works alone, and why
@@ -197,6 +213,8 @@ in every other format. Most of it happens by itself, if the text is written like
 - Products, models, prices and menus change fast. Explain the principle in the text, and put what
   ages into the exercise with its date.
 - Show outputs of an AI as they came, shortened, with model and date. Show the mistakes too.
+  Where the text shows a small local model at work, it also shows a strong one, so that readers can judge both.
+  Say whose model it is, and that no recommendation is meant.
 - Name no cloud provider to rent from, and show steps that work with any of them. The rented AI service of the book is
   Mistral, always beside a local model and behind the same interface. Both are decided by Ralf.
 - Every exercise in the cloud names its cost, sets a limit and ends with deleting everything.

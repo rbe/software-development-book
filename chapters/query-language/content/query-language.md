@@ -119,11 +119,24 @@ $ mkdir cmd/aimee-query
 
 The first command writes the file `go.mod`, with the name of the module and the version of Go. The name looks like a web address, because other people could fetch a published module from there. `example.org` is reserved for examples, so ours stays at home. The language goes into the package `query`, and `cmd` is the usual place for programs that can be started [4].
 
-Copy four files from the folder `query-language` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) to the same places here: `query/words.go`, `query/error.go`, `query/query_test.go` and `cmd/aimee-query/main.go`. `words.go` is a copy of `text.py` in Go, with small helpers. The rest you write yourself.
+Copy `query/words.go` and `query/error.go` from the folder `query-language` of the repository [software-development-examples](https://github.com/rbe/software-development-examples) to the same places here. `words.go` is a copy of `text.py` in Go, with small helpers, and `error.go` holds the type for our error messages. Leave out the other files for now: they use what you have not written yet, and the package would not compile.
+
+You write three files yourself, a little over 200 lines: `lexer.go`, `node.go` and `parser.go`. There is a run after the lexer and one after the parser, so a slip does not stay hidden for long. If that is too much typing, copy `query/lexer.go` as well, read it with [the next section](#cut-the-text-into-pieces), and type the parser. That is where a grammar becomes a program.
 
 ### Cut the text into pieces
 
-A **token** is a piece of the text that belongs together, along with its kind. The part of a program that finds them is the **lexer**. `query/lexer.go` begins with the kinds:
+A **token** is a piece of the text that belongs together, along with its kind. The part of a program that finds them is the **lexer**. This is the head of `query/lexer.go`, and all pieces up to the end of this section follow below it in the same file:
+
+```go {file=query/lexer.go}
+package query
+
+import (
+	"fmt"
+	"strings"
+)
+```
+
+First come the kinds:
 
 ```go {file=query/lexer.go}
 type kind int
@@ -141,7 +154,7 @@ const (
 )
 ```
 
-Above it belong `package query` and the import of `fmt` and `strings`. You know `iota` from chapter @types: it counts up from 0. `open` and `shut` are the parentheses. They and `or` are not in the grammar yet, but the lexer may already know them.
+You know `iota` from chapter @types: it counts up from 0. `open` and `shut` are the parentheses. They and `or` are not in the grammar yet, but the lexer may already know them.
 
 ```go {file=query/lexer.go}
 type token struct {
@@ -245,6 +258,42 @@ What is left is a word of our language or a word to search for:
 
 `Terrace?` becomes `terrace` and `AND` becomes `and`, by the same rules as in `text.py`. This has a price: nobody can search for the word "not" any more. Every language that reserves words takes them away from its users.
 
+### Look at the tokens
+
+The lexer is complete, and nothing calls it yet. A test can. Save this as `query/look_test.go`:
+
+```go {file=query/look_test.go}
+package query
+
+import "testing"
+
+func TestLookAtTokens(t *testing.T) {
+	found, err := tokens("terrace and not winter since:2026-05")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, piece := range found {
+		t.Logf("%+v", piece)
+	}
+}
+```
+
+It expects nothing, it only shows. `%+v` prints a struct with the names of its fields, and `-v` makes `go test` show what a green test has logged. How many tokens will there be, and which number does each kind have?
+
+```console {os=all}
+$ go test -v ./query
+=== RUN   TestLookAtTokens
+    look_test.go:11: {kind:0 text:terrace position:1}
+    look_test.go:11: {kind:3 text:and position:9}
+    look_test.go:11: {kind:5 text:not position:13}
+    look_test.go:11: {kind:0 text:winter position:17}
+    look_test.go:11: {kind:1 text:2026-05 position:24}
+    look_test.go:11: {kind:8 text: position:37}
+--- PASS: TestLookAtTokens (0.00s)
+```
+
+Six, with the end. The numbers are those of `iota`: 0 is `word`, 3 is `and`. If the compiler reports something instead, it names the line, and only one file can be at fault.
+
 ## Parser: from tokens to a syntax tree
 
 A row of tokens does not yet say what `not` refers to. A tree does.
@@ -252,7 +301,7 @@ A row of tokens does not yet say what `not` refers to. A tree does.
 ![Three rows. The text "terrace and not winter since:2026-05" becomes six tokens with their positions. Below it the tree: at the top an "and", on its right since:2026-05, on its left another "and" with terrace and a "not", and winter below the "not".](../images/syntax-tree.svg)
 *Figure: The tokens stand side by side. Only the tree shows that `not` belongs to "winter" alone, and that the date applies to everything.*
 
-Such a tree is called an **abstract syntax tree**, AST for short. *Abstract* means that it leaves out what only helped with reading, such as spaces and, later, parentheses. This goes into `query/node.go`:
+Such a tree is called an **abstract syntax tree**, AST for short. *Abstract* means that it leaves out what only helped with reading, such as spaces and, later, parentheses. This goes into `query/node.go`, below `package query` and `import "fmt"`:
 
 ```go {file=query/node.go}
 // Node is one node of the syntax tree. String prints the tree below it.
@@ -278,7 +327,7 @@ type And struct{ Left, Right Node }
 
 A node is an interface: whatever has a method `String` fits. `Not` contains another node and `And` two, and so the structs join up into a tree. The names begin with a capital letter, and in Go that has a meaning. `Word` can be used by other packages, `word` in the lexer cannot.
 
-The methods print a tree in one line, with a pair of parentheses for each node that has something below it:
+The methods at the end of the file print a tree in one line, with a pair of parentheses for each node that has something below it:
 
 ```go {file=query/node.go}
 func (n Word) String() string   { return n.Text }
@@ -294,7 +343,7 @@ func (n And) String() string    { return fmt.Sprintf("(%s and %s)", n.Left, n.Ri
 
 The **parser** checks the tokens against the grammar and builds the tree. Ours is of the kind you can write by hand: each rule of the grammar becomes a function, and where a rule names another rule, the function calls that function. This is called *recursive descent*, because the calls lead down from the whole query to the single word.
 
-In `query/parser.go`, the parser keeps the tokens and its place in them:
+`query/parser.go` also begins with `package query` and `import "fmt"`. The parser keeps the tokens and its place in them:
 
 ```go {file=query/parser.go}
 type parser struct {
@@ -317,7 +366,7 @@ func (p *parser) take() token {
 }
 ```
 
-`peek` looks at the next token, `take` uses it up. The `*` stands for a pointer, so the method can change `next`. Now the rules. The first is short for the moment:
+`peek` looks at the next token, `take` uses it up. The `*` stands for a pointer, so the method can change `next`. Now the rules, still in `query/parser.go`. The first is short for the moment, because the exercise will change it:
 
 ```go
 // query = all
@@ -373,7 +422,7 @@ func (p *parser) part() (Node, error) {
 }
 ```
 
-At the bottom are the leaves:
+At the bottom are the leaves. This function will grow in the exercise as well. Its first half in `query/parser.go`:
 
 ```go
 // single = WORD | "since:" DATE | "before:" DATE
@@ -391,7 +440,7 @@ func (p *parser) single() (Node, error) {
 		return Before{t.text}, nil
 ```
 
-If none of these stands there, the query is wrong:
+The second half follows directly. If none of these stands there, the query is wrong:
 
 ```go {file=query/parser.go}
 	case end:
@@ -424,11 +473,32 @@ func Parse(text string) (Node, error) {
 
 If tokens are left over, the parser understood only the beginning. Silently dropping the rest would be the worst answer, because the user would get hits for a question nobody asked.
 
+Look at your first tree. Add this to `query/look_test.go`:
+
+```go {file=query/look_test.go}
+func TestLookAtTree(t *testing.T) {
+	node, err := Parse("terrace and not winter since:2026-05")
+	if err != nil {
+		t.Fatal(err)
+	}
+	t.Log(node)
+}
+```
+
+```console {os=all}
+$ go test -v -run Tree ./query
+=== RUN   TestLookAtTree
+    look_test.go:20: ((terrace and (not winter)) and since:2026-05)
+--- PASS: TestLookAtTree (0.00s)
+```
+
+That is the tree of the figure in one line. `-run Tree` picks the tests with this word in their name. Change the query a few times. What becomes of `not not terrace`, and what of `terrace and`?
+
 First tokens, then a tree, then the work: compilers are divided in the same way, and it took years until this was clear. Alfred Aho and Jeffrey Ullman brought together what was known about it in a textbook in 1977, and methods for reading patterns and grammars quickly are partly their own [5]. Aho's work is also in `egrep`, the tool that searches files with regular expressions.
 
 ## Interpreter: evaluate the tree
 
-You have been running programs with an interpreter since chapter @first-program. Now you write one. To work out the result of a tree is its **evaluation**, and it happens from the bottom up: a word is there or not, `not` turns that around, `and` joins two answers. `query/match.go` first says what a query needs to know of a note:
+You have been running programs with an interpreter since chapter @first-program. Now you write one. To work out the result of a tree is its **evaluation**, and it happens from the bottom up: a word is there or not, `not` turns that around, `and` joins two answers. `query/match.go`, with the same two lines at its head, first says what a query needs to know of a note:
 
 ```go {file=query/match.go}
 // Note is what a query looks at: the words of a note, and its date or "".
@@ -475,7 +545,7 @@ The function ends with a line that should never be reached. It stops the program
 
 `switch` with `.(type)` asks which type is inside the interface, and `n` then has that type. The dates are compared as strings. That works because year, month and day stand in this order with a fixed number of digits: `2026-05-14` comes after `2026-05`, and `2026-04-30` before it. So `since:2026-05` includes May, and `before:2026-05` ends with April. A document without a date matches neither.
 
-That is the whole interpreter. Test the package:
+That is the whole interpreter. Now the rest of the package is there, so copy the two files that had to wait, `query/query_test.go` and `cmd/aimee-query/main.go`. You can delete `look_test.go`. Test the package:
 
 ```console {os=all}
 $ go test ./query
@@ -534,7 +604,7 @@ $ go build -o bin/ ./cmd/aimee-query
 
 Add `/bin/` to `.gitignore`. What a command can make again does not belong in the repository, as chapter @versions explains.
 
-Now copy `aimee.py`, `ranking.py` and `test_query.py` from the repository. In `aimee.py`, this function calls the program:
+Now commit what you have, because the next step replaces two files of yours: copy `aimee.py`, `ranking.py` and `test_query.py` from the repository. `git diff` then shows what is new in the first two. In `aimee.py`, this function calls the program:
 
 ```python {file=aimee.py}
 def ask(folder: Path, query: str) -> list[str]:
@@ -791,7 +861,7 @@ What should Aimee say to `(terrace or garden`, to `terrace or garden)` and to `t
 
 ### Part D: on your own (20 minutes)
 
-Many search engines understand `-winter` as "not winter". Aimee reads it as `winter`, which is the opposite. Add the minus, with a test first. It should need a change in only one of your files. For this part there is no solution here.
+Many search engines understand `-winter` as "not winter". Aimee reads it as `winter`, which is the opposite. Add the minus, with a test first. It should need a change in only one of your files. For this part there is no solution here, but [the checks](#how-to-check-your-solution) say when it is right.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -833,6 +903,7 @@ The parentheses leave no node behind. Their work is done once the tree has the r
 - `--tree` prints `(terrace or (garden and winter))`, `((terrace or garden) and winter)` and `((not terrace) or garden)`, and your drawings agree.
 - After `go build -o bin/ ./cmd/aimee-query`, `python3 aimee.py --notes collection search "(café or beer) and not lyon"` finds two places.
 - Counter-check: call `p.all()` instead of `p.query()` in the new case. The parentheses must stop accepting an `or`, and the tests must notice.
+- Part D: `--tree "terrace -winter"` prints `(terrace and (not winter))`, `--tree well-known` still prints `well-known`, and all older tests are green.
 
 ## Summary
 

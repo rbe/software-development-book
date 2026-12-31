@@ -44,7 +44,7 @@ After 16 days, a toy is two days late. That makes 100 cents. The second test dem
 
 So what does a green test prove? That this input gave this result, in this run. In 1972, Edsger Dijkstra, one of the people who made programming a science, said in a lecture that testing "can be a very effective way to show the presence of bugs, but is hopelessly inadequate for showing their absence" [1]. A *bug* is a fault in a program. No number of green tests changes that, for there are always more inputs than tests.
 
-That sounds discouraging, but it tells you what a good test is: one that would have shown a fault if there were one. If you work alone, such tests are the second opinion that nobody else will give you. If an AI writes the code, they let you check the result without having to trust each line. Tests from the same AI help less than they seem to, because whoever misunderstood the rule once will misunderstand it in both files.
+That sounds discouraging, but it tells you what a good test is: one that would have shown a fault if there were one. Such tests are a second opinion for those who have nobody to ask, and they check the code of an AI without your having to trust each line. Tests from the same AI help less than they seem to, because whoever misunderstood the rule once will misunderstand it in both files.
 
 ## Your first unit test
 
@@ -540,7 +540,32 @@ test_text.py ......                                                      [100%]
 ======================== 33 passed, 3 xfailed in 0.24s =========================
 ```
 
-It looks good, and after this chapter that should make you suspicious. How good are these tests? Their number says little. A better question is how many faults they find, and you can only count that if you know the faults. So put some in.
+It looks good, and after this chapter that should make you suspicious. How good are these tests? Their number says little.
+
+### Which lines were run?
+
+You could count which lines the tests reach. Python can do it with its module `trace` [14]. Take `fee_ai.py` and `test_fee_ai.py` from the folder `first-tests/toys` of the repository, and let it watch the four tests that the AI wrote:
+
+```console {os=all}
+$ python3 -m trace --count --missing --coverdir cover --module pytest -q test_fee_ai.py
+....                                                                     [100%]
+4 passed in 0.13s
+```
+
+The new folder `cover` now has a listing of every file that took part, those of pytest included. `cover/fee_ai.cover` is the one we want. The number in front says how often a line was run:
+
+```text
+    1: def late_fee(days):
+    4:     if days < 14:
+    1:         return 0
+    3:     return min((days - 13) * 50, 500)
+```
+
+The share of the lines that the tests run is called **code coverage**. Here it is all of them, 100 percent, and the boy with the marble run still pays 50 cents. Without `test_on_time`, `>>>>>>` would stand in front of `return 0`. Such a gap is useful to know: nothing at all was tested there. A full number tells you less. It says what was run, not what was checked, and the four tests would reach the same 100 percent if they only called the function and compared nothing. So use it to find what you forgot, and never as a goal, least of all for an AI, which reaches any percentage you ask for.
+
+### Which faults do they find?
+
+A better question is how many faults the tests find, and you can only count that if you know the faults. So put some in.
 
 Start with one. In `ranking.py`, the function `best_first` returns `(-hit.score, hit.source)`. Remove the minus, and the worst hit comes first. Run only the twenty questions:
 
@@ -552,7 +577,7 @@ $ python3 -m pytest -q test_questions.py
 
 They see nothing. They compare sets, and a set has no order. The whole collection with its known answers misses a fault that every user would notice. The small test with the cellar catches it. Put the minus back.
 
-This procedure is called **mutation testing**: change the program in one small place, run the tests, and see whether they notice. The idea was worked out in the 1970s, and a report from 1980 describes it in detail [14]. A changed program that no test notices has *survived*, and it points to a gap.
+This procedure is called **mutation testing**: change the program in one small place, run the tests, and see whether they notice. The idea was worked out in the 1970s, and a report from 1980 describes it in detail [15]. A changed program that no test notices has *survived*, and it points to a gap.
 
 By hand, this gets boring after the third fault, and boring work is what programs are for. `faults.py` has a list. Each entry names a file, a text in it, and what to put in its place:
 
@@ -666,7 +691,7 @@ The two tests are in the repository as `more_tests.py`. If you use that file, sa
 - The counter-check shows that a test can fail. Every fault you find gets a test before you repair it, so that it cannot come back as a regression.
 - Unit tests are fast and point to the place. Integration tests show whether the parts fit together. Pure functions need the least preparation.
 - A mock knows only what you believe about the real part. Use doubles for what you cannot have in a test.
-- Faults put in on purpose measure your tests better than their number does.
+- Code coverage says which lines the tests ran, not what they checked. Faults put in on purpose measure your tests better.
 
 Ines gave the boy his 50 cents back, and the table with its six rows now hangs on the wall behind the counter. The AI's four tests are still in the folder, as a warning. They are still green.
 
@@ -678,6 +703,7 @@ Ines gave the boy his 50 cents back, and the table with its six rows now hangs o
 4. A test has a loop with an `assert` in it. What do you add, and why?
 5. Your tests replace the function that sends e-mails by a mock. They are green, and no e-mail arrives. How can that be?
 6. The twenty questions stayed green when the order of the hits was turned around. What does that say about them?
+7. An AI reports 100 percent code coverage for its tests. What do you know, and what do you do next?
 
 <details>
 <summary>Answers</summary>
@@ -688,12 +714,13 @@ Ines gave the boy his 50 cents back, and the table with its six rows now hangs o
 4. A check that there is something to loop over, such as the expected number of hits. Otherwise the test is green when the list is empty.
 5. The mock only records that it was called. Whether the real function works, or still has the same parameters, has to be checked by another test with the original.
 6. That they check which notes are found and not in which order. They are good for that, and the order needs a test of its own.
+7. That every line was run at least once. Whether anything was compared, you see by reading the tests, and best by putting in a fault.
 
 </details>
 
 ### New terms
 
-test, assertion, unit test, integration test, edge case, regression, counter-check, test double, mock object, mutation testing. Short explanations are in the glossary (chapter @glossary).
+test, assertion, unit test, integration test, edge case, regression, counter-check, test double, mock object, code coverage, mutation testing. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -714,6 +741,7 @@ Several times in this chapter, you broke a file and had to remember how to put i
 11. Martin Fowler: "Test Double", 17 January 2006, <https://martinfowler.com/bliki/TestDouble.html>
 12. Python documentation, "unittest.mock: mock object library", section "Autospeccing", <https://docs.python.org/3/library/unittest.mock.html>
 13. Andrew Trenk, Dillon Bly: "Test Doubles", in: Software Engineering at Google, <https://abseil.io/resources/swe-book/html/ch13.html>
-14. Timothy A. Budd, Richard A. DeMillo, Richard J. Lipton, Frederick G. Sayward: "Theoretical and Empirical Studies on Using Program Mutation to Test the Functional Correctness of Programs", 1980, <https://apps.dtic.mil/sti/pdfs/ADA083078.pdf>
+14. Python documentation, "trace: Trace or track Python statement execution", <https://docs.python.org/3/library/trace.html>
+15. Timothy A. Budd, Richard A. DeMillo, Richard J. Lipton, Frederick G. Sayward: "Theoretical and Empirical Studies on Using Program Mutation to Test the Functional Correctness of Programs", 1980, <https://apps.dtic.mil/sti/pdfs/ADA083078.pdf>
 
 Ines, the toy library, the boy with the marble run, the program of the AI with its tests, and all notes are invented.

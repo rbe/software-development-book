@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** none leads, the drawing comes before the code. Examples from the service in Go, one small program in Python. Rust and Python are compared in how strictly they guard a border.
 - **Aimee:** before: the state of @design-patterns without `parts/`. After: package `core` with all rules for notes and the ports, package `login` beside it, adapters outside, a test that guards the imports, three decision records in `docs/decisions/`. Same answers as before.
 - **Security Book:** `online-shop`: answers instead of data, an identifier for each purpose. `planning-firewalls`: zones, separate what deserves different trust. Both in the section on privacy.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not macOS, Windows, or part D with an AI. No legal advice.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows. No legal advice.
 
 ## Opening scene
 Sunniva's campsite: a new price for dogs takes Eskil four minutes, moving the bookings out of a spreadsheet takes the rest of March, and nobody remembers why it was a spreadsheet. The campsite returns in every section, and the reason at the end.
@@ -25,6 +25,7 @@ Sunniva's campsite: a new price for dogs takes Eskil four minutes, moving the bo
 - Ports and adapters (hexagonal architecture)
   Cockburn, Martin, the figure. What was in the wrong place, one port, one rule, one adapter.
   - Where Aimee broke the rule
+  The reader builds the inside first: copies only `core` and the store in memory, and writes `Add` (20 minutes, `parts/your_turn.patch` empties it). Then commit, copy the rest, look, and "What changed".
   - A border that is guarded
   - What it costs
 - Privacy by design: answers instead of data
@@ -50,13 +51,14 @@ Sunniva's campsite: a new price for dogs takes Eskil four minutes, moving the bo
 - Part A: predict (5 minutes)
 - Part B: exchange (25 minutes)
 - Part C: record (20 minutes)
-- Part D: a foreign plan (15 minutes)
+- Part D: a foreign plan (15 minutes). The hints use two real answers, whole in `parts/from-ai/`.
 
 ## Take care
 - The test of the imports does not see SQL in a text. The chapter says so, and `test.py` looks for the words.
 - Answers instead of data help against mistakes and stolen lists. They do not stop somebody who controls the process.
 - Pseudonyms do not make data anonymous.
 - The line number in the output of the test of the imports changes with `core/aimee_test.go`.
+- After a change of `core/aimee.go`, make `parts/your_turn.patch` again.
 - The times of `parts/calls` belong to the test machine. `test.py` does not check them.
 
 ## New terms

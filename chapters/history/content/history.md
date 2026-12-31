@@ -12,7 +12,7 @@ It is Sunday, and there is cake. Milan is about to finish school and wants to st
 
 Aunt Hedda, who has retired from writing programs for an insurance company, puts down the fork. "That is what they told me too," says Hedda. "In 1981."
 
-The year is right. In 1981, a British company sold a program called *The Last One*. The user chose from menus what they needed, and out came a finished program in BASIC. The name was meant seriously. Its author explained in a magazine that it was the last program that a human being would have to write [1]. Some more have been written since.
+The year is right. In 1981, a British company sold a program called *The Last One*. The user chose from menus what they needed, and out came a finished program in BASIC. The name was meant seriously. A magazine introduced it as a program that "could become the last one ever written by a human being" [1]. Some more have been written since.
 
 Does that prove the uncle wrong? No. A promise that failed once can come true the next time. But whoever knows a few of the old promises can ask better questions than "Will it happen?" Each step in the history of programming took away one real difficulty, and each time another one came to light behind it. This chapter goes through the steps with two questions: **what was scarce, and what became scarce afterwards?**
 
@@ -114,17 +114,17 @@ You know this fault from chapter @files-and-errors: the rule for the data was on
 
 ## 1961: waiting is worse than calculating
 
-Computers were now fast, and there were few of them. So nobody sat in front of one. You handed in your pile of cards at a counter, and the operators ran one pile after the other. This is called **batch processing**. You fetched your printout from a pigeonhole, sometimes within the hour, sometimes the next day [7][8]. If a comma was missing, you found out then.
+Computers were now fast, and there were few of them. So nobody sat in front of one. You handed in your pile of cards at a counter, and the operators ran one pile after the other. This is called **batch processing**. You fetched your printout from a pigeonhole, often only a day later [7]. If a comma was missing, you found out then.
 
-It used the machine well and the people badly. Fernando Corbató's group at MIT turned that around in November 1961: a computer that gives each of several users a small piece of time, one after the other, so quickly that everybody thinks they have it alone [8]. **Time sharing** is what chapter @operating-system showed you with processes, and Corbató's system also brought passwords for its users, and mail between them. In 1966, a mix-up of two files showed all the passwords to everybody who logged in [8]. That is a tradition too.
+It used the machine well and the people badly. Fernando Corbató's group at MIT turned that around in November 1961: a computer that gives each of several users a small piece of time, one after the other, so quickly that everybody thinks they have it alone [7]. **Time sharing** is what chapter @operating-system showed you with processes, and Corbató's system also brought passwords for its users, and mail between them. In 1966, a mix-up of two files showed all the passwords to everybody who logged in [7]. That is a tradition too.
 
-At Dartmouth College, John Kemeny and Thomas Kurtz went one step further. All students should be able to use a computer, and not only those of mathematics. For that they built a time-sharing system together with their students, and a language that can be learned in hours. On 1 May 1964, at four in the morning, Kemeny and a student typed `RUN` at two terminals at the same moment, and both got the right answer [9]. The language was called **BASIC**, and many people of the next generation wrote their first line in it.
+At Dartmouth College, John Kemeny and Thomas Kurtz went one step further. All students should be able to use a computer, and not only those of mathematics. For that they built a time-sharing system together with their students, and a language that can be learned in hours. On 1 May 1964, at four in the morning, Kemeny and a student typed `RUN` at two terminals at the same moment, and both got the right answer [8]. The language was called **BASIC**, and many people of the next generation wrote their first line in it.
 
 **Scarce:** the time of the machine at first, then the time of people. **The gain:** you try something and see at once what happens. Every chapter of this book lives on that. **Scarce afterwards:** an overview. Programs grew faster than the ability to understand them.
 
 ### The card that fell on the floor
 
-One detail for everybody who thinks version control is a nuisance. A program was a pile of a few hundred cards. Now and then somebody stumbled. That is what columns 73 to 80 were for, which no compiler read: there stood a number on each card, and a machine could sort the pile again [7]. The numbers went up in steps of ten, so that a new card would fit between two others.
+One detail for everybody who thinks version control is a nuisance. A program was a pile of a few hundred cards. Now and then somebody stumbled. That is what columns 73 to 80 were for, which no compiler read: there stood a number on each card, and a machine could sort the pile again [9]. In our program, the numbers go up in steps of ten, so that a new card would fit between two others.
 
 `deck.py` lets the Fortran program fall:
 
@@ -151,7 +151,7 @@ In October 1968, experts from universities, companies and the military met in Ga
 
 The hardware made it worse by getting better. In 1965, Gordon Moore had looked at the number of components on a chip and expected it to double every year. In 1975, Moore corrected that to every two years [11]. Calculate it: twenty doublings in forty years make a factor of about one million. Every barrier that forced people to write small programs fell away.
 
-Most of part II of this book is an answer to 1968. Structured programming in chapter @styles, information hiding in @design, tests in @first-tests, types in @types: all these are ways to understand a program in pieces, because nobody can hold the whole in their head any longer. None of them ended the crisis. They moved the limit upwards, and the programs grew after it.
+Much of this book is an answer to 1968. In part I, these were the types in chapter @types, structured programming in @styles and the tests in @first-tests, and in part II, information hiding in @design. All these are ways to understand a program in pieces, because nobody can hold the whole in their head any longer. None of them ended the crisis. They moved the limit upwards, and the programs grew after it.
 
 Another answer was smaller. At Bell Labs, Ken Thompson wrote the first Unix for a machine with 8K words of memory, and Dennis Ritchie made the language C for it. In the summer of 1973, the core of Unix was rewritten in C [12]. That later made it possible to move the system to other machines, and today it runs in nearly every phone and server, in one descendant or another. "C is quirky, flawed, and an enormous success," Ritchie wrote [12]. The flaws are in chapter @memory.
 
@@ -159,19 +159,21 @@ Another answer was smaller. At Bell Labs, Ken Thompson wrote the first Unix for 
 
 Then computers became so cheap that one person could own one. For the small machines Gary Kildall wrote the operating system CP/M, and separated the part that depends on the hardware from the rest. That part was called BIOS. A program could now run on computers of many makers without a change [13]. You know the idea as *ports and adapters* from chapter @architecture.
 
-Why would somebody who is no hobbyist buy such a thing? Dan Bricklin sat in a lecture at Harvard Business School and watched a professor calculate a plan on the blackboard. One number changed, and a whole row had to be wiped off and written again. Together with Bob Frankston, Bricklin built a table that does this by itself. *VisiCalc* appeared in 1979, and people bought a computer for about 2,000 dollars in order to use a program for 100 [14].
+Why would somebody who is no hobbyist buy such a thing? Dan Bricklin studied at Harvard Business School, where the numbers of a case were written on large blackboards. One mistake at the beginning, and all numbers behind it were wrong. Bricklin imagined a magic blackboard: change one number, and the others follow [14]. Together with Bob Frankston, Bricklin built it. *VisiCalc* appeared in 1979 and cost 100 dollars. People "walked in to buy a VisiCalc machine", Bricklin remembers, and so they bought the computer as well [15].
 
-The **spreadsheet** is a programming language, and probably the one with the most users. It is declarative (chapter @styles): you write down how the cells depend on each other, and not in which order to calculate. Its users would be surprised to hear that they program. If you look for an example of programming without programmers that has worked, here it is. Those who wrote programs for a living did not lose their work to it. They got new work from it, often in the form of a table with 40 sheets that nobody understands any longer.
+The **spreadsheet** is a programming language, and probably the one with the most users. It is declarative (chapter @declarative): you write down how the cells depend on each other, and not in which order to calculate. Its users would be surprised to hear that they program. If you look for an example of programming without programmers that has worked, here it is. Those who wrote programs for a living did not lose their work to it. They got new work from it, often in the form of a table with 40 sheets that nobody understands any longer.
 
 **Scarce:** computers. **Scarce afterwards:** connection and order. Everybody had their own data on their own floppy disk, in a version of their own.
 
-## 1983 to 2006: sharing and renting
+## 1983 to 2015: sharing and renting
 
 The next steps are close to what you use every day, and most of them have their own chapter. In short:
 
-- **Free software.** On 27 September 1983, Richard Stallman announced a free Unix called GNU. "I consider that the golden rule requires that if I like a program I must share it with other people who like it" [15]. Chapter @other-peoples-code shows what grew from it. **Scarce before:** good building blocks. **Scarce afterwards:** the time to check them, and people who look after them.
+- **Free software.** On 27 September 1983, Richard Stallman announced a free Unix called GNU. "I consider that the golden rule requires that if I like a program I must share it with other people who like it" [16]. Chapter @other-peoples-code shows what grew from it. **Scarce before:** good building blocks. **Scarce afterwards:** the time to check them, and people who look after them.
 - **The web.** Tim Berners-Lee connected documents across all computers (chapter @networking). Programs no longer had to be installed. Suddenly every program was reachable for everybody, attackers included.
-- **The cloud.** On 14 March 2006, Amazon opened a storage service that anybody could rent by the amount they used [16], and computers followed the same way. Nobody has to buy a server in order to try an idea. **Scarce afterwards:** an overview of the bill, and independence from the landlord. Part III deals with both.
+- **The cloud.** On 14 March 2006, Amazon opened a storage service that anybody could rent by the amount they used [17], and computers followed the same way. Nobody has to buy a server in order to try an idea. **Scarce afterwards:** an overview of the bill, and independence from the landlord. Part III deals with both.
+
+Then several things came together within a few years. In January 2007, Apple showed the iPhone [18], and soon many people carried a computer in their pocket that was never switched off and expected an answer from a server at any time. In April 2008, GitHub opened to everybody [19], and changing somebody else's program became a matter of a pull request. Whoever has users day and night cannot wait half a year for the next version, but the people who wrote the programs and the people who kept them running worked in separate departments, with opposite aims: change something, and change nothing. In 2009, John Allspaw spoke at a conference about "10+ Deploys Per Day", and at the end of the year Patrick Debois brought both sides together in Ghent under a name that stayed: *DevOps* [20]. What was missing was a common form for handing over a program. On 15 March 2013, Solomon Hykes showed Docker on a stage, with the remark that "shipping to the server is hard" [21]. A container holds the program and everything it needs, and it runs on the laptop as it does in the data center (chapter @containers, and @delivery for the way there). **Scarce before:** the courage to deliver often. **Scarce afterwards:** somebody who understands how the many small parts play together, and a night without an alarm (chapter @operations).
 
 Do you notice something? The computer of 1961 stood far away, and many shared it. That of 1979 stood on your own desk. The one in the cloud stands far away again, and many share it. And a language model that runs on your own laptop, as in chapter @understanding-ai, is the way back to the desk.
 
@@ -248,6 +250,8 @@ Find somebody who programmed before the year 2000. Ask two things: what took mos
 
 Milan is going to study computer science. Aunt Hedda has sent along a box for the start, with 400 punched cards, neatly held together by a rubber band. "Don't drop it," said the note. Nobody had numbered them.
 
+This closes part II. It began with a small language for queries. Since then, Aimee has become a service with a database, a page and a login. It takes in calendars and PDF files, keeps two devices alike over a bad line, and shows each person only their own notes. You have taken it apart and put it together again without anybody noticing outside. You have looked for its faults with a debugger, a damaged connection and a second user, and you have proved a few lines, with a pencil and with a machine. What you can do now matters more than Aimee: you can look at a program, your own, a colleague's or a generated one, and say how you would find out whether it is right.
+
 ### Review questions
 
 1. What did the experts of 1954 have against Fortran's idea, and what convinced them?
@@ -275,25 +279,30 @@ punched card, batch processing, time sharing, software crisis, spreadsheet, main
 
 ### What comes next
 
-Part II ends here. You can now build a program that lasts, work on it with others, and look at new tools calmly. Whether anybody needs your program is another question. Part III is about speed: AI, the cloud, and ideas that reach their users within days. Chapter @scoping begins without a line of code, with the question what you can leave out.
+Whether anybody needs your program is another question, and part II has hardly asked it. Part III is about speed: AI, the cloud, and ideas that reach their users within days. Chapter @scoping begins without a line of code, with the question what you can leave out.
 
 ## Sources {-}
 
-1. Wikipedia: "The Last One (software)", with the explanation of the name after InfoWorld, 25 May 1981, <https://en.wikipedia.org/wiki/The_Last_One_(software)>
+1. David Tebbutt: "The Last One", Personal Computer World, February 1981, <https://tebbo.com/archive/pw8102.htm>
 2. IEEE Spectrum: "The Women Behind ENIAC", on the research and the book by Kathy Kleiman, 2022, <https://spectrum.ieee.org/the-women-behind-eniac>
 3. American Physical Society, APS News: "December 1945: The ENIAC Computer Runs Its First, Top-Secret Program", December 2022, <https://aps.org/publications/apsnews/202212/history.cfm>
 4. Columbia University Computing History: "The ENIAC", with a memory of Franz Alt, <https://columbia.edu/cu/computinghistory/eniac.html>
 5. John Backus: "The History of FORTRAN I, II, and III", 1978, <https://softwarepreservation.computerhistory.org/FORTRAN/paper/p25-backus.pdf>
 6. IEEE Spectrum: "Jean Sammet: An Accidental Computer Programmer", <https://spectrum.ieee.org/jean-sammet-accidental-computer-programmer>
-7. Wikipedia: "Computer programming in the punched card era", <https://en.wikipedia.org/wiki/Computer_programming_in_the_punched_card_era>
-8. "The Compatible Time Sharing System (1961-1973), Fiftieth Anniversary Commemorative Overview", IEEE Computer Society, 2011, <https://people.csail.mit.edu/saltzer/Multics/CTSS-Documents/CTSS_50th_anniversary_web_03.pdf>
-9. Dartmouth College: "BASIC Begins at Dartmouth", <https://www.dartmouth.edu/basicfifty/basic.html>
+7. "The Compatible Time Sharing System (1961-1973), Fiftieth Anniversary Commemorative Overview", IEEE Computer Society, 2011, <https://people.csail.mit.edu/saltzer/Multics/CTSS-Documents/CTSS_50th_anniversary_web_03.pdf>
+8. Dartmouth College: "BASIC Begins at Dartmouth", <https://www.dartmouth.edu/basicfifty/basic.html>
+9. Columbia University Computing History, page on punched cards, <https://columbia.edu/cu/computinghistory/cards.html>
 10. Brian Randell: "Fifty Years of Software Engineering, or The View from Garmisch", 2018, <https://arxiv.org/abs/1805.02742>
 11. Computer History Museum: "1965: 'Moore's Law' Predicts the Future of Integrated Circuits", <https://www.computerhistory.org/siliconengine/moores-law-predicts-the-future-of-integrated-circuits/>
 12. Dennis M. Ritchie: "The Development of the C Language", 1993, <https://www.nokia.com/bell-labs/about/dennis-m-ritchie/chist.html>
 13. Computer History Museum: "Fifty Years of the Personal Computer Operating System", 2024, <https://computerhistory.org/blog/fifty-years-of-the-personal-computer-oper>
-14. Wikipedia: "VisiCalc", <https://en.wikipedia.org/wiki/VisiCalc>
-15. Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
-16. AWS News Blog: "Eight Years (And Counting) of Cloud Computing", 2014, <https://aws.amazon.com/blogs/aws/eight-years-and-counting-of-cloud-computing>
+14. Dan Bricklin: "A Problem That Changed The World", talk at TEDxBeaconStreet, transcript, <https://singjupost.com/a-problem-that-changed-the-world-dan-bricklin-at-tedxbeaconstreet-transcript/>
+15. Charles Babbage Institute: Oral history 402, Dan Bricklin and Bob Frankston, 7 May 2004, <https://conservancy.umn.edu/server/api/core/bitstreams/2ddf0603-bff4-47fa-aa10-ee3bfcf9a10c/content>
+16. Richard Stallman: "Initial Announcement" of the GNU Project, 27 September 1983, <https://www.gnu.org/gnu/initial-announcement>
+17. AWS News Blog: "Eight Years (And Counting) of Cloud Computing", 2014, <https://aws.amazon.com/blogs/aws/eight-years-and-counting-of-cloud-computing>
+18. Apple: "Apple Reinvents the Phone with iPhone", 9 January 2007, <https://www.apple.com/newsroom/2007/01/09Apple-Reinvents-the-Phone-with-iPhone.html>
+19. Chris Wanstrath: "We Launched", GitHub Blog, 10 April 2008, <https://blog.github.com/news-insights/the-library/we-launched/>
+20. John Willis: "The Convergence of DevOps", 30 March 2012, <https://itrevolution.com/articles/the-convergence-of-devops/>
+21. Docker: "Docker: Nine Years YOUNG", 2022, <https://www.docker.com/blog/docker-nine-years-young/>
 
 Milan, the uncle, Aunt Hedda and her box of cards are invented.

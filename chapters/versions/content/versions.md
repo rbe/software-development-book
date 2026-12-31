@@ -25,7 +25,7 @@ A copy with a new name is a good idea that was not taken far enough. Nobody know
 
 A **version control system** takes over this work. It keeps every state of a folder that you tell it to keep, with date, author and reason, and it can compare any two of them and bring any of them back. This book uses **Git**. Linus Torvalds and the other developers of Linux built it in 2005, when they could no longer use their previous system free of charge [1].
 
-If you work alone, Git lets you try anything, because there is always a way back. If you work with an AI, it is your protection as well: an AI can change ten files in a few seconds, and Git shows you every line that is different from before.
+With Git you can try anything, because there is always a way back. That holds for your own ideas and even more for those of an AI. It can change ten files in a few seconds, and Git shows you every line that is different from before.
 
 ### Install Git and introduce yourself
 
@@ -286,7 +286,7 @@ Now `main` has the README line and the new usage text. The merge is a commit too
 
 You met this shape in chapter @data-structures: a graph. It has no circles, because a commit can only point to one that existed before it.
 
-The work of `usage` is now part of `main`, so the name is no longer needed. `git branch -d usage` removes it, and the commits stay. Run the tests after every merge. Each branch was green, but nobody has tested the two together.
+The work of `usage` is now part of `main`, so the name is no longer needed. `git branch -d usage` removes it, and the commits stay. The small `-d` is careful: it refuses to delete a branch that was not merged. `-D` deletes it all the same. Run the tests after every merge. Each branch was green, but nobody has tested the two together.
 
 If nothing had happened on `main`, there would have been nothing to bring together. Git would only have moved the name `main` forward to the last commit of the branch. That is called a *fast-forward*.
 
@@ -378,6 +378,20 @@ The file is as it was in the last commit. You no longer have to put a minus back
 
 But `git restore` throws your change away for good, since Git never had it. Look at `git diff` first.
 
+Sometimes the change is no mistake, only unfinished, and something urgent comes up. `git stash` puts it aside and gives you the state of the last commit. `git stash pop` brings it back [9]. Change any line in `ranking.py` and try it:
+
+```console {os=all}
+$ git stash
+Saved working directory and index state WIP on main: ...
+$ git status --short
+$ git stash pop
+...
+$ git status --short
+ M ranking.py
+```
+
+Then restore the file. The stash takes files that Git already knows, and new ones only with `-u`. Its price is that nobody remembers what lies in it. For more than an hour, a commit on a branch is the better place.
+
 ### The last commit, not shared yet
 
 You have used `git commit --amend` already. It corrects the message, and if you `git add` a forgotten file first, it takes that along too. Once others have the commit, leave it alone. Otherwise there are two histories.
@@ -420,11 +434,12 @@ $ git reset --hard c8c83b2
 HEAD is now at c8c83b2 Revert "Show more words"
 ```
 
-There they are again. The diary is not kept forever. By default, Git may drop entries for such lost commits after 30 days [9]. It exists only on your computer, and it cannot help with changes that you never committed.
+There they are again. The diary is not kept forever. By default, Git may drop entries for such lost commits after 30 days [10]. It exists only on your computer, and it cannot help with changes that you never committed.
 
 | Where is the mistake? | Command | What you should know |
 |---|---|---|
 | in a file, not committed | `git restore FILE` | the change is lost for good |
+| nowhere, the work is only unfinished | `git stash`, later `git stash pop` | is easily forgotten |
 | in the last commit, only on your computer | `git commit --amend` | makes a new commit |
 | in any commit | `git revert COMMIT` | adds a commit, always safe |
 | "my commits are gone" | `git reflog`, then `git reset --hard COMMIT` | overwrites changes that are not committed |
@@ -458,7 +473,7 @@ def test_all_tickets_are_in_the_drum():
     assert len(tickets(1, 300)) == 300
 ```
 
-It is red, with `assert 299 == 300`. Now, in which of the 24 commits did this begin? You could try them one after the other. But the history is sorted: up to some commit, all are good, and from there on, all are bad. In chapter @algorithms you searched a sorted list by halving it. `git bisect` does the same with commits [10].
+It is red, with `assert 299 == 300`. Now, in which of the 24 commits did this begin? You could try them one after the other. But the history is sorted: up to some commit, all are good, and from there on, all are bad. In chapter @algorithms you searched a sorted list by halving it. `git bisect` does the same with commits [11].
 
 Git needs one bad commit and one good one. The bad one is where you are. The function was written in the second commit, so try that one, with `git log --oneline` to find its number. We begin by hand:
 
@@ -516,13 +531,92 @@ $ git show 167d5fb
 
 The commit is small, so finding the commit meant finding the line. If Oskar had committed once a year, `bisect` would have said "it was some time last year".
 
-`bisect run` believes the exit code: 0 means good, almost everything else means bad. If some commits cannot be tested at all, for instance because the program does not start there, your test command should end with 125. Then Git skips them [10]. Otherwise it blames a commit for a fault of another kind.
+`bisect run` believes the exit code: 0 means good, almost everything else means bad. If some commits cannot be tested at all, for instance because the program does not start there, your test command should end with 125. Then Git skips them [11]. Otherwise it blames a commit for a fault of another kind.
 
 ## Pull requests and code review
 
 So far you decided alone what goes into `main`. When several people work on a program, it is usual that somebody else looks first.
 
-For that, the repository also lies in a place that all can reach, for example on GitHub, GitLab or a server of your own. `git clone` fetches a complete copy with the whole history, `git push` sends your new commits there, and `git pull` brings those of the others to you. You push your branch and then open a **pull request**: the proposal to merge this branch into another one, with a page on which others see the changes, comment on single lines and see whether the tests are green [11]. It belongs to these services and not to Git itself. GitLab calls it *merge request*.
+For that, the repository also lies in a place that all can reach, for example on GitHub, GitLab or a server of your own. A repository in another place that yours exchanges commits with is called a **remote**. `git clone` fetches a complete copy with the whole history, `git push` sends your new commits there, and `git pull` brings those of the others to you.
+
+### Practice without a service
+
+A remote needs no account and no internet. A folder will do. Build Oskar's work once more, in the folder above `aimee`, and make a *bare* copy of it, one that has only the history and no files to work on:
+
+```console {os=all}
+$ python3 history.py festival
+festival: 24 commits
+$ git clone --bare festival festival.git
+Cloning into bare repository 'festival.git'...
+done.
+$ cd festival
+$ git remote add origin ../festival.git
+$ git push -u origin main
+Everything up-to-date
+branch 'main' set up to track 'origin/main'.
+$ cd ..
+$ git clone festival.git helper
+Cloning into 'helper'...
+done.
+```
+
+`origin` is the usual name for the remote, and `-u` remembers that your `main` belongs to the one there. The folder `helper` now stands for the computer of a second person. Be that person: in `helper`, add the line `The drum stands next to the cake.` to the end of `README.md`, commit, and push:
+
+```console {os=all}
+$ cd helper
+$ git commit -a -m "README: where the drum stands"
+$ git push
+...
+   cd3fd45..c31ef46  main -> main
+```
+
+Now you are Oskar again, and you know nothing of this. In `festival`, change `PRIZES = 14` to 15 in `raffle.py` and commit. Will the push work?
+
+```console {os=all}
+$ cd ../festival
+$ git commit -a -m "One more prize"
+$ git push
+To ../festival.git
+ ! [rejected]        main -> main (fetch first)
+...
+```
+
+Git refuses, because the remote has a commit that you do not have. Nothing gets lost without a decision.
+
+### Both have worked: merge or rebase
+
+`git fetch` gets the new commits and leaves your files alone. The remote's `main` appears as `origin/main`:
+
+```console {os=all}
+$ git fetch
+$ git log --oneline --graph --all -3
+* 2413642 One more prize
+| * c31ef46 README: where the drum stands
+|/  
+* cd3fd45 README: thank the helpers
+```
+
+You know this fork. `git pull` would fetch and then bring the two sides together, for example with a merge. There is a second way. A **rebase** takes your commits off and makes them again on top of the others:
+
+```console {os=all}
+$ git rebase origin/main
+Successfully rebased and updated refs/heads/main.
+$ git log --oneline --graph --all -3
+* 5a47168 One more prize
+* c31ef46 README: where the drum stands
+* cd3fd45 README: thank the helpers
+$ git push
+...
+   c31ef46..5a47168  main -> main
+```
+
+The history is one straight line, easy to read and easy to search with `bisect`. The price is in the numbers. "One more prize" was `2413642` and is now `5a47168`, a new commit with another parent, as with `--amend`. If somebody had built on the old one, there would now be two of it. That gives the rule: never rebase commits that others may already have [12]. Your own, before the first push, you may.
+
+In `helper`, `git pull` now brings Oskar's prize, as a fast-forward. The same works for Aimee, by the way: `git clone --bare aimee` with a path on another disk gives your work a second home.
+
+### The pull request
+
+On a service, you push your branch and then open a **pull request**: the proposal to merge this branch into another one, with a page on which others see the changes, comment on single lines and see whether the tests are green [13]. It belongs to these services and not to Git itself. GitLab calls it *merge request*.
 
 Reading a change before it is merged is called **code review**. The reader looks for what the author can no longer see. Read "Shorten tickets()" from [the last section](#find-the-guilty-change-with-git-bisect) as a reviewer would. The message is friendly, the code is shorter, the tests are green. What would you have asked?
 
@@ -533,7 +627,7 @@ Reading a change before it is merged is called **code review**. The reader looks
 | The tests: is there one that would have turned red? | no, they only check the first ticket |
 | Can I understand it? | yes, and that makes it so convincing |
 
-Google's published advice for reviewers names similar questions, and it reminds them that somebody has to check whether the tests would fail at all [12]. For authors, it recommends small changes with one purpose. Around 100 lines are usually fine, and 1,000 are usually too many [13]. Whoever gets a thousand lines to read finds a spelling mistake and says "looks good".
+Google's published advice for reviewers names similar questions, and it reminds them that somebody has to check whether the tests would fail at all [14]. For authors, it recommends small changes with one purpose. Around 100 lines are usually fine, and 1,000 are usually too many [15]. Whoever gets a thousand lines to read finds a spelling mistake and says "looks good".
 
 ### Review without a second person
 
@@ -557,6 +651,29 @@ An AI needs exactly this treatment. It writes more in a minute than you read in 
 5. Merge only what you could explain to somebody else.
 
 A second AI may review as well. Its remarks can be useful, but its "looks good" is no proof.
+
+### A new state that somebody else wrote
+
+In part II, Aimee grows faster than you want to type. Many chapters give you a new state to copy from the repository of the programs, and that is a large change by somebody else. Treat it like one, in the same four steps each time:
+
+1. Commit your own work. `git status --short` prints nothing.
+2. Make a branch with the name of the chapter.
+3. Copy the files of the chapter over yours.
+4. Read what has changed, before you run it.
+
+```console {os=all}
+$ git status --short
+$ git switch -c query-language
+```
+
+After copying:
+
+```console {os=all}
+$ git status --short
+$ git diff --stat
+```
+
+The first command lists what is different, with `M` for a changed file and `??` for a new file or a whole new folder. The second says how much has changed in each. It knows nothing of new files, so you need both. Then `git diff FILE` shows the lines, and there you also see where the copy has overwritten an idea of your own. Merge the branch when the tests are green and you know what the new files are for.
 
 ## What stays out of the repository
 
@@ -603,7 +720,7 @@ $ git show ae822be:service.py
 KEY = "k-7f3a-not-a-real-key"
 ```
 
-The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [14]. Tidying up comes later, if at all.
+The message even points the way. It is possible to rewrite the history, but that does not reach the copies that others already have. GitHub's manual therefore says the same as the chapter ["Scripts of Your Own That Give Nothing Away"](https://github.com/rbe/security-book/blob/main/chapters/own-scripts/content/own-scripts.md) of the Security Book: first make the key invalid where it was issued, and get a new one [16]. Tidying up comes later, if at all.
 
 ## Exercise: cause a conflict, then find a fault
 
@@ -680,8 +797,9 @@ The new version adds `SINGLE` once if anything is left over, and not once for ea
 
 - A commit is a snapshot of the whole folder with author, time, message and parent. Its number is calculated from all of that.
 - A branch is a name that points to a commit. Use one for each attempt.
+- A remote is the same repository in another place. `push` and `pull` exchange commits with it. Rebase only what nobody else has.
 - A merge joins two lines of work. In a conflict, Git asks you to decide. Without a conflict, the result can still be wrong, so run the tests.
-- `restore` for what is not committed, `--amend` for the last commit, `revert` for everything others may have, `reflog` for what seems lost.
+- `restore` for what is not committed, `stash` for what has to wait, `--amend` for the last commit, `revert` for everything others may have, `reflog` for what seems lost.
 - `git bisect` halves the history until the guilty commit is left. It needs a test and small commits.
 - Read every change before you merge it, your own and those of an AI.
 - Notes, keys and generated files stay out. A key that was in once must be replaced.
@@ -697,7 +815,7 @@ You can read a program and say what it will do before it runs. You know where it
 ### Review questions
 
 1. You and a friend have the same `text.py`, and you both commit it. Which numbers are equal, and which differ?
-2. You are on `main` and delete the branch `idea`, which was never merged. Are its commits gone?
+2. You are on `main` and want to delete the branch `idea`, which was never merged. `git branch -d idea` refuses. You use `-D`. Are its commits gone?
 3. A merge ran without a conflict. Why do you run the tests all the same?
 4. When do you use `git revert`, and when `git commit --amend`?
 5. A history has 500 commits between a good state and a bad one. How many tests does `git bisect` need, roughly?
@@ -708,7 +826,7 @@ You can read a program and say what it will do before it runs. You know where it
 <summary>Answers</summary>
 
 1. The number of the file is equal, because only its content counts. The numbers of the commits differ, since name and time go into them.
-2. Not at once. Only the name is gone. `git reflog` still shows the commits you were on, for some weeks.
+2. Not at once. `-D` has removed only the name. `git reflog` still shows the commits you were on, for some weeks.
 3. Git compares lines. One side can rename something that the other side uses in a new place.
 4. `--amend` for the last commit as long as nobody else has it. `revert` for everything older or already shared.
 5. About nine, because 500 can be halved about nine times.
@@ -719,7 +837,7 @@ You can read a program and say what it will do before it runs. You know where it
 
 ### New terms
 
-repository, commit, branch, merge, conflict, pull request, code review, version control system. Short explanations are in the glossary (chapter @glossary).
+repository, commit, branch, merge, conflict, remote, rebase, pull request, code review, version control system. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -731,15 +849,17 @@ Search for "terrace" and you get the winter terrace too. You would like to type 
 2. Scott Chacon, Ben Straub: Pro Git, section "Installing Git", <https://git-scm.com/book/en/v2/Getting-Started-Installing-Git>
 3. Git documentation, "gitignore", <https://git-scm.com/docs/gitignore>
 4. Scott Chacon, Ben Straub: Pro Git, section "What is Git?", <https://git-scm.com/book/en/v2/Getting-Started-What-is-Git%3F>
-5. Wikipedia: "Merkle tree", <https://en.wikipedia.org/wiki/Merkle_tree>
+5. Ralph C. Merkle: "Method of providing digital signatures", patent US 4309569, filed on 5 September 1979, <https://patents.google.com/patent/US4309569>
 6. Git documentation, "BreakingChanges", section "Git 3.0", <https://git-scm.com/docs/BreakingChanges>
 7. Scott Chacon, Ben Straub: Pro Git, section "Signing Your Work", <https://git-scm.com/book/en/v2/Git-Tools-Signing-Your-Work>
 8. Scott Chacon, Ben Straub: Pro Git, section "Branches in a Nutshell", <https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell>
-9. Git documentation, "git-reflog", <https://git-scm.com/docs/git-reflog>
-10. Git documentation, "git-bisect", <https://git-scm.com/docs/git-bisect>
-11. GitHub documentation, "About pull requests", <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>
-12. Google Engineering Practices, "What to look for in a code review", <https://google.github.io/eng-practices/review/reviewer/looking-for.html>
-13. Google Engineering Practices, "Small CLs", <https://google.github.io/eng-practices/review/developer/small-cls.html>
-14. GitHub documentation, "Removing sensitive data from a repository", <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository>
+9. Git documentation, "git-stash", <https://git-scm.com/docs/git-stash>
+10. Git documentation, "git-reflog", <https://git-scm.com/docs/git-reflog>
+11. Git documentation, "git-bisect", <https://git-scm.com/docs/git-bisect>
+12. Scott Chacon, Ben Straub: Pro Git, section "Rebasing", <https://git-scm.com/book/en/v2/Git-Branching-Rebasing>
+13. GitHub documentation, "About pull requests", <https://docs.github.com/en/pull-requests/get-started/about-pull-requests>
+14. Google Engineering Practices, "What to look for in a code review", <https://google.github.io/eng-practices/review/reviewer/looking-for.html>
+15. Google Engineering Practices, "Small CLs", <https://google.github.io/eng-practices/review/developer/small-cls.html>
+16. GitHub documentation, "Removing sensitive data from a repository", <https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository>
 
 Oskar, the raffle and its history, Kim Example and all notes are invented.

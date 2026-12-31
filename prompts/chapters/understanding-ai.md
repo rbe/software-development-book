@@ -56,11 +56,13 @@ A game in a traffic jam: say the next word. Grandma does the work of a language 
 - Part B: ask, and check every answer without an AI (20 minutes)
 - Part C: repair two answers through the context or a program (15 minutes)
 - Part D: the word model with the reader's own notes (15 minutes)
+- Last line of the exercise: a note about what surprised the reader, into their own folder of notes. @one-weekend searches them.
 
 ## Take care
 - The probability of a token is no measure of truth.
 - The digits of the probabilities vary a little from run to run ("kitchen" 9.3 or 10.4 percent).
 - With `random.seed(1)`, the invented notes are the same each time. A change of the collection or of the order of the draws changes them.
+- Canberra appears first where the model knows it, in the section on why models make things up.
 - "token" is explained in chapter @query-language. Here the new term is the tokenizer.
 - The model gets 3 letters in "strawberry" wrong with 4, and the weekday of 14 May 2026 wrong with Wednesday.
 - Look up prices and the state of the appeal in GEMA against OpenAI again before every release.
@@ -73,9 +75,9 @@ machine learning (Maschinelles Lernen), language model (Sprachmodell), tokenizer
 - llama.cpp, "Quick start", <https://github.com/ggml-org/llama.cpp>
 - David E. Rumelhart, Geoffrey E. Hinton, Ronald J. Williams: "Learning representations by back-propagating errors", Nature 323, 1986, <https://www.doi.org/10.1038/323533A0>
 - Jürgen Schmidhuber: "Deep Learning in Neural Networks: An Overview", 2014, section 5.5, <https://arxiv.org/pdf/1404.7828>
-- Wikipedia: "Perceptrons (book)", <https://en.wikipedia.org/wiki/Perceptrons_(book)>
+- Mikel Olazaran: "A Sociological History of the Neural Network Controversy", Advances in Computers 37, 1993, <https://gwern.net/doc/ai/nn/1993-olazaran.pdf>
 - University of Toronto: "A.M. Turing Award, the 'Nobel Prize of computing,' given to Hinton and two other AI pioneers", 2019, <https://www.utoronto.ca/news/am-turing-award-nobel-prize-computing-given-hinton-and-two-other-ai-pioneers>
-- Wikipedia: "ImageNet", <https://en.wikipedia.org/wiki/ImageNet>
+- Olga Russakovsky and others: "ImageNet Large Scale Visual Recognition Challenge", 2014, <https://arxiv.org/abs/1409.0575>
 - Ashish Vaswani and others: "Attention Is All You Need", 2017, <https://arxiv.org/abs/1706.03762>
 - Long Ouyang and others: "Training language models to follow instructions with human feedback", 2022, <https://arxiv.org/abs/2203.02155>
 - Edward J. Hu and others: "LoRA: Low-Rank Adaptation of Large Language Models", 2021, <https://arxiv.org/abs/2106.09685>

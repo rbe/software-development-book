@@ -6,34 +6,38 @@ Read Part A and step 3 of `../book.md` first.
 - **Prerequisites:** chapters @containers and @networking. Start with your state from chapter @containers. An account with a provider is not needed: everything can be rehearsed on your own computer.
 - **Why it matters:** Alone: you rent the night shift of a whole team, and get the bill too. With AI: a generated setup can be expensive or open without anyone noticing.
 - **Languages:** Go leads (`aimee-bill`, `parts/load.go`, Caddy is written in it). Python for the function without a server.
-- **Aimee:** before: the state of chapter @containers. After: in public behind Caddy, with the invented collection: `public.yaml`, `public.env.example`, `front/Caddyfile`, `prepare.sh`, `function/look.py`, `cmd/aimee-bill`, `prices/`, `rehearsal/`, decision record 9. `aimeed` is unchanged. `parts/` is only for this chapter.
-- **Security Book:** `office-cloud`: who does what, with managed services; `rented-servers`: what is different from a server of your own, when preparing the server; `central-login`: separate accounts for administration and daily work, with the permissions.
+- **Aimee:** before: the state of chapter @containers. After: in public behind Caddy, with the invented collection and without models (search by words, no questions), and the reader's own Aimee at home can be reached through a tunnel: `public.yaml`, `public.env.example`, `front/Caddyfile`, `prepare.sh`, `function/look.py`, `cmd/aimee-bill`, `prices/`, `rehearsal/`, decision record 9. `aimeed` is unchanged. `parts/` is only for this chapter.
+- **Security Book:** `office-cloud`: who does what, with managed services; `rented-servers`: what is different from a server of your own, when preparing the server; `central-login`: separate accounts for administration and daily work, with the permissions; `vpn`: all steps of WireGuard, in the section on reaching Aimee at home.
 - **Provider:** none is named for the exercises (decided by Ralf on 29 December 2026). AWS and Google appear as examples from their documentation. Prices are invented, in taler.
-- **Box "Tested with":** Podman 5.7.0 on Ubuntu 26.04, with a container as the rented server and Pebble as the authority. Not tried out: a real bill, a console, a region, real DNS, a public certificate, a restart of the server, macOS, Windows.
+- **Box "Tested with":** Podman 5.7.0 on Ubuntu 26.04, with a container as the rented server and Pebble as the authority. The tunnels: OpenSSH 10.2 and `wireguard-go` between three network namespaces on one computer, 31 December 2026. Not tried out: a router at home, a telephone, a real bill, a console, a region, real DNS, a public certificate, a restart of the server, macOS, Windows.
 
 ## Opening scene
 Fenna keeps bees and stands in front of hive 7, 40 kilometers from home. The answer is in Aimee, and Aimee is on a closed laptop in the kitchen. The summary returns to it.
 
 ## Outline and content
 - Somebody else's computer: what the cloud is
-  The definition of NIST in plain words. A table that translates between a need and the words in a console.
+  What the public Aimee can do and what it cannot (no models). The definition of NIST in plain words. A table that translates between a need and the words in a console.
 - Servers, managed services, serverless
   The figure, the three terms.
   - A function without a server
     `look.py` as a plain handler, `count.py` forgets, cold start.
 - Run Aimee in public
-  The rehearsal, SSH.
+  Commit, branch, copy, look, and the table "What changed". The rehearsal, SSH.
   - Prepare the server
   - A program in front
     Caddy, ACME, Pebble. Aimee has no port of its own.
   - Bring it there
     The image through SSH, proof and counter-check from outside, DNS and the staging address for the real server.
+- Reach it without making it public
+  The reader's own Aimee, with notes and models, stays at home. `ssh -R` from home, `ssh -L` from the road, and why both ends use port 8080: the check of the address. Counter-check from outside.
+  - A network of your own: WireGuard
+    One file with keys, `AIMEE_LISTEN` and `AIMEE_ADDRESS`, a table with the price of both ways, the lost telephone.
 - A managed database
   What the provider does and what stays. Encryption that quietly is not there. Why Aimee stays with SQLite.
 - Accounts and permissions: who may do what
   Who may do what, as a table. A key that can start one command.
 - Scaling
-  Vertical and horizontal, a measurement with one and two processors.
+  Vertical and horizontal, a measurement with one and two processors, and why it does not prove Amdahl's law: the visitors ran on the same computer.
 - Estimate the bill, set a limit
   Usual and worst month, `aimee-bill`, two invented price lists.
   - How to find the real prices
@@ -49,12 +53,15 @@ Fenna keeps bees and stands in front of hive 7, 40 kilometers from home. The ans
 - `who-does-what.svg`: five layers on your own computer, a rented server, a managed service and a function, and what you pay for. Caption: "The upper line is blue everywhere. No provider takes your accounts and your data off your hands."
 
 ## Exercise
-- Part A: your own rehearsal (40 minutes)
+- Part A: your own rehearsal, and the tunnel home (55 minutes)
 - Part B: the limit (20 minutes)
 - Part C: delete everything (20 minutes)
 - Part D: on your own (30 minutes)
+- At the end, one note into the reader's own Aimee about what was surprising.
 
 ## Take care
+- The tunnel must end at the port that stands in `AIMEE_ADDRESS`. Never weaken `guard` for it.
+- With the SSH tunnel, whoever controls the server can read along, because both connections end there. Say it.
 - The practice server runs with `privileged`. Only with Podman as a normal user.
 - podman-compose 1.5.0 does not read `COMPOSE_FILE` from `.env`, so `public.yaml` stands alone and is called `compose.yaml` on the server.
 - `podman-restart.service` starts only containers with the policy `always`, not `unless-stopped`.
@@ -63,7 +70,7 @@ Fenna keeps bees and stands in front of hive 7, 40 kilometers from home. The ans
 - Google's caps and AWS's budgets change: read both pages again before a release.
 
 ## New terms
-cloud (Cloud), infrastructure as a service (Infrastruktur als Dienst), managed service (Verwalteter Dienst), serverless (Serverless), scaling (Skalierung), region (Region), vendor lock-in (Anbieterbindung)
+cloud (Cloud), infrastructure as a service (Infrastruktur als Dienst), managed service (Verwalteter Dienst), serverless (Serverless), tunnel (Tunnel), virtual private network (Virtuelles privates Netz), scaling (Skalierung), region (Region), vendor lock-in (Anbieterbindung)
 
 ## Sources
 - Peter Mell, Timothy Grance: "The NIST Definition of Cloud Computing", NIST Special Publication 800-145, September 2011, <https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-145.pdf>
@@ -72,6 +79,8 @@ cloud (Cloud), infrastructure as a service (Infrastruktur als Dienst), managed s
 - Caddy documentation, "Automatic HTTPS", <https://caddyserver.com/docs/automatic-https>, read in the source text at <https://github.com/caddyserver/website>
 - Pebble, README, <https://github.com/letsencrypt/pebble>
 - Let's Encrypt, "Rate Limits", <https://letsencrypt.org/docs/rate-limits/>, and "Staging Environment", <https://letsencrypt.org/docs/staging-environment/>, read in the source text at <https://github.com/letsencrypt/website>
+- OpenSSH, manual page sshd_config(5), "GatewayPorts", <https://man.openbsd.org/sshd_config.5>, read in the source text
+- WireGuard, "Conceptual Overview", <https://www.wireguard.com/>
 - PostgreSQL 18 documentation, libpq, parameter `sslmode`, <https://www.postgresql.org/docs/18/libpq-connect.html>, read in the source text
 - OpenSSH, manual page sshd(8), "AUTHORIZED_KEYS FILE FORMAT", <https://man.openbsd.org/sshd.8>, read in the source text
 - AWS documentation, "Managing your costs with AWS Budgets", <https://docs.aws.amazon.com/cost-management/latest/userguide/budgets-managing-costs.html>, read on 29 December 2026

@@ -162,7 +162,7 @@ Rust compares the index with the length before every such access, also when buil
 
 Note what the compiler did *not* do: it built this program without complaint, because it cannot know how long your word will be. If the wrong index stands in the source code itself, as in `word[16] = b'm'`, it does refuse: `error: this operation will panic at runtime`. So with an overflow, Rust turns silent damage into a loud stop. The other two mistakes in this chapter it will not even let you build.
 
-If you work alone, you need this picture of memory for faults that show up far away from their cause. If an AI writes C for you, you need it even more: Bruno's program looks tidy, passes every test with the collection, and is wrong.
+Bruno's program looks tidy, passes every test with the collection, and is wrong. So does much C that an AI writes. Neither reading nor testing helps you there without a picture of what lies where in memory, and the next sections draw it.
 
 ## Addresses and pointers
 
@@ -804,11 +804,11 @@ $ ./trust electrocardiogram
 electrocardiogram: 109 times
 ```
 
-There is our old friend, 109. The word `unsafe` means "I have checked this myself", and here nobody had. Its use is that you can search for it. In a C program, every line can be the one with the memory error. In a Rust program, you begin with the `unsafe` blocks. If an AI offers you one to get rid of a compiler message, decline. The programs in this part of the book need none.
+There is our old friend, 109. The word `unsafe` means "I have checked this myself", and here nobody had. Its use is that you can search for it. In a C program, every line can be the one with the memory error. In a Rust program, you begin with the `unsafe` blocks. When an assistant offers you one to get rid of a compiler message, decline. The programs in this part of the book need none.
 
 ## Exercise: draw it, break it, let the compiler read it
 
-Three small C programs, each with one of the three mistakes. Copy `puzzle_a.c`, `puzzle_b.c` and `puzzle_c.c` from the folder `memory` of the repository. Do not open the files that end in `.rs` yet.
+Three small C programs, each with one of the three mistakes. Copy `puzzle_a.c`, `puzzle_b.c` and `puzzle_c.c` from the folder `memory` of the repository. For part C and part D, copy `start_a.rs`, `start_b.rs`, `start_c.rs` and `splitter/split_start.c` as well. The files `puzzle_a.rs` to `puzzle_c.rs` are solutions, so do not open them yet.
 
 ### Part A: draw first (15 minutes)
 
@@ -820,13 +820,32 @@ Read each program, and draw the memory with pencil and paper: the stack on the l
 2. Build it again with `-g -fsanitize=address,undefined`, and run it. Find three things in the report: the kind of mistake, your line, and for the heap the line in which the memory was released.
 3. Correct your drawing if the report disagrees with it.
 
-### Part C: the same mistake in Rust (25 minutes)
+### Part C: the same mistake in Rust (35 minutes)
 
-Write each of the three programs in Rust and try to make the same mistake. `vec![35, 240]` makes a list, and `[35, 240, 19]` an array. For which one do you get a finished program? Read each message to the end, and write down the sentence that corresponds to your arrow in the drawing.
+The three start files have `main` and the data already, and they can be built as they are. The comment in each says where your lines go. Put the mistake of the C program there, no more. This is all the Rust you need:
 
-### Part D: repair Bruno's splitter (30 minutes)
+| In C | In Rust |
+|---|---|
+| `for (int i = 0; i < 3; i++) {` | `for i in 0..3 {` |
+| `for (int i = 0; i <= 3; i++) {` | `for i in 0..=3 {` |
+| `sum = sum + prices[i];` | `sum += prices[i];` |
+| `int *offer = prices;` | `let mut offer = prices;` |
+| `offer[1] = 200;` | `offer[1] = 200;` |
+| `free(prices);` | `drop(prices);`, or the end of the scope |
+| `printf("Price: %d\n", prices[0]);` | `println!("Price: {}", prices[0]);` |
 
-Change `split.c` so that a word of any length works, and stay in C. Start with `malloc(16)`, and use `realloc` when the space runs out. When exactly is it full? What about the zero at the end? Who gives the memory back?
+1. Predict for each one: does the compiler refuse it, does it stop while running, or does it go through?
+2. Add your lines, build it with `rustc --edition 2024 start_a.rs`, and so on. Read each message to the end, and write down the sentence that corresponds to your arrow in the drawing.
+3. In `start_c.rs`, `total` contains no `drop`. Where is the list given back?
+
+### Part D: repair Bruno's splitter (45 minutes)
+
+In `split_start.c`, the word already lies on the heap, in a piece of `size` bytes. The function `resize(word, size)` is there too. It asks `realloc` for a larger piece and returns its address, because the piece may have moved. What is missing is the decision, at the two comments that begin with "Your line".
+
+1. Build it with `-g -fsanitize=address,undefined`, and give it words of 15 and 16 letters. What does the report say?
+2. When exactly is the word full? Think of the zero at the end. Write the condition on paper, and try it with the lengths 15 and 16.
+3. Write the condition. When it is true, double `size` and call `resize`. Mind where the new address has to go.
+4. Who gives the memory back, and when?
 
 <details>
 <summary>Hints for the solution</summary>
@@ -837,7 +856,9 @@ Change `split.c` so that a word of any length works, and stay in C. Start with `
 
 **Puzzle C** is a use after free. `total` calculates and also clears up, which its name does not say. The total is right, and the first price afterwards is garbage. The report names line 16 for the use and line 7 for the release. In Rust, the parameter `prices: Vec<i32>` takes the list over, and the compiler suggests borrowing. With `&Vec<i32>` in the function and `total(&prices)` in the call, the program is correct.
 
-**Part D.** One solution puts the request for memory into a function that also deals with a refusal:
+In `start_c.rs`, `total` owns the list, so the list is dropped at the closing bracket of `total`.
+
+**Part D.** The function that was given also deals with a refusal:
 
 ```c {file=splitter/split_fixed.c}
 char *resize(char *word, int size) {
@@ -850,7 +871,7 @@ char *resize(char *word, int size) {
 }
 ```
 
-`NULL` is the address that leads nowhere, C's way of saying "nothing". `realloc(NULL, size)` works like `malloc(size)`, so the first piece can come from the same function. The program needs `#include <stdlib.h>`. In the loop, the question comes before the writing:
+`NULL` is the address that leads nowhere, C's way of saying "nothing". `realloc(NULL, size)` works like `malloc(size)`, so the first piece comes from the same function. In the loop, the question comes before the writing:
 
 ```c {file=splitter/split_fixed.c}
             // One place must stay free for the zero at the end.
@@ -870,6 +891,7 @@ At the end stands `free(word);`. Whoever writes `length == size` has a program t
 
 - For each puzzle, the kind of mistake in the report is the one below your drawing.
 - Your Rust versions of B and C do not compile. Counter-check: repair each with one change, by borrowing or with `clone()`, and it prints the right numbers.
+- All three start files are built without your lines, so a refusal comes from what you added.
 - The repaired splitter, built with `-g -fsanitize=address,undefined`, handles `new.txt` and words of 15, 16, 17, 31, 32 and 33 letters without a report. The same words give a report with the old `split.c`, except the one with 15.
 - `./split-c < ../all.txt` and your version print the same for the whole collection. Compare them with `diff`.
 

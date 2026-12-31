@@ -2,7 +2,7 @@
 
 **Learning goal:** After this chapter you can cause a race between two activities, explain it and fix it.
 
-**Prerequisites:** chapter @operating-system, with `aimeed` and its folder `watch`, and the splitter from chapter @faster. You need Go, Rust with Cargo, Python and a C compiler. Elixir is needed for one short example only, which you can also just read.
+**Prerequisites:** chapter @operating-system, with the state of `aimee` that it leaves: `aimeed`, its folder `watch` and the splitter as a library. You need Go, Rust with Cargo, Python and a C compiler. Elixir is needed for one short example only, which you can also just read.
 
 > **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4, gcc 15.2.0 and Elixir 1.18.3, on a machine with four CPUs that also had other work to do. macOS and Windows were not tried out. State: December 2026.
 
@@ -56,7 +56,7 @@ This is a **race condition**: the result depends on which of several activities 
 
 What happens with a smaller number? With 1,000 children at each door, the program gave the right answer in 196 of 200 runs. A test would have been green. The first door is usually finished before the second one has started.
 
-Such a fault comes rarely, and it is gone when you look. That is hard enough when you are alone with it. In a program from an AI, neither reading it nor a simple test will show you the race. So you need to know where races come from, and you need a tool that finds them. In a machine for treating cancer, the Therac-25, a race condition killed patients. Chapter @operations tells how.
+Such a fault comes rarely, and it is gone when you look. Neither reading the program nor a simple test will show you the race, and when an AI wrote it, nobody has even wondered about the order. So you need to know where races come from, and you need a tool that finds them. In a machine for treating cancer, the Therac-25, a race condition killed patients. Chapter @operations tells how.
 
 ## Concurrency and parallelism
 
@@ -83,6 +83,8 @@ Aimee needs both. While `aimeed` waits for new notes, it should answer questions
 ## Threads, shared memory and locks
 
 A process has its own memory, as you saw in chapter @operating-system. Inside it, several activities can run, and each of them is a **thread**: it has its own call stack and its own place in the program, and the kernel gives it time on a core. All threads of a process use the same variables. That is **shared memory**, and it is fast and dangerous for the same reason: nothing has to be copied, and nobody is asked.
+
+There are usually far more threads than cores. The part of the kernel that decides which one runs next, and on which core, is the **scheduler** [2]. It may stop a thread at any moment to let another one go on. That change is a **context switch**: the registers of the first thread are put away in memory, and those of the second are fetched. So a program cannot know when it will be interrupted. It can happen between Greta's reading and Greta's writing. Each switch also costs a little time in which nothing of yours is computed, so a thousand busy threads on four cores are no gain.
 
 ### The same doors in C
 
@@ -111,11 +113,11 @@ $ ./rides-c
 
 With gcc on our machine, these two numbers came out in every run. With `-O1`, each thread keeps the number in a register while it counts and writes it back only at the end, so one door disappears completely. With `-O2`, the compiler replaces the loop by a single addition of one million. The gap between reading and writing is then tiny, and the program looks repaired. It is not.
 
-The compiler may do both. When two threads use the same place in memory at the same time, at least one of them writes, and nothing puts the accesses in order, that is a **data race**. In C, a data race is undefined behavior [2], like the pointers that ran wild in chapter @memory: anything may happen, and it may change with the next version of the compiler. Go is milder, but there too a race on a map or a slice can damage memory [3].
+The compiler may do both. When two threads use the same place in memory at the same time, at least one of them writes, and nothing puts the accesses in order, that is a **data race**. In C, a data race is undefined behavior [3], like the pointers that ran wild in chapter @memory: anything may happen, and it may change with the next version of the compiler. Go is milder, but there too a race on a map or a slice can damage memory [4].
 
 ### The race detector
 
-Go has a tool that watches every access to memory while the program runs. The option is `-race`. On Linux it needs a C compiler, which you have [4]:
+Go has a tool that watches every access to memory while the program runs. The option is `-race`. On Linux it needs a C compiler, which you have [5]:
 
 ```console {os=all}
 $ go run -race rides.go
@@ -132,7 +134,7 @@ Previous write at 0x00c0000180e8 by goroutine 9:
 exit status 66
 ```
 
-It names the line, and it does so even in a run in which the number comes out right, because it looks at the accesses and not at the result. It has limits. It sees only what really runs, and the program becomes 2 to 20 times slower [4]. So use it in tests. For C, `cc -fsanitize=thread` does the same work.
+(A *goroutine* is Go's light kind of thread, here one for each door. [Its section](#goroutines-and-channels-passing-messages) comes below.) The detector names the line, and it does so even in a run in which the number comes out right, because it looks at the accesses and not at the result. It has limits. It sees only what really runs, and the program becomes 2 to 20 times slower [5]. So use it in tests. For C, `cc -fsanitize=thread` does the same work.
 
 ### One pen
 
@@ -153,7 +155,7 @@ The rest stays the same. `go run rides_lock.go` prints `2000000 of 2000000`, and
 
 Look at what the lock does not do. It knows nothing about `rides`. That the pen belongs to the number is an agreement, and any other line may change `rides` without asking.
 
-The pen has a history. In the 1960s, Edsger Dijkstra described the *semaphore*: a number that several processes share. Whoever wants to go on lowers it by one and has to wait if it is zero. Whoever is done raises it again. Both steps cannot be divided, and that is the whole trick [5]. With the number 1 it is our pen, and with 4 it lets four in at a time. You will use that at the end of the chapter. Per Brinch Hansen and Tony Hoare went one step further and tied the lock to the data that it protects. In a *monitor*, the data can only be reached through functions that take the lock by themselves [6]. That closes the gap of the last paragraph, and Rust's `Mutex` follows the same thought.
+The pen has a history. In the 1960s, Edsger Dijkstra described the *semaphore*: a number that several processes share. Whoever wants to go on lowers it by one and has to wait if it is zero. Whoever is done raises it again. Both steps cannot be divided, and that is the whole trick [6]. With the number 1 it is our pen, and with 4 it lets four in at a time. You will use that at the end of the chapter. Per Brinch Hansen and Tony Hoare went one step further and tied the lock to the data that it protects. In a *monitor*, the data can only be reached through functions that take the lock by themselves [7]. That closes the gap of the last paragraph, and Rust's `Mutex` follows the same thought.
 
 ### Two clicks at the same time
 
@@ -241,9 +243,9 @@ A deadlock with two locks needs opposite orders. So the cure is a rule: everybod
 
 ## Goroutines and channels: passing messages
 
-What `doors.Go` started was a **goroutine**: a function that runs concurrently with others, managed by the runtime of Go and not by the kernel. Go spreads its goroutines over a few threads. When one goroutine has to wait, its place goes to the next. A new one gets only a few kilobytes of memory, so a program can have hundreds of thousands of them [7]. The bare form is `go`, in front of a call: `go door()`.
+What `doors.Go` started was a **goroutine**: a function that runs concurrently with others, managed by the runtime of Go and not by the kernel. Go has a scheduler of its own, which spreads the goroutines over a few threads. When one goroutine has to wait, its place goes to the next. A new one gets only a few kilobytes of memory, so a program can have hundreds of thousands of them [8]. The bare form is `go`, in front of a call: `go door()`.
 
-The fire station has another way out, without a pen. The doors do not write at all. They call the names to one person who sits at the only list. This is **message passing**: activities share nothing and send each other messages. In 1978, Tony Hoare described programs that way in "Communicating Sequential Processes", a paper from his years in Belfast. Each process has its own variables, they work together only by input and output, and the sender waits until the receiver is ready [8]. The authors of Go name this paper as the origin of their approach and made a slogan of it: "Do not communicate by sharing memory; instead, share memory by communicating" [9].
+The fire station has another way out, without a pen. The doors do not write at all. They call the names to one person who sits at the only list. This is **message passing**: activities share nothing and send each other messages. In 1978, Tony Hoare described programs that way in "Communicating Sequential Processes", a paper from his years in Belfast. Each process has its own variables, they work together only by input and output, and the sender waits until the receiver is ready [9]. The authors of Go name this paper as the origin of their approach and made a slogan of it: "Do not communicate by sharing memory; instead, share memory by communicating" [10].
 
 In Go, a message travels through a **channel**: a typed connection into which one goroutine puts values and from which another takes them.
 
@@ -285,15 +287,15 @@ The map has no lock, and it needs none: only one goroutine ever touches it. The 
 
 `select`, which you have seen in `watch`, waits for several channels at once and takes the first one that is ready. `ctx.Done()` and `time.After` both return a channel.
 
-Is that better than a lock? For a number, a lock is shorter and faster, and the manual of Go says so itself: this approach "can be taken too far" [9]. Channels are good where work or data moves on from one to the next. Locks are good where many need short access to the same thing. Aimee uses both.
+Is that better than a lock? For a number, a lock is shorter and faster, and the manual of Go says so itself: this approach "can be taken too far" [10]. Channels are good where work or data moves on from one to the next. Locks are good where many need short access to the same thing. Aimee uses both.
 
 ### Let it crash: processes and supervisors in Erlang and Elixir
 
 What if somebody calls in nonsense, and the one person at the list faints? In Go, a panic in one goroutine that nobody catches ends the whole program, with all the others in it. So Aimee checks its input and returns errors, and a broken note is reported and skipped.
 
-Erlang was designed the other way round, and Elixir, a younger language, runs on the same virtual machine. All code there runs in *processes*. They have nothing to do with those of the operating system: they are far lighter, share no memory, and only send each other messages. When one of them dies, the state of the others is untouched [13]. Joe Armstrong, one of the makers of Erlang, gave the principle in 2003 as "let some other process fix the error" [14]. In short, people say *let it crash*.
+Erlang was designed the other way round, and Elixir, a younger language, runs on the same virtual machine. All code there runs in *processes*. They have nothing to do with those of the operating system: they are far lighter, share no memory, and only send each other messages. When one of them dies, the state of the others is untouched [11]. Joe Armstrong, one of the makers of Erlang, gave the principle in 2003 as "let some other process fix the error" [12]. In short, people say *let it crash*.
 
-The other process is a **supervisor**: it does no work of its own, watches the workers and starts a new one when one dies [15]. Here a desk keeps the number of seats taken. It can add, and it expects numbers:
+The other process is a **supervisor**: it does no work of its own, watches the workers and starts a new one when one dies [13]. Here a desk keeps the number of seats taken. It can add, and it expects numbers:
 
 ```elixir {file=desk.exs}
   def start_link(_), do: GenServer.start_link(__MODULE__, 0, name: Desk)
@@ -319,7 +321,7 @@ taken: 3
 
 The desk died of the word, and there is no line in the program that catches this. The supervisor started a new desk, and the third message was answered as if nothing had happened. But the two seats from before are gone.
 
-That is the price, and also the point. After an unexpected error, nobody knows what else in the state is wrong, so the new process begins with a clean one. Whatever must survive has to be kept elsewhere, in a file or a database. Against a fault that comes every time, a new start does not help either: after more than three within five seconds, Elixir's supervisor gives up by default and dies itself [16]. Then it is the turn of the supervisor above it.
+That is the price, and also the point. After an unexpected error, nobody knows what else in the state is wrong, so the new process begins with a clean one. Whatever must survive has to be kept elsewhere, in a file or a database. Against a fault that comes every time, a new start does not help either: after more than three within five seconds, Elixir's supervisor gives up by default and dies itself [14]. Then it is the turn of the supervisor above it.
 
 You know this pattern on a larger scale. `Restart=on-failure` makes systemd the supervisor of `aimeed`, which builds its index anew from the files. So expected errors are handled in the program, such as a note that is not in UTF-8. For the unexpected ones, a clean new start is often better than a guess.
 
@@ -359,7 +361,7 @@ all at once: 1.0 s
 
 Three seconds of waiting fit into one. Nothing was computed faster.
 
-Now the trap. Replace `await asyncio.sleep(1)` by `time.sleep(1)`, which waits without giving up its turn, and run it again. The second time is now `3.0 s` too. One function that blocks stops all the others, and there is no error message. A long calculation does the same. The manual of Python warns about both [10]. It is a common mistake in generated code, because the program still gives the right answers.
+Now the trap. Replace `await asyncio.sleep(1)` by `time.sleep(1)`, which waits without giving up its turn, and run it again. The second time is now `3.0 s` too. One function that blocks stops all the others, and there is no error message. A long calculation does the same. The manual of Python warns about both [15]. It is a common mistake in generated code, because the program still gives the right answers.
 
 Races do not disappear either. Between two `await`s, nobody else gets a turn, so `rides = rides + 1` is safe. But if there is an `await` between the question about the free seat and the booking, the seat can be sold twice, on one thread.
 
@@ -371,7 +373,7 @@ Rust has `async` and `await` as well, with a library that does the switching. Go
 | Message passing | nothing, messages move | nobody receives, or nobody closes | work that is handed on |
 | `async` and `await` | everything, but only one runs at a time | a call that blocks | very many things that wait |
 
-The threads of Python are a special case. In the usual version, a global lock lets only one of them carry out Python code at a time, so they help with waiting but not with computing [11]. A version without that lock exists.
+The threads of Python are a special case. In the usual version, a global lock lets only one of them carry out Python code at a time, so they help with waiting but not with computing [16]. A version without that lock exists.
 
 ## Why Rust refuses the data race
 
@@ -419,11 +421,41 @@ The way out is the lock, and in Rust it contains the number:
 
 The only way to the number leads through `lock()`. Forgetting the pen is no longer possible, and it is given back by itself at the end of the statement. The program prints `2000000 of 2000000`.
 
-What Rust does not prevent: a deadlock, and a race condition of several steps. If you lock, read, unlock, and then lock again to write, the program compiles and loses children. Its own documentation says plainly that Rust "does not prevent general race conditions" [12]. And in `unsafe` code, you are responsible for data races too.
+What Rust does not prevent: a deadlock, and a race condition of several steps. If you lock, read, unlock, and then lock again to write, the program compiles and loses children. Its own documentation says plainly that Rust "does not prevent general race conditions" [17]. And in `unsafe` code, you are responsible for data races too.
 
 ## Limit the work in progress
 
-Goroutines are cheap. Why not start one for every note? `crowd.go` does that. Each goroutine opens its file and holds it for a tenth of a second, as if the drive were slow. Copy the new files from the repository into your `aimee`: `crowd.go`, `lost.go`, `Makefile`, `README.md`, `.gitignore` and the folders `cmd`, `query`, `index` and `reader`. Make a big folder as in chapter @faster, if it is gone. Then allow this one shell only 64 open files:
+Goroutines are cheap. Why not start one for every note? `crowd.go` does that. Each goroutine opens its file and holds it for a tenth of a second, as if the drive were slow.
+
+For this you need the new state of Aimee. Commit your own work, make a branch as in chapter @source-to-machine, and say goodbye to the simple splitter. It has served its time: from here on only the library is used and tested, and Git keeps the old program.
+
+```console {os=all}
+$ git commit -a -m "My state before the index"
+$ git switch -c index
+$ git rm splitter/split.rs splitter/split.c
+```
+
+Then copy from the folder `concurrency` of the repository: the folders `cmd`, `index` and `reader`, and the files `query/date.go`, `crowd.go`, `lost.go`, `test_splitter.py`, `Makefile` and `README.md`. Everything else in `query` stays as you wrote it.
+
+```console {os=all}
+$ git diff --stat
+ Makefile                | 27 +++++++++-------------
+ README.md               |  7 +++---
+ cmd/aimee-query/main.go | 14 +-----------
+ cmd/aimeed/main.go      | 59 ++++++++++++++++++++++++++++++++++++++++++++++---
+ test_splitter.py        | 18 +--------------
+ 5 files changed, 73 insertions(+), 52 deletions(-)
+```
+
+Put your target `check` back into the `Makefile`. **What changed**, in reading order:
+
+| File | What it does |
+|---|---|
+| `index/index.go` | new: the index with its lock, which you know from above |
+| `reader/reader.go` | new: reads many notes with a fixed number of workers |
+| `cmd/aimeed/main.go` | fills the index at the start, keeps it up to date and answers queries |
+
+Make a big folder as in chapter @faster, if it is gone. Then allow this one shell only 64 open files:
 
 ```console {os="Linux, macOS"}
 $ python3 big.py big 2000
@@ -632,7 +664,7 @@ Matteo got a ride after all, at the end of the day and in the front seat. The fi
 
 ### New terms
 
-race condition, concurrency, parallelism, thread, shared memory, data race, lock, deadlock, goroutine, message passing, channel, asynchronous programming. Short explanations are in the glossary (chapter @glossary).
+race condition, concurrency, parallelism, thread, scheduler, context switch, shared memory, data race, lock, deadlock, goroutine, message passing, channel, asynchronous programming. Short explanations are in the glossary (chapter @glossary).
 
 ### What comes next
 
@@ -641,20 +673,21 @@ Every race in this chapter had somebody who wrote. What if a language let nobody
 ## Sources {-}
 
 1. Andrew Gerrand: "Concurrency is not parallelism", The Go Blog, 2013, on a talk by Rob Pike, <https://go.dev/blog/waza-talk>
-2. David Young: "C11 Fails to Define Data Races Involving Interrupts", 2017, on section 5.1.2.4 of the C standard, <https://runtimeverification.com/blog/c11-fails-to-define-data-races-involving-interrupts>
-3. "The Go Memory Model", <https://go.dev/ref/mem>
-4. Go documentation, "Data Race Detector", <https://go.dev/doc/articles/race_detector>
-5. Edsger W. Dijkstra: "Cooperating sequential processes" (EWD123), <https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html>
-6. C. A. R. Hoare: "Monitors: An Operating System Structuring Concept", Communications of the ACM, October 1974, <https://www.engineering.upenn.edu/~cis5050/hoare-monitors.pdf>
-7. Go documentation, "Frequently Asked Questions", section "Why goroutines instead of threads?", <https://go.dev/doc/faq>
-8. C. A. R. Hoare: "Communicating Sequential Processes", Communications of the ACM, volume 21, number 8, August 1978, <https://www.cis.upenn.edu/~lee/07cis505/Lec/78Hoa.pdf>
-9. Go documentation, "Effective Go", section "Concurrency", <https://go.dev/doc/effective_go>
-10. Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
-11. Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
-12. The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
-13. Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
-14. Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
-15. Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
-16. Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+2. Linux man-pages, sched(7), <https://man7.org/linux/man-pages/man7/sched.7.html>
+3. David Young: "C11 Fails to Define Data Races Involving Interrupts", 2017, on section 5.1.2.4 of the C standard, <https://runtimeverification.com/blog/c11-fails-to-define-data-races-involving-interrupts>
+4. "The Go Memory Model", <https://go.dev/ref/mem>
+5. Go documentation, "Data Race Detector", <https://go.dev/doc/articles/race_detector>
+6. Edsger W. Dijkstra: "Cooperating sequential processes" (EWD123), <https://www.cs.utexas.edu/~EWD/transcriptions/EWD01xx/EWD123.html>
+7. C. A. R. Hoare: "Monitors: An Operating System Structuring Concept", Communications of the ACM, October 1974, <https://www.engineering.upenn.edu/~cis5050/hoare-monitors.pdf>
+8. Go documentation, "Frequently Asked Questions", section "Why goroutines instead of threads?", <https://go.dev/doc/faq>
+9. C. A. R. Hoare: "Communicating Sequential Processes", Communications of the ACM, volume 21, number 8, August 1978, <https://www.cis.upenn.edu/~lee/07cis505/Lec/78Hoa.pdf>
+10. Go documentation, "Effective Go", section "Concurrency", <https://go.dev/doc/effective_go>
+11. Elixir documentation, "Processes", <https://hexdocs.pm/elixir/processes.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+12. Joe Armstrong: "Let some other process fix the error (Long)", mailing list erlang-questions, 24 April 2003, <https://erlang.org/pipermail/erlang-questions/2003-April/008648.html>
+13. Erlang/OTP documentation, "OTP Design Principles", section "Supervision Trees", <https://www.erlang.org/doc/system/design_principles.html>, read in the source text at <https://github.com/erlang/otp>
+14. Elixir documentation, "Supervisor", <https://hexdocs.pm/elixir/Supervisor.html>, read in the source text at <https://github.com/elixir-lang/elixir>
+15. Python documentation, "Developing with asyncio", section "Running Blocking Code", <https://docs.python.org/3/library/asyncio-dev.html>
+16. Python documentation, "threading: Thread-based parallelism", <https://docs.python.org/3/library/threading.html>
+17. The Rustonomicon, "Data Races and Race Conditions", <https://doc.rust-lang.org/nomicon/races.html>
 
 Greta, Yusuf, Matteo, Ida and the open day are invented, and so are the reports in `big`.

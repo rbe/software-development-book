@@ -22,7 +22,7 @@ A pumpkin contest at a village fair. A small Python program dies at pumpkin 42, 
   - Ask for something that does not exist
   - Your first class
 - The virtual machine
-  Bytecode of a method of one's own, the machine as a border drawn on purpose, the same image for all processors, a machine written in Smalltalk. The other meaning of the word.
+  The term comes from @source-to-machine. Bytecode of a method of one's own, the machine as a border drawn on purpose, the same image for all processors, a machine written in Smalltalk. The other meaning of the word.
 - The image: a living world instead of source files
   A number that survives the end of the program, with the counter-check without saving. The figure. `.sources` and `.changes`.
 - Debugging: change the program while it runs
@@ -53,7 +53,7 @@ The screenshots were taken from Pharo 14 with `PharoLightTheme beCurrent` on a v
 - Part A: a red test for notes without relatives (10 minutes)
 - Part B: save and quit with the debugger open, predict what comes back (10 minutes)
 - Part C: create the method in the debugger that came back (10 minutes)
-- Part D: should a number make two notes relatives? Without a solution (20 minutes)
+- Part D: should a number make two notes relatives? Without a solution, but with a line on how to know that it is right (20 minutes)
 
 ## Take care
 - `/image/stable` on files.pharo.org still holds Pharo 13. Pharo 14 is in `/get-files/140`.
@@ -64,7 +64,7 @@ The screenshots were taken from Pharo 14 with `PharoLightTheme beCurrent` on a v
 - The year in which Beck wrote SUnit is not in the paper, so the text gives none.
 
 ## New terms
-message (Nachricht), late binding (Späte Bindung), reflection (Reflexion), virtual machine (Virtuelle Maschine), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), test-driven development (Testgetriebene Entwicklung)
+message (Nachricht), late binding (Späte Bindung), reflection (Reflexion), Smalltalk image (Smalltalk-Image), live programming (Live-Programmierung), test-driven development (Testgetriebene Entwicklung)
 
 ## Sources
 - Alan C. Kay: "The Early History of Smalltalk", 1993, <https://worrydream.com/EarlyHistoryOfSmalltalk/>

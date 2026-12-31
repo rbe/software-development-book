@@ -18,8 +18,10 @@ The stove is cold, Müller came on another day than expected, and the search sho
   Two words that look the same, `==` says no, the lengths are 6 and 7. Why such faults hide from sample data.
 - Bits and bytes
   256 patterns, place values, hexadecimal, `open(..., "rb")`. A byte means what its reader takes it for.
+  - Flags: several answers in one number
+    `|`, `&` and `<<`, and the line with `os.O_APPEND` from @first-program.
 - Integers and overflow
-  Sizes of types. Installing and calling the C compiler. `days` in C, Go and Rust: 24, 25 and 50 days in milliseconds. `grows.c`: the opposite answer with `-O2`. `-fsanitize=undefined`. `checked_mul`. Python has no limit.
+  Sizes of types, two's complement. Installing and calling the C compiler. `days` in C, Go and Rust: 24, 25 and 50 days in milliseconds. `grows.c`: the opposite answer with `-O2`. `-fsanitize=undefined`. `checked_mul`. Python has no limit.
   - In C: anything
   - In Go: wrapped, but always the same
   - In Rust: it depends on how you build it
@@ -35,6 +37,7 @@ The stove is cold, Müller came on another day than expected, and the search sho
   A table of tools. NFC and NFD, `casefold`, categories. `text.py`, and Aimee with it. Keep the original, compare a normalized copy.
   - Compare what is meant
   - The module text.py
+    Ends with a check of the state: functions in their order, one command with its output, the folder with the finished files.
 - Characters that look alike
   Latin and Cyrillic, invisible characters. No normalization helps, and Aimee does not repair them.
 - Dates and time zones
@@ -62,7 +65,7 @@ The stove is cold, Müller came on another day than expected, and the search sho
 - Adding a `timedelta` to a `datetime` with a time zone moves the local clock. Convert to UTC for elapsed time.
 
 ## New terms
-bit (Bit), byte (Byte), integer (Ganzzahl), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode (Unicode), UTF-8 (UTF-8)
+bit (Bit), byte (Byte), flag (Flag), integer (Ganzzahl), two's complement (Zweierkomplement), overflow (Überlauf), floating-point number (Gleitkommazahl), character encoding (Zeichenkodierung), Unicode (Unicode), UTF-8 (UTF-8)
 
 ## Sources
 - Microsoft, C++ documentation, "Walkthrough: Compile a C program on the command line", <https://learn.microsoft.com/en-gb/cpp/build/walkthrough-compile-a-c-program-on-the-command-line>

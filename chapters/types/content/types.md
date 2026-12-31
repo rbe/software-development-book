@@ -113,7 +113,7 @@ The rules by which a language gives everything a type and refuses what does not 
 
 Python with mypy lies in between. The language stays dynamic, and the check in advance is voluntary, for as many functions as you like.
 
-What do you pay for the static check? You write more, and the compiler refuses programs that would have worked, because it cannot see that they would. For a script of ten lines that runs once, this is hardly worth it. What you get is a check of *all* lines, also of those that run once a year. If you work alone, this is the colleague who reads everything you write. If an AI writes, the types are rules that hold for it as well, and it cannot talk its way out of them.
+What do you pay for the static check? You write more, and the compiler refuses programs that would have worked, because it cannot see that they would. For a script of ten lines that runs once, this is hardly worth it. What you get is a check of *all* lines, also of those that run once a year, by a colleague who reads everything and never gets tired. An AI has to pass the same check, and it cannot talk its way out of it.
 
 ## Strong and weak typing
 
@@ -420,7 +420,7 @@ Now `printf("%s\n", maybe_note)` without the `if` looks wrong at first sight, to
 
 The price: only people read names. No compiler complains if somebody leaves the check out, or if a function learns to return `NULL` one day and keeps its old name. So the prefix works only if *all* such functions have it, because then a name without it is a promise as well. Chapter @teams shows a program of a few lines that checks this. And where the type already says it, as in Rust, Kotlin or Python with mypy, leave the prefix out. It would say the same thing twice.
 
-Do these rules make programs more stable? They remove one kind of crash, or move it to a place where you see it before the start. They do not decide *what* should happen when something is missing. That was the other half of the trouble at Google: when a check itself fails, should the service refuse everything, or let requests pass? Google chose the second for the future [8]. For a login, it would be the wrong answer. No compiler knows that.
+Do these rules make programs more stable? They remove one kind of crash, or move it to a place where you see it before the start. They do not decide *what* should happen when something is missing. A search can go on without a date, and a login must refuse if it cannot find the password. No compiler knows that.
 
 ## Generics: one function for many types
 
@@ -594,7 +594,7 @@ class Hit:
             raise ValueError("a hit needs a source")
 ```
 
-If you leave the source out, mypy says `Missing positional argument "source" in call to "Hit"`, and Python refuses as well. An *empty* source is a string like any other, and no type hint can see it. For this there is `__post_init__`, which Python calls directly after filling the fields. It checks during the run, but it sits at the only entrance.
+If you leave the source out, mypy says `Missing positional argument "source" in call to "Hit"`, and Python refuses as well. An *empty* source is a string like any other, and no type hint can see it. For this there is `__post_init__`, which Python calls directly after filling the fields. It raises a `ValueError`, as you know it from chapter @files-and-errors. It checks during the run, but it sits at the only entrance.
 
 In `aimee.py`, a function of its own now does the searching:
 

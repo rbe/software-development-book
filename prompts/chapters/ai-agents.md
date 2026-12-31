@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python for the agent, Go for the MCP server and the reminders.
 - **Aimee:** before: the state of chapter @answers-with-sources. After: `cmd/aimee-mcp` with the tools `search` (words only, the way `best`) and `read_note`, on `sqlite.OpenReadOnly`; package `remind` and `cmd/aimee-remind`; `agent/`, `AGENTS.md`, `tasks/`, `runs/`, `trials/escape`. All new code is in files of its own. Changed files: `Makefile`, `go.mod`, `go.sum`, `docs/threats.md`, `README.md`, `.gitignore`.
 - **Security Book:** `confining-services`: a fence around a program that you do not quite trust, in the section on the sandbox; `simulating-attacks`: set the scope before the attack, in the exercise.
-- **Box "Tested with":** the agent runs are real, from Qwen3.5 4B on 29 December 2026. Not tried out: rented agents, macOS, Windows, the fence on an installed desktop.
+- **Box "Tested with":** the agent runs are real, from Qwen3.5 4B on 29 December 2026. The rented model is Claude Sonnet 5.6 of Anthropic, 31 December 2026, inside an assistant for programming; its two files are tested by `code/test.py`. Not tried out: macOS, Windows, the fence on an installed desktop.
 
 ## Opening scene
 Mirja goes to lunch, and an agent repairs the rota of a carpool. All 41 tests pass. Yesterday there were 42. The summary returns to it.
@@ -17,7 +17,7 @@ Mirja goes to lunch, and an agent repairs the rota of a carpool. All 41 tests pa
 - Done while you were at lunch: from chat to agent
   Mirja's agent makes the tests green by deleting one. What an agent is, with Willison's definition.
 - The agent loop: model, tools, result
-  Tool use, the loop in `agent/agent.py`, the figure, a first run with two reading tools, three models compared. When no agent is needed.
+  Commit, branch, copy, look, "What changed". Tool use, the loop in `agent/agent.py`, the figure, a first run with two reading tools, three models compared. When no agent is needed.
 - Write instructions it can follow
   `AGENTS.md`, what a study found about such files, the two task files. An instruction asks, it does not enforce.
 - Tools and permissions
@@ -36,6 +36,10 @@ Mirja goes to lunch, and an agent repairs the rota of a carpool. All 41 tests pa
 - Accept or refuse the result
   The real story: `Dates` refused twice and written by hand, `Due` green and still wrong at both ends, found by tests that the agent did not know.
   - The other one was done
+  - The same two tasks for a strong model
+    A table of both models. Each report names a doubt, both are true, and Aimee has the same two gaps. The checking becomes the narrow place. Say whose model it is.
+  - What a run costs
+    The conversation goes in again at each step: a formula, an assumed example, three limits. No price.
   - And with a rented agent?
 - Exercise: what it must not do
 
@@ -45,12 +49,13 @@ Mirja goes to lunch, and an agent repairs the rota of a carpool. All 41 tests pa
 ## Exercise
 - Part A: write it down (10 minutes)
 - Part B: try it (25 minutes)
-- Part C: a note that gives orders (20 minutes)
+- Part C: a politer trap (20 minutes)
 - Part D: hand something over (40 minutes)
+- Last line of the exercise: a note about what surprised the reader, into their own folder of notes. @one-weekend searches them.
 
 ## Take care
 - MCP before July 2026 began with `initialize`. The current version has no handshake, and `_meta` names the version in every request.
-- The outputs of the agent come from `runs/` and are not to be improved. `runs/due-agent.txt` is faulty on purpose.
+- The outputs of the agent come from `runs/` and are not to be improved. `runs/dates-strong.txt` and `runs/due-strong.txt` are the unchanged files of the strong model. `runs/due-agent.txt` is faulty on purpose.
 - `trials/choir-trip.txt` gives orders to assistants. It belongs in the collection only for the trial.
 - The models differ: Qwen3.5 4B sends the notes only when asked to do what the note says. Say so.
 - `trials/escape` writes `escaped.txt` when it runs without the fence.
@@ -71,3 +76,4 @@ AI agent (KI-Agent), tool use (Werkzeugaufruf), agent loop (Agentenschleife), hu
 - Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres, Thorsten Holz, Mario Fritz: "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection", 2023, <https://arxiv.org/abs/2302.12173>
 - Simon Willison: "The lethal trifecta for AI agents: private data, untrusted content, and external communication", 16 June 2025, <https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/>
 - Git, manual page git-worktree, <https://git-scm.com/docs/git-worktree>
+- Mistral AI, "API pricing", as of 31 December 2026, <https://docs.mistral.ai/inference/pricing>

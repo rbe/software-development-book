@@ -46,6 +46,7 @@ Selma's app for four families that drive to swimming practice. It gets a login, 
 - Part D: test the riskiest assumption without programming (30 minutes)
 
 Chapter @one-weekend builds this sheet and compares.
+- Last line of the exercise: a note about what surprised the reader, into their own folder of notes. @one-weekend searches them.
 
 ## Take care
 - The numbers 17, 2 and 1, 0 of 20 and 18 of 20 hold for the collection and the model named. If the collection or `aimee.py` changes, count again.

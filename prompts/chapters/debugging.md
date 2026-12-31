@@ -50,6 +50,7 @@ Imke searches for the restaurant with the terrace that is open in winter. Each w
 
 ## Take care
 - `append(x.names[word], name)` in `Put` and the last line of `either` are the prepared faults. Do not repair them in `code/index/`.
+- The shared default list of `gather.py` was explained in @functions-and-lists, in the section "Finding out whether it exists". Refer to it and do not explain it again.
 - The line numbers 83 and 30 of `index.go`, 17 of `order_test.go` and 7 of `gather.py` are printed in the text.
 - `halve.py` promises only that no single line can be left out, not the shortest case of all.
 - The input that the fuzzer finds differs from run to run.

@@ -9,10 +9,10 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged. It holds the reader's notes about the book and is asked before building, by command and through `aimee-mcp`. `code/` holds only the new program `bread`.
 - **Security Book:** `risks`: weigh how often and how bad before deciding on protection, in the first section.
 - **Provider:** none is named. Delivery to the server of chapter @cloud, tried out on the practice server.
-- **Box "Tested with":** written by an AI assistant as an agent, delivered to the practice server. No person, no telephone, no real server, not macOS or Windows. The hours are a plan.
+- **Box "Tested with":** written by an AI assistant as an agent, delivered to the practice server. No person, no telephone, no real server, not macOS or Windows. The hours are a plan, only the building was measured: a second agent (`claude-sonnet-5-6`, 31 December 2026) needed 167 seconds.
 
 ## Opening scene
-Anneli bakes for the Sunday market and calculates the steps backwards with a pencil. In the night in which the clocks change, the bread was an hour late. The summary returns to her pencil.
+Anneli bakes for the Sunday market and calculates the steps backwards with a pencil. In the night in which the clocks change, the bread was an hour late. The summary returns to the pencil.
 
 ## Outline and content
 - Friday evening: cut the idea down
@@ -26,8 +26,11 @@ Anneli bakes for the Sunday market and calculates the steps backwards with a pen
     Questions of this program to Python, Go and Rust. The trap with time zones in Python.
   - Three parts, three sheets of rules
   - Ask Aimee first
+    Each chapter since @scoping has asked for one note. This is where they are used.
 - Saturday: build with agents
   Tests from paper, the calculation, the calendar, the list of commits.
+  - Less than three minutes
+    A second agent builds the same program from the same rules: its log with times, our tests against it (plan and calendar green, three tests of the page red), and the questions that nobody had asked. Building shrinks to minutes, the other blocks stay.
 - Sunday morning: check and deliver
   - The program that needed one more file
     The real fault: the time zones were loaded in the test file only.
@@ -46,17 +49,18 @@ Anneli bakes for the Sunday market and calculates the steps backwards with a pen
 - Exercise: your own weekend
 
 ## Figures
-- `schedule.svg`: the 16 hours in blocks, because beginners underestimate checking and delivering. Caption: "The plan for 16 hours. Building gets four of them. Whoever plans twelve for it delivers on Monday, or never."
+- `schedule.svg`: the 16 hours in blocks, because beginners underestimate checking and delivering. Caption: "The plan for 16 hours. Building gets four of them. Whoever plans twelve for it delivers on Monday, or never. With a strong agent, it takes minutes, and the other blocks stay."
 
 ## Exercise
-- Part A: Friday (2 hours)
+- Part A: Friday (2 hours). It begins with ten minutes on a real device, a fixed step
 - Part B: Saturday (7 hours)
 - Part C: Sunday (7 hours)
 - Part D: compare the result with the first sheet (30 minutes)
 
 ## Take care
 - Say plainly that no human has tried the program. Do not invent a reaction.
-- The hours are a plan. Do not turn them into a measurement.
+- The hours are a plan. Do not turn them into a measurement. Only the 167 seconds in the log are one (the tool itself reported 152 seconds of work).
+- We had no telephone and no Anneli. Say so.
 - A calculation by the hands of the clock gives other results than one in real minutes, only in two nights of the year.
 - The end is short and sober, without a list of all chapters.
 
