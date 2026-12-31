@@ -700,11 +700,9 @@ Zwei Namen, eine Liste. Wer `b = a` schreibt, bekommt keine zweite Liste, nur ei
 mit derselben Adresse. Streicht `b` einen Eintrag, fehlt er auch bei `a`.
 </example>
 
-## Updates
-The book is updated regularly, and each update goes into the English edition first. When the English chapter has
-changed, `make status` names it and the `git diff` that shows the change. Carry
-only that change over, then run `make translated CHAPTER=LABEL` again. Never run it without having looked at
-the difference.
+**Updates.** The book is updated regularly, and each update goes into the English edition first. When the English
+chapter has changed, `make status` names it and the `git diff` that shows the change. Carry only that change over,
+then run `make translated CHAPTER=LABEL` again. Never run it without having looked at the difference.
 
 **Done when**
 1. Every statement of the English chapter is there, and none is new.
