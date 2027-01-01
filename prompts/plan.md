@@ -1165,21 +1165,22 @@ Decided by Ralf:
     - **Found and corrected in the programs:** a test of the fence for PDF files that proved nothing on Windows, a test with a file name that Windows forbids, and `peek.py`, which did not understand the line ends of Windows.
     - **The boxes "Tested with"** say for each chapter what passed there and what was left out.
 40. **How to work with the book and its programs (1 January 2027)** stands in the [README](../README.md#change-a-chapter-or-a-program), at Ralf's wish: "Document how to work with the book and example pipeline in appropriate place like README.md", and in step with the Security Book. Both use the same six sections in the same order: "Change a chapter or a program", "Build the book", "Run the tests", "Export the programs", "What GitHub tests", "When a job is red". The README of the programs says that it is generated and links there.
+41. **The same Make targets in both books (1 January 2027).** Ralf: "Both books should use same Make targets (prefer `make code` for generating code, target should clearly tell what it does), no deleting by hand should be necessary." So `make code` only generates, `make export EXAMPLES=FOLDER` also updates the clone, and `make test` is new here. The list is in [`book.md`](book.md#makefile-targets).
 
 Proposals. The book follows them, and Ralf can still change them:
 
-41. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-42. **One leading language per chapter.** The others join where the comparison teaches something.
-43. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-44. **The example grows** from a script to a service on the network, then to the cloud and AI.
-45. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
-46. **Title:** "Art of Coding", after the name of the project, in both editions.
-47. **Readers:** part I starts without previous knowledge. The parts build on each other.
-48. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
-49. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-50. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-51. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
-52. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+42. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+43. **One leading language per chapter.** The others join where the comparison teaches something.
+44. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+45. **The example grows** from a script to a service on the network, then to the cloud and AI.
+46. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+47. **Title:** "Art of Coding", after the name of the project, in both editions.
+48. **Readers:** part I starts without previous knowledge. The parts build on each other.
+49. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
+50. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+51. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+52. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+53. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
 
 Open:
 

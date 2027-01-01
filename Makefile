@@ -27,10 +27,15 @@ COMMON   := --from=markdown+lists_without_preceding_blankline+rebase_relative_pa
             --standalone
 DEPS     := chapters/order.txt chapters/glossary/scripts/glossary.txt $(IMAGES) metadata.yaml tools/book.lua Makefile Containerfile
 PDF      := --number-sections -M toc-depth=1 --pdf-engine=xelatex -H tools/pdf.tex
+# The tests run in an image of their own, with the languages of the book, and fetch libraries from the network.
+# PODMAN_OPTIONS adds options, for example the certificate of a proxy.
+TESTS    := $(foreach label,$(LABELS),$(if $(wildcard chapters/$(label)/code/test.py),$(label)))
+LABEL    ?= $(TESTS)
+LAB      := localhost/$(NAME)-lab:$(firstword $(shell cksum < tools/lab/Containerfile))
 MARKS    := grep -nE '\[CHECK' $(CHAPTERS)
 
 FORMATS  := html docx odt pdf
-.PHONY: all en de $(FORMATS) parts image check status translated open-marks diagrams glossary code release clean help
+.PHONY: all en de $(FORMATS) parts image check test status translated open-marks diagrams glossary code export release clean help
 .DELETE_ON_ERROR:
 
 all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
@@ -86,7 +91,23 @@ check: image                  ## Check chapters, contents, translations, sources
 	  for svg in $(IMAGES); do rsvg-convert "$$svg" >/dev/null || { echo "Broken SVG: $$svg"; fail=1; }; done; \
 	  exit $$fail'
 
-status: image                 ## List chapters whose German translation is missing or behind
+# test.py ends with 77 if a tool is missing. That is no error, but it must not look like a success either.
+test:                         ## Run the tests of the chapters: all, or LABEL="memory types"
+ifneq ($(RUN),)
+	@podman image exists $(LAB) || podman build -t $(LAB) - < tools/lab/Containerfile
+endif
+	@failed=; skipped=; for label in $(LABEL); do \
+	  echo "== $$label"; \
+	  if [ -n '$(RUN)' ]; then \
+	    podman run --rm --security-opt label=disable $(PODMAN_OPTIONS) -v "$(CURDIR)":/book:ro \
+	      -w "/book/chapters/$$label/code" $(LAB) python3 test.py; \
+	  else (cd "chapters/$$label/code" && python3 test.py); fi; \
+	  case $$? in 0) ;; 77) skipped="$$skipped $$label";; *) failed="$$failed $$label";; esac; \
+	done; \
+	[ -z "$$skipped" ] || echo "Skipped, because a tool is missing:$$skipped"; \
+	[ -z "$$failed" ] || { echo "Failed:$$failed"; exit 1; }
+
+status: image                 ## List chapters whose translation is missing or behind
 	@$(RUN) python3 tools/translation.py
 
 translated: image             ## CHAPTER=label: note that the German chapter follows the English one
@@ -101,8 +122,22 @@ diagrams: image               ## Redraw the diagrams of every edition in LANGS
 glossary: image               ## Rebuild the glossary chapter and check its terms
 	@$(RUN) python3 $(GLOSSARY)
 
-code: | $(OUT) image            ## Collect the programs of all chapters in build/code
+code: | $(OUT) image            ## Generate the programs of all chapters in build/code, and nothing else
 	@$(RUN) python3 tools/code.py
+	@echo "Generated: $(OUT)/code"
+
+# A file that left the book must also leave the repository with the programs. So a file that Git knows in the
+# clone and that is no longer generated goes, too. Git keeps the old state.
+export:                       ## Run code, then make your clone of software-development-examples the same: EXAMPLES=FOLDER
+	@[ -n "$(EXAMPLES)" ] || { echo "Name your clone: make export EXAMPLES=../software-development-examples"; exit 1; }
+	@[ -e "$(EXAMPLES)/.git" ] && git -C "$(EXAMPLES)" remote -v | grep -q software-development-examples || { echo "Not a clone of software-development-examples: $(EXAMPLES)"; exit 1; }
+	@[ -z "$$(git -C "$(EXAMPLES)" status --porcelain)" ] || { echo "It has changes that are not committed: $(EXAMPLES)"; exit 1; }
+	@$(MAKE) --no-print-directory code
+	@git -C "$(EXAMPLES)" -c core.quotepath=off ls-files | while IFS= read -r file; do \
+	  [ -e "$(OUT)/code/$$file" ] || git -C "$(EXAMPLES)" rm -q -- "$$file" || exit 1; done
+	@cp -R $(OUT)/code/. "$(EXAMPLES)"
+	@git -C "$(EXAMPLES)" add -A && git -C "$(EXAMPLES)" status --short
+	@echo "Exported to $(EXAMPLES). The list shows what is different, nothing is committed yet."
 
 release: check                ## Like all, but stops at open marks and missing translations
 	@if $(MARKS); then echo "Stopped: open marks"; exit 1; fi
