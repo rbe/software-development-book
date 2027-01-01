@@ -72,11 +72,29 @@ Terms from all chapters, in English and German, are in `glossary`.
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with nine chapters that Ralf asked for or chose later: `reading-code`, `teams`, `information`, `usability`, `history`, `reasoning`, `model-checking`, `machine-proofs` and `login`. Section 3 of the plan separates what is decided, proposed and open.
 - All 54 chapters and the glossary are written in English. The PDF has about 1,070 pages. ["Your first program"](chapters/first-program/content/first-program.md) is approved as the model for the others. A second reader, an AI like the author of the draft, read the first 47 chapters again. The quotes and facts of the first version were compared with the original sources, those of later chapters when they were written. On 31 December 2026, four reviewers, AIs too, read all chapters, and at Ralf's wish all points of their report went into the book. Ralf is reading the book now. The German translation starts after that, with Ralf's corrections in it. Its first files, those of the glossary, were taken out again on 31 December 2026 and are in the Git history.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), to which the chapters refer. Its German translation follows later as well.
-- All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
+- All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter, and GitHub tests them there on Linux, macOS and Windows. [Change a chapter or a program](#change-a-chapter-or-a-program) and the sections after it say how this works.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, they wait for three stories from Ralf: one in "Your first program" and two in the chapter on history.
 - Before the book is published, some points need a decision, among them the name Aimee and a license for the text. The list is at the end of section 3 of the plan.
 
-## Build
+## Change a chapter or a program
+
+Two repositories belong to the book. This one is the source of everything. [software-development-examples](https://github.com/rbe/software-development-examples) holds the programs of all chapters, and it is generated: a change made there is lost with the next export. GitHub tests the programs there.
+
+The whole way of a change, with chapter `memory` as the example:
+
+1. Clone both repositories side by side. In this one, make a branch from the current `main`.
+2. Change the text in `chapters/memory/content/memory.md` and the programs in `chapters/memory/code/`. A block in the text with `{file=NAME}` is an exact excerpt of `code/NAME`, so change both.
+3. Aimee grows from chapter to chapter, and each chapter has its own copy of the code. Look for the same lines in the later chapters: `grep -rl "SOME LINE" chapters/*/code`.
+4. Change `code/test.py` if the chapter now promises something else.
+5. Update the docs and prompts. [`CLAUDE.md`](CLAUDE.md) lists the files to go through.
+6. Run `make diagrams glossary check`, then [build the book](#build-the-book) and look at the pages you changed.
+7. [Run the tests](#run-the-tests) of the chapter. Afterwards, correct its box "Tested with" if it no longer says what was tried.
+8. Commit, push the branch and open a pull request. It shows no checks, because GitHub runs nothing for this repository.
+9. If programs changed, [export them](#export-the-programs). That gives a second pull request, in `software-development-examples`, where [GitHub tests them](#what-github-tests). When it is green, merge the two right after each other.
+
+For a chapter that does not exist yet, start with [A new chapter](#a-new-chapter).
+
+## Build the book
 
 You need only `make` and [Podman](https://podman.io). All other tools (pandoc, XeLaTeX, `rsvg-convert`, Python, fonts) are in a container image that `Containerfile` describes. On macOS and Windows, Podman needs a running Linux machine: `podman machine init` once, then `podman machine start`.
 
@@ -104,6 +122,86 @@ The line `LANGS` in the `Makefile` says which editions are built. With `en de`, 
 The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
 
 With `make RUN=`, the tools installed on your machine are used instead.
+
+## Run the tests
+
+Each chapter with programs has a `code/test.py`. It runs the programs in a temporary folder and compares the results with what the chapter prints. `make check` does not start it, it only compares the text with the files.
+
+```console
+$ cd chapters/first-program/code
+$ python3 test.py
+```
+
+Every line begins with `ok`, or with `FAILED` or `FAIL`, followed by what was expected and what came instead. Exit code 0 means that all is well, 77 that the chapter was skipped, because a tool is missing. The test names it. Use Python 3.14, because some results depend on its version. On Windows, write `python` for `python3`.
+
+The image in `tools/lab/` has Ubuntu 26.04 with nearly all languages of the book, so you need to install nothing but Podman. The first line below builds it, the second tests one chapter, the last two test all of them:
+
+```console
+$ podman build -t localhost/art-of-coding-lab - < tools/lab/Containerfile
+$ podman run --rm --security-opt label=disable -v "$PWD":/book:ro -w /book/chapters/first-program/code localhost/art-of-coding-lab python3 test.py
+$ make code
+$ podman run --rm --security-opt label=disable -v "$PWD/build/code":/code:ro -w /code localhost/art-of-coding-lab python3 test.py
+```
+
+Many chapters fetch libraries, so this needs a network. The image skips what it has no tools for: the containers in `containers`, `cloud`, `delivery` and `operations`, the chapters `smalltalk` and `machine-proofs`, and the models in TLA+ in `model-checking`. They run where Podman, Pharo, Dafny, Lean or TLA+ is installed, and [on GitHub](#what-github-tests).
+
+How to write a test, and what to do where Linux, macOS and Windows differ, is in [`prompts/aimee.md`](prompts/aimee.md#where-the-code-is).
+
+## Export the programs
+
+`make code` collects the programs of all chapters in `build/code/`: the folders `code/`, the `collection/` and the files in `tools/examples/`. Copy them into your clone of `software-development-examples`, on a branch of its own:
+
+```console
+$ git -C ../software-development-examples switch main
+$ git -C ../software-development-examples pull
+$ git -C ../software-development-examples switch -c my-change
+$ make code
+$ cp -R build/code/. ../software-development-examples/
+$ diff -rq -x .git -x __pycache__ build/code ../software-development-examples
+$ git -C ../software-development-examples status --short
+```
+
+- `diff` names the files that are only in the clone. They have left the book, so delete them there. If it prints nothing, both are the same.
+- `git status` lists what is different. An empty list means that the repository is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
+- If a program changes again during the review, export again.
+- Merge both pull requests right after each other. The book links its programs to `main` of `software-development-examples`, and until both are merged, the link to a new file leads nowhere.
+- The README, the license, the workflow and `systems.py` over there are generated as well, from [`tools/examples/`](tools/examples/). The table of chapters is made from the titles and from the first line of each `test.py`.
+
+## What GitHub tests
+
+The [workflow](tools/examples/.github/workflows/test.yml) runs in software-development-examples: for every pull request, after every push to `main`, and by hand for any branch, with "Run workflow" on [its page](https://github.com/rbe/software-development-examples/actions/workflows/test.yml). A complete run takes about half an hour, because few machines with macOS are free.
+
+| Job | Runs on | Tests |
+|---|---|---|
+| `test` | Linux, macOS, Windows | all chapters, in four parts |
+| `tools` | Linux | `cloud`, `delivery`, `operations`, `haskell`, `smalltalk`, `model-checking` and `machine-proofs`, with tools that the machines of GitHub lack |
+| `tools-elsewhere` | macOS, Windows | `haskell`, `smalltalk`, `model-checking` and `machine-proofs` |
+| `wsl` | Ubuntu under WSL on Windows | `containers`, `cloud`, `delivery`, `operations`, and the chapters with C or other steps for Linux |
+
+What is left out:
+
+- `containers`, `cloud`, `delivery` and `operations` need Linux. On Windows they run under WSL, on macOS not at all, because the machines of GitHub cannot start the Linux that Podman needs there.
+- Single steps that a system cannot do, such as C programs on Windows without WSL. The log says `left out:` with the reason, and the box "Tested with" of the chapter names the larger ones.
+- Everything that is no program: installing by hand, windows and pages, real servers and rented services. The boxes say that too.
+
+A skipped chapter turns the job red, unless another job tests it or it needs Linux.
+
+## When a job is red
+
+On GitHub, open the job and look for `FAILED`, `FAIL` or `skipped`. The last lines name the chapters.
+
+| What is red | What to do |
+|---|---|
+| `make check` | Each line names a file and what is wrong with it. For a figure or a glossary that is out of date, run `make diagrams glossary`. Change the source of a generated file, never the file |
+| The build stops at a reference | The label does not exist or fits several places. [Order, parts and numbers](#order-parts-and-numbers) shows how labels work |
+| A job without any steps, and the message "The job was not acquired by Runner" | GitHub had no free machine, mostly with macOS. Press "Re-run failed jobs" |
+| `FAILED` with `expected` and `found`, only on your branch | The program, the test or the text is wrong. Correct it here, run the test of this chapter, and [export](#export-the-programs) again |
+| The same, but only on macOS or Windows | A reader there would see it too. Correct the program, or say in the chapter what is different. Leave a step out only if the system cannot do it |
+| The same, also on `main`, or in a chapter that you did not touch | Something outside has changed: Go, Rust, Pharo and the TLA+ tools come in their newest version. Start the workflow on `main` to compare, then correct the chapter and its box "Tested with" |
+| A failure that is gone in the next run | The result depends on chance or time. Correct the test so that it checks only what the chapter promises. Do not just run it again |
+| `-- LABEL skipped` | A tool is missing. The line above names it. Add it to the job in `tools/examples/.github/workflows/test.yml` |
+
+A test that fails is never switched off to get a green result. If something cannot be checked, the box "Tested with" of the chapter says so.
 
 ## Structure
 

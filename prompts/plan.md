@@ -1160,25 +1160,26 @@ Decided by Ralf:
 38. **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples).
 39. **The tests run on macOS and Windows too (1 January 2027).** Ralf was asked whether more chapters should run their tests there, and chose: "Yes, extend the tests." Before, 28 chapters were skipped on macOS and 31 on Windows.
     - **Only a subject that needs Linux stays there:** the containers in @containers, @cloud, @delivery and @operations. On Windows, they and the other chapters that send the reader to WSL are tested under WSL.
-    - **What differs between the systems** stands in one file, `tools/examples/systems.py`. The rules for tests and the jobs are in [`aimee.md`](aimee.md).
+    - **What differs between the systems** stands in one file, `tools/examples/systems.py`. The rules for tests are in [`aimee.md`](aimee.md), the jobs in the [README](../README.md#what-github-tests).
     - **Found and corrected in the book:** in @haskell, the step that installs QuickCheck on macOS and Windows hid the library `directory`. @source-to-machine now names the messages of the linker of macOS, the library that is not found there, and the old make, which compares whole seconds. @secure-programs shows how to look into the environment of a process on macOS. @source-to-machine and @secure-programs name the package that `venv` needs on Ubuntu. @containers, @delivery and @operations now send readers with Windows to WSL, as @cloud did.
     - **Found and corrected in the programs:** a test of the fence for PDF files that proved nothing on Windows, a test with a file name that Windows forbids, and `peek.py`, which did not understand the line ends of Windows.
     - **The boxes "Tested with"** say for each chapter what passed there and what was left out.
+40. **How to work with the book and its programs (1 January 2027)** stands in the [README](../README.md#change-a-chapter-or-a-program), at Ralf's wish: "Document how to work with the book and example pipeline in appropriate place like README.md", and in step with the Security Book. Both use the same six sections in the same order: "Change a chapter or a program", "Build the book", "Run the tests", "Export the programs", "What GitHub tests", "When a job is red". The README of the programs says that it is generated and links there.
 
 Proposals. The book follows them, and Ralf can still change them:
 
-40. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-41. **One leading language per chapter.** The others join where the comparison teaches something.
-42. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-43. **The example grows** from a script to a service on the network, then to the cloud and AI.
-44. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
-45. **Title:** "Art of Coding", after the name of the project, in both editions.
-46. **Readers:** part I starts without previous knowledge. The parts build on each other.
-47. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
-48. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-49. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-50. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
-51. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+41. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+42. **One leading language per chapter.** The others join where the comparison teaches something.
+43. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+44. **The example grows** from a script to a service on the network, then to the cloud and AI.
+45. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+46. **Title:** "Art of Coding", after the name of the project, in both editions.
+47. **Readers:** part I starts without previous knowledge. The parts build on each other.
+48. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
+49. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+50. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+51. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+52. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
 
 Open:
 

@@ -353,7 +353,7 @@ one repository.
 
 1. Set up the folders, the Containerfile, the Makefile and the pandoc filter.
 2. Write the Python helpers for figures, glossary, checks and translation.
-3. Write `README.md`: state of the book, how to build, how to edit figures and glossary, how to
+3. Write `README.md`: state of the book, the way from a change to green tests (sections shared with the Security Book, see point 40 in section 3 of `plan.md`), how to build, how to edit figures and glossary, how to
    translate, what each folder holds.
 
 Tools: GNU make, pandoc 3, Python 3 (standard library only), XeLaTeX, `rsvg-convert`
