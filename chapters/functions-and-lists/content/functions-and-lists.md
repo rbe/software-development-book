@@ -856,10 +856,9 @@ For the next two, press Enter on an empty line to end the indented part. Python 
 
 ### Part D: the counting function in Go (20 minutes)
 
-Copy the folder `count` from the folder `functions-and-lists` of the repository. In `count.go`, the function `countWords` is there, but its loops are missing. Beside it lies `count_test.go`, a program that calls your function and compares the result. How to write one is a subject of chapter @first-tests. Here you only need its answer:
+Copy `count.go` and `count_test.go` from the folder `functions-and-lists` of the repository. In `count.go`, the function `countWords` is there, but its loops are missing. `count_test.go` is a program that calls your function and compares the result. How to write one is a subject of chapter @first-tests. Here you only need its answer:
 
 ```console {os=all}
-$ cd count
 $ go test count.go count_test.go
 --- FAIL: TestCountWords (0.00s)
     count_test.go:12: 
@@ -876,7 +875,7 @@ Write the two loops, and run the test until it says `ok`. You know nearly everyt
 | `word = clean_word(part)` | `word := cleanWord(part)`, which is already in the file |
 | `if word != "":` | `if word != "" {`, and a `}` at the end |
 
-Do not look into the folder `solution` before your test passes.
+Do not look into `count_solution.go`, which is in the repository too, before your test passes.
 
 <details>
 <summary>Hints for the solution</summary>
@@ -936,7 +935,7 @@ def count_words(notes):
 
 **Part D.** The same two loops as in Python. The `_` throws the index away:
 
-```go {file=count/solution/count.go}
+```go {file=count_solution.go}
 	for _, note := range notes {
 		for _, part := range strings.Fields(note) {
 			word := cleanWord(part)

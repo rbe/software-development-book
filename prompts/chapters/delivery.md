@@ -31,7 +31,7 @@ Signe looks after the pumps of a village swimming pool. On Friday at five, one c
   - Thirty lines of YAML
     The workflow for pushes and pull requests, an action pinned to a commit, `deliver.sh` with the proof from outside.
   - Test what main will be
-    The promise of @teams: `merged.sh` merges the current `main` for the trial, for the case that `main` has moved on since the service made its merge, and for trying the merge by hand. Branch protection. No secrets for a pull request from a stranger, but their code runs on the runner.
+    The promise of @teams: `merged.sh` merges the current `main` for the trial, for the case that `main` has moved on since the service made its merge, and for trying the merge by hand. Branch protection. An open pull request means two jobs for each push, on purpose: the branch by itself, and the result in `main`. The exercise needs both. How to save the first one if it gets too slow. No secrets for a pull request from a stranger, but their code runs on the runner.
   - Holes that are found overnight
     `make holes` with the Go of the `Containerfile`: 20 holes in the Go of our computer, none in the one that builds the image.
   - Another service, the same steps

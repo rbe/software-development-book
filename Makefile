@@ -1,7 +1,7 @@
 # Build the book: make help
 NAME     := art-of-coding
 OUT      := build
-# English is the source. The German translation comes later: then this line becomes "en de"
+# English is the source. The German translation comes later: "Two editions" in prompts/book.md
 LANGS    := en
 BOOK_en  := $(NAME)
 BOOK_de  := $(NAME)-de
@@ -36,6 +36,9 @@ FORMATS  := html docx odt pdf
 all: $(LANGS)                 ## Build the book in all four formats, and one PDF per part
 en:                           ## Only the English edition
 de:                           ## Only the German edition, with LANGS="en de"
+ifeq ($(filter de,$(LANGS)),)
+	@echo "LANGS names no German edition. To build it anyway: make de LANGS='en de'"; exit 1
+endif
 html:                         ## One HTML file per edition, with embedded images
 docx:                         ## Word
 odt:                          ## LibreOffice
@@ -92,10 +95,10 @@ translated: image             ## CHAPTER=label: note that the German chapter fol
 open-marks:                   ## List open [CHECK] marks
 	@$(MARKS) || echo "No open marks"
 
-diagrams: image               ## Redraw the diagrams of both editions from the chapter scripts
+diagrams: image               ## Redraw the diagrams of every edition in LANGS
 	@$(RUN) sh -ec 'export PYTHONPATH=tools; for script in "$$@"; do for lang in $(LANGS); do BOOK_LANG=$$lang python3 "$$script"; done; done' sh $(DIAGRAMS)
 
-glossary: image               ## Rebuild the glossary chapter of both editions and check its terms
+glossary: image               ## Rebuild the glossary chapter and check its terms
 	@$(RUN) python3 $(GLOSSARY)
 
 code: | $(OUT) image            ## Collect the programs of all chapters in build/code

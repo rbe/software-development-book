@@ -110,7 +110,7 @@ $ git diff --stat
 ...
  core/ports.go                |  26 +--
 ...
- 33 files changed, 692 insertions(+), 353 deletions(-)
+ 33 files changed, 718 insertions(+), 336 deletions(-)
 ```
 
 It is the widest change so far, and most of it is one idea in many places. **What changed**, in reading order:

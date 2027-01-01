@@ -2,7 +2,7 @@
 
 A book on software development in three parts, from beginner to expert: "Programming from the ground up", "From program to service" and "Turning ideas into software fast". It starts with sound knowledge of how programming and the technology below it work, and then shows how to turn ideas into software fast with cloud and AI. Python, Go and Rust appear from the start, with C where it shows problems with memory. Smalltalk, Racket and Haskell are guests with one short chapter each. Through the book grows Aimee, the reader's own AI memory, which searches notes and documents and answers questions about them.
 
-The book is written in English. A German translation follows later and will come from this repository too. For now, there are no German texts in it, only the German titles and terms that the translation will need.
+The book is written in English. A German translation [follows later](#the-german-edition).
 
 ## Topics
 
@@ -71,7 +71,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 
 - The [table of contents](CONTENTS.md) and the single chapters of the [book plan](prompts/plan.md) say what the book contains. The table of contents is approved, with nine chapters that Ralf asked for or chose later: `reading-code`, `teams`, `information`, `usability`, `history`, `reasoning`, `model-checking`, `machine-proofs` and `login`. Section 3 of the plan separates what is decided, proposed and open.
 - All 54 chapters and the glossary are written in English. The PDF has about 1,070 pages. ["Your first program"](chapters/first-program/content/first-program.md) is approved as the model for the others. A second reader, an AI like the author of the draft, read the first 47 chapters again. The quotes and facts of the first version were compared with the original sources, those of later chapters when they were written. On 31 December 2026, four reviewers, AIs too, read all chapters, and at Ralf's wish all points of their report went into the book. Ralf is reading the book now. The German translation starts after that, with Ralf's corrections in it. Its first files, those of the glossary, were taken out again on 31 December 2026 and are in the Git history.
-- The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), which has an English and a German edition too and to which the chapters refer.
+- The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), to which the chapters refer. Its German translation follows later as well.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, they wait for three stories from Ralf: one in "Your first program" and two in the chapter on history.
 - Before the book is published, some points need a decision, among them the name Aimee, a license for the text, and making the two repositories public that the book links to. The list is at the end of section 3 of the plan.
@@ -99,7 +99,7 @@ $ make -j4        # everything, four files at the same time
 
 `make release` stops as long as marks are open.
 
-The line `LANGS := en` in the `Makefile` says which editions are built. Once the translation begins, it becomes `en de`. Then `make en` and `make de` build one edition each, and `make release` also stops at translations that are missing or behind.
+The line `LANGS` in the `Makefile` says which editions are built. With `en de`, `make en` and `make de` build one edition each, and `make release` also stops at translations that are missing or behind.
 
 The image is based on Ubuntu 26.04 LTS with the normal packages of this version. So the versions of pandoc and LaTeX stay the same, and Ubuntu only delivers fixes. To get them, delete the image and run `make image`. After every change to `Containerfile`, `make` builds a new image. `podman images` shows old images, `podman rmi` deletes them.
 
@@ -144,7 +144,7 @@ chapters/memory/
 
 ### The German edition
 
-The translation starts when Ralf has read the whole English book. Step 4 of [`prompts/book.md`](prompts/book.md) has the rules.
+There are no German texts yet, only German titles and terms. ["Two editions" in `prompts/book.md`](prompts/book.md#two-editions) says why and until when, and [step 4](prompts/book.md#step-4-the-german-edition) has the rules.
 
 1. For the first chapter, set `LANGS := en de` in the `Makefile`, and write `intro.de.md` and `self-test.de.md` for the glossary. Without them, `make glossary` builds only the English one.
 2. Write the text in `content/LABEL.de.md`. Headings name the English label: `## Wert und Verweis {#value-and-reference}`. Programs stay the same.

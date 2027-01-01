@@ -1148,22 +1148,30 @@ Decided by Ralf:
     - **A strong model beside the small one:** real runs in @coding-with-ai, @ai-agents and @one-weekend, and real answers in the exercises of @design, @solid, @design-patterns, @architecture and @distributed-systems. They come from Claude models, and the text says so.
     - **Shorter:** @haskell, the famous failures in @operations, `maybe` in @files-and-errors.
     - **No Wikipedia** as a source for facts, quotes or ideas.
-36. **No German texts for now (31 December 2026):** Ralf translates later. The German glossary is taken out, and `LANGS` in the `Makefile` names only `en`. German titles and terms stay, because the translation needs them.
+36. **No German texts for now (31 December 2026):** Ralf translates later. "Two editions" in [`book.md`](book.md#two-editions) says what that means.
+37. **Second review, of the programs (31 December 2026).** Ralf asked for a review of what the first one had changed, and then to fix every point:
+    - **One rule for the notes:** the page and the model of @answers-with-sources get them from the same function, `core.Fitting`.
+    - **Settings instead of fixed ports** in `servers.py` of @semantic-search.
+    - **`.gitignore`** never loses a line from one state of Aimee to the next, and `make check` compares them.
+    - **Files of an exercise** are called `NAME.go`, `NAME_test.go` and `NAME_solution.go`, side by side.
+    - **Search trees** in @data-structures say how long planting takes.
+    - **Two jobs for an open pull request** stay in @delivery, because they test different things. The chapter says so, and how to save one.
+    - **The state of the German edition** stands in one place, "Two editions" in [`book.md`](book.md#two-editions).
 
 Proposals. The book follows them, and Ralf can still change them:
 
-37. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-38. **One leading language per chapter.** The others join where the comparison teaches something.
-39. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-40. **The example grows** from a script to a service on the network, then to the cloud and AI.
-41. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
-42. **Title:** "Art of Coding", after the name of the project, in both editions.
-43. **Readers:** part I starts without previous knowledge. The parts build on each other.
-44. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
-45. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-46. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-47. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
-48. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+38. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+39. **One leading language per chapter.** The others join where the comparison teaches something.
+40. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+41. **The example grows** from a script to a service on the network, then to the cloud and AI.
+42. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+43. **Title:** "Art of Coding", after the name of the project, in both editions.
+44. **Readers:** part I starts without previous knowledge. The parts build on each other.
+45. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
+46. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+47. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+48. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+49. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
 
 Open:
 

@@ -61,7 +61,7 @@ A shelf waits to be put up, the drill is lent out, and Aimee knows only that the
 - Part A: predict four outputs (10 minutes)
 - Part B: `find` as a function, with one case that succeeds and one that must fail, then as a command (30 minutes)
 - Part C: count words with a map, then the command `words` (20 minutes)
-- Part D: `countWords` in Go, with a start file and a test in `code/count/`, solution in `code/count/solution/` (20 minutes)
+- Part D: `countWords` in Go, with a given test (20 minutes). `count.go` is the start, `count_solution.go` the solution
 
 ## Take care
 - `find` compares whole words: `art` must not find "Start".

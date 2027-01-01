@@ -263,6 +263,16 @@ GitHub and Gitea make such a merge by themselves, and `checkout` gets it for a p
 
 A test helps only if nobody can walk past it. **Branch protection** is a rule of the Git service for one branch, here `main`: nobody pushes to it directly, and a pull request can be merged only when its job is green. Switch on the demand that the branch must be up to date as well [6], or the test again belongs to a `main` of the past. It costs a click more for each change. As long as nobody else can push, you may leave it out.
 
+So a push to a branch with an open pull request starts two jobs, and they answer two questions: is the branch right by itself, and is it still right in `main`? One runner does them one after the other, and you wait twice as long. With as few changes as ours, that is fine. If it gets too slow, let a push start a job only on `main` [5]:
+
+```yaml
+on:
+  push: {branches: [main]}
+  pull_request:
+```
+
+A branch without a pull request is then tested by nobody but you, with `make check` before the push. We keep both, because we want to know early.
+
 What about a pull request from a stranger, who has copied your repository and suggests something? Its job gets no secrets, at Gitea [4] as at GitHub [5], and the last step is skipped, because it is not `main`. But `make check` runs what the stranger has written, on your runner. Gitea waits for your approval before a stranger's first run [4]. Read the change before you give it.
 
 ### Holes that are found overnight {#known-holes}

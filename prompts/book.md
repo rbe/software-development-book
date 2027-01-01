@@ -17,8 +17,8 @@ its file in `chapters/` if there is one.
 State on 31 December 2026: step 2 is done, all chapters exist in English (step 3), and chapter
 @glossary has its English self-test (step 5). Quotes and facts were compared with the originals on 29 December (part of
 step 6). Section 3 of the plan says what is decided and what is open. Ralf reads the book now, and corrections and
-additions go into the English book first. Step 4, the German edition, begins when Ralf has read it and has decided
-on the name Aimee.
+additions go into the English book first. Step 4, the German edition, waits: see "Two editions". Ralf also
+decides on the name Aimee before it starts.
 
 # Part A: for every step
 
@@ -51,10 +51,13 @@ carry the change over to the German one. Step 4 says how, under "Updates".
 - `content/LABEL.md` is the English chapter, `content/LABEL.de.md` the German one.
 - Labels, file names, code and its comments are English in both editions, so that one set of programs
   is tested once. Texts that a program shows to its user are English too.
-- The whole book is written in English first, and the translation starts after Ralf has read it (both decided by
-  Ralf). It begins with chapter @first-program. Until then there are no
-  German files, and `LANGS` in the `Makefile` names only `en` (Ralf, 31 December 2026). The build can still make a
-  German edition, in which a chapter without a translation shows the English text with a note.
+- **State: no German texts for now** (Ralf, 31 December 2026). The whole book is written in English first, and the
+  translation starts after Ralf has read it, with chapter @first-program. Until then `LANGS` in the `Makefile` names
+  only `en`, and there are no German files, only the German titles and terms that the translation needs. The other
+  documents link to this place and do not repeat it. When the translation starts, change this point, `LANGS`, and
+  "The German edition" in `README.md`.
+- The build can make a German edition at any time, with `LANGS="en de"`. A chapter without a translation then shows
+  the English text with a note.
 - A German chapter ends with a hidden line that names the English version it follows. `make status`
   lists the chapters that are missing or behind.
 
@@ -161,7 +164,14 @@ Rules from the review of the whole book (31 December 2026). They hold for every 
   test, 10 to 20 minutes. It really stands in the code.
 - Where the reader types much, or changes a program by instructions, a checkpoint follows at the latest after about
   100 lines: a command with its output, the functions that must be there now, and a link to the finished file.
-- An exercise in C, Go or Rust that the reader has only copied so far comes with a start file.
+- An exercise in C, Go or Rust that the reader has only copied so far comes with a start file. The files lie side
+  by side in `code/`, without a folder of their own: `NAME.go` is the start, which can be built and does not solve
+  anything yet, `NAME_test.go` the given test, `NAME_solution.go` our solution. The reader runs
+  `go test NAME.go NAME_test.go`, and `code/test.py` checks that the start is red and the solution green. If the
+  name already belongs to a program of the chapter, the start file has `start` in its name, as in @memory.
+- What one state of Aimee ignores in `.gitignore`, all later ones ignore too, because the files of earlier
+  experiments are still in the reader's folder. Lines that a chapter no longer needs itself stand at the end,
+  under "Left over from the experiments of earlier chapters".
 
 **Alone and with AI**
 - Each chapter says in one or two sentences why its topic matters to somebody who works alone, and why
@@ -281,7 +291,7 @@ in a state that the next one can use.
 
 ## Links to the Security Book
 The other book is "IT Security in Germany", in German "IT-Sicherheit für das eigene Netz", in
-`rbe/security-book`. It has an English and a German edition. It is only read from here, never changed.
+`rbe/security-book`. It is in English for now, and its German edition is translated again later. It is only read from here, never changed.
 
 - Every chapter refers to it where an idea fits. If nothing fits, the chapter has none, and its description says so.
 - Take up the idea in the reader's own code: Aimee checks its input, gets few rights, is
@@ -402,9 +412,9 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `status` | lists chapters whose translation is missing or behind |
 | `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `open-marks` | lists open `[CHECK` marks |
-| `diagrams` | runs every `chapters/*/scripts/diagrams.py` for both editions |
+| `diagrams` | runs every `chapters/*/scripts/diagrams.py` for the editions in `LANGS` |
 | `code` | writes the programs of all chapters to `build/code/` |
-| `glossary` | rebuilds chapter @glossary in both editions and checks its terms |
+| `glossary` | rebuilds chapter @glossary in every edition that has its introduction, and checks its terms |
 | `release` | `check`, then stops at open marks and at missing or old translations, then `all`. With `LANGS=en`, only the English edition |
 | `image` | builds the container image if it is missing |
 | `clean`, `help` | delete the results; list the targets |
@@ -481,6 +491,7 @@ Stops with a list of everything that is out of order:
   sections that differ from the written chapter
 - a chapter that does not start or end as the house style says, or a German section without its English label
 - a source that no text cites, a citation without a source, a gap in the numbers
+- a line of `.gitignore` in one state of Aimee that a later state lacks, or that stands there twice
 - an image that is missing, or that no text shows
 - an unknown `@label`, a link to a heading that does not exist, a part that the exercise does not have
 - "the next section", "the last chapter", "section 3" and the like without a link, "the last chapter" with a link to
@@ -495,7 +506,7 @@ when a file is out of date.
 ## tools/translation.py
 The last line of a German chapter is `<!-- translated from ID -->`. ID is what Git calls the content of the
 English file, so `git diff ID chapters/LABEL/content/LABEL.md` shows what changed since. A chapter is
-missing, unmarked, behind or current. A chapter that is behind is reported but does not stop `make check`,
+missing, unmarked, behind or current. If all are missing, one line says that there is no German edition. A chapter that is behind is reported but does not stop `make check`,
 because the English edition may move ahead.
 
 ## Glossary generator

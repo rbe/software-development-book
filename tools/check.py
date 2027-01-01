@@ -137,6 +137,23 @@ def check_code(label, text):
         problems.append(f"{label}: code/test.py is missing")
 
 
+def check_ignored(names):
+    """What Git ignores in one state of Aimee, it ignores in all later ones: the reader copies a new state over
+    the old one, and the files from earlier experiments are still there. No line stands there twice."""
+    earlier = {}
+    for label in names:
+        path = CHAPTERS / label / "code" / ".gitignore"
+        lines = [line for line in read(path).splitlines() if line and line[0] != "#"] if path.is_file() else []
+        if "/notes/" not in lines:  # no state of Aimee
+            continue
+        for line in sorted({line for line in lines if lines.count(line) > 1}):
+            problems.append(f"{label}: code/.gitignore has {line} twice")
+        for line, first in earlier.items():
+            if line not in lines:
+                problems.append(f"{label}: code/.gitignore lacks {line}, which {first} has")
+        earlier |= {line: label for line in lines if line not in earlier}
+
+
 def check_images(label, text, language):
     """The English text shows every image.svg, the German one every image.de.svg."""
     files = {path.name for path in (CHAPTERS / label / "images").glob("*")}
@@ -261,6 +278,7 @@ if not problems:
     for name in labels:
         known |= {section_label(section) for section in sections(read(CHAPTERS / name / "content" / f"{name}.md"), "en")}
     check_contents([line for line in lines if line.startswith("# ")], labels)
+    check_ignored(labels)
     for name in labels:
         chapter = read(CHAPTERS / name / "content" / f"{name}.md")
         check_images(name, chapter, "en")
