@@ -36,7 +36,8 @@ Ilka is the prompter of a theater group. An hour before the premiere, `aimeed` d
 - Registries: share an image
   A registry on this computer, the same image ID on another system, tag and digest, updates.
 - Several containers together
-  `compose.yaml` piece by piece. SQLite needs a volume and no container.
+  `compose.yaml` piece by piece. SQLite needs a volume and no container. A remark says what to set if
+  docker-compose is installed too (`PODMAN_COMPOSE_PROVIDER`).
   - Start all of it
   - A network without a way out
   - When one computer is not enough: orchestration

@@ -458,7 +458,7 @@ Listening on http://0.0.0.0:8080
 Not learned: the search by meaning does not answer at the moment: Get "http://embed:8060/model": dial tcp 10.89.3.4:8060: connect: connection refused
 ```
 
-The last line looks bad and is harmless. All four start at the same moment, and `aimeed` was faster than Python. It asks again two seconds later, as it has done since chapter @semantic-search, so we need no rule for the order of starting. (`podman compose` hands the work to another program, podman-compose or docker-compose, and says so each time [13].)
+The last line looks bad and is harmless. All four start at the same moment, and `aimeed` was faster than Python. It asks again two seconds later, as it has done since chapter @semantic-search, so we need no rule for the order of starting. (`podman compose` hands the work to another program, podman-compose or docker-compose, and says so each time [13]. If both are installed, it takes docker-compose, which needs a service that we have not started, and the command fails. `export PODMAN_COMPOSE_PROVIDER=podman-compose` chooses the other one.)
 
 Asked for the main water valve, this Aimee gave the known answer after 15 seconds, including the first reading of the rules. If your computer has too little memory for the language model, start only the others: `podman compose up -d aimee embed embed-model`. Then a question gets the notes that fit best, and no sentence.
 
