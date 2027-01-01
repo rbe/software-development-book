@@ -6,7 +6,7 @@ Several chapters are written at the same time. This file fixes what one chapter 
 
 - `chapters/LABEL/code/` holds everything a reader has at the end of the chapter: the complete programs, small enough to read, and `test.py`. `make code` collects these folders for the repository [software-development-examples](https://github.com/rbe/software-development-examples).
 - A block in the text with `{file=NAME}` is an exact excerpt of `code/NAME`: whole lines, in one piece. `make check` compares them. A broken, older or shortened version has no `file`.
-- `code/test.py` needs only the standard library of Python and the languages of the chapter. It copies the programs to a temporary folder, runs them there, compares the results with what the chapter prints, and ends with an error if something differs. If a tool is missing, it says so and ends with code 77. It passes on Linux. Where it cannot run on macOS or Windows, it ends with 77 there and says why.
+- `code/test.py` needs only the standard library of Python and the languages of the chapter. It copies the programs to a temporary folder, runs them there, compares the results with what the chapter prints, and ends with an error if something differs. If a tool is missing, it says so and ends with code 77. It passes on Linux. Where it cannot run on macOS or Windows, it ends with 77 there and says why. If a chapter needs a tool that the Linux machine of GitHub lacks, add the tool and the chapter to the job `tools` in the workflow of the examples repository.
 - A chapter starts from the code of the last chapter that had Aimee and copies the parts it needs. Its text says so: "Start with your state from chapter ...".
 
 ## The collection

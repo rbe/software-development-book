@@ -1158,6 +1158,8 @@ Decided by Ralf:
     - **Two jobs for an open pull request** stay in @delivery, because they test different things. The chapter says so, and how to save one.
     - **The state of the German edition** stands in one place, "Two editions" in [`book.md`](book.md#two-editions).
 
+    **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples). Besides the job for Linux, macOS and Windows, the job `tools` installs what those machines lack and tests @cloud, @delivery, @operations, @haskell, @smalltalk, @model-checking and @machine-proofs. In it, a skipped chapter is a failure. The workflow lives in that repository, in `.github/workflows/test.yml`, and is the only file there besides `.gitignore`, `.gitattributes` and `.github/dependabot.yml` that `make code` does not make.
+
 Proposals. The book follows them, and Ralf can still change them:
 
 38. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
@@ -1179,9 +1181,8 @@ Open:
 - **Later updates:** whether Ralf reads each change of the English text before it is translated.
 - **Stories from Ralf:** one in @first-program, two in @history, each marked `[CHECK: story from Ralf ...]`.
 - **A license for the text of the book.** Only the programs have one, MIT.
-- **Private repositories:** `security-book` and `software-development-examples` are private. The book links to both, so they must be public before it is published.
 - **AI as author:** @coding-with-ai says that its draft was written with a Claude model, and @one-weekend that an AI agent built its program. Ralf was asked whether the first sentence stays.
-- **Not tried out:** the programs run on Linux, and GitHub tests them on macOS and Windows too, except those of @reasoning, @model-checking and @machine-proofs, whose tests it has not started yet. The steps to install and use tools there, a rented server, a real telephone with the calendar file of @one-weekend, and the service of Mistral were not tried out. The pipeline of @delivery ran in Gitea on 31 December 2026, for pushes and for two pull requests, with settings for our network; protecting the branch, a pull request from a stranger, and GitHub were not tried out. The boxes "Tested with" say so for each chapter.
+- **Not tried out:** the programs run on Linux. GitHub tests them on macOS and Windows too, but there about 30 of the chapters skip their tests, because these were written for Linux; the log names them. The steps to install and use tools there, a rented server, a real telephone with the calendar file of @one-weekend, and the service of Mistral were not tried out. The pipeline of @delivery ran in Gitea on 31 December 2026, for pushes and for two pull requests, with settings for our network; protecting the branch, a pull request from a stranger, and GitHub were not tried out. The boxes "Tested with" say so for each chapter.
 
 ## 4. Tools
 

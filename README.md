@@ -74,7 +74,7 @@ Terms from all chapters, in English and German, are in `glossary`.
 - The framework is ready: build, checks, prompts and glossary. Structure and many ideas come from the [Security Book](https://github.com/rbe/security-book), to which the chapters refer. Its German translation follows later as well.
 - All programs of the book are also in [software-development-examples](https://github.com/rbe/software-development-examples), one folder per chapter. `make code` collects them from the folders `code/` of the chapters.
 - Places marked `[CHECK: ...]` in the chapters are not confirmed yet. `make open-marks` lists them. In the English edition, they wait for three stories from Ralf: one in "Your first program" and two in the chapter on history.
-- Before the book is published, some points need a decision, among them the name Aimee, a license for the text, and making the two repositories public that the book links to. The list is at the end of section 3 of the plan.
+- Before the book is published, some points need a decision, among them the name Aimee and a license for the text. The list is at the end of section 3 of the plan.
 
 ## Build
 
