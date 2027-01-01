@@ -10,7 +10,8 @@ Several chapters are written at the same time. This file fixes what one chapter 
   - **What differs between the systems** stands in `tools/examples/systems.py`: starting and stopping a program, `make` with the commands for Windows from the README of Aimee in its place, and the messages of the system. `make code` copies the file, and `import systems` in `test.py` uses it. Use it instead of a condition of your own.
   - **Only a subject that needs Linux stays there:** the containers in @containers, @cloud, @delivery and @operations. On Windows, their tests run in Ubuntu under WSL, as the chapters tell the reader. The machines of GitHub with macOS cannot start the Linux machine that Podman needs, so there the four chapters are skipped.
   - **A single step that a system cannot do** is left out there, and the test prints `left out:` with the step and the reason. Never leave out a step only because it fails: then the program or the text is wrong, and the reader would notice it too.
-  - **The jobs** are in `tools/examples/.github/workflows/test.yml`: `test` runs all chapters on the three systems and names the ones that may be skipped, `tools` and `tools-elsewhere` install what the machines of GitHub lack, and `wsl` runs the chapters that send readers with Windows to WSL. In the last three, a skipped chapter is a failure.
+  - **The jobs** are in `tools/examples/.github/workflows/test.yml`: ["What GitHub tests" in the README](../README.md#what-github-tests) lists them. `test` names the chapters that may be skipped. In the others, a skipped chapter is a failure.
+  - **Check only what the chapter promises.** If the text says that a result varies from run to run, the test must not fix it.
 - A chapter starts from the code of the last chapter that had Aimee and copies the parts it needs. Its text says so: "Start with your state from chapter ...".
 
 ## The collection

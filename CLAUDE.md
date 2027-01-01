@@ -8,7 +8,7 @@ For everybody who changes the book, people and AI alike. The full rules are in [
   - `prompts/chapters/LABEL.md`: outline, figures, exercise, terms, sources
   - `prompts/aimee.md`: what the chapter does with the code of Aimee
   - `prompts/book.md`: rules that hold for every chapter
-  - `README.md`: table of topics, number of chapters, state, structure
+  - `README.md`: table of topics, number of chapters, state, the way from a change to green tests, structure
   - `ROADMAP.md`: remove an idea that is now in the book
 - **Every reference is a link** (rule by Ralf for all books, 30 December 2026): chapters, sections, figures, sources, terms, programs, the Security Book. Write `@label`, or `[the next section](#its-heading)`, never plain text. See "Every reference is a link" in `prompts/book.md`.
 - **English first, then the translation** (rule by Ralf for both books, 31 December 2026): every change goes into `LABEL.md` first and is carried over to `LABEL.de.md` afterwards, never the other way round. Write no German files yet: ["Two editions" in `prompts/book.md`](prompts/book.md#two-editions) says until when.
