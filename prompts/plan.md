@@ -1158,7 +1158,7 @@ Decided by Ralf:
     - **Two jobs for an open pull request** stay in @delivery, because they test different things. The chapter says so, and how to save one.
     - **The state of the German edition** stands in one place, "Two editions" in [`book.md`](book.md#two-editions).
 
-    **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples). Besides the job for Linux, macOS and Windows, the job `tools` installs what those machines lack and tests @cloud, @delivery, @operations, @haskell, @smalltalk, @model-checking and @machine-proofs. In it, a skipped chapter is a failure. The workflow lives in that repository, in `.github/workflows/test.yml`, and is the only file there besides `.gitignore`, `.gitattributes` and `.github/dependabot.yml` that `make code` does not make.
+    **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples). Besides the job for Linux, macOS and Windows, the job `tools` installs what those machines lack and tests @cloud, @delivery, @operations, @haskell, @smalltalk, @model-checking and @machine-proofs. In it, a skipped chapter is a failure. The workflow is `tools/examples/.github/workflows/test.yml` in this repository, and `make code` copies it.
 
 Proposals. The book follows them, and Ralf can still change them:
 
