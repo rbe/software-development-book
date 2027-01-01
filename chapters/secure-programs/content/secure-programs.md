@@ -331,6 +331,8 @@ $ grep -a -c 'Not a word to Tilda' copy.db.locked
 0
 ```
 
+If the first line fails on Ubuntu, `sudo apt install python3-venv` helps. On Windows, write `python` for `python3`, and `venv\Scripts` where you read `venv/bin`.
+
 Now the counter-check: `open copy.db.locked secrets/backup.key` writes `copy.db.opened`, and `cmp copy.db copy.db.opened` finds no difference. With another key, or after a change to the file, you get `wrong key, or changed`. The second half of this message is not self-evident. Simple encryption hides the content but does not notice when somebody turns over bits in it. `Fernet` adds a check value, so that nothing can be read *or* altered without the key [8]. Look for the word *authenticated* when you choose a method. An AI that writes encryption for you with a "mode" and an "IV" by hand has given you parts and left the assembly to you.
 
 Do honest people need this? In 1991, Phil Zimmermann answered with a question: why do you not send all your letters on postcards? Because envelopes are normal, nobody who uses one is suspicious [9]. In the same year, Zimmermann gave away PGP, a program with which everybody could encrypt their mail, and was investigated for three years, because strong encryption counted as a good that must not be exported from the United States. In 1996, the case was dropped [10]. That you may use this library today without asking anybody is not a matter of course.

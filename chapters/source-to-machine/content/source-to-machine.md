@@ -371,7 +371,7 @@ A **build system** knows the parts of a program, what each one is made from, and
 | Python | `venv` and `pip` | `pyproject.toml` | `python3 -m venv .venv`, then `pip install` in it |
 | C | none that comes with the language, often `make` | `Makefile` | `make` |
 
-`venv` makes a folder with its own set of packages for one project, so that two projects can need different versions. Aimee needs no package while it runs, so it can wait. So can Cargo, since our splitter is a single file for now.
+`venv` makes a folder with its own set of packages for one project, so that two projects can need different versions. On Ubuntu, `sudo apt install python3-venv` adds the part of Python that it needs. Aimee needs no package while it runs, so it can wait. So can Cargo, since our splitter is a single file for now.
 
 Aimee has parts in three languages, and no tool of a single language covers them all. **make** does not care about languages. It appeared at Bell Laboratories in the 1970s, where Stuart Feldman wrote it because people lost track of which files had to be compiled again after a change [11].
 
