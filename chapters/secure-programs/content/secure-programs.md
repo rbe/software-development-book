@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @login and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were macOS, Windows, the online service for known passwords and part D of the exercise. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were the online service for known passwords and part D of the exercise. On 1 January 2027, the programs also passed their tests on macOS and Windows, on Windows without the look into the environment of a process. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Somebody else's note: a first hole
 
@@ -331,6 +331,8 @@ $ grep -a -c 'Not a word to Tilda' copy.db.locked
 0
 ```
 
+If the first line fails on Ubuntu, `sudo apt install python3-venv` helps. On Windows, write `python` for `python3`, and `venv\Scripts` where you read `venv/bin`.
+
 Now the counter-check: `open copy.db.locked secrets/backup.key` writes `copy.db.opened`, and `cmp copy.db copy.db.opened` finds no difference. With another key, or after a change to the file, you get `wrong key, or changed`. The second half of this message is not self-evident. Simple encryption hides the content but does not notice when somebody turns over bits in it. `Fernet` adds a check value, so that nothing can be read *or* altered without the key [8]. Look for the word *authenticated* when you choose a method. An AI that writes encryption for you with a "mode" and an "IV" by hand has given you parts and left the assembly to you.
 
 Do honest people need this? In 1991, Phil Zimmermann answered with a question: why do you not send all your letters on postcards? Because envelopes are normal, nobody who uses one is suspicious [9]. In the same year, Zimmermann gave away PGP, a program with which everybody could encrypt their mail, and was investigated for three years, because strong encryption counted as a good that must not be exported from the United States. In 1996, the case was dropped [10]. That you may use this library today without asking anybody is not a matter of course.
@@ -436,6 +438,8 @@ $ tr '\0' '\n' < /proc/$!/environ | grep SYNC
 AIMEE_SYNC_KEY=practice key, only for this book
 $ kill $!
 ```
+
+**macOS:** There is no `/proc`. `ps -E -ww -o command= -p $!` shows the environment behind the command.
 
 `$!` is the number of the program started last. The environment is not public: only the same account and the administrator can read it. But each program that is started from there inherits it by default [14], and error reports like to include it. So both programs now also accept the name of a *file*:
 

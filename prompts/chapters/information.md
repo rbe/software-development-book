@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged.
 - **People:** Claude Shannon, David Huffman, Jacob Ziv and Abraham Lempel, Phil Katz, Richard Hamming.
 - **Security Book:** `cryptography`: a hash shows that something changed, a signature shows who it comes from; in "Checksums".
-- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, zlib 1.3.1. Not tried out: macOS, Windows.
+- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, zlib 1.3.1. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Solveig gets the log of a weather hut by a slow and disturbed radio: 860 centimeters of snow in place of 160. The chapter makes the log shorter and then safe, and the summary returns to it.

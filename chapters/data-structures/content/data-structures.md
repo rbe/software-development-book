@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @memory. You need your folder `aimee` with the state of chapter @files-and-errors and the folder `collection` in it. Go and Rust are needed only in the sections on [records](#records-and-structs-fields-that-belong-together) and [arrays](#arrays-and-dynamic-lists), and Go for one part of the exercise.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores. Yours will differ, but the proportions should be similar. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. All times come from one machine with an Intel Xeon processor at 2.1 GHz and four processor cores. Yours will differ, but the proportions should be similar. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Ten thousand notes: when a list gets slow
 

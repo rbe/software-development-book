@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged. The models show a simpler exchange with an outbox.
 - **People:** Leslie Lamport, Yuan Yu, Edmund Clarke, Allen Emerson, Joseph Sifakis, Jean-Pierre Queille, Gary Peterson, Daniel Jackson, Chris Newcombe and colleagues.
 - **Security Book:** `owasp`: two clicks redeem one voucher, until looking and marking are one step; in "A lock".
-- **Box "Tested with":** Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, version of 31 December 2026, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, the extension for Visual Studio Code.
+- **Box "Tested with":** Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, version of 31 December 2026, on Ubuntu 26.04 LTS. Not tried out: the extension for Visual Studio Code. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Kaja and Ulf from @distributed-systems. Ulf designs an outbox for the exchange. A thousand test runs are green, and three weeks later a sentence is missing. The summary returns to it.

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the module of @query-language. After: package `importer` for `.md`, `.csv` and `.ics`, and `cmd/aimee-import`, which the exercise completes.
 - **People:** Andrej Karpathy.
 - **Security Book:** `own-scripts`: code from others, and package names that an AI invented. In the section on the review.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The code by the AI is real, with name and date: from small local models, and one answer of `claude-sonnet-5-6` on 31 December 2026. No other rented service, no macOS or Windows.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The code by the AI is real, with name and date: from small local models, and one answer of `claude-sonnet-5-6` on 31 December 2026. No other rented service. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 The book club has moved into a calendar app. One vague sentence brings 134 lines that never ran, and a package that does not exist. The summary returns to the club.

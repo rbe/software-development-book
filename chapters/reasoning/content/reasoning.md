@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @algorithms, for searching and sorting, and @design, for preconditions and invariants. You need Python, and Rust for one example.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4 and Rust 1.93.1. All times come from one machine and vary from run to run. macOS and Windows were not tried out by hand. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4 and Rust 1.93.1. All times come from one machine and vary from run to run. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## The coat that is not there: what four good tests say
 

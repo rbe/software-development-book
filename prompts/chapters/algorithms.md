@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: typed modules, `search` in `aimee.py` counts the words and lists by name. After: `ranking.py` with `rank(notes, index, words)`, `distance(first, second)` and `similar(word, known_words)`; `aimee.py` has `correct(index, words)` in place of `search`.
 - **People:** Edsger Dijkstra, Tony Hoare, Stephen Cook and Richard Karp, Tim Peters.
 - **Security Book:** `one-password`: why a longer random password makes guessing unaffordable. In the section on big O notation.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. macOS and Windows were not tried.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Gesine looks for sheet music that a choir has bought twice. The program is quick with 1,000 titles and stands still with the 40,000 of the city library. The summary returns to it: the library had bought three titles twice on purpose.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @operating-system and @login. Start with your state from chapter @ai-agents. For answers to questions, you also need the two models from chapters @semantic-search and @answers-with-sources.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0 and podman-compose 1.5.0, as a normal user, on 29 December 2026. This Ubuntu was itself a container on a computer with Linux 6.18. The image from the registry also ran under Ubuntu 24.04 with Podman 4.9.3, and there we tried the limit for memory. Of Docker, only its Compose 5.8.1 was tried, with Podman behind it. What else is said about Docker comes from its documentation. macOS, Windows, a registry on the Internet and a Kubernetes cluster were not tried out.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0 and podman-compose 1.5.0, as a normal user, on 29 December 2026. This Ubuntu was itself a container on a computer with Linux 6.18. The image from the registry also ran under Ubuntu 24.04 with Podman 4.9.3, and there we tried the limit for memory. Of Docker, only its Compose 5.8.1 was tried, with Podman behind it. What else is said about Docker comes from its documentation. On 1 January 2027, the tests of this chapter also passed on Windows, in Ubuntu under WSL. macOS, a registry on the Internet and a Kubernetes cluster were not tried out.
 
 ## It worked yesterday: why the environment matters
 
@@ -39,6 +39,8 @@ $ sudo apt install podman podman-compose
 ```
 
 **macOS** and **Windows:** The installers are on podman.io. Afterwards, `podman machine init` and `podman machine start` prepare a small Linux in the background. You will see in a moment why it is needed.
+
+On **Windows**, you can also work in the Linux that you already have, Ubuntu under WSL from chapter @memory. There, the line for Linux above installs Podman, and all commands of this chapter work as printed. We recommend this way, because @cloud and the chapters after it are written for a Linux shell too.
 
 ## What a container is, and what it is not
 

@@ -131,7 +131,7 @@ chapters/memory/
 | `CLAUDE.md` | Rules for everybody who changes the book, above all: update docs and prompts with every change |
 | `ROADMAP.md` | Ideas for more topics, not part of the book |
 | `prompts/` | The prompts the book is made with, the book plan `plan.md`, and `aimee.md`, which says how the code of the chapters fits together |
-| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `odt.py` for table borders, and `lab/` with the machine for testing the programs |
+| `tools/` | What all chapters share: filter, style templates, drawing helper `svg.py`, checks `check.py` and `translation.py`, `code.py` for the programs, `examples/` with the files that only their repository has, such as its tests for GitHub, `odt.py` for table borders, and `lab/` with the machine for testing the programs |
 
 ### A new chapter
 

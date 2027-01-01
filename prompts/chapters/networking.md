@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `aimeed` answers queries from standard input. After: `aimeed` answers on `127.0.0.1:8080` with `GET /search`, `GET /notes/{name}` and `POST /notes`. Package `api` is the HTTP part and knows only the interface `api.Notes`; package `folder` implements it with files and the index. Setting `AIMEE_PORT`. The reader writes `query.Wanted` first, with `query/wanted_test.go` as the check, and then copies the rest on a branch. The copy leaves out the folder `query`, so the reader's own parser stays.
 - **People:** Vint Cerf and Robert Kahn.
 - **Security Book:** `network-and-command-line`: layers, addresses and ports, in the section on addresses; `traffic-analysis`: what an eavesdropper sees, in the section on TLS.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. macOS and Windows were not tried out.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. On 1 January 2027, the tests also passed on macOS and Windows, on Windows without the certificates of our own.
 
 ## Opening scene
 The heating app says "Something went wrong", because the certificate of the manufacturer expired at midnight. The section on TLS and the summary return to it.

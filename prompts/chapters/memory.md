@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the state of @files-and-errors. After: the same Python programs, and `splitter/` with `split.c` (faulty) and `split.rs`, which prints one normalized word per line. Aimee does not call it before @faster.
 - **People:** Dennis Ritchie.
 - **Security Book:** `common-attacks`: the buffer overflow as an attack. One paragraph after the three mistakes, no exploitation here.
-- **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS, x86-64, with its packages. macOS and Windows come from the manuals.
+- **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS, x86-64, with its packages. The steps for installing on macOS and Windows come from the manuals. On 1 January 2027, the tests also passed on macOS and Windows, the programs in C on Windows only under WSL.
 
 ## Opening scene
 Bruno, who programmed elevators, counted that no word has more than fourteen characters and gave the buffer sixteen. A letter from a German insurance company proves him wrong. The summary returns to him.

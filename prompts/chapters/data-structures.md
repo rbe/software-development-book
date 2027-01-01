@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Go shows a struct and a panic beyond the end, Rust `get` with `Some` and `None`. C only in a table.
 - **Aimee:** before: the state of chapter @files-and-errors with `find WORD`. After: the module `index.py` with `build(notes)` and `lookup(index, words)`, which returns a set of names; `search WORD...` replaces `find`.
 - **Security Book:** `cryptography`: the hash function as a fingerprint, and why the one in a hash table will not do. In the section on hash tables.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. macOS and Windows were not tried.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The machine is named for the times. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Aunt Ottilie's garden diary, ten thousand pages, and the question when there was hail. The summary returns to it: the notebooks have had an index on their last page all along.

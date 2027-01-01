@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. An AI translates the known function `shorten` to Go and Rust. The compilers find the first mistakes, two more calls find the others, and one in the Python original.
 - **Aimee:** before and after: `aimee.py` from @functions-and-lists, unchanged and free of AI. The AI only explains it.
 - **Security Book:** `what-others-know`: what happens to the things you type into an AI service. In the section on what you do not paste.
-- **Box "Tested with":** programs, commands and outputs ran on Ubuntu 26.04 LTS (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The answers of the AI are real, from four small local models, with name and date. No rented service, macOS, Windows or PowerShell.
+- **Box "Tested with":** programs, commands and outputs ran on Ubuntu 26.04 LTS (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The answers of the AI are real, from four small local models, with name and date. No rented service. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 `find mother` does not find the note about the mother-in-law's soup recipe. A small model explains why, politely and wrongly. The summary returns to the soup.

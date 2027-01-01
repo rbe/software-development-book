@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @types and @algorithms. You need your folder `aimee` with the state of chapter @algorithms and the folder `collection` in it. Go and Rust are needed only for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8 and Rust 1.93.1. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## One task, four solutions: what a programming style is
 

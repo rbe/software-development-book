@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @functions-and-lists and @files-and-errors. You need your folder `aimee`, the folder `collection` in it, and the C compiler from chapter @numbers-and-text.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC (x86-64) with gcc 15.2.0 (called `cc` there), clang 21.1.8, valgrind 3.26.0, Rust 1.93.1, Go 1.26.8 and Python 3.14.4. Faulty C programs have no fixed result: other compilers, options and systems give other outputs, and where we saw differences, the text names the compiler and the options. The steps for macOS and Windows are taken from the manuals and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC (x86-64) with gcc 15.2.0 (called `cc` there), clang 21.1.8, valgrind 3.26.0, Rust 1.93.1, Go 1.26.8 and Python 3.14.4. Faulty C programs have no fixed result: other compilers, options and systems give other outputs, and where we saw differences, the text names the compiler and the options. On 1 January 2027, the programs also passed their tests on macOS and Windows, the programs in C on Windows only under WSL. The steps for installing and typing there are taken from the manuals, and nobody has followed them by hand. State: December 2026.
 
 ## The word that was too long: a first buffer overflow
 

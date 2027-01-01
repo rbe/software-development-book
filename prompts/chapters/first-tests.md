@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads, with pytest. The same table of cases once in Go (`go test`) and once in Rust (`rustc --test`, because Cargo comes later).
 - **Aimee:** before: the modules from the chapter on programming styles. After: the same modules, plus `test_text.py`, `test_ranking.py`, `test_questions.py`, `test_aimee.py`, `test_add.py` and `faults.py`. `more_tests.py` is the solution of the exercise.
 - **Security Book:** `simulating-attacks`: begin with a sentence that can turn out false, and note the expected result before the test. In the section on the expectation.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, pytest 9.0.2, Go 1.26.8, Rust 1.93.1). macOS and Windows were not tried. `code/test.py` is our own check and no example for the reader.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, pytest 9.0.2, Go 1.26.8, Rust 1.93.1). `code/test.py` is our own check and no example for the reader. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 A toy library charges late fees. An AI wrote the function and four green tests, and the first family that is on time has to pay. The summary returns to it.

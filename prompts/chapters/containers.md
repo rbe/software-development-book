@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** all three. Python for the smallest image, Go and Rust in the image of `aimeed`.
 - **Aimee:** before: the state of chapter @ai-agents. After: the settings `AIMEE_LISTEN` and `AIMEE_EMBED_LISTEN`, `Containerfile`, `embed/Containerfile`, `llama/Containerfile`, `.containerignore`, `compose.yaml`, `env.example`, decision record 8. `parts/` is only for this chapter.
 - **Security Book:** `confining-services`: running containers safely, in the section on what a container is not; `kubernetes`: many containers, one cluster, at the end of the last section.
-- **Box "Tested with":** Podman 5.7.0 on Ubuntu 26.04 as a normal user, and Podman 4.9.3 on Ubuntu 24.04 as the other computer. Not tried out: Docker itself, macOS, Windows, a registry on the Internet, a Kubernetes cluster.
+- **Box "Tested with":** Podman 5.7.0 on Ubuntu 26.04 as a normal user, and Podman 4.9.3 on Ubuntu 24.04 as the other computer. Not tried out: Docker itself, macOS, a registry on the Internet, a Kubernetes cluster. On 1 January 2027, the tests also passed on Windows, in Ubuntu under WSL.
 
 ## Opening scene
 Ilka is the prompter of a theater group. An hour before the premiere, `aimeed` does not start on the older computer behind the stage, because of `GLIBC_2.39`. The summary returns to it.
@@ -16,7 +16,7 @@ Ilka is the prompter of a theater group. An hour before the premiere, `aimeed` d
 ## Outline and content
 - It worked yesterday: why the environment matters
   A real message under Ubuntu 22.04. What Aimee expects of its environment, as a table.
-  - Install Podman
+  - Install Podman (on Windows better in Ubuntu under WSL, because the later chapters need a Linux shell)
 - What a container is, and what it is not
   Another system, the same kernel, one process. Namespaces and control groups in one sentence each. Hykes and Docker 2013, the Open Container Initiative 2015.
   - What it is not

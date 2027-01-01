@@ -1157,23 +1157,28 @@ Decided by Ralf:
     - **Search trees** in @data-structures say how long planting takes.
     - **Two jobs for an open pull request** stay in @delivery, because they test different things. The chapter says so, and how to save one.
     - **The state of the German edition** stands in one place, "Two editions" in [`book.md`](book.md#two-editions).
-
-    **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples). Besides the job for Linux, macOS and Windows, the job `tools` installs what those machines lack and tests @cloud, @delivery, @operations, @haskell, @smalltalk, @model-checking and @machine-proofs. In it, a skipped chapter is a failure. The workflow is `tools/examples/.github/workflows/test.yml` in this repository, and `make code` copies it.
+38. **All repositories are public (1 January 2027)**, so the links of the book lead somewhere for every reader, and GitHub runs the tests of [software-development-examples](https://github.com/rbe/software-development-examples).
+39. **The tests run on macOS and Windows too (1 January 2027).** Ralf was asked whether more chapters should run their tests there, and chose: "Yes, extend the tests." Before, 28 chapters were skipped on macOS and 31 on Windows.
+    - **Only a subject that needs Linux stays there:** the containers in @containers, @cloud, @delivery and @operations. On Windows, they and the other chapters that send the reader to WSL are tested under WSL.
+    - **What differs between the systems** stands in one file, `tools/examples/systems.py`. The rules for tests and the jobs are in [`aimee.md`](aimee.md).
+    - **Found and corrected in the book:** in @haskell, the step that installs QuickCheck on macOS and Windows hid the library `directory`. @source-to-machine now names the messages of the linker of macOS, the library that is not found there, and the old make, which compares whole seconds. @secure-programs shows how to look into the environment of a process on macOS. @source-to-machine and @secure-programs name the package that `venv` needs on Ubuntu. @containers, @delivery and @operations now send readers with Windows to WSL, as @cloud did.
+    - **Found and corrected in the programs:** a test of the fence for PDF files that proved nothing on Windows, a test with a file name that Windows forbids, and `peek.py`, which did not understand the line ends of Windows.
+    - **The boxes "Tested with"** say for each chapter what passed there and what was left out.
 
 Proposals. The book follows them, and Ralf can still change them:
 
-38. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
-39. **One leading language per chapter.** The others join where the comparison teaches something.
-40. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
-41. **The example grows** from a script to a service on the network, then to the cloud and AI.
-42. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
-43. **Title:** "Art of Coding", after the name of the project, in both editions.
-44. **Readers:** part I starts without previous knowledge. The parts build on each other.
-45. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
-46. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
-47. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
-48. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
-49. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
+40. **The three languages** are Python, Go and Rust. C joins to show problems. JavaScript in the browser, SQL for databases, a short example in Prolog for logic programming.
+41. **One leading language per chapter.** The others join where the comparison teaches something.
+42. **The AI grows with the reader:** it explains in part I, writes code to be checked in part II, and builds whole features as an agent in part III.
+43. **The example grows** from a script to a service on the network, then to the cloud and AI.
+44. **German edition:** it shares the code, the sources of the figures and the references with the English one. It reads as if written in German, and addresses the reader as "du".
+45. **Title:** "Art of Coding", after the name of the project, in both editions.
+46. **Readers:** part I starts without previous knowledge. The parts build on each other.
+47. **Length:** no page limit. The PDF has about 1,070 pages. The lengths in section 1 are the estimates from before the writing.
+48. **Guest chapters:** Smalltalk, Racket and Haskell get one short chapter each, and Pharo is installed. The line from Lisp through Scheme to Racket stands in @racket.
+49. **The line "Why":** each chapter says briefly why its topic matters alone and with AI.
+50. **Not in the book:** apps for phone and desktop, and the mathematics of machine learning. Each of them needs a book of its own. (Formal proofs stood here too, until Ralf chose three chapters on them, see point 25.)
+51. **Larger new topics** go to Ralf as a proposal, with chapters and content, before they are written.
 
 Open:
 
@@ -1182,7 +1187,7 @@ Open:
 - **Stories from Ralf:** one in @first-program, two in @history, each marked `[CHECK: story from Ralf ...]`.
 - **A license for the text of the book.** Only the programs have one, MIT.
 - **AI as author:** @coding-with-ai says that its draft was written with a Claude model, and @one-weekend that an AI agent built its program. Ralf was asked whether the first sentence stays.
-- **Not tried out:** the programs run on Linux. GitHub tests them on macOS and Windows too, but there about 30 of the chapters skip their tests, because these were written for Linux; the log names them. The steps to install and use tools there, a rented server, a real telephone with the calendar file of @one-weekend, and the service of Mistral were not tried out. The pipeline of @delivery ran in Gitea on 31 December 2026, for pushes and for two pull requests, with settings for our network; protecting the branch, a pull request from a stranger, and GitHub were not tried out. The boxes "Tested with" say so for each chapter.
+- **Not tried out:** the programs pass their tests on Linux, macOS and Windows, but nobody has followed the steps on macOS and Windows by hand, above all those that install tools. The containers were not tried on macOS at all. Nor were a rented server, a real telephone with the calendar file of @one-weekend, and the service of Mistral. The pipeline of @delivery ran in Gitea on 31 December 2026, for pushes and for two pull requests, with settings for our network; protecting the branch, a pull request from a stranger, and GitHub were not tried out. The boxes "Tested with" say so for each chapter.
 
 ## 4. Tools
 

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `aimeed` holds the index in memory, and `POST /notes` writes a file. After: package `store` with SQLite implements `api.Notes`, `query.ToSQL` translates the tree, a note over HTTP is only in the database. Setting `AIMEE_DB`. The package `folder` is gone, `index` stays as a twin for the tests.
 - **People:** Charles Bachman, Jim Gray, Michael Stonebraker, Richard Hipp.
 - **Security Book:** `untrusted-input`: SQL injection, in the section on injection. `server-backup`: let the database write a copy first, in the section on migrations.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. A real power failure, systemd, macOS and Windows were not tried out.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. A real power failure and systemd were not tried out. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Ludmila runs the office of a music school that lends instruments. She calls about a cello and reaches a bakery, because a phone number stood in three rows and two were corrected. The school carries the examples in SQL; the summary returns to the baker.

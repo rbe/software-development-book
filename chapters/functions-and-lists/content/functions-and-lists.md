@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @building-blocks. You need your folder `aimee` with the finished `aimee.py`. Go and Rust are needed only in [the last section](#functions-lists-and-maps-in-go-and-rust), and Go in part D of the exercise.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. macOS, Windows and PowerShell were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Twenty notes, one variable: why single values are not enough
 

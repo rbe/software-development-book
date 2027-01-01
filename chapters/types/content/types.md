@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @memory and @data-structures. You need your folder `aimee` with the state of chapter @data-structures, the folder `collection` in it, and Go, Rust and a C compiler. Two small programs are in Kotlin, and reading them is enough.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, Kotlin 2.5.0, gcc 15.2.0 (called `cc` there), clang 21.1.8 and Node.js for the one line of JavaScript. The steps for macOS and Windows are taken from the manuals and were not tried out, and neither was what an editor shows while you type. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, Kotlin 2.5.0, gcc 15.2.0 (called `cc` there), clang 21.1.8 and Node.js for the one line of JavaScript. On 1 January 2027, the programs also passed their tests on macOS and Windows. The steps for installing and typing there are taken from the manuals, and nobody has followed them by hand. What an editor shows while you type was not tried out. State: December 2026.
 
 ## A date where a title should be: what a type is
 

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged.
 - **People:** Alan Turing, Robert Floyd, Tony Hoare, Edsger Dijkstra, Stijn de Gouw and Frank de Boer, Joshua Bloch, Jon Bentley.
 - **Security Book:** `running-pf`: after a change, prove what works now and what is still blocked; in "Say all that you want".
-- **Box "Tested with":** Python 3.14.4 and Rust 1.93.1 on Ubuntu 26.04 LTS. Not tried out by hand: macOS, Windows.
+- **Box "Tested with":** Python 3.14.4 and Rust 1.93.1 on Ubuntu 26.04 LTS. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Nadia works in the cloakroom of a theater. Four tests were right, and the program does not find coat 219, which hangs behind the counter. The summary returns to it.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles and @first-tests, chapter @versions, and your folder `aimee` with its tests and the folder `collection` in it. Go and Rust are needed only for [one section](#the-same-in-go-and-rust).
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, black 26.3.1, flake8 7.3.0, Go 1.26.8 and Rust 1.93.1. macOS and Windows were not tried out, and the request to an AI was not sent to one. The second edition of "Clean Code" we know from its table of contents and from the discussion that is printed in its appendix, not from the whole book. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, black 26.3.1, flake8 7.3.0, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. The request to an AI was not sent to one. The second edition of "Clean Code" we know from its table of contents and from the discussion that is printed in its appendix, not from the whole book. State: December 2026.
 
 ## Who wrote this? What makes code readable
 

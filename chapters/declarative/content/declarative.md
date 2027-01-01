@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @styles. From chapter @algorithms you need the idea that work can grow with the square of the data. This chapter does not touch your folder `aimee`.
 
-> **Tested with:** Every program, question and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4, all from the packages of Ubuntu. The times come from one machine with an Intel Xeon processor at 2.1 GHz and vary from run to run. The steps for macOS and Windows are taken from the pages of the makers and were not tried out. State: December 2026.
+> **Tested with:** Every program, question and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4, all from the packages of Ubuntu. The times come from one machine with an Intel Xeon processor at 2.1 GHz and vary from run to run. On 1 January 2027, the programs also passed their tests on macOS and Windows. The steps for installing there are taken from the pages of the makers, and nobody has followed them by hand. State: December 2026.
 
 ## Not how, but what: the declarative style
 

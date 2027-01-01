@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @operating-system, with the state of `aimee` that it leaves: `aimeed`, its folder `watch` and the splitter as a library. You need Go, Rust with Cargo, Python and a C compiler. Elixir is needed for one short example only, which you can also just read.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4, gcc 15.2.0 and Elixir 1.18.3, on a machine with four CPUs that also had other work to do. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4, gcc 15.2.0 and Elixir 1.18.3, on a machine with four CPUs that also had other work to do. On 1 January 2027, the programs also passed their tests on macOS and Windows, the programs in C on Windows only under WSL. Nobody has followed the steps there by hand. State: December 2026.
 
 ## The entry that vanished: a first race condition
 

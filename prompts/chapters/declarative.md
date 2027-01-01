@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** SQL and Prolog lead with the same task, related notes. Python does it step by step beside them.
 - **Aimee:** unchanged. A side experiment with facts written by hand from the collection: `related.py`, `related.sql`, `related.pl`.
 - **Security Book:** `setting-up-pf`: a rule set describes what shall hold, and the order counts there too. One sentence in "Logic and control".
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4. macOS and Windows were not tried.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with SQLite 3.46.1, SWI-Prolog 9.2.9 and Python 3.14.4. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Hedda sends two helpers to the hardware store: one with directions, one with a slip of paper that describes the screws. The shelves were rearranged. The second helper finds the screws, an hour later. The section on the price and the summary return to it.

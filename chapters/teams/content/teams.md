@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @versions, @clean-code and @other-peoples-code. You need Python 3.13 or newer with pytest, and Git. Rust is needed only to try one example.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, Git 2.53.0 and Rust 1.93.1. macOS and Windows were not tried out by hand. The history of the program `rounds` is made by a script, and nobody has lived it. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, Git 2.53.0 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. The history of the program `rounds` is made by a script, and nobody has lived it. State: December 2026.
 
 ## Do not change! When one person knows
 

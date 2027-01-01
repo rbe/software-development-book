@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @networking, for TLS and certificates, @data-structures, for the cryptographic hash, and @web-application, with your state from there. You need Go, `make`, `curl` and a browser.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, go-oidc 3.22.0, curl 8.18.0 and SQLite through Go. The pages were tried in Chromium 159, with mouse, with the keyboard alone and without JavaScript, also over HTTPS behind the program `front.go` of chapter @networking, and checked with axe-core 4.14.1. A real identity provider, other browsers, macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, go-oidc 3.22.0, curl 8.18.0 and SQLite through Go. The pages were tried in Chromium 159, with mouse, with the keyboard alone and without JavaScript, also over HTTPS behind the program `front.go` of chapter @networking, and checked with axe-core 4.14.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. A real identity provider and other browsers were not tried out. State: December 2026.
 
 ## A boat for somebody who cannot swim: who is there?
 

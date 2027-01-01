@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads, with Delve. One classic fault each from C (null pointer from `getenv`, gdb), Rust (`len() - 1` of nothing, backtrace) and Python (list as default value, pdb).
 - **Aimee:** a practice copy with the packages `query` and `index` and two prepared faults, not carried over. One real fault is carried over to the reader's Aimee: a quote in front of `since:` hides the filter, repaired in `query/lexer.go`, with `query/fuzz_test.go`.
 - **Security Book:** `running-pf`: walk along the way instead of guessing; `traffic-analysis`: narrow down step by step, note time, place and result. Both in the section on halving.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Answers of the AI from Qwen3 4B. No macOS, no Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Answers of the AI from Qwen3 4B. On 1 January 2027, the tests also passed on macOS and Windows, the programs in C on Windows only under WSL.
 
 ## Opening scene
 Imke searches for the restaurant with the terrace that is open in winter. Each word alone finds the note, both together do not, and a restart repairs it for two days. The summary returns to the dinner.

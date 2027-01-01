@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @ai-as-tutor, @first-tests, @versions and @clean-code, and your folder `aimee` with the Go module from chapter @query-language. An AI assistant of your choice is useful. Without one, you work with the answers printed here.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. All code by an AI is real. Most of it comes from small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0): Qwen3.5 4B, and in one named place Granite 4.1 8B, both from the registry Docker Hub. The machine had four processor cores and no graphics card. One request also went to a large rented model, `claude-sonnet-5-6` of Anthropic, on 31 December 2026. Each request was sent once, and the first answer counts. Other rented services, macOS and Windows were not tried out.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. All code by an AI is real. Most of it comes from small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0): Qwen3.5 4B, and in one named place Granite 4.1 8B, both from the registry Docker Hub. The machine had four processor cores and no graphics card. One request also went to a large rented model, `claude-sonnet-5-6` of Anthropic, on 31 December 2026. Each request was sent once, and the first answer counts. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. Other rented services were not tried out.
 
 ## Four minutes, 134 lines: who checks them?
 

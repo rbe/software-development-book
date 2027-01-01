@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** none leads, the drawing comes before the code. Examples from the service in Go, one small program in Python. Rust and Python are compared in how strictly they guard a border.
 - **Aimee:** before: the state of @design-patterns without `parts/`. After: package `core` with all rules for notes and the ports, package `login` beside it, adapters outside, a test that guards the imports, three decision records in `docs/decisions/`. Same answers as before.
 - **Security Book:** `online-shop`: answers instead of data, an identifier for each purpose. `planning-firewalls`: zones, separate what deserves different trust. Both in the section on privacy.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows. No legal advice.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. No legal advice. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Sunniva's campsite: a new price for dogs takes Eskil four minutes, moving the bookings out of a spreadsheet takes the rest of March, and nobody remembers why it was a spreadsheet. The campsite returns in every section, and the reason at the end.

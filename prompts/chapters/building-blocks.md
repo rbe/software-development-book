@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Go and Rust show the core of the same small program, and what fixed types change.
 - **Aimee:** before: `aimee.py` asks for one note and accepts an empty one. After: `python3 aimee.py TEXT...`, or it asks; it refuses an empty note and says how many notes there are. Go and Rust only in `saving` and `bins`, small examples of their own.
 - **Security Book:** `untrusted-input`: input is always text at first, and it can be anything. In the section on input and output.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The command line of macOS and PowerShell were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 At the counter of the library, the note about the library card turns out to be an empty line that Aimee had confirmed. The summary returns to it.

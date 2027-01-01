@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @design, for the idea that a type makes promises, and chapter @versions for `git bisect`. You need Go and Python, for one part each also Rust and gcc with `gdb`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Delve 1.28.0, Python 3.14.4, gcc 15.2, gdb 17.1 and Rust 1.93.1. The answers of the AI come from Qwen3 4B on our own computer, on 29 December 2026. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Delve 1.28.0, Python 3.14.4, gcc 15.2, gdb 17.1 and Rust 1.93.1. The answers of the AI come from Qwen3 4B on our own computer, on 29 December 2026. On 1 January 2027, the programs also passed their tests on macOS and Windows, the programs in C on Windows only under WSL. Nobody has followed the steps there by hand. State: December 2026.
 
 ## It cannot be: begin with what you know
 

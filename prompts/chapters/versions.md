@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the modules and tests from the chapter on testing. After: the same, in a Git repository, with `.gitignore`, `README.md`, `test_more.py`, a usage text with one line per command, and a test for it.
 - **People:** Ralph Merkle.
 - **Security Book:** `cryptography`: hash function and digital signature, both of which are inside commits, in the section on commits. `own-scripts`: a secret that was in Git once is burnt, in the section on what stays out.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS with Git 2.53.0, Python 3.14.4 and pytest 9.0.2. macOS and Windows were not tried. Nothing was sent to GitHub.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS with Git 2.53.0, Python 3.14.4 and pytest 9.0.2. Nothing was sent to GitHub. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Oskar has five copies of the raffle program and ten minutes left. The section on `git bisect` and the summary return to the raffle.

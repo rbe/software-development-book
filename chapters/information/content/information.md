@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @numbers-and-text and @algorithms. You need only Python.
 
-> **Tested with:** Every program and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4 and zlib 1.3.1. Another version of zlib may pack a few bytes better or worse. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4 and zlib 1.3.1. Another version of zlib may pack a few bytes better or worse. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Too long, and sometimes wrong: a message by radio
 

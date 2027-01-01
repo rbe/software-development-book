@@ -3,13 +3,13 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you learn about an outage before the users do, find the cause in the records, and can put the questions of famous failures to your own program.
-- **Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it.
+- **Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it. On Windows, go on in Ubuntu under WSL, as in chapter @cloud.
 - **Why it matters:** Alone: you cannot watch all the time, so the service has to report to you. With AI: some faults in generated code and in answers show up only in operation.
 - **Languages:** Go leads (`measure`, `trace`, `cmd/aimee-alarm`), Python for the analysis (`operations/report.py`), shell between the computers.
 - **Aimee:** before: the state of chapter @delivery. After: it reports outages, rising cost and answers that get worse, and a deleted note does not come back with a copy. `measure/`, `trace/`, `cmd/aimee-alarm`, `operations/`, the jobs `numbers`, `copy`, `deleted` and `forget` of `aimeed`, migration 7, `docs/alarms.md`, `docs/deleting.md`, `docs/reviews/`, decision record 11. `parts/` holds the faulty copy, the full disk and the invented weeks and is not carried over.
 - **Security Book:** `monitoring`: every rule needs an action, a low number of false alarms and a trial. `server-backup`: fetch and do not deliver, a second place that only accepts additions. `data-protection`: the deletion policy and the list of deleted identifiers. `responding`: causes and no culprits.
 - **Provider:** none is named for the exercises. The telephone is `operations/phone.py`; ntfy is named as one possibility, from its documentation.
-- **Box "Tested with":** Podman 5.7.0, podman-compose 1.5.0 on Ubuntu 26.04, all in containers. Not tried out: a real server, a real telephone, ntfy, Prometheus as a collector, macOS, Windows.
+- **Box "Tested with":** Podman 5.7.0, podman-compose 1.5.0 on Ubuntu 26.04, all in containers. Not tried out: a real server, a real telephone, ntfy, Prometheus as a collector, macOS. On 1 January 2027, the tests also passed on Windows, in Ubuntu under WSL.
 
 ## Opening scene
 Wiebke looks after Aimee for an animal shelter. On Friday, a volunteer mentions over cake that nobody could save a note since Monday. "We thought you knew." The page `/health` says that all is well. The section on the postmortem explains it, the summary returns to the shelter.

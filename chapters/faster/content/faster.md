@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @memory, @algorithms and @source-to-machine, and your folder `aimee` as chapter @source-to-machine left it, with `collection` in it. You need Go, Rust with Cargo, make and pytest, and a connection to the internet for the first build.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Rust and Cargo 1.93.1, Go 1.26.8, gcc 15.2.0, pytest 9.0.2 and GNU Make 4.4.1. The machine is a rented virtual one with four Intel Xeon processors at 2.1 GHz, and other programs were running on it, so its times vary. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Rust and Cargo 1.93.1, Go 1.26.8, gcc 15.2.0, pytest 9.0.2 and GNU Make 4.4.1. The machine is a rented virtual one with four Intel Xeon processors at 2.1 GHz, and other programs were running on it, so its times vary. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## The wrong suspect: why guessing fails
 

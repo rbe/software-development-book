@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @source-to-machine and @faster, with your folder `aimee`, its `Makefile` and `collection`. You need Go, Rust with Cargo and Python. [The section on system calls](#system-calls-asking-the-kernel) installs `strace`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC with Linux 6.18, Go 1.26.8, Rust 1.93.1, Python 3.14.4, strace 6.19 and GNU Make 4.4.1. The service ran under systemd 259 in a container, not on a machine that was started normally. For macOS and Windows, `aimeed` was compiled but not run, and everything said about these systems and about WSL comes from the manuals. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC with Linux 6.18, Go 1.26.8, Rust 1.93.1, Python 3.14.4, strace 6.19 and GNU Make 4.4.1. The service ran under systemd 259 in a container, not on a machine that was started normally. On 1 January 2027, the programs also passed their tests on macOS, on Windows and in Ubuntu under WSL. What needs Linux, such as strace, ran only there. What is said about services and rights on macOS and Windows comes from the manuals. State: December 2026.
 
 ## Who is allowed to read this? What the operating system decides
 

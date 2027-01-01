@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @first-tests, and your folder `aimee` as that chapter left it, with all tests green.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Git 2.53.0, Python 3.14.4 and pytest 9.0.2. The ways to install Git on macOS and Windows are taken from the book "Pro Git" and were not tried out. Nothing was sent to GitHub or a similar service, so what the text says about them comes from their documentation. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Git 2.53.0, Python 3.14.4 and pytest 9.0.2. On 1 January 2027, the programs also passed their tests on macOS and Windows. The ways to install Git there are taken from the book "Pro Git", and nobody has followed them by hand. Nothing was sent to GitHub or a similar service, so what the text says about them comes from their documentation. State: December 2026.
 
 ## final_v3_really_final: why you need versions
 

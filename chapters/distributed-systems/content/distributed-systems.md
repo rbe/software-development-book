@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @concurrency, @networking and @databases, and chapter @architecture. You need Go, Python, Rust and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. Both devices were folders and processes on one computer, and a small program damaged the connection between them. The answer of the AI in part D comes from claude-haiku-5-5, on 31 December 2026, and ran with requests 2.34.2. Two real computers, macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. Both devices were folders and processes on one computer, and a small program damaged the connection between them. The answer of the AI in part D comes from claude-haiku-5-5, on 31 December 2026, and ran with requests 2.34.2. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. Two real computers were not tried out. State: December 2026.
 
 ## Two laptops, one note: why the network changes everything
 

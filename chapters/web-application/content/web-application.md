@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @networking, for HTTP and status, and your state from chapter @databases. You need Go, `make`, `curl` and a browser.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, curl 8.18.0 and SQLite through Go. The pages were tried in Chromium 159, with the keyboard and without JavaScript, and checked with axe-core 4.14.1. A screen reader, other browsers, macOS and Windows were not tried out. The question that Chrome asks before a page may reach your own computer is described from its documentation. State: 31 December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, curl 8.18.0 and SQLite through Go. The pages were tried in Chromium 159, with the keyboard and without JavaScript, and checked with axe-core 4.14.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. A screen reader and other browsers were not tried out. The question that Chrome asks before a page may reach your own computer is described from its documentation. State: 31 December 2026.
 
 ## Two programs, one page: browser and server
 

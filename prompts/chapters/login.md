@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: pages without login, for this computer only. After: a login with password or through another service, sessions, a limit on attempts, a Content Security Policy, and guards in front of the JSON interface too. `aimeed user NAME` makes a user. A third migration adds `users`, `tokens` and `identities`. Everybody who is logged in sees all notes. All later chapters start from this state.
 - **People:** Lou Montulli.
 - **Security Book:** `untrusted-input`: XSS, CSRF and cookies, in the section on foreign code. `one-password`: passkeys, in the section on another service. `web-proxy`: limits per address and a login in front, in the section on limits.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the pages in Chromium. No other browser, no real provider, no macOS, no Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the pages in Chromium. No other browser, no real provider. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 In the booking page of a rowing club, everybody chooses their name from a list. The four-seater is booked for months in the name of the treasurer, who cannot swim. The summary returns to the treasurer. The scene is invented, and Kofi of the club returns in the story about the town hall.

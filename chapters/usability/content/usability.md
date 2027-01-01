@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @web-application, @login and @information. Part A and part B of the exercise use Aimee as it stands after chapter @login. You need Python and a browser, and three people who have half an hour for you.
 
-> **Tested with:** The programs in Python were run on Ubuntu 26.04 LTS with Python 3.14.4, and the two pages in Chromium, where a program did the clicking. So the book has no times of its own for hitting a target: that program always needs the same time. Nobody was watched for this chapter. macOS, Windows and other browsers were not tried out. State: December 2026.
+> **Tested with:** The programs in Python were run on Ubuntu 26.04 LTS with Python 3.14.4, and the two pages in Chromium, where a program did the clicking. So the book has no times of its own for hitting a target: that program always needs the same time. Nobody was watched for this chapter. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. Other browsers were not tried out. State: December 2026.
 
 ## The wrong button: whose fault is it?
 

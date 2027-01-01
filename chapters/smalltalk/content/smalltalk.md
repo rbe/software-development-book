@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles, @first-tests, @versions and @source-to-machine, and the folder `collection` with the invented notes. You install Pharo at the start. Python is needed for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Pharo 14.0 (image of 22 December 2026, virtual machine 12.0.8-beta) and Python 3.14.4. The windows were operated on a virtual screen. The two screenshots come from there and use the light theme, while Pharo starts with a dark one. Loading a package from Git into a fresh image, macOS and Windows were not tried out; what is said about them comes from the manuals. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Pharo 14.0 (image of 22 December 2026, virtual machine 12.0.8-beta) and Python 3.14.4. The windows were operated on a virtual screen. The two screenshots come from there and use the light theme, while Pharo starts with a dark one. On 1 January 2027, the programs also passed their tests on macOS and Windows, without the windows. Nobody has followed the steps there by hand. Loading a package from Git into a fresh image was not tried out; what is said about it comes from the manual. State: December 2026.
 
 ## A program that never stops
 

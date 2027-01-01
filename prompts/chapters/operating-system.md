@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the state of @faster, with programs that finish at once. After: `cmd/aimeed` with the package `watch` prints new, changed and deleted notes and stops cleanly at `SIGINT` and `SIGTERM`. Settings `AIMEE_NOTES` and `AIMEE_INTERVAL`. `deploy/` holds the service for systemd and its fence. `make` builds `bin/aimeed` too, beside `bin/aimee-query`, `bin/split` and `bin/splitter.so`. The reader copies this state on a branch, as @source-to-machine shows.
 - **People:** Ken Thompson and Dennis Ritchie, Linus Torvalds.
 - **Security Book:** `hardening-servers`: attack surface and least privilege; `confining-services`: a service gets only what it needs. Both in the section on services.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the service under systemd 259 in a container. macOS, Windows and WSL come from the manuals; `aimeed` was only compiled for them.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the service under systemd 259 in a container. Services and rights on macOS and Windows come from the manuals. On 1 January 2027, the tests also passed on macOS, on Windows and in Ubuntu under WSL.
 
 ## Opening scene
 A shared computer in the hall. Wim from upstairs reads the note about the surprise for Wim's own birthday, and nobody broke in. The summary returns to the cake.

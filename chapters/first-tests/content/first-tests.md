@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @algorithms, and your folder `aimee` as chapter @styles left it, with the folder `collection` in it. Go and Rust are needed only for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, Go 1.26.8 and Rust 1.93.1. macOS and Windows were not tried out. In the repository of the programs, the folder of this chapter also holds `toys` and a file `test.py`, our own check of the book. Your tests do not need it. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, pytest 9.0.2, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. In the repository of the programs, the folder of this chapter also holds `toys` and a file `test.py`, our own check of the book. Your tests do not need it. State: December 2026.
 
 ## All green, and still broken: what a test proves
 

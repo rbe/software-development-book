@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @types, @styles, @first-tests, @query-language and @concurrency, and the folder `aimee` with the folder `collection` in it. You install Haskell at the start. Part D of the exercise needs Python and Aimee's `ranking.py`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. The times and the memory were measured on a virtual machine with an Intel Xeon at 2.1 GHz. The hints for macOS and Windows come from the manual of GHCup and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. The times and the memory were measured on a virtual machine with an Intel Xeon at 2.1 GHz. On 1 January 2027, the programs also passed their tests on macOS and Windows. The library was installed there with the command of this chapter. The hint for GHCup comes from its manual. State: December 2026.
 
 ## Nothing ever changes: programming without assignment
 
@@ -28,7 +28,7 @@ The tool to find out who is right comes from Haskell, the third guest of this bo
 $ sudo apt install --no-install-recommends ghc libghc-quickcheck2-dev
 ```
 
-**macOS and Windows:** The installer GHCup fetches GHC and the tool `cabal` [2]. In the folder `haskell` that you make next, `cabal install --lib QuickCheck --package-env .` adds the library.
+**macOS and Windows:** The installer GHCup fetches GHC and the tool `cabal` [2]. In the folder `haskell` that you make next, `cabal update` and then `cabal install --lib QuickCheck directory --package-env .` add the library. `directory` belongs to GHC, but in a folder with a list of its own, GHC uses only what the list names.
 
 Make a folder beside `aimee` and start the REPL, which is called GHCi. You are in `aimee`:
 
