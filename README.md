@@ -109,7 +109,9 @@ $ make status     # which chapters are not translated yet, or behind
 $ make open-marks # show open marks
 $ make diagrams   # redraw the figures
 $ make glossary   # rebuild the glossary
-$ make code       # collect the programs of all chapters in build/code/
+$ make test LABEL=memory  # run the tests of a chapter
+$ make code       # generate the programs of all chapters in build/code/
+$ make export EXAMPLES=../software-development-examples  # the same, and update your clone
 $ make image      # only build the image
 $ make help       # all targets
 $ make -j4        # everything, four files at the same time
@@ -128,42 +130,35 @@ With `make RUN=`, the tools installed on your machine are used instead.
 Each chapter with programs has a `code/test.py`. It runs the programs in a temporary folder and compares the results with what the chapter prints. `make check` does not start it, it only compares the text with the files.
 
 ```console
-$ cd chapters/first-program/code
-$ python3 test.py
+$ make test LABEL=memory                 # one chapter
+$ make test LABEL="memory types"         # several
+$ make test                              # all of them, which takes about half an hour
+$ make test LABEL=memory RUN=            # with the tools of your own machine
 ```
 
-Every line begins with `ok`, or with `FAILED` or `FAIL`, followed by what was expected and what came instead. Exit code 0 means that all is well, 77 that the chapter was skipped, because a tool is missing. The test names it. Use Python 3.14, because some results depend on its version. On Windows, write `python` for `python3`.
+Every line begins with `ok`, or with `FAILED` or `FAIL`, followed by what was expected and what came instead. At the end stand the chapters that failed, and those that were skipped, because a tool is missing. The test names the tool.
 
-The image in `tools/lab/` has Ubuntu 26.04 with nearly all languages of the book, so you need to install nothing but Podman. The first line below builds it, the second tests one chapter, the last two test all of them:
+The tests run in an image of their own, from `tools/lab/`. It has Ubuntu 26.04 with nearly all languages of the book, and the first `make test` builds it. Many chapters fetch libraries, so this needs a network. Behind a proxy, `PODMAN_OPTIONS` passes further options to the container, for example a certificate of your own. The image skips what it has no tools for: the containers in `containers`, `cloud`, `delivery` and `operations`, the chapters `smalltalk` and `machine-proofs`, and the models in TLA+ in `model-checking`. They run where Podman, Pharo, Dafny, Lean or TLA+ is installed, and [on GitHub](#what-github-tests).
 
-```console
-$ podman build -t localhost/art-of-coding-lab - < tools/lab/Containerfile
-$ podman run --rm --security-opt label=disable -v "$PWD":/book:ro -w /book/chapters/first-program/code localhost/art-of-coding-lab python3 test.py
-$ make code
-$ podman run --rm --security-opt label=disable -v "$PWD/build/code":/code:ro -w /code localhost/art-of-coding-lab python3 test.py
-```
-
-Many chapters fetch libraries, so this needs a network. The image skips what it has no tools for: the containers in `containers`, `cloud`, `delivery` and `operations`, the chapters `smalltalk` and `machine-proofs`, and the models in TLA+ in `model-checking`. They run where Podman, Pharo, Dafny, Lean or TLA+ is installed, and [on GitHub](#what-github-tests).
+With `RUN=`, use Python 3.14, because some results depend on its version. On Windows without `make`, go to the folder `code/` of the chapter and run `python test.py`.
 
 How to write a test, and what to do where Linux, macOS and Windows differ, is in [`prompts/aimee.md`](prompts/aimee.md#where-the-code-is).
 
 ## Export the programs
 
-`make code` collects the programs of all chapters in `build/code/`: the folders `code/`, the `collection/` and the files in `tools/examples/`. Copy them into your clone of `software-development-examples`, on a branch of its own:
+`make code` generates the programs of all chapters in `build/code/` and changes nothing else: the folders `code/`, the `collection/` and the files in `tools/examples/`. `make export` does the same and then makes your clone of `software-development-examples` equal to it. Make a branch there first:
 
 ```console
 $ git -C ../software-development-examples switch main
 $ git -C ../software-development-examples pull
 $ git -C ../software-development-examples switch -c my-change
-$ make code
-$ cp -R build/code/. ../software-development-examples/
-$ diff -rq -x .git -x __pycache__ build/code ../software-development-examples
-$ git -C ../software-development-examples status --short
+$ make export EXAMPLES=../software-development-examples
 ```
 
-- `diff` names the files that are only in the clone. They have left the book, so delete them there. If it prints nothing, both are the same.
-- `git status` lists what is different. An empty list means that the repository is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
-- If a program changes again during the review, export again.
+A file that left the book leaves the clone too, so there is nothing to delete by hand. At the end stands a list of what is different. An empty list means that the repository is up to date already. Otherwise look through the list, then commit it, push the branch and open a pull request that links the one of the book.
+
+- The target stops if the folder is not a clone of that repository or has changes that are not committed. It commits nothing itself.
+- If a program changes again during the review, export again after committing what is there.
 - Merge both pull requests right after each other. The book links its programs to `main` of `software-development-examples`, and until both are merged, the link to a new file leads nowhere.
 - The README, the license, the workflow and `systems.py` over there are generated as well, from [`tools/examples/`](tools/examples/). The table of chapters is made from the titles and from the first line of each `test.py`.
 
@@ -194,6 +189,8 @@ On GitHub, open the job and look for `FAILED`, `FAIL` or `skipped`. The last lin
 |---|---|
 | `make check` | Each line names a file and what is wrong with it. For a figure or a glossary that is out of date, run `make diagrams glossary`. Change the source of a generated file, never the file |
 | The build stops at a reference | The label does not exist or fits several places. [Order, parts and numbers](#order-parts-and-numbers) shows how labels work |
+| `make test` | Look for `FAILED` or `FAIL`. If the program is wrong, correct it, and the text with it. If the test is wrong, correct the test. Then run the whole test of the chapter again |
+| `make export` | It names the reason: no folder, the wrong one, or changes in the clone that are not committed. Commit them or throw them away, then export again |
 | A job without any steps, and the message "The job was not acquired by Runner" | GitHub had no free machine, mostly with macOS. Press "Re-run failed jobs" |
 | `FAILED` with `expected` and `found`, only on your branch | The program, the test or the text is wrong. Correct it here, run the test of this chapter, and [export](#export-the-programs) again |
 | The same, but only on macOS or Windows | A reader there would see it too. Correct the program, or say in the chapter what is different. Leave a step out only if the system cannot do it |

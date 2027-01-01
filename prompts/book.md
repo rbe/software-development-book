@@ -413,7 +413,9 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 | `translated CHAPTER=LABEL` | notes that the German chapter follows the current English one |
 | `open-marks` | lists open `[CHECK` marks |
 | `diagrams` | runs every `chapters/*/scripts/diagrams.py` for the editions in `LANGS` |
-| `code` | writes the programs of all chapters to `build/code/` |
+| `code` | generates the programs of all chapters in `build/code/`, and nothing else |
+| `export EXAMPLES=FOLDER` | runs `code`, then makes a clone of the repository with the programs the same, and removes what is no longer generated. Stops at a wrong folder or at changes that are not committed |
+| `test` | runs `code/test.py` of all chapters, or of those in `LABEL`, in the image from `tools/lab/` |
 | `glossary` | rebuilds chapter @glossary in every edition that has its introduction, and checks its terms |
 | `release` | `check`, then stops at open marks and at missing or old translations, then `all`. With `LANGS=en`, only the English edition |
 | `image` | builds the container image if it is missing |
@@ -422,6 +424,10 @@ recommended packages. The PDF also needs `lmodern`, `texlive-fonts-recommended` 
 Chapters come from `chapters/order.txt`, images and diagram scripts by wildcard, so that a new
 chapter needs no change in the Makefile. The German edition takes `LABEL.de.md`, or the English file where
 there is none yet.
+
+The Security Book has the same targets with the same names, meanings and lines in `make help` (Ralf, 1 January 2027).
+A target says clearly what it does, and leaves nothing to delete by hand. Change a target in both books. Only
+`links` exists in the Security Book alone, because it lists references to numbered steps and rules.
 
 Every tool runs through one variable, `RUN`: `podman run` without network, with the
 repository mounted at `/book` and SELinux labels off. The image tag is the `cksum` of the
@@ -650,8 +656,8 @@ systems on which it works. `make check` finds a block without them:
   same `file`, and explain each piece before the next one. Never put two languages directly below each other
   without text between them.
 - Every program is complete in `chapters/LABEL/code/`, with `test.py`, and the text shows exact excerpts of it.
-  `aimee.md` has the rules for this folder and says how the code of the chapters fits together. `make code`
-  collects the folders for the repository `rbe/software-development-examples`.
+  `aimee.md` has the rules for this folder and says how the code of the chapters fits together. `make export`
+  brings the folders into the repository `rbe/software-development-examples`.
 - Run programs and tests in the image from `tools/lab/Containerfile`, Ubuntu 26.04 with all languages of the book.
 
 A block marked `text` holds words for the reader, such as a drawing or a request to an AI,

@@ -1,4 +1,4 @@
-"""Collects the programs of the book: make code
+"""Generates the repository with the programs of the book: make code, and make export to bring it into a clone
 
 Each chapter keeps its programs in chapters/LABEL/code/. Together with the collection of notes and
 the files in tools/examples/, they become build/code, the content of the repository

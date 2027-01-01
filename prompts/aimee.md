@@ -4,10 +4,10 @@ Several chapters are written at the same time. This file fixes what one chapter 
 
 ## Where the code is
 
-- `chapters/LABEL/code/` holds everything a reader has at the end of the chapter: the complete programs, small enough to read, and `test.py`. `make code` collects these folders for the repository [software-development-examples](https://github.com/rbe/software-development-examples).
+- `chapters/LABEL/code/` holds everything a reader has at the end of the chapter: the complete programs, small enough to read, and `test.py`. `make export` brings these folders into the repository [software-development-examples](https://github.com/rbe/software-development-examples).
 - A block in the text with `{file=NAME}` is an exact excerpt of `code/NAME`: whole lines, in one piece. `make check` compares them. A broken, older or shortened version has no `file`.
 - `code/test.py` needs only the standard library of Python and the languages of the chapter. It copies the programs to a temporary folder, runs them there, compares the results with what the chapter prints, and ends with an error if something differs. If a tool is missing, it says so and ends with code 77. It passes on Linux, macOS and Windows.
-  - **What differs between the systems** stands in `tools/examples/systems.py`: starting and stopping a program, `make` with the commands for Windows from the README of Aimee in its place, and the messages of the system. `make code` copies the file, and `import systems` in `test.py` uses it. Use it instead of a condition of your own.
+  - **What differs between the systems** stands in `tools/examples/systems.py`: starting and stopping a program, `make` with the commands for Windows from the README of Aimee in its place, and the messages of the system. `make export` copies the file, and `import systems` in `test.py` uses it. Use it instead of a condition of your own.
   - **Only a subject that needs Linux stays there:** the containers in @containers, @cloud, @delivery and @operations. On Windows, their tests run in Ubuntu under WSL, as the chapters tell the reader. The machines of GitHub with macOS cannot start the Linux machine that Podman needs, so there the four chapters are skipped.
   - **A single step that a system cannot do** is left out there, and the test prints `left out:` with the step and the reason. Never leave out a step only because it fails: then the program or the text is wrong, and the reader would notice it too.
   - **The jobs** are in `tools/examples/.github/workflows/test.yml`: ["What GitHub tests" in the README](../README.md#what-github-tests) lists them. `test` names the chapters that may be skipped. In the others, a skipped chapter is a failure.
@@ -16,7 +16,7 @@ Several chapters are written at the same time. This file fixes what one chapter 
 
 ## The collection
 
-`collection/` holds the invented notes of the book. `make code` copies it to the repository of the programs. It never changes to make a search look better.
+`collection/` holds the invented notes of the book. `make export` copies it to the repository of the programs. It never changes to make a search look better.
 
 - One note per file, `.txt` or `.md`, UTF-8. The first line is the title, an empty line follows, then the text. File names begin with the date of the note: `2026-05-14-beer-garden.txt`.
 - `collection/questions.tsv` has questions with known answers: question, words for a word search, file names of the right notes. Tests and evaluations use it.
