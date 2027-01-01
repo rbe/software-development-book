@@ -2,9 +2,9 @@
 
 **Learning goal:** After this chapter you learn about an outage before the users do, find the cause in the records, and can put the questions of famous failures to your own program.
 
-**Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it.
+**Prerequisites:** chapters @delivery and @debugging. Start with your state from chapter @delivery, with the practice server running and Aimee on it. On Windows, go on in Ubuntu under WSL, as in chapter @cloud.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in [the section on traces](#logs-metrics-and-traces) was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. The famous failures are told from the reports named under "Sources", and only the calculations in them were repeated. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, macOS and Windows.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Podman 5.7.0, podman-compose 1.5.0, OpenSSH, Go and Python from Ubuntu, on 29 December 2026. The rented server was a container on the same computer, and the telephone was a small program. The question in [the section on traces](#logs-metrics-and-traces) was answered by Qwen3.5 with 4 billion parameters on this computer. The measured times belong to this machine. The famous failures are told from the reports named under "Sources", and only the calculations in them were repeated. Not tried out: a real server, a real telephone, a message service such as ntfy, Prometheus as a collector, and macOS. On 1 January 2027, the tests of this chapter also passed on Windows, in Ubuntu under WSL.
 
 ## Nobody told me: how you learn about an outage
 

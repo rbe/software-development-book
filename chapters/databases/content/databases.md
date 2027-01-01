@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @data-structures, @query-language and @concurrency, and your state from chapter @networking. You need Go, `sqlite3` from chapter @declarative and, for two short comparisons, Python and Rust with Cargo.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1 (the command `sqlite3`), Go 1.26.8 with modernc.org/sqlite 1.64.0, Python 3.14.4 and Rust 1.93.1 with rusqlite 0.44.0. The queries of the loop with an ORM were counted with SQLAlchemy 2.1.10. The times come from one machine with four CPUs. A real power failure, the service under systemd, macOS and Windows were not tried out. PostgreSQL and MongoDB are described from their documentation or in general words. State: 31 December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with SQLite 3.46.1 (the command `sqlite3`), Go 1.26.8 with modernc.org/sqlite 1.64.0, Python 3.14.4 and Rust 1.93.1 with rusqlite 0.44.0. The queries of the loop with an ORM were counted with SQLAlchemy 2.1.10. The times come from one machine with four CPUs. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. A real power failure and the service under systemd were not tried out. PostgreSQL and MongoDB are described from their documentation or in general words. State: 31 December 2026.
 
 ## Why not simply a file?
 

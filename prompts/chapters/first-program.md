@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads, with ten lines. Go and Rust show the same program, so that the common steps stand out.
 - **Aimee:** before: nothing. After: `aimee.py`, `aimee.go` and `aimee.rs` in the folder `aimee` each ask for one note and append it to `notes.txt`. They accept empty notes, which the next chapter changes.
 - **Security Book:** `keys-and-certificates`: check a download first, then run it; a checksum from the same source is not enough. In a box in the section on the workshop, explained before Go and Rust are installed.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). macOS and Windows come from the manuals.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The steps for installing on macOS and Windows come from the manuals. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Water runs across the bathroom floor, and the note that says where the main valve is has gone. The summary returns to it.

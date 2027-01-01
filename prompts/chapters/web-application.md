@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `aimeed` answers everybody on this computer with JSON. After: package `web` with a search page, a page for each note and one for a new note, without login, for this computer only. A guard refuses other `Host` headers, and forms from other origins are turned away. The schema is that of @databases.
 - **People:** Håkon Wium Lie and Bert Bos, Brendan Eich.
 - **Security Book:** `untrusted-input`: what a visitor sends is only a claim, at the end of the section on forms.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the pages in Chromium. No screen reader, no other browser, no macOS, no Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, the pages in Chromium. No screen reader, no other browser. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 A page for booking the laundry room allows two slots a week, but only a script in the browser checks it. An old tablet does not run the script, and one apartment gets the whole Saturday. The summary returns to the tablet.

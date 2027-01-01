@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** its own code stays the same. A side experiment beside it: `wordmodel.py` learns from the collection or from the reader's notes and invents new ones. `next_token.py` and `ask.py` look into a local model.
 - **People:** Marvin Minsky and Seymour Papert, Yann LeCun and Yoshua Bengio, Fei-Fei Li, Alan Turing, Joseph Weizenbaum.
 - **Security Book:** `what-others-know`: what happens with text that goes to an AI service; `data-protection`: AI services at work. Both in the section on cloud or desk.
-- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, llama.cpp 8681, Qwen3 4B Instruct 2507. Not run: the download with `-dr`, macOS, Windows, a rented service.
+- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, llama.cpp 8681, Qwen3 4B Instruct 2507. Not run: the download with `-dr`, a rented service. On 1 January 2027, the tests also passed on macOS and Windows, with a small program in place of the model.
 
 ## Opening scene
 A game in a traffic jam: say the next word. Grandma does the work of a language model. The summary returns to it.

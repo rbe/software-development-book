@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Go and Rust solve one small task, the first line of several files, because they return errors as values.
 - **Aimee:** before: the state of chapter @numbers-and-text, one file `notes.txt`. After: the module `notes.py` with `read_folder`, `title_of`, `date_of`, `new_path` and `save`; the option `--notes FOLDER`, by default `notes`; `list` and `find` print the file name and the title; `add` makes one file per note; `move.py` moves the lines of `notes.txt` into the folder.
 - **Security Book:** `owasp`: A10, if you cannot check, refuse. In the section on handling errors. `photos-gone`: synchronizing is no backup. In the section on replacing.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). macOS and Windows come from the manuals. No real power failure, only programs that were stopped without warning.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). The steps for installing on macOS and Windows come from the manuals. No real power failure, only programs that were stopped without warning. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 A robot vacuum cleaner pulls the cable of a laptop without a battery, while a program overwrites `notes.txt`. The section on replacing goes back to the kitchen, and so does the summary.

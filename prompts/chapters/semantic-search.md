@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: words only, 0 of 20 whole questions. After: `embed/service.py`, table `vectors`, the ways `words`, `meaning` and `both`, related notes on the page of a note, and a deletion that also reaches the vectors and the bytes in the file.
 - **People:** Doug Cutting.
 - **Security Book:** `data-protection`: what counts as personal data without a name, and a plan for deleting. In the last section.
-- **Box "Tested with":** Ubuntu 26.04 LTS, Go, Rust, Python, llama.cpp 8681, Granite Embedding 278M Multilingual, 29 December 2026; `servers.py` with stand-ins, 31 December 2026. Not run: macOS, Windows, more than 3,040 notes.
+- **Box "Tested with":** Ubuntu 26.04 LTS, Go, Rust, Python, llama.cpp 8681, Granite Embedding 278M Multilingual, 29 December 2026; `servers.py` with stand-ins, 31 December 2026. Not run: more than 3,040 notes. On 1 January 2027, the tests also passed on macOS and Windows, with small programs in place of the models.
 
 ## Opening scene
 Marit at the tram stop looks for the place with the terrace by the water. The note says neither terrace nor water. The summary returns to it.

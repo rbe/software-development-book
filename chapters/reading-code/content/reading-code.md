@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @functions-and-lists. You need Python, Go and Rust as before. The other languages of this chapter are only read, so you do not install them.
 
-> **Tested with:** Every program and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, Rust 1.93.1, gcc 15.2.0, Node.js 22.22.1, Racket 8.18 and GHC 9.10.3. The line in Smalltalk comes from chapter @smalltalk. macOS, Windows and PowerShell were not tried out. State: December 2026.
+> **Tested with:** Every program and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, Rust 1.93.1, gcc 15.2.0, Node.js 22.22.1, Racket 8.18 and GHC 9.10.3. The line in Smalltalk comes from chapter @smalltalk. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## A language you never learned: read it anyway
 

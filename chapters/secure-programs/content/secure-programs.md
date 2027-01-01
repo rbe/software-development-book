@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @login and @other-peoples-code. Start with your state from chapter @other-peoples-code. You need Go, `make`, `curl` and `sqlite3`, and Python and Rust for [the sections on cryptography](#encryption-keep-it-unreadable).
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were macOS, Windows, the online service for known passwords and part D of the exercise. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 with cryptography 51.0.1, Rust 1.93.1 with ed25519-dalek 3.0.0, and SQLite. The lines for systemd are taken from its manual and were not tried out, and neither were the online service for known passwords and part D of the exercise. On 1 January 2027, the programs also passed their tests on macOS and Windows, on Windows without the look into the environment of a process. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Somebody else's note: a first hole
 
@@ -436,6 +436,8 @@ $ tr '\0' '\n' < /proc/$!/environ | grep SYNC
 AIMEE_SYNC_KEY=practice key, only for this book
 $ kill $!
 ```
+
+**macOS:** There is no `/proc`. `ps -E -ww -o command= -p $!` shows the environment behind the command.
 
 `$!` is the number of the program started last. The environment is not public: only the same account and the administrator can read it. But each program that is started from there inherits it by default [14], and error reports like to include it. So both programs now also accept the name of a *file*:
 

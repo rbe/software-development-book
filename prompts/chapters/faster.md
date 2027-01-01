@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Rust leads with the splitter as a library and with `grid.rs` for the cache. Python calls it through `ctypes`; its profiler counts calls, the one of Go takes samples.
 - **Aimee:** before: `text.py` splits in Python, `bin/split` is built and never called. After: `splitter/` is a Cargo project, `make` builds `bin/splitter.so` beside `bin/split`, which stays until @concurrency, `text.py` loads it with `ctypes` and falls back to `python_split`. Same words, separate accents included. New: `bench.py`, `big.py`, `test_splitter.py` over all characters and over the words of both programs. The reader copies this state on a branch of its own, as @source-to-machine shows.
 - **Security Book:** `risks`: weigh benefit against effort. In the section on stopping.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS (x86-64), on a rented virtual machine with other work on it. macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS (x86-64), on a rented virtual machine with other work on it. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 The electricity bill has doubled. The new television is suspected, the power meter finds the old freezer in the cellar. Milan's sailing club has 2,000 reports in Aimee, and Milan suspects the disk.

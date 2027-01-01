@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @memory, @algorithms and @query-language, and your folder `aimee` as a Git repository with `collection` and `splitter` in it. You need Go, Rust, the C compiler and pytest, all of which you have used before. [The section on build tools](#build-tools-for-python-go-rust-and-c) installs `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC (x86-64) with gcc 15.2.0 (called `cc` there), clang 21.1.8, Go 1.26.8, Rust 1.93.1, Python 3.14.4, pytest 9.0.2, Node.js 22.22.1 and GNU Make 4.4.1. The Makefile also ran with GNU Make 3.81. The instructions for ARM were produced there but not run. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS on a 64-bit PC (x86-64) with gcc 15.2.0 (called `cc` there), clang 21.1.8, Go 1.26.8, Rust 1.93.1, Python 3.14.4, pytest 9.0.2, Node.js 22.22.1 and GNU Make 4.4.1. The Makefile also ran with GNU Make 3.81. The instructions for ARM were produced there but not run. On 1 January 2027, the programs also passed their tests on macOS and Windows, the steps with the C compiler on Windows only under WSL. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Works on my machine: what a build does
 
@@ -328,7 +328,11 @@ $ LD_LIBRARY_PATH=. ./show-lib
 $ cd ..
 ```
 
-The build went well, and the program does not start. The linker found the library, because `-L.` told it to look here. At the start, the system looks only in its own places. `LD_LIBRARY_PATH` adds one for this call. A program that runs for you and reports a missing `.so` on another computer (on Windows a `.dll`) has exactly this problem.
+The build went well, and the program does not start. The linker found the library, because `-L.` told it to look here. At the start, the system looks only in its own places. `LD_LIBRARY_PATH` adds one for this call.
+
+**macOS:** `show-lib` starts at once there, because the linker has noted the name `libminutes.so`, and the system looks for it in the folder in which you stand. Start it from one folder higher, with `parts/show-lib`, and it stops with `Library not loaded: libminutes.so`.
+
+A program that runs for you and reports a missing `.so` on another computer (on Windows a `.dll`) has exactly this problem.
 
 ### What is there while the program runs
 
@@ -373,7 +377,7 @@ Aimee has parts in three languages, and no tool of a single language covers them
 
 **Linux:** `sudo apt install make` installs it.
 
-**macOS:** It comes with Apple's developer tools, which you have since chapter @first-program. It is the old version 3.81 there, and our file works with that.
+**macOS:** It comes with Apple's developer tools, which you have since chapter @first-program. It is the old version 3.81 there, and our file works with that. It compares the times of files in whole seconds only, so a change within the same second as the last build goes unnoticed.
 
 **Windows:** There is no `make`, and our file also uses commands that PowerShell does not know. The simplest way is the Linux inside Windows from chapter @memory, with Go, Rust and pytest installed in it. Without it, run the two build commands by hand and call the second program `bin/split.exe`. They are also in the file `README.md` of this chapter.
 
@@ -603,6 +607,8 @@ The `if` has gone. The processor calculates the difference in any case, puts a 0
 show.c:(.text+0x13): undefined reference to `minutes'
 minutes.c:(.text+0x0): multiple definition of `minutes'; ...
 ```
+
+On macOS, the linker says it in other words: `Undefined symbols`, with `"_minutes", referenced from`, and `duplicate symbol '_minutes'`.
 
 The third comes from the compiler, with a line number: `implicit declaration of function ‘minutes’`. For the third one, the missing function does not matter yet, since nothing is linked.
 

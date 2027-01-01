@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads, which has no inheritance. Python shows inheritance and its trap, Rust the two kinds of polymorphism side by side.
 - **Aimee:** before: the state of @design, one package `store` with SQLite. After: `store` holds only `Reader`, `Writer` and their words, `store/sqlite` and `store/memory` pass the contract test in `store/storetest`, and `web` sees only what it needs. Same answers.
 - **Security Book:** `hardening-servers`: least privilege; a narrow interface is the same idea in code. In the section on interface segregation.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 A page that prints a waiting list has the whole list object in its hands and empties it with `Flush()`. The summary returns to it.

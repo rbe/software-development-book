@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Smalltalk leads, in Pharo. Python, Go and Rust are the counter-image with files; Python also shows late binding and reflection.
 - **Aimee:** unchanged. A prototype in its own package shows the notes related to a note. The idea returns in chapter @semantic-search.
 - **Security Book:** `lab`: virtual machines for whole computers, unlike the one of a language. In the section on the virtual machine.
-- **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS with Pharo 14.0 and Python 3.14.4, the windows on a virtual screen (Xvfb). macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs on Ubuntu 26.04 LTS with Pharo 14.0 and Python 3.14.4, the windows on a virtual screen (Xvfb). On 1 January 2027, the tests also passed on macOS and Windows, without the windows.
 
 ## Opening scene
 A pumpkin contest at a village fair. A small Python program dies at pumpkin 42, because somebody types "over 150", and 41 weights are gone. In the debugging section the same thing happens in Pharo, and nothing is lost. The summary returns to the fair.

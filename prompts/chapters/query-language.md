@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `search` finds notes with all words. After: package `query` (`Parse`, node types, `Match`, `String`, `*Error` with the position) and `cmd/aimee-query`, which `aimee.py search` calls. The order of the hits and the correction of words stay in Python.
 - **People:** John Backus and Peter Naur, Alfred Aho and Jeffrey Ullman.
 - **Security Book:** `untrusted-input`: injection speaks many languages, and the reader's is now one of them. In the section on why the language does less.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, pytest 9.0.2 and Rust 1.93.1. macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, pytest 9.0.2 and Rust 1.93.1. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Friends come on a warm weekend in June. Aimee offers a terrace with heat lamps, and "not winter" finds nothing. The summary returns to it.

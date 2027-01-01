@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @source-to-machine and @teams. For the programs you need Python. Compilers for Fortran, COBOL and BASIC are only needed if you want to run the old programs yourself.
 
-> **Tested with:** The programs were run on Ubuntu 26.04 LTS with Python 3.14.4, GNU Fortran 15.2.0, GnuCOBOL 3.2.0 and Bywater BASIC 2.20. These are today's compilers for old languages, and not the machines of their time. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** The programs were run on Ubuntu 26.04 LTS with Python 3.14.4, GNU Fortran 15.2.0, GnuCOBOL 3.2.0 and Bywater BASIC 2.20. These are today's compilers for old languages, and not the machines of their time. On 1 January 2027, the programs also passed their tests on macOS and Windows, but not those in COBOL and BASIC, and the one in Fortran only on Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## The end of programming, once again
 

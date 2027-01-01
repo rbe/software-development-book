@@ -4,7 +4,7 @@
 
 **Prerequisites:** none. You need a computer with Linux, macOS or Windows on which you are allowed to install programs.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1, all from the packages of Ubuntu. The steps for macOS and Windows are taken from the manuals and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1, all from the packages of Ubuntu. On 1 January 2027, the programs also passed their tests on macOS and Windows. The steps for installing and typing there are taken from the manuals, and nobody has followed them by hand. State: December 2026.
 
 Each command in this book has a mark at its side that says where it works: on Linux, on macOS, on Windows, or on all systems. Each program carries its language and the name of its file there.
 

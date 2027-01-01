@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python for the agent, Go for the MCP server and the reminders.
 - **Aimee:** before: the state of chapter @answers-with-sources. After: `cmd/aimee-mcp` with the tools `search` (words only, the way `best`) and `read_note`, on `sqlite.OpenReadOnly`; package `remind` and `cmd/aimee-remind`; `agent/`, `AGENTS.md`, `tasks/`, `runs/`, `trials/escape`. All new code is in files of its own. Changed files: `Makefile`, `go.mod`, `go.sum`, `docs/threats.md`, `README.md`, `.gitignore`.
 - **Security Book:** `confining-services`: a fence around a program that you do not quite trust, in the section on the sandbox; `simulating-attacks`: set the scope before the attack, in the exercise.
-- **Box "Tested with":** the agent runs are real, from Qwen3.5 4B on 29 December 2026. The rented model is Claude Sonnet 5.6 of Anthropic, 31 December 2026, inside an assistant for programming; its two files are tested by `code/test.py`. Not tried out: macOS, Windows, the fence on an installed desktop.
+- **Box "Tested with":** the agent runs are real, from Qwen3.5 4B on 29 December 2026. The rented model is Claude Sonnet 5.6 of Anthropic, 31 December 2026, inside an assistant for programming; its two files are tested by `code/test.py`. Not tried out: the fence on an installed desktop. On 1 January 2027, the tests also passed on macOS and Windows, but without the fence, which needs Linux.
 
 ## Opening scene
 Mirja goes to lunch, and an agent repairs the rota of a carpool. All 41 tests pass. Yesterday there were 42. The summary returns to it.

@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads. Python and Rust show who enforces a border, Rust also the states as a sum type.
 - **Aimee:** before: two lines, the service of @login and the importers of @coding-with-ai. After: one base for all later chapters, with the new packages `document` and `search`, the same answers, and imports that lead only downwards.
 - **Security Book:** `owasp`: A06, insecure design. In the section on contracts: a kept contract does not make a sensible agreement.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with one real answer of `claude-haiku-5-5`, 31 December 2026. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Tove's open-air cinema raises the price from 8 to 8.50 euros. Eleven files know that a price is a whole number, the twelfth shows up when it rains. The summary returns to it.

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `aimeed` prints changes and opens no note. After: the simple splitter goes (`split.rs`, `split.c`, `bin/split`), only the library stays. Package `reader` reads with a fixed number of workers, package `index` holds the inverted index behind a lock, `aimeed` keeps it up to date and answers queries from standard input. Setting `AIMEE_WORKERS`. `make race`.
 - **People:** Edsger Dijkstra, Per Brinch Hansen, with Tony Hoare.
 - **Security Book:** `owasp`, A06, insecure design: two clicks at the same time. In the section on locks.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. macOS and Windows were not tried out.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. On 1 January 2027, the tests also passed on macOS and Windows, the programs in C on Windows only under WSL.
 
 ## Opening scene
 Open day at the fire station. Two helpers add names to the same file, and Matteo is not on the list. The summary returns to it. The pen, the list and the two doors carry through the chapter.

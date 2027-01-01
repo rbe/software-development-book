@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @concurrency, with `aimeed` and its index, and chapter @operating-system. You need Go, Python, Rust with Cargo, `curl`, and for TLS also OpenSSL 3.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, Rust 1.93.1, curl 8.18.0 and OpenSSL 3.5.5, the service also under systemd with the file `fence.conf`. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, Rust 1.93.1, curl 8.18.0 and OpenSSL 3.5.5, the service also under systemd with the file `fence.conf`. On 1 January 2027, the programs also passed their tests on macOS and Windows, on Windows without the certificates of our own. Nobody has followed the steps there by hand. State: December 2026.
 
 ## A question goes on a journey: client and server
 

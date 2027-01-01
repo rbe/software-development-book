@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @distributed-systems, with its two laptops, and @reasoning, for the word invariant. You need Python. For the second half, you need Java 11 or newer and one file of the TLA+ tools.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, in its version of 31 December 2026. The output of TLC is shortened. macOS, Windows and the extension for Visual Studio Code were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, OpenJDK 25.0.5.1 and `tla2tools.jar` from the page of releases, in its version of 31 December 2026. The output of TLC is shortened. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. The extension for Visual Studio Code was not tried out. State: December 2026.
 
 ## A thousand green tests, one lost note
 

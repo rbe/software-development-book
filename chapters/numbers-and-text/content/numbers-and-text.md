@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py`. Go, Rust and a C compiler are needed only in [the section on integers](#integers-and-overflow).
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, Rust 1.93.1 and GCC 15.2.0, all from the packages of Ubuntu. The steps for macOS and Windows are taken from the manuals and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8, Rust 1.93.1 and GCC 15.2.0, all from the packages of Ubuntu. On 1 January 2027, the programs also passed their tests on macOS and Windows, the programs in C on Windows only under WSL. The steps for installing and typing there are taken from the manuals, and nobody has followed them by hand. State: December 2026.
 
 ## Müller, twice: the same word, stored differently
 

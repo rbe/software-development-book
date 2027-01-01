@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged.
 - **People:** K. Rustan M. Leino, Xavier Leroy, John Regehr and colleagues, Gerwin Klein and colleagues, Leonardo de Moura.
 - **Security Book:** `cryptography`: attackers do not break the encryption, they go around it; in "What has been proved".
-- **Box "Tested with":** Dafny 4.11.0 from the ZIP file with its own Z3, and Lean 4.33.0, on Ubuntu 26.04 LTS. Not tried out: macOS, Windows, Visual Studio Code, the exercise with an AI.
+- **Box "Tested with":** Dafny 4.11.0 from the ZIP file with its own Z3, and Lean 4.33.0, on Ubuntu 26.04 LTS. Not tried out: Visual Studio Code, the exercise with an AI. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Zofia, Marek and Hanne share the bill for a hut. An AI proves that no cent gets lost, and Zofia pays everything. The summary returns to it.

@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged. It holds the reader's notes about the book and is asked before building, by command and through `aimee-mcp`. `code/` holds only the new program `bread`.
 - **Security Book:** `risks`: weigh how often and how bad before deciding on protection, in the first section.
 - **Provider:** none is named. Delivery to the server of chapter @cloud, tried out on the practice server.
-- **Box "Tested with":** written by an AI assistant as an agent, delivered to the practice server. No person, no telephone, no real server, not macOS or Windows. The hours are a plan, only the building was measured: a second agent (`claude-sonnet-5-6`, 31 December 2026) needed 167 seconds.
+- **Box "Tested with":** written by an AI assistant as an agent, delivered to the practice server. No person, no telephone, no real server. The hours are a plan, only the building was measured: a second agent (`claude-sonnet-5-6`, 31 December 2026) needed 167 seconds. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Anneli bakes for the Sunday market and calculates the steps backwards with a pencil. In the night in which the clocks change, the bread was an hour late. The summary returns to the pencil.

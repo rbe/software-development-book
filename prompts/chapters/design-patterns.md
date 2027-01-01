@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads, because Aimee's service is in Go. Python shows a caching proxy, `@` and an overdone design. Rust shows that `match` over an enum makes the visitor unnecessary.
 - **Aimee:** before: the state of @solid without `parts/`. After: a map of formats in `importer`, a clock from outside in both stores, `search.Way` with `Best`, `Newest` and `Measured`, `query.Visitor`, and deletion with undo in `web`, with `store.Remover`. Searches without `by` answer as before.
 - **Security Book:** `web-proxy`: the proxy, built large. In the section on the proxy.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. Not macOS or Windows. The pages were tested by programs.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Part D with two real answers of `claude-haiku-5-5`, 31 December 2026. The pages were tested by programs. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Two volunteers write the program of a small toy museum. Oda describes a wrapper around the part that lends toys in a long message. Femi answers with one word: "decorator". Femi returns with a label printer made of three patterns, and in the summary.

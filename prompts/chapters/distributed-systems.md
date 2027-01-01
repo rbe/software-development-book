@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the state of "Software architecture: arranging the whole" without `parts/`. After: package `sync` with `sync/folder` and `sync/wire`, program `aimee-sync`, decision record 4. `aimeed` is unchanged and sees a note from another device as a new file.
 - **People:** Robert Metcalfe and David Boggs, Leslie Lamport, Robert Shostak and Marshall Pease, Miguel Castro and Barbara Liskov, Jeffrey Dean and Sanjay Ghemawat.
 - **Security Book:** `photos-gone`: a sync also spreads the deletion. In the section on replication.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, with both devices as folders on one computer. The answer in part D comes from claude-haiku-5-5, 31 December 2026, and ran. Not two real computers, macOS or Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS, with both devices as folders on one computer. The answer in part D comes from claude-haiku-5-5, 31 December 2026, and ran. Not two real computers. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Kaja and Ulf look after organs and change the same note, one in a train without reception, one in the workshop. Both are right. In the summary, a sentence joins the two notes.

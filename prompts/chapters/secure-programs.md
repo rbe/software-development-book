@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the state of chapter @other-peoples-code, in which every user sees, deletes and brings back all notes. After: every note has an owner, and every method of `core.Notes` and `core.Aimee` takes `core.Owner` first. The folder of notes belongs to one user (`AIMEE_OWNER`). A link does not lead out of the folder. The database is private to its account. Known passwords are refused. Secrets come from files (`..._FILE`, package `secret`). A deleted note is forgotten at the logout. New: `docs/threats.md`, `SECURITY.md`, decision record 5. `aimee-sync` has no owners, because its folder belongs to one person.
 - **People:** Phil Zimmermann, Ron Rivest, Adi Shamir and Leonard Adleman, Robert Tappan Morris.
 - **Security Book:** `permission`: test only your own programs, in the first section; `risks`: weigh harm and likelihood, in the threat model; `owasp`: A01, in access control; `cryptography` and `keys-and-certificates`: for depth, after the table hash, encryption or signature; `own-scripts`: where secrets go, in the section on secrets.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not tried out: the lines for systemd, macOS, Windows, Have I Been Pwned, part D.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. Not tried out: the lines for systemd, Have I Been Pwned, part D. On 1 January 2027, the tests also passed on macOS and Windows, on Windows without the look into the environment of a process.
 
 ## Opening scene
 Juna plans a surprise party for Tilda in the Aimee that both use. Tilda searches for their own name. The reader plays both, reads and deletes the note as Tilda. The summary returns to the party.

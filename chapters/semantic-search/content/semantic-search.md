@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @understanding-ai and @databases. Start with your state from chapter @secure-programs, without its folder `parts/`. You need Go, Rust with a C compiler, Python 3.12 or newer, `make`, `llama-server` from chapter @understanding-ai, 1 GB of free memory and 600 MB on the disk.
 
-> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4 and llama.cpp 8681, on four processor cores without a graphics card, on 29 December 2026. The model is Granite Embedding 278M Multilingual. The times come from a machine that was also doing other work. `servers.py` and the steps with Git were tried on 31 December 2026, with small programs in place of the models, and the memory of `service.py` and `aimeed` was measured the same way. macOS and Windows were not tried out, and neither was a collection with more than 3,040 notes.
+> **Tested with:** Every program, command and output was run on Ubuntu 26.04 LTS with Go 1.26.8, Rust 1.93.1, Python 3.14.4 and llama.cpp 8681, on four processor cores without a graphics card, on 29 December 2026. The model is Granite Embedding 278M Multilingual. The times come from a machine that was also doing other work. `servers.py` and the steps with Git were tried on 31 December 2026, with small programs in place of the models, and the memory of `service.py` and `aimeed` was measured the same way. On 1 January 2027, the programs also passed their tests on macOS and Windows, with small programs in place of the models. Nobody has followed the steps there by hand. A collection with more than 3,040 notes was not tried out.
 
 ## The place with the terrace: when words are not enough
 

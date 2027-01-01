@@ -3,14 +3,14 @@
 Read Part A and step 3 of `../book.md` first.
 
 - **Learning goal:** After this chapter you can have every change tested and delivered automatically, and take back a bad one.
-- **Prerequisites:** chapters @versions, @first-tests and @cloud. Start with your state from chapter @cloud, with the practice server running and Aimee on it.
+- **Prerequisites:** chapters @versions, @first-tests and @cloud. Start with your state from chapter @cloud, with the practice server running and Aimee on it. On Windows, go on in Ubuntu under WSL, as in chapter @cloud.
 - **Why it matters:** Alone: the pipeline forgets no step, not even at midnight. With AI: every change goes through the same check, no matter who wrote it.
 - **Languages:** all three in one pipeline (`make check`). Go leads (`feature`, `/health`), shell for the steps, one YAML file.
 - **Aimee:** before: the state of chapter @cloud. After: every accepted change reaches Aimee by itself. `delivery/` (`merged.sh`, `image.sh`, `deliver.sh`, `receive.sh`, `server.sh`), `.gitea/workflows/deliver.yaml`, `make check`, `make holes`, package `feature` with the flag `latest`, `/health` and `aimeed health`, `pipeline/` (Git server and runner for practice), decision record 10. `parts/` holds four patches for practice and is not carried over.
 - **Security Book:** `running-pf`: the three questions before a change. `keys-and-certificates`: a register of keys.
 - **Provider:** none is named for the exercises. The steps are scripts, the service only calls them. Forgejo and GitHub Actions appear in a table, from their documentation.
 - **Infrastructure as code:** plain files and `server.sh` (look, then apply), because there is one server and no provider. OpenTofu is explained and not used.
-- **Box "Tested with":** Podman 5.7.0, podman-compose 1.5.0, Git 2.53.0, Gitea 29.0.0 with runner 6.2.1 on Ubuntu 26.04, all in containers. `merged.sh`, `make holes` and the longer workflow file are from 31 December 2026: run by hand, checked with `actionlint`, and run in Gitea for pushes and two pull requests (with settings for our network). Not tried out: a real server, Forgejo, GitHub Actions, OpenTofu, macOS, Windows.
+- **Box "Tested with":** Podman 5.7.0, podman-compose 1.5.0, Git 2.53.0, Gitea 29.0.0 with runner 6.2.1 on Ubuntu 26.04, all in containers. `merged.sh`, `make holes` and the longer workflow file are from 31 December 2026: run by hand, checked with `actionlint`, and run in Gitea for pushes and two pull requests (with settings for our network). Not tried out: a real server, Forgejo, GitHub Actions, OpenTofu, macOS. On 1 January 2027, the tests also passed on Windows, in Ubuntu under WSL.
 
 ## Opening scene
 Signe looks after the pumps of a village swimming pool. On Friday at five, one corrected word goes to the server by hand, without the tests, and takes Thursday's half-finished login along. On Saturday, nobody can log in. The summary returns to it.

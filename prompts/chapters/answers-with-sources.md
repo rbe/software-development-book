@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads. Python for the evaluation (`clients/judge.py`).
 - **Aimee:** before: finds five notes for a whole question. After: `POST /ask` and the page `/question` answer in one sentence with note and quote, or "I don't know". The model writes queries with dates, which the parser checks. Questions are counted, not stored.
 - **Security Book:** `what-others-know`: what to leave out of a question to a machine, in the section on calling a model. `untrusted-input`: prompt injection and its relatives, in the section on planted instructions.
-- **Box "Tested with":** Ubuntu 26.04 LTS, Go, Python, llama.cpp 8681, Qwen3 4B Instruct 2507, 29 December 2026. No rented service was called; the request was compared with Mistral's client library 3.14.0. The page `/question` was tried in Chromium with a stand-in, 31 December 2026. Not run: macOS, Windows.
+- **Box "Tested with":** Ubuntu 26.04 LTS, Go, Python, llama.cpp 8681, Qwen3 4B Instruct 2507, 29 December 2026. No rented service was called; the request was compared with Mistral's client library 3.14.0. The page `/question` was tried in Chromium with a stand-in, 31 December 2026. On 1 January 2027, the tests also passed on macOS and Windows, with the same small programs.
 
 ## Opening scene
 Henrike wants to lend the disk in the drawer and asks Aimee whether the photos are safe. The answer is a friendly, wrong yes, with a true quote below it. The section on sources and the summary return to it.

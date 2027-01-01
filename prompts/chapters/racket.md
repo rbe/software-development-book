@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Racket leads. Rust shows the same macro in a language with another syntax. Python shows a syntax tree that looks different from the code, and a feature that only its makers could add. Python and Go have no macros.
 - **Aimee:** unchanged. A sketch of the query language in Racket, and the idea of saving a frequent query under a name.
 - **Security Book:** `untrusted-input`: who takes text for a command? In the section on code as data: `read` is harmless, `eval` is not.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with Racket 8.18, Rust 1.93.1 and Python 3.14.4. macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with Racket 8.18, Rust 1.93.1 and Python 3.14.4. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Five programmers draw their language of the year from a helmet. The reader gets Racket and sees only parentheses. The summary returns to it in December.

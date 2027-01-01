@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @types, @declarative and @first-tests, and your folder `aimee` with the folder `collection` in it. From here on you need Go, which chapter @first-program installs. Rust is needed for one comparison.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, pytest 9.0.2 and Rust 1.93.1. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4, pytest 9.0.2 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Terrace, but not in winter: why Aimee needs a query language
 

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @first-program. You need your folder `aimee` with the repaired `aimee.py` and the file `notes.txt`. Go and Rust are needed only in [the last section](#the-same-blocks-in-go-and-rust) and for one loop of the exercise.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. What is said about the command line of macOS and about PowerShell was not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. What is said about the command line of macOS and about PowerShell comes from the documentation. State: December 2026.
 
 ## Where is that note? From a task to single steps
 

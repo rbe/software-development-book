@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** not touched.
 - **People:** the six programmers of ENIAC, Eckert and Mauchly, John Backus, Jean Sammet, Grace Hopper, Fernando Corbató, John Kemeny and Thomas Kurtz, Gordon Moore, Ken Thompson and Dennis Ritchie, Gary Kildall, Dan Bricklin and Bob Frankston, Richard Stallman.
 - **Security Book:** none.
-- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, GNU Fortran 15.2.0, GnuCOBOL 3.2.0, Bywater BASIC 2.20. Today's compilers, not the machines of the time. Not tried out: macOS, Windows.
+- **Box "Tested with":** Ubuntu 26.04 LTS, Python 3.14.4, GNU Fortran 15.2.0, GnuCOBOL 3.2.0, Bywater BASIC 2.20. Today's compilers, not the machines of the time. On 1 January 2027, the tests also passed on macOS and Windows, but not those in COBOL and BASIC, and the one in Fortran only on Windows.
 
 ## Opening scene
 At a family table, an uncle advises against studying computer science, because AI will write all programs. Aunt Hedda heard the same in 1981. The end returns to both, with a box of punched cards.

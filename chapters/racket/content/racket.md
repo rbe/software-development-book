@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles and @query-language, and your folder `aimee` with the folder `collection` in it. You install Racket at the start. Rust and Python are needed for one comparison each.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Racket 8.18, Rust 1.93.1 and Python 3.14.4. The hints for macOS and Windows come from Racket's download page and were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Racket 8.18, Rust 1.93.1 and Python 3.14.4. On 1 January 2027, the programs also passed their tests on macOS and Windows. The hints for installing it there come from Racket's download page. State: December 2026.
 
 ## The Lisp family since 1958
 

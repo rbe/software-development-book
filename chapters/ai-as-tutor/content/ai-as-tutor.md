@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @functions-and-lists. You need your folder `aimee` with the finished `aimee.py` and with `shorten.py`. An AI assistant of your choice is useful, but you can do most of the chapter without one. Go and Rust are needed for [one section](#a-known-function-in-go-and-rust).
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The answers of the AI are real. They come from four small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0) except where the text says otherwise: SmolLM2 1.7B, Llama 3.2 3B, Qwen3 1.7B and Qwen3 4B, all from the registry Docker Hub. Three dots stand for what was left out, and in the quiz three empty lines for the answers are missing. No rented AI service was tried out, and neither were macOS, Windows and PowerShell.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The answers of the AI are real. They come from four small models that ran on the test machine with llama.cpp on 28 December 2026, at the setting that varies least (temperature 0) except where the text says otherwise: SmolLM2 1.7B, Llama 3.2 3B, Qwen3 1.7B and Qwen3 4B, all from the registry Docker Hub. Three dots stand for what was left out, and in the quiz three empty lines for the answers are missing. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. No rented AI service was tried out.
 
 ## A very confident wrong answer: hallucination
 

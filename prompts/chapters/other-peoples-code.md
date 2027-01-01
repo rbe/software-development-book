@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: the state of chapter @distributed-systems (without its `trials/`, except `practice.go` and `provider`) with the repaired `query/lexer.go` and `query/fuzz_test.go` of chapter @debugging. After: `aimee-import` reads PDF files. New are the package `pdf` (the adapter around go-pdfium, `Text(data) (string, error)`), `importer/pdf.go` (`PDF(data) ([]Note, error)`), and one entry, `".pdf": PDF`, in the map `formats` of @design-patterns, without `text(...)`, because a PDF is bytes. `importer.Import` stays as it is. `choice/` and `legacy/` belong to the chapter and are not carried over.
 - **People:** Richard Stallman, Bruce Perens, Eric Raymond.
 - **Security Book:** `vulnerabilities`: CVE names, CVSS measures severity and not risk, in the section on versions; `common-attacks`: the detour through the supplier, in the same section.
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. govulncheck used a database built from the repository golang/vulndb, because `vuln.go.dev` was not reachable. AI answers from Qwen3 4B. No macOS, no Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. govulncheck used a database built from the repository golang/vulndb, because `vuln.go.dev` was not reachable. AI answers from Qwen3 4B. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Renske gets the minutes of the observatory club as a PDF, and Aimee refuses them. One command would fetch a library of 45,352 lines. The minutes also hold the task and the answer for the section on legacy code: Saturdays from January on, and the lanterns in the first week of November.

@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @design-patterns and @debugging. Start with your state from chapter @distributed-systems, with the repaired `lexer.go` from chapter @debugging in it. You need Go, Delve and gcc, and Python for the exercise.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Delve 1.28.0, govulncheck 1.11.0, gcc 15.2 and Python 3.14.4, with one difference: the test machine could not reach `vuln.go.dev`, so govulncheck used a database built from the public repository behind that address, as of 16 December 2026. The answers of the AI come from Qwen3 4B on our own computer, on 29 December 2026. macOS and Windows were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Delve 1.28.0, govulncheck 1.11.0, gcc 15.2 and Python 3.14.4, with one difference: the test machine could not reach `vuln.go.dev`, so govulncheck used a database built from the public repository behind that address, as of 16 December 2026. The answers of the AI come from Qwen3 4B on our own computer, on 29 December 2026. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. State: December 2026.
 
 ## Forty thousand lines you did not write: read with a question
 

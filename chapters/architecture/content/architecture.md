@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @design-patterns, @networking and @databases. You need Go, Python, Git and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8 and Python 3.14.4. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. macOS and Windows were not tried out. The parts about data protection were not checked by a lawyer and are no legal advice. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8 and Python 3.14.4. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. The parts about data protection were not checked by a lawyer and are no legal advice. State: December 2026.
 
 ## Expensive to change: what architecture is
 

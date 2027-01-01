@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Haskell leads. Rust, Python and Go appear in words and in a table: what they took over, and what can be used there.
 - **Aimee:** unchanged. The query tree and a small ranking in Haskell, in a folder of its own beside `aimee`. The rule taken home: `not since:D` is not `before:D`, because a note may have no date.
 - **Security Book:** `cryptography`: the hash function, same input and same result. In the section on pure functions.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with GHC 9.10.3, QuickCheck 2.15.0.1 and Python 3.14.4. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 An AI suggests that `not since:2026-06` is the same as `before:2026-06`. Five tests are green. Solveig asks: the same for which notes? The section on property-based tests answers it.

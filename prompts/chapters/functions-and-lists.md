@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Go and Rust show the same small function `count` and what fixed types change in lists, maps and functions.
 - **Aimee:** before: `python3 aimee.py TEXT...` stores one note and counts all. After: the commands `add TEXT...` (asks without text), `list`, `find WORD`, `words`, with the functions `read_notes()`, `add_note(text)`, `clean_word(word)`, `split_words(text)`, `find(notes, word)`, `count_words(notes)` and `main()`. One line of `notes.txt` is one note.
 - **Security Book:** `untrusted-input`: accept only what you expect. In the section on checking input.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). macOS, Windows and PowerShell were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1). On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 A shelf waits to be put up, the drill is lent out, and Aimee knows only that there are twenty notes. The recursion section goes to the attic for the drill bits, the summary returns to the shelf.

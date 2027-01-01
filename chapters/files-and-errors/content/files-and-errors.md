@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @numbers-and-text. You need your folder `aimee` with `aimee.py`, `text.py` and the file `guests.txt`. Go and Rust are needed only in their two sections, [Go](#errors-as-values-in-go) and [Rust](#result-in-rust), and Go in part D of the exercise.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. The steps for macOS and Windows are taken from the manuals and were not tried out. A real power failure was not tried out either: the programs were stopped without warning instead. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Python 3.14.4, Go 1.26.8 and Rust 1.93.1. On 1 January 2027, the programs also passed their tests on macOS and Windows. The steps for installing and typing there are taken from the manuals, and nobody has followed them by hand. A real power failure was not tried out either: the programs were stopped without warning instead. State: December 2026.
 
 ## Half a file: when writing is interrupted
 

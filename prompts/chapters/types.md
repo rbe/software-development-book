@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Rust leads, because its type system shows the most. Go and Python with mypy are the counterparts, C stands for weak typing. One line of JavaScript fills the last corner of the figure.
 - **Aimee:** before: the state of chapter @data-structures. After: `model.py` with the frozen dataclasses `Note(name, date, title, text)`, `Document(name, title, text)` and `Hit(source, score, excerpt)`; `date_of(text)` returns `date | None`; `entry_of(name, text)` returns `Note | Document`; `search(notes, index, words)` returns a list of `Hit`; type hints in all modules, checked with `mypy --strict aimee.py`.
 - **Security Book:** `untrusted-input`: who takes text for a command? Separate types keep the two apart. In the last section, with `page.rs`.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, gcc 15.2.0, clang 21.1.8). macOS, Windows and editors were not tried.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1, gcc 15.2.0, clang 21.1.8). Editors were not tried. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Forty posters for a summer party with the date as the title. Both values were strings, so nobody noticed. The summary returns to the poster.

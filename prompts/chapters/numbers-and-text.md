@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. C appears for the first time and shows overflow, with Go and Rust beside it. No other section needs a compiler.
 - **Aimee:** before: the state of chapter @functions-and-lists, with `clean_word` and `split_words`. After: the module `text.py` with `normalize(text)`, `trim(part)` and `split(text)`; `find` and `words` use it; `list` sorts by the date at the start of a note, with `date_of(note)`. `add` stores the text unchanged.
 - **Security Book:** `urgent-mail`: an address can look right and be wrong, so go there yourself. In the section on characters that look alike.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1, GCC 15.2.0). macOS and Windows come from the manuals.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, Go 1.26.8, Rust 1.93.1, GCC 15.2.0). The steps for installing on macOS and Windows come from the manuals. On 1 January 2027, the tests also passed on macOS and Windows, the programs in C on Windows only under WSL.
 
 ## Opening scene
 The stove is cold, Müller came on another day than expected, and the search showed only one of two notes. The section on strings repairs the search, the summary returns to the stove.

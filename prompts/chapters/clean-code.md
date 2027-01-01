@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads. Go and Rust show one small function each, because formatter and linter come with the language there.
 - **Aimee:** before: the modules and tests from @first-tests. In between, `ranking_messy.py` takes the place of `ranking.py`. The reader works in a copy of the state of @versions, because their own `ranking.py` has had `order` since @query-language. After: the same behavior, docstrings in `ranking.py`, one more test in `test_ranking.py`, `compare.py` and `README.md`.
 - **Security Book:** `running-pf`: tidying up on a date, and switching a rule off before deleting it. In the section on YAGNI.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. macOS and Windows were not tried. The request to an AI was not sent. The second edition of Clean Code was not read in full.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The request to an AI was not sent. The second edition of Clean Code was not read in full. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 The reader curses the author of `ranking.py`, asks Git, and finds their own name. The summary returns to it.

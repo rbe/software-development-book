@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Go leads as the main part of the build, with cross compilation and reproducible files. C shows compiling and linking as single steps. Python shows bytecode, JavaScript in Node the JIT compiler, Rust a second program in the build.
 - **Aimee:** before: `go build` typed by hand, the splitter not built at all. After: `make` builds `bin/aimee-query` and `bin/split`, `make test` runs all tests, `make clean` deletes `bin`. New: `Makefile`, `test_splitter.py`, `README.md` with the versions.
 - **Security Book:** `common-attacks`: what compiler and system do against the buffer overflow, and where that ends. In the section on linking.
-- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS (x86-64). ARM instructions were produced, not run. macOS and Windows were not tried out.
+- **Box "Tested with":** all programs, commands and outputs ran on Ubuntu 26.04 LTS (x86-64). ARM instructions were produced, not run. On 1 January 2027, the tests also passed on macOS and Windows, the steps with the C compiler on Windows only under WSL.
 
 ## Opening scene
 Thea from the repair café clones Aimee, and the query program is missing. "It works on my machine." The summary returns to Thea.

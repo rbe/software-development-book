@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** unchanged. The chapter uses `rounds`, a small program with a history by four people.
 - **People:** Fred Brooks (more people make a late project later), Meir Lehman (laws of software evolution); also Tom DeMarco and Tim Lister, Kent Beck and Ron Jeffries (user stories), Ken Schwaber and Jeff Sutherland (Scrum), David J. Anderson (Kanban).
 - **Security Book:** `own-scripts`: a script of the predecessor that nobody has read; in "The bus factor".
-- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. The history of `rounds` is made by a script. Not tried out by hand: macOS, Windows.
+- **Box "Tested with":** everything ran on Ubuntu 26.04 LTS. The history of `rounds` is made by a script. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Levin has moved away, and nobody knows why the pause is seven seconds. Adaeze changes it, all tests are green, and no driver gets a message. The summary returns to it.

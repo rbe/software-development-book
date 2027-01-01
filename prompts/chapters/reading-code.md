@@ -8,7 +8,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Languages:** Python leads, because the reader can watch it cut a line into pieces. Go shows precedence and grammar. The same function in JavaScript, Python, Go, Rust, C, Haskell and Racket.
 - **Aimee:** unchanged.
 - **Security Book:** `setting-up-pf`: a list of rules can look alike and be read in another order; in "False friends".
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The languages that the reader does not install are only read.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS. The languages that the reader does not install are only read. On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Edda's cheese shop promises free shipping from 50, and a customer with exactly 50 paid. The reader finds the fault in JavaScript, a language they never learned. The summary returns to the shop.

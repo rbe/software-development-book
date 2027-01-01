@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapter @reasoning, whose sentences return here word for word, and @coding-with-ai. You need Dafny. Lean is only looked at.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Dafny 4.11.0 from the ZIP file, with the Z3 inside it, and Lean 4.33.0, all on 31 December 2026. The messages of Dafny are shortened. macOS, Windows, Visual Studio Code and the exercise with an AI were not tried out. State: December 2026.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Dafny 4.11.0 from the ZIP file, with the Z3 inside it, and Lean 4.33.0, all on 31 December 2026. The messages of Dafny are shortened. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand. Visual Studio Code and the exercise with an AI were not tried out. State: December 2026.
 
 ## Proved, and still wrong
 

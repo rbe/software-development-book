@@ -9,7 +9,7 @@ Read Part A and step 3 of `../book.md` first.
 - **Aimee:** before: `correct` in `aimee.py` prints while it calculates. After: `ranking.py` has `score`, `best_first`, `rank`, `distance`, `similar` and `correct(index, words)`, which returns the words and the messages. All of them are pure, and `aimee.py` prints. The answers stay the same.
 - **People:** Edsger Dijkstra.
 - **Security Book:** `untrusted-input`: validate, encode, sanitize as three pure functions, in two sentences with `borders.py`, which stays in the repository. In the section on functional style.
-- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1). macOS and Windows were not tried.
+- **Box "Tested with":** all programs ran on Ubuntu 26.04 LTS with its packages (Python 3.14.4, mypy 1.19.1, Go 1.26.8, Rust 1.93.1). On 1 January 2027, the tests also passed on macOS and Windows.
 
 ## Opening scene
 Jasper asks an AI for the same small search four times and gets four programs that find the same and do not look related. Three must be bad, but which? The summary returns to it.

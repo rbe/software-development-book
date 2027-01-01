@@ -4,7 +4,7 @@
 
 **Prerequisites:** chapters @styles, @query-language, @design and @solid. You need Go, Python, Rust and `make`.
 
-> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. The new pages were tested by programs that send the same requests as a browser, so the changed line in `search.js` was not run. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. macOS and Windows were not tried out.
+> **Tested with:** Every program, command and output in this chapter was run on Ubuntu 26.04 LTS with Go 1.26.8, Python 3.14.4 and Rust 1.93.1. The new pages were tested by programs that send the same requests as a browser, so the changed line in `search.js` was not run. The answers in part D of the exercise are real: `claude-haiku-5-5`, a small rented model of Anthropic, got each request once on 31 December 2026. On 1 January 2027, the programs also passed their tests on macOS and Windows. Nobody has followed the steps there by hand.
 
 ## Solved before: what a pattern is, and what it is not
 
