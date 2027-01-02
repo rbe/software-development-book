@@ -273,7 +273,7 @@ Below it stands `Writer` with `Put`, `Add` and `Delete`, each with its contract 
 func Test(t *testing.T, open func(*testing.T) Store) {
 ```
 
-It runs six checks, from "same answers as query.Match" with a thousand random queries to twenty notes added at the same moment. Most of them come from the old tests of the database. A store that wants to take part needs this much:
+It runs six checks, from "same answers as query.Match" with a thousand random queries to five notes added at the same moment. Most of them come from the old tests of the database. A store that wants to take part needs this much:
 
 ```go {file=store/memory/memory_test.go}
 func TestContract(t *testing.T) {
